@@ -1,0 +1,4277 @@
+{
+  "name": "create_and_populate_playlist",
+  "description": "Create a new playlist in Retro Music and add specific songs to it in order.",
+  "aep_level": "reasoning",
+  "tags": [
+    "ui_navigation",
+    "media_management",
+    "playlist_creation"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "create_and_populate_playlist/create_and_populate_playlist.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I need to create a playlist in Retro Music titled \"Rock Anthems 77\" with specific songs. The first step is to open the Retro Music app. Since it's not visible on the home screen, I'll use the open_app action to launch it.",
+          "description": "Open the Retro Music app using open_app action",
+          "action": {
+            "action_type": "open_app",
+            "package": "Retro Music"
+          }
+        },
+        {
+          "thought": "The Retro Music app has been successfully opened. I can see the main interface with a bottom navigation bar that includes a \"Playlists\" option. To create a new playlist, I need to navigate to the Playlists section first. This is the logical next step before I can create the \"Rock Anthems 77\" playlist and add the specified songs.",
+          "description": "Click on the \"Playlists\" tab in the bottom navigation bar to access playlist management",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/action_playlist",
+            "class_name": "FrameLayout",
+            "content": "Playlists"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/mainContent",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Retro Music",
+            "bounds": "385,173,695,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "View",
+            "text": "Cast. Disconnected",
+            "bounds": "827,138,953,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "code.name.monkey.retromusic:id/action_settings",
+            "className": "Button",
+            "text": "Settings",
+            "bounds": "953,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/container",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "code.name.monkey.retromusic:id/userImage",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "42,338,152,448",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Welcome,",
+            "bounds": "194,338,355,389",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "code.name.monkey.retromusic:id/titleWelcome",
+            "className": "TextView",
+            "text": "User Name",
+            "bounds": "194,383,464,454",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/home_content",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,454,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "code.name.monkey.retromusic:id/history",
+            "className": "Button",
+            "text": "History",
+            "bounds": "42,496,519,651",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/lastAdded",
+            "className": "Button",
+            "text": "Last added",
+            "bounds": "561,496,1038,651",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "code.name.monkey.retromusic:id/topPlayed",
+            "className": "Button",
+            "text": "Most played",
+            "bounds": "42,672,519,827",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/actionShuffle",
+            "className": "Button",
+            "text": "Shuffle",
+            "bounds": "561,672,1038,827",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Suggestions",
+            "bounds": "11,870,401,1025",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/refresh_button",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "922,874,1069,1021",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "code.name.monkey.retromusic:id/card6",
+            "className": "CardView",
+            "text": "",
+            "bounds": "11,1025,434,1448",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "code.name.monkey.retromusic:id/message",
+            "className": "TextView",
+            "text": "New Music Mix",
+            "bounds": "29,1046,416,1427",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "code.name.monkey.retromusic:id/image1",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "452,1046,628,1216",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "code.name.monkey.retromusic:id/image3",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "452,1258,628,1427",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "code.name.monkey.retromusic:id/image2",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "664,1046,1051,1427",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "code.name.monkey.retromusic:id/image4",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "29,1469,205,1639",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "code.name.monkey.retromusic:id/image5",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "241,1469,416,1639",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "code.name.monkey.retromusic:id/image6",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "452,1469,628,1639",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "code.name.monkey.retromusic:id/image7",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "664,1469,839,1639",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "code.name.monkey.retromusic:id/image8",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "875,1469,1051,1639",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "code.name.monkey.retromusic:id/recyclerView",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,1671,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1671,1080,2367",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "code.name.monkey.retromusic:id/clickable_area",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1671,1080,1826",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Recent artists",
+            "bounds": "0,1671,933,1826",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "code.name.monkey.retromusic:id/recyclerView",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,1826,1080,2367",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "21,1847,431,2346",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Oliver",
+            "bounds": "21,2257,431,2346",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2367,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "code.name.monkey.retromusic:id/clickable_area",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,2367,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Recent albums",
+            "bounds": "0,2367,933,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "code.name.monkey.retromusic:id/action_home",
+            "className": "FrameLayout",
+            "text": "For you",
+            "bounds": "0,2127,216,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 41,
+            "resourceId": "code.name.monkey.retromusic:id/action_song",
+            "className": "FrameLayout",
+            "text": "Songs",
+            "bounds": "216,2127,432,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 42,
+            "resourceId": "code.name.monkey.retromusic:id/action_album",
+            "className": "FrameLayout",
+            "text": "Albums",
+            "bounds": "432,2127,648,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 43,
+            "resourceId": "code.name.monkey.retromusic:id/action_artist",
+            "className": "FrameLayout",
+            "text": "Artists",
+            "bounds": "648,2127,864,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 44,
+            "resourceId": "code.name.monkey.retromusic:id/action_playlist",
+            "className": "FrameLayout",
+            "text": "Playlists",
+            "bounds": "864,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I've successfully navigated to the Playlists section. The screen shows \"You have no playlists\" which confirms there are no existing playlists. I need to create a new playlist now. Looking at the UI elements, I can see there's a \"More options\" button (index 7) in the top right corner which typically contains options like \"Create playlist\" in music apps. This is the logical next step to create a new playlist.",
+          "description": "Click on the \"More options\" button (three dots) in the top right corner to access playlist creation options",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageView",
+            "content": "More options"
+          }
+        },
+        {
+          "thought": "The More options menu is now open and I can see the \"New playlist\" option (index 8) which is exactly what I need to create the playlist. This is the next logical step to proceed with creating the \"Rock Anthems 77\" playlist.",
+          "description": "Click on \"New playlist\" option from the menu",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/title",
+            "class_name": "TextView",
+            "content": "New playlist"
+          }
+        },
+        {
+          "thought": "The \"New playlist\" dialog is now open with an empty text field for the playlist name. I need to enter \"Rock Anthems 77\" as the playlist name. The EditText field (index 3) is where I need to input the text. After entering the name, I'll click the \"Create\" button to create the playlist.",
+          "description": "Click on the \"Playlist name\" text field to activate it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/actionNewPlaylist",
+            "class_name": "EditText",
+            "content": "Playlist name|Playlist name"
+          }
+        },
+        {
+          "thought": "The text field is now focused and the keyboard is visible. I need to type \"Rock Anthems 77\" into this field. The focused element is the \"Playlist name\" EditText field, so I can directly type the playlist name.",
+          "description": "Type \"Rock Anthems 77\" into the focused \"Playlist name\" text field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "code.name.monkey.retromusic:id/actionNewPlaylist",
+            "class_name": "EditText",
+            "content": "Playlist name|Playlist name",
+            "input_text": "Rock Anthems 77",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The playlist name \"Rock Anthems 77\" has been successfully entered into the text field. Now I need to click the \"Create\" button to finalize the playlist creation. The \"Create\" button is visible at index 6 in the device state.",
+          "description": "Click the \"Create\" button to create the playlist",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "Create"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "code.name.monkey.retromusic",
+        "activity_name": "Retro Music",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/mainContent",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Playlists",
+            "bounds": "432,173,649,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "View",
+            "text": "Cast. Disconnected",
+            "bounds": "848,138,975,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/recycler_view",
+            "className": "GridView",
+            "text": "",
+            "bounds": "0,296,1080,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "code.name.monkey.retromusic:id/emptyEmoji",
+            "className": "TextView",
+            "text": "😱",
+            "bounds": "461,1084,618,1253",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/emptyText",
+            "className": "TextView",
+            "text": "You have no playlists",
+            "bounds": "245,1295,834,1380",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/action_home",
+            "className": "FrameLayout",
+            "text": "For you",
+            "bounds": "0,2127,216,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "code.name.monkey.retromusic:id/action_song",
+            "className": "FrameLayout",
+            "text": "Songs",
+            "bounds": "216,2127,432,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/action_album",
+            "className": "FrameLayout",
+            "text": "Albums",
+            "bounds": "432,2127,648,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "code.name.monkey.retromusic:id/action_artist",
+            "className": "FrameLayout",
+            "text": "Artists",
+            "bounds": "648,2127,864,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/action_playlist",
+            "className": "FrameLayout",
+            "text": "Playlists",
+            "bounds": "864,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "555,175,1070,805",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,175,1070,301",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Grid size",
+            "bounds": "597,209,944,266",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,301,1070,427",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Sort order",
+            "bounds": "597,335,944,392",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,427,1070,553",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "New playlist",
+            "bounds": "597,461,1028,518",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,553,1070,679",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Import playlist",
+            "bounds": "597,587,1028,644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,679,1070,805",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Settings",
+            "bounds": "597,713,1028,770",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/alertTitle",
+            "className": "TextView",
+            "text": "New playlist",
+            "bounds": "154,997,493,1082",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "code.name.monkey.retromusic:id/actionNewPlaylist",
+            "className": "EditText",
+            "text": "Playlist name",
+            "bounds": "133,1138,947,1273",
+            "state_desc": "",
+            "hint": "Playlist name"
+          },
+          {
+            "index": 4,
+            "resourceId": "code.name.monkey.retromusic:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1315,989,1515",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "551,1352,730,1478",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "Create",
+            "bounds": "751,1352,926,1478",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "code.name.monkey.retromusic:id/actionNewPlaylist",
+            "className": "EditText",
+            "text": "Rock Anthems 77",
+            "bounds": "133,1028,947,1163",
+            "state_desc": "",
+            "hint": "Playlist name"
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The playlist \"Rock Anthems 77\" has been successfully created and is now visible in the Playlists section. It currently shows \"0 Songs • 00:00\" which is expected. Now I need to add the three songs to this playlist in the specified order. To do this, I'll first navigate to the Songs section to find and add the songs.",
+          "description": "Click on the \"Songs\" tab in the bottom navigation bar to access the songs library",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/action_song",
+            "class_name": "FrameLayout",
+            "content": "Songs"
+          }
+        },
+        {
+          "thought": "I'm now in the Songs section and can see all three required songs: \"Orbiting Stars\" (index 42), \"Forever Young\" (index 26), and \"Mystic Journey\" (index 38). I need to add them to the \"Rock Anthems 77\" playlist in the specified order, starting with \"Orbiting Stars\". To add a song to a playlist, I need to click the three-dot menu button next to the song, which should provide an \"Add to playlist\" option. The menu button for \"Orbiting Stars\" is at index 44.",
+          "description": "Click the three-dot menu button next to \"Orbiting Stars\" to access song options",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/menu",
+            "class_name": "ImageView"
+          }
+        },
+        {
+          "thought": "The context menu for \"Orbiting Stars\" is now open, showing various options. I can see \"Add to playlist\" at index 8, which is exactly what I need to add this song to the \"Rock Anthems 77\" playlist. This is the next logical step to proceed with adding the first song to the playlist.",
+          "description": "Click on \"Add to playlist\" option from the context menu",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/title",
+            "class_name": "TextView",
+            "content": "Add to playlist"
+          }
+        },
+        {
+          "thought": "The \"Add to playlist\" dialog is now open, showing the \"Rock Anthems 77\" playlist option. I need to select this playlist to add \"Orbiting Stars\" to it. The playlist name \"Rock Anthems 77\" is visible at index 5 in the device state.",
+          "description": "Click on \"Rock Anthems 77\" in the playlist selection dialog to add \"Orbiting Stars\" to the playlist",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/text1",
+            "class_name": "TextView",
+            "content": "Rock Anthems 77"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "code.name.monkey.retromusic",
+        "activity_name": "Retro Music",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/mainContent",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Playlists",
+            "bounds": "432,173,649,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "View",
+            "text": "Cast. Disconnected",
+            "bounds": "848,138,975,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/recycler_view",
+            "className": "GridView",
+            "text": "",
+            "bounds": "0,296,1080,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "5,301,535,1014",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Rock Anthems 77",
+            "bounds": "48,852,366,909",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "0 Songs  •  00:00",
+            "bounds": "48,909,322,971",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "398,849,524,975",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/action_home",
+            "className": "FrameLayout",
+            "text": "For you",
+            "bounds": "0,2127,216,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "code.name.monkey.retromusic:id/action_song",
+            "className": "FrameLayout",
+            "text": "Songs",
+            "bounds": "216,2127,432,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/action_album",
+            "className": "FrameLayout",
+            "text": "Albums",
+            "bounds": "432,2127,648,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "code.name.monkey.retromusic:id/action_artist",
+            "className": "FrameLayout",
+            "text": "Artists",
+            "bounds": "648,2127,864,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/action_playlist",
+            "className": "FrameLayout",
+            "text": "Playlists",
+            "bounds": "864,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Songs",
+            "bounds": "459,173,621,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Bright Lights",
+            "bounds": "163,326,951,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Ivan",
+            "bounds": "163,394,951,445",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "City of Stars",
+            "bounds": "163,504,951,561",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Charlotte",
+            "bounds": "163,572,951,623",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,500,1077,626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,657,1077,825",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Eternal Flame",
+            "bounds": "163,682,951,739",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "George",
+            "bounds": "163,750,951,801",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,678,1077,804",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,835,1077,1003",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Falling Feathers",
+            "bounds": "163,860,951,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Maya",
+            "bounds": "163,928,951,979",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,856,1077,982",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1013,1077,1181",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Forever Young",
+            "bounds": "163,1038,951,1095",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Willow",
+            "bounds": "163,1106,951,1157",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1034,1077,1160",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1191,1077,1359",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Moonlight Sonata",
+            "bounds": "163,1216,951,1273",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Oliver",
+            "bounds": "163,1284,951,1335",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1212,1077,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1369,1077,1537",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "My Heart is Yours",
+            "bounds": "163,1394,951,1451",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Amina",
+            "bounds": "163,1462,951,1513",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1390,1077,1516",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1547,1077,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Mystic Journey",
+            "bounds": "163,1572,951,1629",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Adam",
+            "bounds": "163,1640,951,1691",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1568,1077,1694",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 41,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1725,1077,1893",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 42,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Orbiting Stars",
+            "bounds": "163,1750,951,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 43,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Mateo",
+            "bounds": "163,1818,951,1869",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 44,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1746,1077,1872",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 45,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1903,1077,2071",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 46,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Return to Paradise",
+            "bounds": "163,1928,951,1985",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 47,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Noa",
+            "bounds": "163,1996,951,2047",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 48,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1924,1077,2050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 49,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,2081,1077,2249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 50,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Rising Sun",
+            "bounds": "163,2106,951,2163",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 51,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Willow",
+            "bounds": "163,2174,951,2225",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 52,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,2102,1077,2228",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 53,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,2259,1077,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 54,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Through the Storm",
+            "bounds": "163,2284,951,2341",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 55,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Ibrahim",
+            "bounds": "163,2352,951,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 56,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,2280,1077,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 57,
+            "resourceId": "code.name.monkey.retromusic:id/shuffle_button",
+            "className": "ImageButton",
+            "text": "Shuffle",
+            "bounds": "891,1938,1038,2085",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 58,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 59,
+            "resourceId": "code.name.monkey.retromusic:id/action_home",
+            "className": "FrameLayout",
+            "text": "For you",
+            "bounds": "0,2127,216,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 60,
+            "resourceId": "code.name.monkey.retromusic:id/action_song",
+            "className": "FrameLayout",
+            "text": "Songs",
+            "bounds": "216,2127,432,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 61,
+            "resourceId": "code.name.monkey.retromusic:id/action_album",
+            "className": "FrameLayout",
+            "text": "Albums",
+            "bounds": "432,2127,648,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 62,
+            "resourceId": "code.name.monkey.retromusic:id/action_artist",
+            "className": "FrameLayout",
+            "text": "Artists",
+            "bounds": "648,2127,864,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 63,
+            "resourceId": "code.name.monkey.retromusic:id/action_playlist",
+            "className": "FrameLayout",
+            "text": "Playlists",
+            "bounds": "864,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "565,335,1080,1721",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,335,1080,461",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Play next",
+            "bounds": "607,369,1038,426",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,461,1080,587",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to playing queue",
+            "bounds": "607,495,1038,552",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,587,1080,713",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to playlist",
+            "bounds": "607,621,1038,678",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,713,1080,839",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Go to album",
+            "bounds": "607,747,1038,804",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,839,1080,965",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Go to artist",
+            "bounds": "607,873,1038,930",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,965,1080,1091",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Share",
+            "bounds": "607,999,1038,1056",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1091,1080,1217",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Tag editor",
+            "bounds": "607,1125,1038,1182",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1217,1080,1343",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Details",
+            "bounds": "607,1251,1038,1308",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1343,1080,1469",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Set as ringtone",
+            "bounds": "607,1377,1038,1434",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1469,1080,1595",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to Blacklist",
+            "bounds": "607,1503,1038,1560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1595,1080,1721",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Delete from device",
+            "bounds": "607,1629,1038,1686",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/alertTitle",
+            "className": "TextView",
+            "text": "Add to playlist",
+            "bounds": "154,966,553,1051",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "code.name.monkey.retromusic:id/select_dialog_listview",
+            "className": "ListView",
+            "text": "",
+            "bounds": "91,1093,989,1345",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "New playlist",
+            "bounds": "91,1093,989,1219",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "Rock Anthems 77",
+            "bounds": "91,1219,989,1345",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "code.name.monkey.retromusic:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1345,989,1545",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "747,1382,926,1508",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The \"Orbiting Stars\" song has been successfully added to the \"Rock Anthems 77\" playlist. Now I need to add the second song \"Forever Young\" to the playlist. I can see \"Forever Young\" by Willow in the list at index 26. I need to click the three-dot menu button next to it (index 28) to access the options menu, then select \"Add to playlist\" and choose \"Rock Anthems 77\".",
+          "description": "Click the three-dot menu button next to \"Forever Young\" (index 28)",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/menu",
+            "class_name": "ImageView"
+          }
+        },
+        {
+          "thought": "The context menu for \"Forever Young\" is now open, showing various options. I can see \"Add to playlist\" at index 8, which is exactly what I need to add this song to the \"Rock Anthems 77\" playlist. This is the next logical step to proceed with adding the second song to the playlist.",
+          "description": "Click on \"Add to playlist\" option from the context menu",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/title",
+            "class_name": "TextView",
+            "content": "Add to playlist"
+          }
+        },
+        {
+          "thought": "The \"Add to playlist\" dialog is now open for \"Forever Young\", showing the \"Rock Anthems 77\" playlist option. I need to select this playlist to add \"Forever Young\" to it. The playlist name \"Rock Anthems 77\" is visible at index 5 in the device state.",
+          "description": "Click on \"Rock Anthems 77\" in the playlist selection dialog to add \"Forever Young\" to the playlist",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/text1",
+            "class_name": "TextView",
+            "content": "Rock Anthems 77"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "code.name.monkey.retromusic",
+        "activity_name": "Retro Music",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/mainContent",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Songs",
+            "bounds": "459,173,621,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "View",
+            "text": "Cast. Disconnected",
+            "bounds": "848,138,975,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/recycler_view",
+            "className": "GridView",
+            "text": "",
+            "bounds": "0,296,1080,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,301,1077,469",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Bright Lights",
+            "bounds": "163,326,951,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Ivan",
+            "bounds": "163,394,951,445",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,322,1077,448",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,479,1077,647",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "City of Stars",
+            "bounds": "163,504,951,561",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Charlotte",
+            "bounds": "163,572,951,623",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,500,1077,626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,657,1077,825",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Eternal Flame",
+            "bounds": "163,682,951,739",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "George",
+            "bounds": "163,750,951,801",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,678,1077,804",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,835,1077,1003",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Falling Feathers",
+            "bounds": "163,860,951,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Maya",
+            "bounds": "163,928,951,979",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,856,1077,982",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1013,1077,1181",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Forever Young",
+            "bounds": "163,1038,951,1095",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Willow",
+            "bounds": "163,1106,951,1157",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1034,1077,1160",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1191,1077,1359",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Moonlight Sonata",
+            "bounds": "163,1216,951,1273",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Oliver",
+            "bounds": "163,1284,951,1335",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1212,1077,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1369,1077,1537",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "My Heart is Yours",
+            "bounds": "163,1394,951,1451",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Amina",
+            "bounds": "163,1462,951,1513",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1390,1077,1516",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1547,1077,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Mystic Journey",
+            "bounds": "163,1572,951,1629",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Adam",
+            "bounds": "163,1640,951,1691",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1568,1077,1694",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 41,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1725,1077,1893",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 42,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Orbiting Stars",
+            "bounds": "163,1750,951,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 43,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Mateo",
+            "bounds": "163,1818,951,1869",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 44,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1746,1077,1872",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 45,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1903,1077,2071",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 46,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Return to Paradise",
+            "bounds": "163,1928,951,1985",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 47,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Noa",
+            "bounds": "163,1996,951,2047",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 48,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1924,1077,2050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 49,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,2081,1077,2249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 50,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Rising Sun",
+            "bounds": "163,2106,951,2163",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 51,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Willow",
+            "bounds": "163,2174,951,2225",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 52,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,2102,1077,2228",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 53,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,2259,1077,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 54,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Through the Storm",
+            "bounds": "163,2284,951,2341",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 55,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Ibrahim",
+            "bounds": "163,2352,951,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 56,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,2280,1077,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 57,
+            "resourceId": "code.name.monkey.retromusic:id/shuffle_button",
+            "className": "ImageButton",
+            "text": "Shuffle",
+            "bounds": "891,1938,1038,2085",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 58,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 59,
+            "resourceId": "code.name.monkey.retromusic:id/action_home",
+            "className": "FrameLayout",
+            "text": "For you",
+            "bounds": "0,2127,216,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 60,
+            "resourceId": "code.name.monkey.retromusic:id/action_song",
+            "className": "FrameLayout",
+            "text": "Songs",
+            "bounds": "216,2127,432,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 61,
+            "resourceId": "code.name.monkey.retromusic:id/action_album",
+            "className": "FrameLayout",
+            "text": "Albums",
+            "bounds": "432,2127,648,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 62,
+            "resourceId": "code.name.monkey.retromusic:id/action_artist",
+            "className": "FrameLayout",
+            "text": "Artists",
+            "bounds": "648,2127,864,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 63,
+            "resourceId": "code.name.monkey.retromusic:id/action_playlist",
+            "className": "FrameLayout",
+            "text": "Playlists",
+            "bounds": "864,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "565,1124,1080,2311",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1124,1080,1250",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Play next",
+            "bounds": "607,1158,1038,1215",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1250,1080,1376",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to playing queue",
+            "bounds": "607,1284,1038,1341",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1376,1080,1502",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to playlist",
+            "bounds": "607,1410,1038,1467",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1502,1080,1628",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Go to album",
+            "bounds": "607,1536,1038,1593",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1628,1080,1754",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Go to artist",
+            "bounds": "607,1662,1038,1719",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1754,1080,1880",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Share",
+            "bounds": "607,1788,1038,1845",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1880,1080,2006",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Tag editor",
+            "bounds": "607,1914,1038,1971",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,2006,1080,2132",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Details",
+            "bounds": "607,2040,1038,2097",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,2132,1080,2258",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Set as ringtone",
+            "bounds": "607,2166,1038,2223",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,2258,1080,2311",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to Blacklist",
+            "bounds": "607,2292,1038,2311",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/alertTitle",
+            "className": "TextView",
+            "text": "Add to playlist",
+            "bounds": "154,966,553,1051",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "code.name.monkey.retromusic:id/select_dialog_listview",
+            "className": "ListView",
+            "text": "",
+            "bounds": "91,1093,989,1345",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "New playlist",
+            "bounds": "91,1093,989,1219",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "Rock Anthems 77",
+            "bounds": "91,1219,989,1345",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "code.name.monkey.retromusic:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1345,989,1545",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "747,1382,926,1508",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I've successfully added \"Forever Young\" to the \"Rock Anthems 77\" playlist. Now I need to add the third and final song \"Mystic Journey\" to the playlist. I can see \"Mystic Journey\" by Adam in the list at index 38. I need to click the three-dot menu button next to it (index 40) to access the options menu, then select \"Add to playlist\" and choose \"Rock Anthems 77\".",
+          "description": "Click the three-dot menu button next to \"Mystic Journey\" (index 40)",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/menu",
+            "class_name": "ImageView"
+          }
+        },
+        {
+          "thought": "The context menu for \"Mystic Journey\" is now open, showing various options. I can see \"Add to playlist\" at index 8, which is exactly what I need to add this song to the \"Rock Anthems 77\" playlist. This is the next logical step to proceed with adding the third and final song to the playlist.",
+          "description": "Click on \"Add to playlist\" option from the context menu",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/title",
+            "class_name": "TextView",
+            "content": "Add to playlist"
+          }
+        },
+        {
+          "thought": "The \"Add to playlist\" dialog is now open for \"Mystic Journey\", showing the \"Rock Anthems 77\" playlist option. I need to select this playlist to add \"Mystic Journey\" to it. The playlist name \"Rock Anthems 77\" is visible at index 5 in the device state.",
+          "description": "Click on \"Rock Anthems 77\" in the playlist selection dialog to add \"Mystic Journey\" to the playlist",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/text1",
+            "class_name": "TextView",
+            "content": "Rock Anthems 77"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "code.name.monkey.retromusic",
+        "activity_name": "Retro Music",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/mainContent",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Songs",
+            "bounds": "459,173,621,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "View",
+            "text": "Cast. Disconnected",
+            "bounds": "848,138,975,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/recycler_view",
+            "className": "GridView",
+            "text": "",
+            "bounds": "0,296,1080,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,301,1077,469",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Bright Lights",
+            "bounds": "163,326,951,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Ivan",
+            "bounds": "163,394,951,445",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,322,1077,448",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,479,1077,647",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "City of Stars",
+            "bounds": "163,504,951,561",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Charlotte",
+            "bounds": "163,572,951,623",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,500,1077,626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,657,1077,825",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Eternal Flame",
+            "bounds": "163,682,951,739",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "George",
+            "bounds": "163,750,951,801",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,678,1077,804",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,835,1077,1003",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Falling Feathers",
+            "bounds": "163,860,951,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Maya",
+            "bounds": "163,928,951,979",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,856,1077,982",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1013,1077,1181",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Forever Young",
+            "bounds": "163,1038,951,1095",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Willow",
+            "bounds": "163,1106,951,1157",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1034,1077,1160",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1191,1077,1359",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Moonlight Sonata",
+            "bounds": "163,1216,951,1273",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Oliver",
+            "bounds": "163,1284,951,1335",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1212,1077,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1369,1077,1537",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "My Heart is Yours",
+            "bounds": "163,1394,951,1451",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Amina",
+            "bounds": "163,1462,951,1513",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1390,1077,1516",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1547,1077,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Mystic Journey",
+            "bounds": "163,1572,951,1629",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Adam",
+            "bounds": "163,1640,951,1691",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1568,1077,1694",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 41,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1725,1077,1893",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 42,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Orbiting Stars",
+            "bounds": "163,1750,951,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 43,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Mateo",
+            "bounds": "163,1818,951,1869",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 44,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1746,1077,1872",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 45,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1903,1077,2071",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 46,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Return to Paradise",
+            "bounds": "163,1928,951,1985",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 47,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Noa",
+            "bounds": "163,1996,951,2047",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 48,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1924,1077,2050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 49,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,2081,1077,2249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 50,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Rising Sun",
+            "bounds": "163,2106,951,2163",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 51,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Willow",
+            "bounds": "163,2174,951,2225",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 52,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,2102,1077,2228",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 53,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,2259,1077,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 54,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Through the Storm",
+            "bounds": "163,2284,951,2341",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 55,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Ibrahim",
+            "bounds": "163,2352,951,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 56,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,2280,1077,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 57,
+            "resourceId": "code.name.monkey.retromusic:id/shuffle_button",
+            "className": "ImageButton",
+            "text": "Shuffle",
+            "bounds": "891,1938,1038,2085",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 58,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 59,
+            "resourceId": "code.name.monkey.retromusic:id/action_home",
+            "className": "FrameLayout",
+            "text": "For you",
+            "bounds": "0,2127,216,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 60,
+            "resourceId": "code.name.monkey.retromusic:id/action_song",
+            "className": "FrameLayout",
+            "text": "Songs",
+            "bounds": "216,2127,432,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 61,
+            "resourceId": "code.name.monkey.retromusic:id/action_album",
+            "className": "FrameLayout",
+            "text": "Albums",
+            "bounds": "432,2127,648,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 62,
+            "resourceId": "code.name.monkey.retromusic:id/action_artist",
+            "className": "FrameLayout",
+            "text": "Artists",
+            "bounds": "648,2127,864,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 63,
+            "resourceId": "code.name.monkey.retromusic:id/action_playlist",
+            "className": "FrameLayout",
+            "text": "Playlists",
+            "bounds": "864,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "565,157,1080,1543",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,157,1080,283",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Play next",
+            "bounds": "607,191,1038,248",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,283,1080,409",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to playing queue",
+            "bounds": "607,317,1038,374",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,409,1080,535",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to playlist",
+            "bounds": "607,443,1038,500",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,535,1080,661",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Go to album",
+            "bounds": "607,569,1038,626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,661,1080,787",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Go to artist",
+            "bounds": "607,695,1038,752",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,787,1080,913",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Share",
+            "bounds": "607,821,1038,878",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,913,1080,1039",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Tag editor",
+            "bounds": "607,947,1038,1004",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1039,1080,1165",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Details",
+            "bounds": "607,1073,1038,1130",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1165,1080,1291",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Set as ringtone",
+            "bounds": "607,1199,1038,1256",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1291,1080,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Add to Blacklist",
+            "bounds": "607,1325,1038,1382",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "565,1417,1080,1543",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Delete from device",
+            "bounds": "607,1451,1038,1508",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/alertTitle",
+            "className": "TextView",
+            "text": "Add to playlist",
+            "bounds": "154,966,553,1051",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "code.name.monkey.retromusic:id/select_dialog_listview",
+            "className": "ListView",
+            "text": "",
+            "bounds": "91,1093,989,1345",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "New playlist",
+            "bounds": "91,1093,989,1219",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "Rock Anthems 77",
+            "bounds": "91,1219,989,1345",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "code.name.monkey.retromusic:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1345,989,1545",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "747,1382,926,1508",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I've successfully added all three songs to the \"Rock Anthems 77\" playlist. Now I need to navigate to the Playlists section to verify that all three songs are in the correct order: Orbiting Stars, Forever Young, Mystic Journey. The Playlists tab is at the bottom right of the navigation bar (index 63).",
+          "description": "Click on the \"Playlists\" tab in the bottom navigation bar",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/action_playlist",
+            "class_name": "FrameLayout",
+            "content": "Playlists"
+          }
+        },
+        {
+          "thought": "I can see the \"Rock Anthems 77\" playlist has been created and shows \"3 Songs • 12:21\", confirming all three songs were added. Now I need to click on the playlist to view its contents and verify the songs are in the correct order: Orbiting Stars, Forever Young, Mystic Journey. The playlist card is visible and clickable.",
+          "description": "Click on the \"Rock Anthems 77\" playlist card to open it and view the songs",
+          "action": {
+            "action_type": "click",
+            "resource_id": "code.name.monkey.retromusic:id/title",
+            "class_name": "TextView",
+            "content": "Rock Anthems 77"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "code.name.monkey.retromusic",
+        "activity_name": "Retro Music",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "code.name.monkey.retromusic:id/mainContent",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Songs",
+            "bounds": "459,173,621,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "View",
+            "text": "Cast. Disconnected",
+            "bounds": "848,138,975,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "code.name.monkey.retromusic:id/recycler_view",
+            "className": "GridView",
+            "text": "",
+            "bounds": "0,296,1080,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,301,1077,469",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Bright Lights",
+            "bounds": "163,326,951,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Ivan",
+            "bounds": "163,394,951,445",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,322,1077,448",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,479,1077,647",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "City of Stars",
+            "bounds": "163,504,951,561",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Charlotte",
+            "bounds": "163,572,951,623",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,500,1077,626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,657,1077,825",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Eternal Flame",
+            "bounds": "163,682,951,739",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "George",
+            "bounds": "163,750,951,801",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,678,1077,804",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,835,1077,1003",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Falling Feathers",
+            "bounds": "163,860,951,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Maya",
+            "bounds": "163,928,951,979",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,856,1077,982",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1013,1077,1181",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Forever Young",
+            "bounds": "163,1038,951,1095",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Willow",
+            "bounds": "163,1106,951,1157",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1034,1077,1160",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1191,1077,1359",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Moonlight Sonata",
+            "bounds": "163,1216,951,1273",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Oliver",
+            "bounds": "163,1284,951,1335",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1212,1077,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1369,1077,1537",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "My Heart is Yours",
+            "bounds": "163,1394,951,1451",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Amina",
+            "bounds": "163,1462,951,1513",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1390,1077,1516",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1547,1077,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Mystic Journey",
+            "bounds": "163,1572,951,1629",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Adam",
+            "bounds": "163,1640,951,1691",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1568,1077,1694",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 41,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1725,1077,1893",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 42,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Orbiting Stars",
+            "bounds": "163,1750,951,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 43,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Mateo",
+            "bounds": "163,1818,951,1869",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 44,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1746,1077,1872",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 45,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,1903,1077,2071",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 46,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Return to Paradise",
+            "bounds": "163,1928,951,1985",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 47,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Noa",
+            "bounds": "163,1996,951,2047",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 48,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,1924,1077,2050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 49,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,2081,1077,2249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 50,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Rising Sun",
+            "bounds": "163,2106,951,2163",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 51,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Willow",
+            "bounds": "163,2174,951,2225",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 52,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,2102,1077,2228",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 53,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "3,2259,1077,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 54,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Through the Storm",
+            "bounds": "163,2284,951,2341",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 55,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "Ibrahim",
+            "bounds": "163,2352,951,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 56,
+            "resourceId": "code.name.monkey.retromusic:id/menu",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "951,2280,1077,2358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 57,
+            "resourceId": "code.name.monkey.retromusic:id/shuffle_button",
+            "className": "ImageButton",
+            "text": "Shuffle",
+            "bounds": "891,1938,1038,2085",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 58,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 59,
+            "resourceId": "code.name.monkey.retromusic:id/action_home",
+            "className": "FrameLayout",
+            "text": "For you",
+            "bounds": "0,2127,216,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 60,
+            "resourceId": "code.name.monkey.retromusic:id/action_song",
+            "className": "FrameLayout",
+            "text": "Songs",
+            "bounds": "216,2127,432,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 61,
+            "resourceId": "code.name.monkey.retromusic:id/action_album",
+            "className": "FrameLayout",
+            "text": "Albums",
+            "bounds": "432,2127,648,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 62,
+            "resourceId": "code.name.monkey.retromusic:id/action_artist",
+            "className": "FrameLayout",
+            "text": "Artists",
+            "bounds": "648,2127,864,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 63,
+            "resourceId": "code.name.monkey.retromusic:id/action_playlist",
+            "className": "FrameLayout",
+            "text": "Playlists",
+            "bounds": "864,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Playlists",
+            "bounds": "432,173,649,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "code.name.monkey.retromusic:id/title",
+            "className": "TextView",
+            "text": "Rock Anthems 77",
+            "bounds": "48,852,366,909",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "code.name.monkey.retromusic:id/text",
+            "className": "TextView",
+            "text": "3 Songs  •  12:21",
+            "bounds": "48,909,322,971",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "code.name.monkey.retromusic:id/action_home",
+            "className": "FrameLayout",
+            "text": "For you",
+            "bounds": "0,2127,216,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "code.name.monkey.retromusic:id/action_song",
+            "className": "FrameLayout",
+            "text": "Songs",
+            "bounds": "216,2127,432,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "code.name.monkey.retromusic:id/action_album",
+            "className": "FrameLayout",
+            "text": "Albums",
+            "bounds": "432,2127,648,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "code.name.monkey.retromusic:id/action_artist",
+            "className": "FrameLayout",
+            "text": "Artists",
+            "bounds": "648,2127,864,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "code.name.monkey.retromusic:id/action_playlist",
+            "className": "FrameLayout",
+            "text": "Playlists",
+            "bounds": "864,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Create a playlist in Retro Music titled \"Rock Anthems 77\" with the following songs, in order: Orbiting Stars, Forever Young, Mystic Journey"
+  ],
+  "plan": "1. Open the Retro Music app and navigate to the Playlists tab.\n2. Access the menu options and select 'New playlist'.\n3. Enter the playlist name 'Rock Anthems 77' and confirm creation.\n4. Navigate to the Songs tab to locate individual tracks.\n5. For each required song, open its context menu and select 'Add to playlist'.\n6. Choose the newly created 'Rock Anthems 77' playlist to add the song.\n7. Repeat the addition process for all specified songs in the desired order.\n8. Verify the playlist contents by opening it from the Playlists tab."
+}

@@ -1,0 +1,1874 @@
+{
+  "name": "delete_recipes_with_ingredient",
+  "description": "Identify and delete recipes containing a specific ingredient in their directions by verifying each search result individually.",
+  "aep_level": "reasoning",
+  "tags": [
+    "app_navigation",
+    "data_management",
+    "search_verification"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "delete_recipes_with_ingredient/delete_recipes_with_ingredient.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I need to start by opening the Broccoli app to access the recipes. Since the app is not visible on the current home screen, I will use the open_app action to launch it directly. This is the first step in the plan to find and delete recipes containing Caesar dressing.",
+          "description": "Open the Broccoli app using the open_app action",
+          "action": {
+            "action_type": "open_app",
+            "package": "Broccoli"
+          }
+        },
+        {
+          "thought": "The Broccoli app is now open and showing the recipes list. I can see several recipes displayed. The next step is to use the search function to find recipes containing \"Caesar dressing\" in their directions. I can see a search button (magnifying glass icon) at the top right of the screen. I should click on this search button to begin searching for recipes with Caesar dressing.",
+          "description": "Click on the search button (magnifying glass icon) at the top right of the screen",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/action_search",
+            "class_name": "Button",
+            "content": "Search"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.flauschcode.broccoli:id/drawer_layout",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Open navigation drawer",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Recipes",
+            "bounds": "189,166,382,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.flauschcode.broccoli:id/spinner",
+            "className": "Spinner",
+            "text": "Categories",
+            "bounds": "42,285,953,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "All recipes",
+            "bounds": "42,312,827,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "953,285,1080,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "Recipes",
+            "bounds": "0,422,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,443,1059,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,443,336,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Avocado Toast with Egg",
+            "bounds": "336,494,1059,562",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,562,1059,656",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,656,1059,707",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,779,1059,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,779,336,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Chicken Alfredo Pasta",
+            "bounds": "336,830,1059,898",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,898,1059,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,992,1059,1043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1115,1059,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1115,336,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Eggplant Parmesan",
+            "bounds": "336,1166,1059,1234",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,1234,1059,1328",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1328,1059,1379",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1451,1059,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1451,336,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Kale and Quinoa Salad",
+            "bounds": "336,1502,1059,1570",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,1570,1059,1664",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1664,1059,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1787,1059,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1787,336,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Kale and Quinoa Salad",
+            "bounds": "336,1838,1059,1906",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "336,1906,1059,2000",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,2000,1059,2051",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,2123,1059,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,2123,336,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Moroccan Chickpea Stew",
+            "bounds": "336,2174,1059,2242",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,2242,1059,2336",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The search interface is now active with the keyboard visible and the search field focused. I need to type \"Caesar dressing\" to search for recipes that contain this ingredient in their directions. This will filter the recipes list to show only those that mention Caesar dressing, which I can then review and delete as needed.",
+          "description": "Type \"Caesar dressing\" in the search field to find recipes containing this ingredient",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+            "class_name": "AutoCompleteTextView",
+            "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+            "input_text": "Caesar dressing",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The search for \"Caesar dressing\" returned \"No recipes found.\" This could mean the search function only searches recipe titles, not the directions or ingredients. I should try a different approach - either search for just \"Caesar\" or manually check each recipe to see which ones contain Caesar dressing in their directions. Let me first try searching for just \"Caesar\" to see if any recipes appear.",
+          "description": "Clear the current search and try searching for just \"Caesar\" to see if any recipes appear",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+            "class_name": "AutoCompleteTextView",
+            "content": "Search in ALL RECIPES|Caesar dressing",
+            "input_text": "Caesar",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The search for \"Caesar\" also returned \"No recipes found.\" This confirms that the search function likely only searches recipe titles, not the directions or ingredients. I need to exit search mode and manually browse through all recipes to check which ones contain Caesar dressing in their directions. I'll click the back arrow to return to the main recipes list.",
+          "description": "Click the back arrow to exit search mode and return to the main recipes list",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Collapse"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.flauschcode.broccoli",
+        "activity_name": "Broccoli",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.flauschcode.broccoli:id/drawer_layout",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Open navigation drawer",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Recipes",
+            "bounds": "189,166,382,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Collapse",
+            "bounds": "0,275,147,422",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.flauschcode.broccoli:id/action_search",
+            "className": "LinearLayoutCompat",
+            "text": "",
+            "bounds": "147,285,1080,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/search_src_text",
+            "className": "AutoCompleteTextView",
+            "text": "Search in ALL RECIPES",
+            "bounds": "168,300,1059,395",
+            "state_desc": "",
+            "hint": "Search in ALL RECIPES"
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "Recipes",
+            "bounds": "0,422,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,443,1059,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,443,336,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Avocado Toast with Egg",
+            "bounds": "336,494,1059,562",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,562,1059,656",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,656,1059,707",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,779,1059,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,779,336,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Chicken Alfredo Pasta",
+            "bounds": "336,830,1059,898",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,898,1059,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,992,1059,1043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1115,1059,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1115,336,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Eggplant Parmesan",
+            "bounds": "336,1166,1059,1234",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,1234,1059,1328",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1328,1059,1379",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1451,1059,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1451,336,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Kale and Quinoa Salad",
+            "bounds": "336,1502,1059,1570",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,1570,1059,1664",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1664,1059,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1787,1059,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1787,336,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Kale and Quinoa Salad",
+            "bounds": "336,1838,1059,1906",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "336,1906,1059,2000",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,2000,1059,2051",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,1928,1038,2075",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/search_src_text",
+            "className": "AutoCompleteTextView",
+            "text": "Caesar dressing",
+            "bounds": "168,300,954,395",
+            "state_desc": "",
+            "hint": "Search in ALL RECIPES"
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/search_close_btn",
+            "className": "ImageView",
+            "text": "Clear query",
+            "bounds": "954,285,1059,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "Recipes",
+            "bounds": "0,422,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "No recipes found.",
+            "bounds": "131,1024,587,1144",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "create a new recipe",
+            "bounds": "131,1144,717,1222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "import a recipe from a website",
+            "bounds": "131,1222,949,1368",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,1928,1038,2075",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/search_src_text",
+            "className": "AutoCompleteTextView",
+            "text": "Caesar",
+            "bounds": "168,300,954,395",
+            "state_desc": "",
+            "hint": "Search in ALL RECIPES"
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I'm now back at the main recipes list after exiting search mode. I can see several recipes: Avocado Toast with Egg, Chicken Alfredo Pasta, Eggplant Parmesan, Kale and Quinoa Salad (appears twice), and Moroccan Chickpea Stew. Since search only works on titles, I need to manually check each recipe's directions for Caesar dressing. I'll start by opening the first recipe \"Avocado Toast with Egg\" to examine its directions.",
+          "description": "Click on \"Avocado Toast with Egg\" recipe to open it and check its directions for Caesar dressing",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Avocado Toast with Egg"
+          }
+        },
+        {
+          "thought": "I've checked the \"Avocado Toast with Egg\" recipe. The directions are: \"Toast bread, top with mashed avocado, a fried egg, salt, pepper, and chili flakes. Garnish with fresh herbs for a more vibrant taste.\" This recipe does NOT contain Caesar dressing in its directions, so I should keep it. I need to go back to the main recipes list and check the next recipe.",
+          "description": "Click the back button to return to the main recipes list",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Navigate up"
+          }
+        },
+        {
+          "thought": "I'm back at the main recipes list. I've already checked \"Avocado Toast with Egg\" and confirmed it doesn't contain Caesar dressing. Now I need to check the next recipe: \"Chicken Alfredo Pasta\". This is a likely candidate since Alfredo pasta dishes often use Caesar dressing. I'll click on it to view its details and check the directions.",
+          "description": "Click on \"Chicken Alfredo Pasta\" recipe to open it and check its directions for Caesar dressing",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Chicken Alfredo Pasta"
+          }
+        },
+        {
+          "thought": "I've checked the \"Chicken Alfredo Pasta\" recipe. The directions are: \"Cook fettuccine pasta, toss with Alfredo sauce and grilled chicken strips. Serve with a sprinkle of Parmesan cheese. Garnish with fresh herbs for a more vibrant taste.\" This recipe does NOT contain Caesar dressing in its directions (it uses Alfredo sauce, not Caesar dressing), so I should keep it. I need to go back to the main recipes list and check the next recipe.",
+          "description": "Click the back button to return to the main recipes list",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Navigate up"
+          }
+        },
+        {
+          "thought": "I'm back at the main recipes list. I've already checked \"Avocado Toast with Egg\" and \"Chicken Alfredo Pasta\" - neither contains Caesar dressing in their directions. Now I need to check the next recipe: \"Eggplant Parmesan\". I'll click on it to view its details and check the directions for Caesar dressing.",
+          "description": "Click on \"Eggplant Parmesan\" recipe to open it and check its directions for Caesar dressing",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Eggplant Parmesan"
+          }
+        },
+        {
+          "thought": "I've checked the \"Eggplant Parmesan\" recipe. The directions are: \"Slice eggplant, bread, and fry. Layer in a baking dish with marinara sauce and mozzarella cheese. Bake until bubbly. Feel free to substitute with ingredients you have on hand.\" This recipe does NOT contain Caesar dressing in its directions (it uses marinara sauce and mozzarella cheese), so I should keep it. I need to go back to the main recipes list and check the next recipe.",
+          "description": "Click the back button to return to the main recipes list",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Navigate up"
+          }
+        },
+        {
+          "thought": "I'm back at the main recipes list. I've checked three recipes so far (Avocado Toast with Egg, Chicken Alfredo Pasta, Eggplant Parmesan) - none contain Caesar dressing. Now I need to check the first \"Kale and Quinoa Salad\" recipe. Salads are common dishes that might use Caesar dressing, so this is a likely candidate. I'll click on it to view its details and check the directions.",
+          "description": "Click on the first \"Kale and Quinoa Salad\" recipe to open it and check its directions for Caesar dressing",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Kale and Quinoa Salad"
+          }
+        },
+        {
+          "thought": "I've checked the first \"Kale and Quinoa Salad\" recipe. The directions are: \"Toss chopped kale, cooked quinoa, dried cranberries, sliced almonds, and feta cheese with a lemon vinaigrette. Feel free to substitute with ingredients you have on hand.\" This recipe does NOT contain Caesar dressing in its directions (it uses lemon vinaigrette), so I should keep it. I need to go back to the main recipes list and check the next recipe.",
+          "description": "Click the back button to return to the main recipes list",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Navigate up"
+          }
+        },
+        {
+          "thought": "I'm back at the main recipes list. I've checked four recipes so far (Avocado Toast with Egg, Chicken Alfredo Pasta, Eggplant Parmesan, and the first Kale and Quinoa Salad) - none contain Caesar dressing. Now I need to check the second \"Kale and Quinoa Salad\" recipe. This one has a different description (\"A quick and easy meal, perfect for busy weekdays\") compared to the first one, so it might have different directions. I'll click on it to view its details and check the directions for Caesar dressing.",
+          "description": "Click on the second \"Kale and Quinoa Salad\" recipe to open it and check its directions for Caesar dressing",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Kale and Quinoa Salad"
+          }
+        },
+        {
+          "thought": "I've checked the second \"Kale and Quinoa Salad\" recipe. The directions are: \"Toss chopped kale, cooked quinoa, dried cranberries, sliced almonds, and feta cheese with a lemon vinaigrette. Garnish with fresh herbs for a more vibrant taste.\" This recipe does NOT contain Caesar dressing in its directions (it uses lemon vinaigrette), so I should keep it. I need to go back to the main recipes list and check the last recipe: \"Moroccan Chickpea Stew\".",
+          "description": "Click the back button to return to the main recipes list",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Navigate up"
+          }
+        },
+        {
+          "thought": "I'm back at the main recipes list. I've checked five recipes so far (Avocado Toast with Egg, Chicken Alfredo Pasta, Eggplant Parmesan, and two Kale and Quinoa Salad entries) - none contain Caesar dressing. Now I need to check the last recipe: \"Moroccan Chickpea Stew\". This is the final recipe to check. I'll click on it to view its details and check the directions for Caesar dressing.",
+          "description": "Click on \"Moroccan Chickpea Stew\" recipe to open it and check its directions for Caesar dressing",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Moroccan Chickpea Stew"
+          }
+        },
+        {
+          "thought": "I've checked the \"Moroccan Chickpea Stew\" recipe. The directions are: \"Sauté onions, garlic, carrots, and spices. Add canned chickpeas, diced tomatoes, and vegetable broth. Simmer until flavors meld. Garnish with fresh herbs for a more vibrant taste.\" This recipe does NOT contain Caesar dressing in its directions.\n\nI have now checked all six recipes in the Broccoli app:\n1. Avocado Toast with Egg - NO Caesar dressing\n2. Chicken Alfredo Pasta - NO Caesar dressing (uses Alfredo sauce)\n3. Eggplant Parmesan - NO Caesar dressing\n4. Kale and Quinoa Salad (first) - NO Caesar dressing (uses lemon vinaigrette)\n5. Kale and Quinoa Salad (second) - NO Caesar dressing (uses lemon vinaigrette)\n6. Moroccan Chickpea Stew - NO Caesar dressing\n\nNone of the recipes contain Caesar dressing in their directions. The task is complete - there are no recipes to delete.",
+          "description": "Click the back button to return to the main recipes list",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Navigate up"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.flauschcode.broccoli",
+        "activity_name": "Broccoli",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.flauschcode.broccoli:id/drawer_layout",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Open navigation drawer",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Recipes",
+            "bounds": "189,166,382,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.flauschcode.broccoli:id/spinner",
+            "className": "Spinner",
+            "text": "Categories",
+            "bounds": "42,285,953,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "All recipes",
+            "bounds": "42,312,827,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "953,285,1080,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "Recipes",
+            "bounds": "0,422,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,443,1059,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,443,336,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Avocado Toast with Egg",
+            "bounds": "336,494,1059,562",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,562,1059,656",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,656,1059,707",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,779,1059,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,779,336,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Chicken Alfredo Pasta",
+            "bounds": "336,830,1059,898",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,898,1059,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,992,1059,1043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1115,1059,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1115,336,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Eggplant Parmesan",
+            "bounds": "336,1166,1059,1234",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,1234,1059,1328",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1328,1059,1379",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1451,1059,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1451,336,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Kale and Quinoa Salad",
+            "bounds": "336,1502,1059,1570",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,1570,1059,1664",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1664,1059,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1787,1059,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1787,336,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Kale and Quinoa Salad",
+            "bounds": "336,1838,1059,1906",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "336,1906,1059,2000",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,2000,1059,2051",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,2123,1059,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,2123,336,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Moroccan Chickpea Stew",
+            "bounds": "336,2174,1059,2242",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,2242,1059,2336",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.flauschcode.broccoli:id/toolbar_layout",
+            "className": "FrameLayout",
+            "text": "Avocado Toast with Egg",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.flauschcode.broccoli:id/backdrop",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.flauschcode.broccoli:id/action_details_like",
+            "className": "Button",
+            "text": "Mark as favorite",
+            "bounds": "848,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.flauschcode.broccoli:id/scroll_view",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/details_title",
+            "className": "TextView",
+            "text": "Avocado Toast with Egg",
+            "bounds": "42,317,1038,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/details_icon_servings",
+            "className": "ImageView",
+            "text": "Servings",
+            "bounds": "42,437,105,494",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "1 serving",
+            "bounds": "105,437,400,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/details_icon_preparation_time",
+            "className": "ImageView",
+            "text": "Time",
+            "bounds": "400,437,463,494",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/details_preparation_time",
+            "className": "TextView",
+            "text": "1 hrs",
+            "bounds": "476,437,558,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/details_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "42,536,1038,630",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Ingredients",
+            "bounds": "42,685,276,748",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "to your liking",
+            "bounds": "42,761,252,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Directions",
+            "bounds": "42,854,253,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.flauschcode.broccoli:id/direction_position",
+            "className": "TextView",
+            "text": "1",
+            "bounds": "55,943,76,994",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Toast bread, top with mashed avocado, a fried egg, salt, pepper, and chili flakes. Garnish with fresh herbs for a more vibrant taste.",
+            "bounds": "102,943,1025,1080",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.flauschcode.broccoli:id/fab_cooking_assistant",
+            "className": "ImageButton",
+            "text": "Cook",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.flauschcode.broccoli:id/toolbar_layout",
+            "className": "FrameLayout",
+            "text": "Chicken Alfredo Pasta",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/details_title",
+            "className": "TextView",
+            "text": "Chicken Alfredo Pasta",
+            "bounds": "42,317,1038,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "8 servings",
+            "bounds": "105,437,419,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/details_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "42,536,922,587",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "subject to change",
+            "bounds": "42,718,333,769",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Cook fettuccine pasta, toss with Alfredo sauce and grilled chicken strips. Serve with a sprinkle of Parmesan cheese. Garnish with fresh herbs for a more vibrant taste.",
+            "bounds": "102,900,1025,1080",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.flauschcode.broccoli:id/toolbar_layout",
+            "className": "FrameLayout",
+            "text": "Eggplant Parmesan",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/details_title",
+            "className": "TextView",
+            "text": "Eggplant Parmesan",
+            "bounds": "42,317,1038,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/details_preparation_time",
+            "className": "TextView",
+            "text": "10 mins",
+            "bounds": "476,437,607,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "optional ingredients",
+            "bounds": "42,718,368,769",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Slice eggplant, bread, and fry. Layer in a baking dish with marinara sauce and mozzarella cheese. Bake until bubbly. Feel free to substitute with ingredients you have on hand.",
+            "bounds": "102,900,1025,1080",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.flauschcode.broccoli:id/toolbar_layout",
+            "className": "FrameLayout",
+            "text": "Kale and Quinoa Salad",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/details_title",
+            "className": "TextView",
+            "text": "Kale and Quinoa Salad",
+            "bounds": "42,317,1038,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "2 servings",
+            "bounds": "105,437,419,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/details_preparation_time",
+            "className": "TextView",
+            "text": "3 hrs",
+            "bounds": "495,437,577,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "as needed",
+            "bounds": "42,761,212,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Toss chopped kale, cooked quinoa, dried cranberries, sliced almonds, and feta cheese with a lemon vinaigrette. Feel free to substitute with ingredients you have on hand.",
+            "bounds": "102,943,1025,1123",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "6 servings",
+            "bounds": "105,437,419,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/details_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "42,536,870,587",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "adjustable",
+            "bounds": "42,718,213,769",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Toss chopped kale, cooked quinoa, dried cranberries, sliced almonds, and feta cheese with a lemon vinaigrette. Garnish with fresh herbs for a more vibrant taste.",
+            "bounds": "102,900,1025,1080",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.flauschcode.broccoli:id/toolbar_layout",
+            "className": "FrameLayout",
+            "text": "Moroccan Chickpea Stew",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/details_title",
+            "className": "TextView",
+            "text": "Moroccan Chickpea Stew",
+            "bounds": "42,317,1038,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/details_preparation_time",
+            "className": "TextView",
+            "text": "2 hrs",
+            "bounds": "495,437,577,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "see directions",
+            "bounds": "42,718,273,769",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Sauté onions, garlic, carrots, and spices. Add canned chickpeas, diced tomatoes, and vegetable broth. Simmer until flavors meld. Garnish with fresh herbs for a more vibrant taste.",
+            "bounds": "102,900,1025,1080",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete the recipes from Broccoli app that use Caesar dressing in the directions.Use search to find target recipes, and ensure not to delete recipes that do not use the ingredient."
+  ],
+  "plan": "1. Open the Broccoli app and access the search function.\n2. Search for the target ingredient (e.g., \"Caesar dressing\").\n3. Iterate through each recipe in the search results.\n4. Open each recipe to verify if the ingredient appears in the directions.\n5. Delete the recipe if the ingredient is confirmed in the directions.\n6. Return to the search results list to check the next recipe."
+}

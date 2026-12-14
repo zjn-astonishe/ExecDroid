@@ -1,0 +1,1038 @@
+{
+  "name": "resend_sms_message",
+  "description": "Resend a previously sent message to the same contact by forwarding it within the messaging app.",
+  "aep_level": "reasoning",
+  "tags": [
+    "messaging",
+    "ui_navigation",
+    "communication"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "resend_sms_message/resend_sms_message.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "",
+          "description": "Open the \"Simple SMS Messenger\" app.",
+          "action": {
+            "action_type": "open_app",
+            "package": "Simple SMS Messenger"
+          }
+        },
+        {
+          "thought": "",
+          "description": "Click on the conversation with \"Charlie Gonzalez\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/conversation_address",
+            "class_name": "TextView",
+            "content": "Charlie Gonzalez"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/main_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Search",
+            "bounds": "42,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/settings",
+            "className": "Button",
+            "text": "Settings",
+            "bounds": "668,149,795,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/about",
+            "className": "Button",
+            "text": "About",
+            "bounds": "795,149,922,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "922,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/main_coordinator_wrapper",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversations_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversation_frame",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,296,1080,550",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversation_address",
+            "className": "TextView",
+            "text": "Charlie Gonzalez",
+            "bounds": "201,338,1048,406",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversation_body_short",
+            "className": "TextView",
+            "text": "Sorry, there was a glitch, what was the last message you sent me?",
+            "bounds": "201,406,1048,457",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversation_date",
+            "className": "TextView",
+            "text": "15:35",
+            "bounds": "201,462,1048,508",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "",
+          "description": "Long-press the message \"When in Rome, do as the Romans do.\".",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+            "class_name": "TextView",
+            "content": "When in Rome, do as the Romans do."
+          }
+        },
+        {
+          "thought": "",
+          "description": "Click on the \"More options\" button.",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageView",
+            "content": "More options"
+          }
+        },
+        {
+          "thought": "The user wants me to resend a message. I have long-pressed the message and clicked on \"More options\". Now I see a list of options: \"Properties\", \"Forward\", \"Select text\", and \"Select all\". I do not see a \"resend\" option. I will try to forward the message instead, as that is the closest option to resending.",
+          "description": "Click on the \"Forward\" option.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/title",
+            "class_name": "TextView",
+            "content": "Forward"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.smsmessenger",
+        "activity_name": "SMS Messenger",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Charlie Gonzalez",
+            "bounds": "157,175,565,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/delete",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "594,148,721,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/dial_number",
+            "className": "Button",
+            "text": "Dial number",
+            "bounds": "721,148,848,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/manage_people",
+            "className": "Button",
+            "text": "Add Person",
+            "bounds": "848,148,975,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_messages_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2211",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_date_time_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,1751,1080,1808",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_date_time",
+            "className": "TextView",
+            "text": "15:35",
+            "bounds": "487,1751,593,1808",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1819,1080,1950",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+            "className": "TextView",
+            "text": "When in Rome, do as the Romans do.",
+            "bounds": "283,1824,1038,1945",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1961,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_sender_photo",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "42,2080,147,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+            "className": "TextView",
+            "text": "Sorry, there was a glitch, what was the last message you sent me?",
+            "bounds": "168,1966,839,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_add_attachment",
+            "className": "ImageView",
+            "text": "Attachment",
+            "bounds": "11,2211,137,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "className": "EditText",
+            "text": "Type a message…",
+            "bounds": "148,2211,932,2337",
+            "state_desc": "",
+            "hint": "Type a message…"
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "className": "Button",
+            "text": "SMS|OK",
+            "bounds": "943,2211,1069,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/action_mode_close_button",
+            "className": "ImageView",
+            "text": "Done",
+            "bounds": "0,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/actionbar_title",
+            "className": "TextView",
+            "text": "1 / 2",
+            "bounds": "189,128,323,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/cab_copy_to_clipboard",
+            "className": "Button",
+            "text": "Copy to clipboard",
+            "bounds": "594,149,721,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/cab_share",
+            "className": "Button",
+            "text": "Share",
+            "bounds": "721,149,848,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/cab_delete",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "848,149,975,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,149,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "539,275,1054,779",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,275,1054,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/title",
+            "className": "TextView",
+            "text": "Properties",
+            "bounds": "581,309,1012,366",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,401,1054,527",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/title",
+            "className": "TextView",
+            "text": "Forward",
+            "bounds": "581,435,1012,492",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,527,1054,653",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/title",
+            "className": "TextView",
+            "text": "Select text",
+            "bounds": "581,561,1012,618",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,653,1054,779",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/title",
+            "className": "TextView",
+            "text": "Select all",
+            "bounds": "581,687,1012,744",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The user wants me to select \"Charlie Gonzalez\" as the recipient. I see \"Charlie Gonzalez\" listed under \"SUGGESTIONS\" and also in the main contacts list. I will click on the one in the main contacts list, which has index 12.",
+          "description": "Click on \"Charlie Gonzalez\" in the contacts list.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "class_name": "TextView",
+            "content": "Charlie Gonzalez"
+          }
+        },
+        {
+          "thought": "The user wants me to send the message. The message \"When in Rome, do as the Romans do.\" is already in the text box. I just need to click the send button. The send button is at index 19.",
+          "description": "Click the \"Send\" button.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "class_name": "Button",
+            "content": "SMS|OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.smsmessenger",
+        "activity_name": "SMS Messenger",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New conversation",
+            "bounds": "157,175,595,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+            "className": "EditText",
+            "text": "Add Contact or Number…",
+            "bounds": "42,296,1038,422",
+            "state_desc": "",
+            "hint": "Add Contact or Number…"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/suggestions_label",
+            "className": "TextView",
+            "text": "SUGGESTIONS",
+            "bounds": "42,424,286,559",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/suggestions_scrollview",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,580,168,884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/suggested_contact_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,580,168,884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/suggested_contact_name",
+            "className": "TextView",
+            "text": "Charlie Gonzalez",
+            "bounds": "0,748,168,884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,905,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,905,1080,1073",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Charlie Gonzalez",
+            "bounds": "169,927,1048,995",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+19278913542",
+            "bounds": "169,995,1048,1052",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1078,1080,1246",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Henry Mohammed",
+            "bounds": "169,1100,1048,1168",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+14680227371",
+            "bounds": "169,1168,1048,1225",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1251,1080,1419",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Omar Lopez",
+            "bounds": "169,1273,1048,1341",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+10204537359",
+            "bounds": "169,1341,1048,1398",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_letter_fastscroller",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "996,905,1080,1202",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "C\nH\nO",
+            "bounds": "996,968,1080,1139",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Charlie Gonzalez",
+            "bounds": "157,175,565,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/delete",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "594,148,721,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/dial_number",
+            "className": "Button",
+            "text": "Dial number",
+            "bounds": "721,148,848,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/manage_people",
+            "className": "Button",
+            "text": "Add Person",
+            "bounds": "848,148,975,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_messages_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2211",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_date_time_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,1751,1080,1808",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_date_time",
+            "className": "TextView",
+            "text": "15:35",
+            "bounds": "487,1751,593,1808",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1819,1080,1950",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+            "className": "TextView",
+            "text": "When in Rome, do as the Romans do.",
+            "bounds": "283,1824,1038,1945",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1961,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_sender_photo",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "42,2080,147,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+            "className": "TextView",
+            "text": "Sorry, there was a glitch, what was the last message you sent me?",
+            "bounds": "168,1966,839,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_add_attachment",
+            "className": "ImageView",
+            "text": "Attachment",
+            "bounds": "11,2211,137,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "className": "EditText",
+            "text": "When in Rome, do as the Romans do.",
+            "bounds": "148,2211,932,2337",
+            "state_desc": "",
+            "hint": "Type a message…"
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "className": "Button",
+            "text": "SMS|OK",
+            "bounds": "943,2211,1069,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Resend the message I just sent to Charlie Gonzalez in Simple SMS Messenger (name: Charlie Gonzalez, phone: +19278913542, message: When in Rome, do as the Romans do.)"
+  ],
+  "plan": "1. Open Simple SMS Messenger and select the conversation with Charlie Gonzalez.\n2. Long-press the specific message, tap More options, and select Forward.\n3. Choose Charlie Gonzalez as the recipient and tap Send."
+}

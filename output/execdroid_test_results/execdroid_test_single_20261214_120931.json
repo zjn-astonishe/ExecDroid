@@ -1,0 +1,53 @@
+{
+  "test_type": "single",
+  "timestamp": "2026-12-14T12:09:31.746602",
+  "results": {
+    "task_name": "ContactsAddContact",
+    "task_goal": "Create a new contact for Leonardo Ibrahim. Their number is +16199063402. (name: Leonardo Ibrahim, phone: +16199063402)",
+    "family": "android_world",
+    "complexity": 1.2,
+    "aep_result": {
+      "success": true,
+      "aep_name": "create_new_contact",
+      "successful_actions_count": 7,
+      "has_failed_action": false,
+      "execution_time": 49.28347635269165,
+      "error": null,
+      "return_values": {}
+    },
+    "evaluation": {
+      "task_name": "ContactsAddContact",
+      "success": true,
+      "evaluation_score": 1.0,
+      "error": null,
+      "evaluation_details": {
+        "details_error": "Could not get a11y tree."
+      },
+      "execution_time": 49.28347635269165,
+      "num_actions": 7,
+      "agent_finished": true
+    },
+    "telemetry": {
+      "total_executions": 7,
+      "successful_executions": 7,
+      "failed_executions": 0,
+      "success_rate": 1.0,
+      "total_execution_time": 39.78585076332092,
+      "average_execution_time": 5.683692966188703,
+      "aep_statistics": {
+        "create_new_contact": {
+          "executions": 7,
+          "successes": 7,
+          "failures": 0,
+          "avg_time": 5.683692966188703
+        }
+      }
+    },
+    "test_passed": true,
+    "token_cost": {
+      "prompt_tokens": 574,
+      "completion_tokens": 69,
+      "total_tokens": 643
+    }
+  }
+}

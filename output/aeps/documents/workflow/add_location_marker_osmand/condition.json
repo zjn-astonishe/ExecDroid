@@ -1,0 +1,291 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "net.osmand.plus",
+    "activity_name": "OsmAnd~",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/drawer_layout",
+        "class_name": "DrawerLayout",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/context_menu_layout",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/map_zoom_in_button",
+        "class_name": "FrameLayout",
+        "content": "Zoom in",
+        "bounds": "918,1424,1064,1570",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/map_zoom_in_button",
+        "class_name": "ImageView",
+        "content": "Zoom in",
+        "bounds": "928,1434,1054,1560",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/map_zoom_out_button",
+        "class_name": "FrameLayout",
+        "content": "Zoom out",
+        "bounds": "918,1602,1064,1748",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/map_zoom_out_button",
+        "class_name": "ImageView",
+        "content": "Zoom out",
+        "bounds": "928,1612,1054,1738",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/context_menu_main",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1732,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/context_menu_line1",
+        "class_name": "TextView",
+        "content": "Malbun",
+        "bounds": "42,1809,209,1876",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/context_menu_line2",
+        "class_name": "TextView",
+        "content": "Village",
+        "bounds": "42,1884,154,1935",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/distance",
+        "class_name": "TextView",
+        "content": "5894 mi",
+        "bounds": "84,1959,218,2010",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/item",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "5,2052,273,2208",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/text",
+        "class_name": "TextView",
+        "content": "Add",
+        "bounds": "106,2141,172,2192",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/item",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "273,2052,541,2208",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/text",
+        "class_name": "TextView",
+        "content": "Marker",
+        "bounds": "348,2141,465,2192",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/item",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "541,2052,808,2208",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/text",
+        "class_name": "TextView",
+        "content": "Share",
+        "bounds": "627,2141,722,2192",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/item",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "808,2052,1075,2208",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/text",
+        "class_name": "TextView",
+        "content": "Actions",
+        "bounds": "879,2141,1003,2192",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/context_menu_details_button",
+        "class_name": "TextView",
+        "content": "DETAILS",
+        "bounds": "0,2211,696,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/context_menu_directions_button",
+        "class_name": "TextView",
+        "content": "NAVIGATION",
+        "bounds": "696,2211,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/MapLayersView",
+        "class_name": "View",
+        "content": "Map",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      }
+    ]
+  }
+}

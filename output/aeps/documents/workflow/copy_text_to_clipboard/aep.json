@@ -1,0 +1,80 @@
+{
+  "name": "copy_text_to_clipboard",
+  "description": "Copy specified text to the clipboard",
+  "aep_level": "workflow",
+  "tags": [
+    "ui_interaction",
+    "text_selection",
+    "clipboard"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher"
+    ],
+    "activity_name": [
+      "Pixel Launcher"
+    ]
+  },
+  "script_path": "copy_text_to_clipboard/copy_text_to_clipboard.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "text_to_copy",
+      "description": "The text content to be copied to clipboard",
+      "param_type": "string",
+      "default_value": "Discount code: SAVE20"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Click on the search bar.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Discount code: SAVE20\" into the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.google.android.apps.nexuslauncher:id/input",
+        "class_name": "EditText",
+        "content": "Search apps, web and more|Search apps, web and more",
+        "input_text": "Discount code: SAVE20"
+      }
+    },
+    {
+      "description": "Long press on the text \"Discount code: SAVE20\" to select it.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "com.google.android.apps.nexuslauncher:id/input",
+        "class_name": "EditText",
+        "content": "Search apps, web and more|Discount code: SAVE20"
+      }
+    },
+    {
+      "description": "Click on the \"Select all\" button.",
+      "action": {
+        "action_type": "click",
+        "class_name": "LinearLayout",
+        "content": "Select all"
+      }
+    },
+    {
+      "description": "Click on the \"Copy\" button.",
+      "action": {
+        "action_type": "click",
+        "class_name": "LinearLayout",
+        "content": "Copy"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Copy the following text to the clipboard: Discount code: SAVE20. You may need to click \"Select All\" and \"Copy\" to complete the task."
+  ],
+  "plan": ""
+}

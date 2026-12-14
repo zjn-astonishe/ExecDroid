@@ -1,0 +1,697 @@
+{
+  "name": "send_clipboard_message_simple_sms",
+  "description": "Send a message using clipboard content via Simple SMS Messenger by pasting into the input field.",
+  "aep_level": "reasoning",
+  "tags": [
+    "messaging",
+    "ui_navigation",
+    "clipboard"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "send_clipboard_message_simple_sms/send_clipboard_message_simple_sms.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I need to send a message to +10053593356 with the clipboard content \"May the Force be with you.\" using Simple SMS Messenger. The first step is to open the Simple SMS Messenger app. Since it's not visible on the home screen, I'll use the open_app action to launch it directly.",
+          "description": "Open Simple SMS Messenger app using open_app action",
+          "action": {
+            "action_type": "open_app",
+            "package": "Simple SMS Messenger"
+          }
+        },
+        {
+          "thought": "The Simple SMS Messenger app has been successfully opened. I can see there are no existing conversations, and I need to start a new one. There's a blue plus button at the bottom right corner which is typically used to create a new message. I'll click this button to start composing a new message to +10053593356.",
+          "description": "Click the blue plus button (conversations_fab) to start a new conversation",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+            "class_name": "ImageButton"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/main_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Search",
+            "bounds": "42,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/settings",
+            "className": "Button",
+            "text": "Settings",
+            "bounds": "668,149,795,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/about",
+            "className": "Button",
+            "text": "About",
+            "bounds": "795,149,922,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "922,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/main_coordinator_wrapper",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/no_conversations_placeholder",
+            "className": "TextView",
+            "text": "No stored conversations have been found",
+            "bounds": "0,349,1080,406",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/no_conversations_placeholder_2",
+            "className": "TextView",
+            "text": "Start a conversation",
+            "bounds": "310,406,769,547",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The new conversation screen is open with the \"Add Contact or Number...\" field focused. I need to enter the phone number +10053593356 in this field. The keyboard is visible, so I can type the number directly.",
+          "description": "Type +10053593356 in the \"Add Contact or Number...\" field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+            "class_name": "EditText",
+            "content": "Add Contact or Number…|Add Contact or Number…",
+            "input_text": "+10053593356",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The phone number +10053593356 has been successfully entered in the recipient field. I can see a checkmark button (index 6) on the right side of the input field which likely confirms the recipient and proceeds to the message composition screen. I need to click this checkmark to continue to the next step where I can paste the clipboard content.",
+          "description": "Click the checkmark button (index 6) to confirm the recipient and proceed to message composition",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_confirm",
+            "class_name": "ImageView"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.smsmessenger",
+        "activity_name": "SMS Messenger",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New conversation",
+            "bounds": "157,175,595,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+            "className": "EditText",
+            "text": "Add Contact or Number…",
+            "bounds": "42,296,1038,422",
+            "state_desc": "",
+            "hint": "Add Contact or Number…"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,424,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,424,1080,592",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Charlie Gonzalez",
+            "bounds": "169,446,1048,514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+19278913542",
+            "bounds": "169,514,1048,571",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,597,1080,765",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Henry Mohammed",
+            "bounds": "169,619,1048,687",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+14680227371",
+            "bounds": "169,687,1048,744",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,770,1080,938",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Omar Lopez",
+            "bounds": "169,792,1048,860",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+10204537359",
+            "bounds": "169,860,1048,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_letter_fastscroller",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "996,424,1080,721",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "C\nH\nO",
+            "bounds": "996,487,1080,658",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+            "className": "EditText",
+            "text": "+10053593356",
+            "bounds": "42,296,912,422",
+            "state_desc": "",
+            "hint": "Add Contact or Number…"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_confirm",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "954,296,1080,422",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_letter_fastscroller",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "996,296,1080,422",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/no_contacts_placeholder",
+            "className": "TextView",
+            "text": "No contacts found",
+            "bounds": "0,477,1080,534",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The message composition screen is now open with the recipient +10053593356 confirmed. The text input field (index 10) is focused and shows \"Type a message…\". According to the user request, I must use 'Paste' to send the clipboard content \"May the Force be with you.\" I need to click on the message input field to ensure it's focused, then use a paste action to insert the clipboard content.",
+          "description": "Click on the message input field (index 10) to ensure it's focused for pasting",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "class_name": "EditText",
+            "content": "Type a message…|Type a message…"
+          }
+        },
+        {
+          "thought": "The message input field is focused and ready for text entry. According to the user request, I must use 'Paste' to insert the clipboard content \"May the Force be with you.\" I need to perform a long press on the message input field to bring up the context menu with the paste option.",
+          "description": "Long press on the message input field (index 10) to bring up the paste context menu",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "class_name": "EditText",
+            "content": "Type a message…|Type a message…"
+          }
+        },
+        {
+          "thought": "The long press successfully brought up the paste context menu. I can see the \"Paste\" option is now visible at index 13. I need to click on \"Paste\" to insert the clipboard content \"May the Force be with you.\" into the message field.",
+          "description": "Click on \"Paste\" (index 13) to insert the clipboard content \"May the Force be with you.\"",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Paste"
+          }
+        },
+        {
+          "thought": "The paste action was successful. The message input field now contains \"May the Force be with you.\" which matches the clipboard content. The send button (index 11) is visible on the right side of the message input field. I need to click this send button to complete the task of sending the message to +10053593356.",
+          "description": "Click the send button (index 11) to send the message \"May the Force be with you.\" to +10053593356",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "class_name": "Button",
+            "content": "SMS|OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.smsmessenger",
+        "activity_name": "SMS Messenger",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "+10053593356",
+            "bounds": "157,175,529,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/dial_number",
+            "className": "Button",
+            "text": "Dial number",
+            "bounds": "721,148,848,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/manage_people",
+            "className": "Button",
+            "text": "Add Person",
+            "bounds": "848,148,975,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_messages_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,1991",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_add_attachment",
+            "className": "ImageView",
+            "text": "Attachment",
+            "bounds": "11,1991,137,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "className": "EditText",
+            "text": "Type a message…",
+            "bounds": "148,1991,932,2117",
+            "state_desc": "",
+            "hint": "Type a message…"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "className": "Button",
+            "text": "SMS|OK",
+            "bounds": "943,1991,1069,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "android:id/floating_popup_container",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1878,329,2004",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "42,1878,208,2004",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "208,1878,329,2004",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "className": "EditText",
+            "text": "May the Force be with you.",
+            "bounds": "148,1991,932,2117",
+            "state_desc": "",
+            "hint": "Type a message…"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Send a message to +10053593356 with the clipboard content in Simple SMS Messenger.You must use 'Paste' to send the clipboard content. (phone: +10053593356, message: May the Force be with you.)"
+  ],
+  "plan": "1. Open Simple SMS Messenger app.\n2. Click the new conversation button to start a chat.\n3. Enter the recipient's phone number and confirm.\n4. Focus on the message input field.\n5. Long press the input field and select 'Paste' to insert clipboard content.\n6. Click the send button to deliver the message."
+}

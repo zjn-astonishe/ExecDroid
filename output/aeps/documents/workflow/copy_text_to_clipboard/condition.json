@@ -1,0 +1,340 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_results_list_view",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,233,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,328,1023,475",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE200|Search null",
+        "bounds": "225,373,698,430",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,475,1023,622",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE201|Search null",
+        "bounds": "225,520,698,577",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,622,1023,769",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE202|Search null",
+        "bounds": "225,667,698,724",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,769,1023,916",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE203|Search null",
+        "bounds": "225,814,698,871",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,916,1023,1063",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE204|Search null",
+        "bounds": "225,961,698,1018",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,1063,1023,1210",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE205|Search null",
+        "bounds": "225,1108,698,1165",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,1210,1023,1357",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE206|Search null",
+        "bounds": "225,1255,698,1312",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,1357,1023,1504",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE207|Search null",
+        "bounds": "225,1402,698,1459",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,1504,1023,1651",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE208|Search null",
+        "bounds": "225,1549,698,1606",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "57,1651,1023,1798",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/title",
+        "class_name": "TextView",
+        "content": "Discount code: SAVE209|Search null",
+        "bounds": "225,1696,698,1753",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "67,165,193,291",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/input",
+        "class_name": "EditText",
+        "content": "Discount code: SAVE20",
+        "bounds": "214,156,886,301",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/clear_btn",
+        "class_name": "ImageButton",
+        "content": "Clear search box",
+        "bounds": "886,160,1023,297",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/floating_popup_container",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "141,317,837,443",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "Cut",
+        "bounds": "141,317,269,443",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "Copy",
+        "bounds": "269,317,411,443",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "Paste",
+        "bounds": "411,317,563,443",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "Share",
+        "bounds": "563,317,716,443",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/overflow",
+        "class_name": "ImageButton",
+        "content": "More options",
+        "bounds": "716,317,837,443",
+        "state": ""
+      }
+    ]
+  }
+}

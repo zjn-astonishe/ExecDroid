@@ -1,0 +1,158 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.google.android.documentsui",
+    "activity_name": "Files",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "28,1069,1052,1395",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Delete \"YTCu_fine_queen.mp3\"?",
+        "bounds": "91,1101,989,1221",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/buttonPanel",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "91,1227,989,1363",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/button2",
+        "class_name": "Button",
+        "content": "CANCEL",
+        "bounds": "577,1232,779,1358",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK",
+        "bounds": "800,1232,968,1358",
+        "state": ""
+      }
+    ]
+  }
+}

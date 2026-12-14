@@ -1,0 +1,263 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.flauschcode.broccoli",
+    "activity_name": "Broccoli",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/toolbar_layout",
+        "class_name": "FrameLayout",
+        "content": "Moroccan Chickpea Stew",
+        "bounds": "0,0,1080,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/backdrop",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "0,0,1080,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/action_details_like",
+        "class_name": "Button",
+        "content": "Mark as favorite",
+        "bounds": "848,138,975,264",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,138,1080,264",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/scroll_view",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,275,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/details_title",
+        "class_name": "TextView",
+        "content": "Moroccan Chickpea Stew",
+        "bounds": "42,317,1038,395",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/details_icon_servings",
+        "class_name": "ImageView",
+        "content": "Servings",
+        "bounds": "42,437,105,494",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/details_servings",
+        "class_name": "TextView",
+        "content": "2 servings",
+        "bounds": "105,437,419,488",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/details_icon_preparation_time",
+        "class_name": "ImageView",
+        "content": "Time",
+        "bounds": "419,437,482,494",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/details_preparation_time",
+        "class_name": "TextView",
+        "content": "2 hrs",
+        "bounds": "495,437,577,488",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/details_description",
+        "class_name": "TextView",
+        "content": "A delicious and healthy choice for any time of the day.",
+        "bounds": "42,536,922,587",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Ingredients",
+        "bounds": "42,642,276,705",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/ingredient_text",
+        "class_name": "TextView",
+        "content": "see directions",
+        "bounds": "42,718,273,769",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Directions",
+        "bounds": "42,811,253,874",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/direction_position",
+        "class_name": "TextView",
+        "content": "1",
+        "bounds": "55,900,76,951",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/direction_text",
+        "class_name": "TextView",
+        "content": "Sauté onions, garlic, carrots, and spices. Add canned chickpeas, diced tomatoes, and vegetable broth. Simmer until flavors meld. Garnish with fresh herbs for a more vibrant taste.",
+        "bounds": "102,900,1025,1080",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/fab_cooking_assistant",
+        "class_name": "ImageButton",
+        "content": "Cook",
+        "bounds": "891,2148,1038,2295",
+        "state": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,1643 @@
+{
+  "name": "copy_file_via_search",
+  "description": "Search for a specific image file and copy it to the Download folder using Simple Gallery Pro.",
+  "aep_level": "reasoning",
+  "tags": [
+    "search",
+    "ui_navigation",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "copy_file_via_search/copy_file_via_search.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "",
+          "description": "Open the Simple Gallery Pro app.",
+          "action": {
+            "action_type": "open_app",
+            "package": "Simple Gallery Pro"
+          }
+        },
+        {
+          "thought": "",
+          "description": "Click on the search icon.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search_icon",
+            "class_name": "ImageView",
+            "content": "Search"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Search",
+            "bounds": "42,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search folders",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/open_camera",
+            "className": "Button",
+            "text": "Open camera",
+            "bounds": "668,149,795,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/show_all",
+            "className": "Button",
+            "text": "Show all folders content",
+            "bounds": "795,149,922,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "922,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_grid",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dir_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,296,540,836",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dir_name",
+            "className": "TextView",
+            "text": "DCIM",
+            "bounds": "22,711,518,773",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/photo_cnt",
+            "className": "TextView",
+            "text": "1",
+            "bounds": "22,773,518,824",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I have clicked the search icon and now I need to type the filename \"receipt_fancy_banana_copy.jpg\" into the search bar. The search bar is the focused element with the text \"Search folders\".",
+          "description": "Type \"receipt_fancy_banana_copy.jpg\" in the search bar.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "class_name": "EditText",
+            "content": "Search folders|Search folders",
+            "input_text": "receipt_fancy_banana_copy.jpg",
+            "clear": true
+          }
+        },
+        {
+          "thought": "I have searched for the file, but it says \"No items found.\" I see a button that says \"Switch to file search across all visible folders\". I will click this to expand the search.",
+          "description": "Click on \"Switch to file search across all visible folders\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/directories_switch_searching",
+            "class_name": "TextView",
+            "content": "Switch to file search across all visible folders"
+          }
+        },
+        {
+          "thought": "I have switched to file search. Now I need to type the filename \"receipt_fancy_banana_copy.jpg\" into the search bar again. The search bar is the focused element with the text \"Search files\".",
+          "description": "Type \"receipt_fancy_banana_copy.jpg\" in the search bar.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "class_name": "EditText",
+            "content": "Search folders|Search files",
+            "input_text": "receipt_fancy_banana_copy.jpg",
+            "clear": true
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.gallery.pro",
+        "activity_name": "Gallery",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search folders",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/open_camera",
+            "className": "Button",
+            "text": "Open camera",
+            "bounds": "668,149,795,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/show_all",
+            "className": "Button",
+            "text": "Show all folders content",
+            "bounds": "795,149,922,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "922,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_grid",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dir_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,296,540,836",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dir_name",
+            "className": "TextView",
+            "text": "DCIM",
+            "bounds": "22,711,518,773",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/photo_cnt",
+            "className": "TextView",
+            "text": "1",
+            "bounds": "22,773,518,824",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "receipt_fancy_banana_copy.jpg",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_switch_searching",
+            "className": "TextView",
+            "text": "Switch to file search across all visible folders",
+            "bounds": "0,296,1080,431",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_empty_placeholder",
+            "className": "TextView",
+            "text": "No items found.",
+            "bounds": "0,431,1080,530",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/search_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search files",
+            "bounds": "147,149,858,275",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/toggle_filename",
+            "className": "Button",
+            "text": "Toggle filename visibility",
+            "bounds": "900,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/search_grid",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,1080",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/thumbnail_section",
+            "className": "TextView",
+            "text": "11.04.2026",
+            "bounds": "0,296,1080,437",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,437,360,797",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "360,437,720,797",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "720,437,1080,797",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I have successfully searched for the image. Now I need to long press on the image to select it. The image is inside a `RelativeLayout` with resource ID `com.simplemobiletools.gallery.pro:id/media_item_holder`. I will long press on this element.",
+          "description": "Long press on the image to select it.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "class_name": "RelativeLayout"
+          }
+        },
+        {
+          "thought": "I have long-pressed the image and now I see a \"More options\" button. I need to click on it to find the \"Copy\" option. The \"More options\" button is element 14.",
+          "description": "Click on the \"More options\" button.",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageView",
+            "content": "More options"
+          }
+        },
+        {
+          "thought": "I have clicked on \"More options\" and now I see a list of actions. I need to click on \"Copy to\". \"Copy to\" is element 12.",
+          "description": "Click on \"Copy to\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/title",
+            "class_name": "TextView",
+            "content": "Copy to"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.gallery.pro",
+        "activity_name": "Gallery",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/search_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "receipt_fancy_banana_copy.jpg",
+            "bounds": "147,149,858,275",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/toggle_filename",
+            "className": "Button",
+            "text": "Toggle filename visibility",
+            "bounds": "900,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/search_grid",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,1080",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/thumbnail_section",
+            "className": "TextView",
+            "text": "11.04.2026",
+            "bounds": "0,296,1080,437",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,437,360,797",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/action_mode_close_button",
+            "className": "ImageView",
+            "text": "Done",
+            "bounds": "0,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/actionbar_title",
+            "className": "TextView",
+            "text": "1 / 1",
+            "bounds": "189,128,323,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/cab_delete",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "721,149,848,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/cab_share",
+            "className": "Button",
+            "text": "Share",
+            "bounds": "848,149,975,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,149,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "539,275,1054,2039",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,275,1054,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Rotate",
+            "bounds": "581,309,928,366",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,401,1054,527",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Properties",
+            "bounds": "581,435,1012,492",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,527,1054,653",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Rename",
+            "bounds": "581,561,1012,618",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,653,1054,779",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Hide",
+            "bounds": "581,687,1012,744",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,779,1054,905",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Copy to",
+            "bounds": "581,813,1012,870",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,905,1054,1031",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Move to",
+            "bounds": "581,939,1012,996",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,1031,1054,1157",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Create shortcut",
+            "bounds": "581,1065,1012,1122",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,1157,1054,1283",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Open with",
+            "bounds": "581,1191,1012,1248",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,1283,1054,1409",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Set as",
+            "bounds": "581,1317,1012,1374",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,1409,1054,1535",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Resize",
+            "bounds": "581,1443,1012,1500",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,1535,1054,1661",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Edit",
+            "bounds": "581,1569,1012,1626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,1661,1054,1787",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Add to favorites",
+            "bounds": "581,1695,1012,1752",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,1787,1054,1913",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Fix Date Taken value",
+            "bounds": "581,1821,1012,1878",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "539,1913,1054,2039",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/title",
+            "className": "TextView",
+            "text": "Select all",
+            "bounds": "581,1947,1012,2004",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I have clicked \"Copy to\" and now I need to select the destination folder. The \"Download\" folder is not visible on the screen. I will click on \"Other folder\" to browse for it. \"Other folder\" is element 13.",
+          "description": "Click on \"Other folder\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button3",
+            "class_name": "Button",
+            "content": "Other folder"
+          }
+        },
+        {
+          "thought": "I have clicked \"Other folder\" and now I am in the file picker. I need to navigate to the \"Download\" folder. Currently, I am in the \"DCIM\" folder. I need to go back to the \"Internal\" storage to find the \"Download\" folder. I will click on \"Internal\". \"Internal\" is element 5.",
+          "description": "Click on \"Internal\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/breadcrumb_text",
+            "class_name": "TextView",
+            "content": "Internal"
+          }
+        },
+        {
+          "thought": "I have clicked \"Internal\" and now I am presented with a \"Select storage\" dialog. I need to select \"Internal\" again to confirm. \"Internal\" is element 5.",
+          "description": "Click on \"Internal\".",
+          "action": {
+            "action_type": "click",
+            "class_name": "RadioButton",
+            "content": "Internal",
+            "state": "selected"
+          }
+        },
+        {
+          "thought": "I have selected \"Internal\" storage. Now I need to select the \"Download\" folder. The \"Download\" folder is visible on the screen and is element 23.",
+          "description": "Click on the \"Download\" folder.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "class_name": "TextView",
+            "content": "Download"
+          }
+        },
+        {
+          "thought": "I have selected the \"Download\" folder. Now I need to click \"OK\" to paste the file. The \"OK\" button is element 12.",
+          "description": "Click \"OK\" to paste the file.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.gallery.pro",
+        "activity_name": "Gallery",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "28,128,1052,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/alertTitle",
+            "className": "TextView",
+            "text": "Select destination",
+            "bounds": "154,385,656,470",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_holder",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "91,470,989,1927",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "133,512,947,638",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Search",
+            "bounds": "133,512,238,638",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search folders",
+            "bounds": "238,512,894,638",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_grid",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "91,680,989,1927",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dir_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "91,680,540,1129",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dir_name",
+            "className": "TextView",
+            "text": "DCIM",
+            "bounds": "113,1004,518,1066",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/photo_cnt",
+            "className": "TextView",
+            "text": "1",
+            "bounds": "113,1066,518,1117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_show_hidden",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "800,1738,947,1885",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1927,989,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/button3",
+            "className": "Button",
+            "text": "Other folder",
+            "bounds": "175,1964,440,2090",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "558,1964,737,2090",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "758,1964,926,2090",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/alertTitle",
+            "className": "TextView",
+            "text": "Select a folder",
+            "bounds": "154,385,555,470",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "91,470,989,1927",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_breadcrumbs",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "91,491,989,639",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/breadcrumb_text",
+            "className": "TextView",
+            "text": "Internal",
+            "bounds": "138,502,320,628",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/breadcrumb_text",
+            "className": "TextView",
+            "text": "> DCIM",
+            "bounds": "320,502,477,628",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "112,639,989,1927",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,639,989,791",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "receipt_fancy_banana_copy.jpg",
+            "bounds": "265,658,936,715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "14.9 kB",
+            "bounds": "265,715,936,772",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_fab_show_hidden",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "800,1539,947,1686",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_fab",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "800,1738,947,1885",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1927,989,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/alertTitle",
+            "className": "TextView",
+            "text": "Select storage",
+            "bounds": "154,1065,554,1150",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dialog_radio_holder",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1150,989,1446",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dialog_radio_group",
+            "className": "RadioGroup",
+            "text": "",
+            "bounds": "91,1150,989,1446",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "RadioButton",
+            "text": "Internal",
+            "bounds": "133,1182,947,1298",
+            "state_desc": "selected",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "RadioButton",
+            "text": "SD Card",
+            "bounds": "133,1298,947,1414",
+            "state_desc": "not selected",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "112,639,989,1927",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,639,989,791",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "Alarms",
+            "bounds": "265,658,936,715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "0 items",
+            "bounds": "265,715,936,772",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,791,989,943",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "Android",
+            "bounds": "265,810,936,867",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "3 items",
+            "bounds": "265,867,936,924",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,943,989,1095",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "Audiobooks",
+            "bounds": "265,962,936,1019",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "0 items",
+            "bounds": "265,1019,936,1076",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,1095,989,1247",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "DCIM",
+            "bounds": "265,1114,936,1171",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "1 item",
+            "bounds": "265,1171,936,1228",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,1247,989,1399",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "Documents",
+            "bounds": "265,1266,936,1323",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "1 item",
+            "bounds": "265,1323,936,1380",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,1399,989,1551",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "Download",
+            "bounds": "265,1418,936,1475",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "0 items",
+            "bounds": "265,1475,936,1532",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,1551,989,1703",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "Movies",
+            "bounds": "265,1570,936,1627",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "0 items",
+            "bounds": "265,1627,936,1684",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,1703,989,1855",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "Music",
+            "bounds": "265,1722,936,1779",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_details",
+            "className": "TextView",
+            "text": "0 items",
+            "bounds": "265,1779,936,1836",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "112,1855,989,1927",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/list_item_name",
+            "className": "TextView",
+            "text": "Notifications",
+            "bounds": "265,1874,936,1927",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_fab_show_hidden",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "800,1539,947,1686",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_fab",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "800,1738,947,1885",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1927,989,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "558,1964,737,2090",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "758,1964,926,2090",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/breadcrumb_text",
+            "className": "TextView",
+            "text": "> Download",
+            "bounds": "320,502,562,628",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_fab_show_hidden",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "800,1539,947,1686",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/filepicker_fab",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "800,1738,947,1885",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "91,1927,989,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "558,1964,737,2090",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "758,1964,926,2090",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "In Simple Gallery Pro, copy receipt_fancy_banana_copy.jpg in DCIM and save a copy with the same name in Download.Use search to find the target file."
+  ],
+  "plan": "1. Open Simple Gallery Pro and tap the search icon.\n2. Enter the filename and switch to file search across all folders.\n3. Long press the target image to select it.\n4. Tap More options and select Copy to.\n5. Navigate to Internal storage, select the Download folder, and confirm."
+}

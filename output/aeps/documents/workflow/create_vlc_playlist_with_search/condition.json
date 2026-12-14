@@ -1,0 +1,291 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "org.videolan.vlc",
+    "activity_name": "VLC",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/coordinator",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,128,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/ml_menu_filter",
+        "class_name": "Button",
+        "content": "Search…",
+        "bounds": "721,138,848,264",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/ml_menu_display_options",
+        "class_name": "Button",
+        "content": "Display settings",
+        "bounds": "848,138,975,264",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,138,1080,264",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/sliding_tabs",
+        "class_name": "HorizontalScrollView",
+        "content": "",
+        "bounds": "0,275,1080,401",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "videos",
+        "bounds": "0,275,213,401",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/tab_title",
+        "class_name": "TextView",
+        "content": "VIDEOS",
+        "bounds": "32,312,181,363",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "Playlists",
+        "bounds": "213,275,498,401",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/tab_title",
+        "class_name": "TextView",
+        "content": "PLAYLISTS",
+        "bounds": "245,312,466,363",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/pager",
+        "class_name": "ViewPager",
+        "content": "",
+        "bounds": "11,401,1069,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "11,401,1069,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/audio_list",
+        "class_name": "GridView",
+        "content": "",
+        "bounds": "11,401,1069,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/container",
+        "class_name": "ViewGroup",
+        "content": "Playlist: Documentary Insights Marathon, 2 tracks",
+        "bounds": "53,516,546,1151",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/mainActionButton",
+        "class_name": "ImageView",
+        "content": "Play all",
+        "bounds": "411,872,537,998",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/title",
+        "class_name": "TextView",
+        "content": "Documentary Insights Marathon",
+        "bounds": "64,1030,420,1087",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/subtitle",
+        "class_name": "TextView",
+        "content": "2 tracks · 3:05",
+        "bounds": "64,1087,420,1130",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/item_more",
+        "class_name": "ImageView",
+        "content": "More Actions",
+        "bounds": "441,1046,525,1130",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,2190,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/nav_video",
+        "class_name": "FrameLayout",
+        "content": "Video",
+        "bounds": "0,2190,216,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/nav_audio",
+        "class_name": "FrameLayout",
+        "content": "Audio",
+        "bounds": "216,2190,432,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/nav_directories",
+        "class_name": "FrameLayout",
+        "content": "Browse",
+        "bounds": "432,2190,648,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/nav_playlists",
+        "class_name": "FrameLayout",
+        "content": "Playlists",
+        "bounds": "648,2190,864,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/nav_more",
+        "class_name": "FrameLayout",
+        "content": "More",
+        "bounds": "864,2190,1080,2337",
+        "state": ""
+      }
+    ]
+  }
+}

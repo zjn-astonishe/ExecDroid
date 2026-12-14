@@ -1,0 +1,63 @@
+{
+  "name": "turn_off_bluetooth_1",
+  "description": "Turn bluetooth off on the device",
+  "aep_level": "workflow",
+  "tags": [
+    "settings",
+    "ui_navigation",
+    "connectivity"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.android.settings"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Settings"
+    ]
+  },
+  "script_path": "turn_off_bluetooth_1/turn_off_bluetooth_1.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Settings app using the open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Settings"
+      }
+    },
+    {
+      "description": "Click on \"Connected devices\" to access Bluetooth settings",
+      "action": {
+        "action_type": "click",
+        "class_name": "LinearLayout"
+      }
+    },
+    {
+      "description": "Click on \"Connection preferences\" to access Bluetooth settings",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Connection preferences"
+      }
+    },
+    {
+      "description": "Click on \"Bluetooth\" to access the Bluetooth settings page",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Bluetooth"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Turn bluetooth off."
+  ],
+  "plan": ""
+}

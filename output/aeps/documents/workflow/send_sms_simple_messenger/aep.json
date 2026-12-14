@@ -1,0 +1,96 @@
+{
+  "name": "send_sms_simple_messenger",
+  "description": "Send a text message using Simple SMS Messenger to a specified phone number with a specified message",
+  "aep_level": "workflow",
+  "tags": [
+    "messaging",
+    "ui_navigation",
+    "communication"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.smsmessenger"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "SMS Messenger"
+    ]
+  },
+  "script_path": "send_sms_simple_messenger/send_sms_simple_messenger.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "phone_number",
+      "description": "The phone number to send the SMS to",
+      "param_type": "string",
+      "default_value": "+15356245210"
+    },
+    {
+      "name": "message",
+      "description": "The text message content to send",
+      "param_type": "string",
+      "default_value": "The cake is a lie."
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the \"Simple SMS Messenger\" app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple SMS Messenger"
+      }
+    },
+    {
+      "description": "Tap the \"New conversation\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+        "class_name": "ImageButton"
+      }
+    },
+    {
+      "description": "Type \"+15356245210\" into the recipient field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+        "class_name": "EditText",
+        "content": "Add Contact or Number…|Add Contact or Number…",
+        "input_text": "+15356245210"
+      }
+    },
+    {
+      "description": "Tap the checkmark icon to confirm the recipient.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_confirm",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Type \"The cake is a lie.\" into the message field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+        "class_name": "EditText",
+        "content": "Type a message…|Type a message…",
+        "input_text": "The cake is a lie."
+      }
+    },
+    {
+      "description": "Tap the \"Send\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+        "class_name": "Button",
+        "content": "SMS|OK"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Send a text message using Simple SMS Messenger to +15356245210 with message: The cake is a lie. (phone: +15356245210, message: The cake is a lie.)"
+  ],
+  "plan": ""
+}

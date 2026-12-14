@@ -1,0 +1,3376 @@
+{
+  "name": "merge_markor_notes",
+  "description": "Merge contents of three specific Markor notes into a new note using copy-paste operations with newlines between them.",
+  "aep_level": "reasoning",
+  "tags": [
+    "markor",
+    "file_management",
+    "text_editing"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "merge_markor_notes/merge_markor_notes.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "",
+        "description": "Open the Markor application.",
+        "action": {
+          "action_type": "open_app",
+          "package": "Markor"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "",
+          "description": "Open the note `k3TK_glad_horse.txt`.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File k3TK_glad_horse.txt 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note `k3TK_glad_horse.txt`. I will long press on the text field to select all the text and then copy it. The text field is at index 11.",
+          "description": "Copy the content of the note `k3TK_glad_horse.txt`.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText",
+            "content": "jt7G9pH2mPrqp02r9AbY\n"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note. I have long-pressed the text field, and now I see a \"Select all\" option. I will click on \"Select all\" to select the entire content of the note. The \"Select all\" option is at index 25.",
+          "description": "Select all the content of the note `k3TK_glad_horse.txt`.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Select all"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note. I have already selected all the text. Now I need to click on the \"Copy\" button. The \"Copy\" button is at index 25.",
+          "description": "Copy the content of the note `k3TK_glad_horse.txt`.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Copy"
+          }
+        },
+        {
+          "thought": "The user wants me to go back to the file browser. I have successfully copied the content of the note. Now I need to go back to the previous screen. I will use the `back` action.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have pressed the back button, but it seems I am still on the same screen. I will try pressing the back button again to go back to the file browser.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File busy_unicorn_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File k3TK_glad_horse.txt 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File SdSg_fine_violin.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "k3TK_glad_horse",
+            "bounds": "42,166,430,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "jt7G9pH2mPrqp02r9AbY\n",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,2216,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2227,115,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2227,230,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2227,345,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2227,460,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2227,575,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Text Case",
+            "bounds": "575,2227,690,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Check list",
+            "bounds": "690,2227,805,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Delete lines",
+            "bounds": "805,2227,920,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "De-indent",
+            "bounds": "920,2227,1035,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Indent",
+            "bounds": "1035,2227,1080,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/floating_popup_container",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,222,536,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "42,222,208,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Select all",
+            "bounds": "208,222,415,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "415,222,536,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Cut",
+            "bounds": "129,170,257,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Copy",
+            "bounds": "257,170,399,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "399,170,551,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "☰",
+            "bounds": "551,170,677,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Share",
+            "bounds": "677,170,830,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "830,170,951,296",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The user wants me to create a new note named `0WV0jAmG`. I am currently in the file browser. I can see a red \"+\" button at the bottom right of the screen, which is used to create a new file or folder. I will click on this button. The button is at index 15.",
+          "description": "Create a new note named `0WV0jAmG`.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+            "class_name": "ImageButton",
+            "content": "Create a new file or folder"
+          }
+        },
+        {
+          "thought": "The user wants me to create a new note named `0WV0jAmG`. I have clicked the \"Create new file\" button and a dialog has appeared. I need to enter the name of the new note in the \"Title\" field. The \"Title\" field is at index 4. I will type \"0WV0jAmG\" into this field.",
+          "description": "Type \"0WV0jAmG\" into the \"Title\" field.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "net.gsantner.markor:id/new_file_dialog__name",
+            "class_name": "EditText",
+            "content": "Title|Title",
+            "input_text": "0WV0jAmG",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The user wants me to create a new note named `0WV0jAmG`. I have already typed the name of the note. Now I need to click the \"OK\" button to create the note. The \"OK\" button is at index 20.",
+          "description": "Click the \"OK\" button.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        },
+        {
+          "thought": "The user wants me to paste the copied content into the new note. I will long press on the text field to bring up the paste option. The text field is at index 11.",
+          "description": "Paste the copied content into the new note.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText"
+          }
+        },
+        {
+          "thought": "The user wants me to paste the copied content. I have long-pressed the text field and now I see a \"Paste\" option. I will click on \"Paste\" to paste the content. The \"Paste\" option is at index 24.",
+          "description": "Click the \"Paste\" button.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Paste"
+          }
+        },
+        {
+          "thought": "The user wants me to go back to the file browser. I have successfully pasted the content of the first note into the new note. Now I need to go back to the file browser to open the next note. I will use the `back` action.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have pressed the back button, but it seems I am still on the same screen. I will try pressing the back button again to go back to the file browser.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File busy_unicorn_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File k3TK_glad_horse.txt 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File SdSg_fine_violin.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__root",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "42,640,1038,1441",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Name",
+            "bounds": "68,666,1012,709",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__name",
+            "className": "EditText",
+            "text": "Title",
+            "bounds": "68,696,744,804",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__ext",
+            "className": "EditText",
+            "text": ".md",
+            "bounds": "744,696,970,804",
+            "state_desc": "",
+            "hint": ".md ..."
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Format",
+            "bounds": "68,804,1012,847",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__name_format",
+            "className": "EditText",
+            "text": "{{title}}",
+            "bounds": "68,834,970,942",
+            "state_desc": "",
+            "hint": "{{title}}"
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__name_format_spinner",
+            "className": "TextView",
+            "text": "Choose format",
+            "bounds": "854,856,970,919",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Type",
+            "bounds": "68,953,136,996",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__type",
+            "className": "Spinner",
+            "text": "",
+            "bounds": "68,996,1012,1122",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/text1",
+            "className": "CheckedTextView",
+            "text": "Markdown",
+            "bounds": "68,996,886,1122",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Template",
+            "bounds": "68,1133,201,1176",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__template",
+            "className": "Spinner",
+            "text": "",
+            "bounds": "68,1176,1012,1302",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/text1",
+            "className": "CheckedTextView",
+            "text": "Empty file",
+            "bounds": "68,1176,886,1302",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "- Folder is created without file extension",
+            "bounds": "68,1355,1012,1398",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "- Files and folders are not overwritten",
+            "bounds": "68,1398,1012,1441",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "42,1441,1038,1605",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/button3",
+            "className": "Button",
+            "text": "FOLDER",
+            "bounds": "74,1452,269,1594",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "CANCEL",
+            "bounds": "636,1452,838,1594",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "838,1452,1006,1594",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__name",
+            "className": "EditText",
+            "text": "0WV0jAmG",
+            "bounds": "68,696,744,804",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "0WV0jAmG",
+            "bounds": "42,166,313,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,1996,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2007,115,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2007,230,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2007,345,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2007,460,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2007,575,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2007,690,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2007,805,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2007,920,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2007,1035,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2007,1080,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/floating_popup_container",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,170,329,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "42,170,208,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "208,170,329,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "jt7G9pH2mPrqp02r9AbY\n",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The user wants me to open the note `SdSg_fine_violin.md`. I can see the file in the file browser. I will click on the file to open it. The file is at index 14.",
+          "description": "Open the note `SdSg_fine_violin.md`.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File SdSg_fine_violin.md 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note `SdSg_fine_violin.md`. I will long press on the text field to select all the text and then copy it. The text field is at index 11.",
+          "description": "Copy the content of the note `SdSg_fine_violin.md`.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText",
+            "content": "eRTqUGPs5HT9BBS86DHI\n"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note. I have long-pressed the text field, and now I see a \"Select all\" option. I will click on \"Select all\" to select the entire content of the note. The \"Select all\" option is at index 25.",
+          "description": "Select all the content of the note `SdSg_fine_violin.md`.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Select all"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note. I have already selected all the text. Now I need to click on the \"Copy\" button. The \"Copy\" button is at index 25.",
+          "description": "Copy the content of the note `SdSg_fine_violin.md`.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Copy"
+          }
+        },
+        {
+          "thought": "The user wants me to go back to the file browser. I have successfully copied the content of the second note. Now I need to go back to the file browser to open the new note and paste the content. I will use the `back` action.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have pressed the back button, but it seems I am still on the same screen. I will try pressing the back button again to go back to the file browser.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File busy_unicorn_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File k3TK_glad_horse.txt 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File SdSg_fine_violin.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File 0WV0jAmG.md 10/15/2023, 15:43",
+            "bounds": "0,851,1080,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "SdSg_fine_violin",
+            "bounds": "42,166,430,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "eRTqUGPs5HT9BBS86DHI\n",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,2216,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2227,115,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2227,230,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2227,345,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2227,460,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2227,575,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2227,690,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2227,805,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2227,920,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2227,1035,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2227,1080,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/floating_popup_container",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,222,536,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "42,222,208,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Select all",
+            "bounds": "208,222,415,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "415,222,536,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Cut",
+            "bounds": "129,170,257,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Copy",
+            "bounds": "257,170,399,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "399,170,551,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "☰",
+            "bounds": "551,170,677,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Share",
+            "bounds": "677,170,830,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "830,170,951,296",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The user wants me to open the note `0WV0jAmG`. I can see the file in the file browser. I will click on the file to open it. The file is at index 15.",
+          "description": "Open the note `0WV0jAmG`.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File 0WV0jAmG.md 10/15/2023, 15:43"
+          }
+        },
+        {
+          "thought": "The user wants me to add a new line and then paste the copied content. I will first add a new line by typing \"\\n\" into the text field. The text field is at index 11.",
+          "description": "Add a new line.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText",
+            "content": "jt7G9pH2mPrqp02r9AbY\n",
+            "input_text": "\n"
+          }
+        },
+        {
+          "thought": "The user wants me to paste the copied content. I will long press on the text field to bring up the paste option. The text field is at index 11.",
+          "description": "Paste the copied content.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText",
+            "content": "jt7G9pH2mPrqp02r9AbY\n\n"
+          }
+        },
+        {
+          "thought": "The user wants me to paste the copied content. I have long-pressed the text field and now I see a \"Paste\" option. I will click on \"Paste\" to paste the content. The \"Paste\" option is at index 24.",
+          "description": "Click the \"Paste\" button.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Paste"
+          }
+        },
+        {
+          "thought": "The user wants me to go back to the file browser. I have successfully pasted the content of the second note. Now I need to go back to the file browser to open the third note. I will use the `back` action.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have pressed the back button, but it seems I am still on the same screen. I will try pressing the back button again to go back to the file browser.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File busy_unicorn_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File k3TK_glad_horse.txt 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File SdSg_fine_violin.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File 0WV0jAmG.md 10/15/2023, 15:43",
+            "bounds": "0,851,1080,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "0WV0jAmG",
+            "bounds": "42,166,313,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "jt7G9pH2mPrqp02r9AbY\n",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,2216,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2227,115,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2227,230,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2227,345,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2227,460,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2227,575,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2227,690,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2227,805,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2227,920,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2227,1035,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2227,1080,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "jt7G9pH2mPrqp02r9AbY\n\n",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/floating_popup_container",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,269,536,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "42,269,208,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Select all",
+            "bounds": "208,269,415,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "415,269,536,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "jt7G9pH2mPrqp02r9AbY\n\neRTqUGPs5HT9BBS86DHI\n",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The user wants me to open the note `busy_unicorn_final.md`. I can see the file in the file browser. I will click on the file to open it. The file is at index 12.",
+          "description": "Open the note `busy_unicorn_final.md`.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File busy_unicorn_final.md 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note `busy_unicorn_final.md`. I will long press on the text field to select all the text and then copy it. The text field is at index 11.",
+          "description": "Copy the content of the note `busy_unicorn_final.md`.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText",
+            "content": "HmpJJzC1rQgg1wjfCagK\n"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note. I have long-pressed the text field, and now I see a \"Select all\" option. I will click on \"Select all\" to select the entire content of the note. The \"Select all\" option is at index 25.",
+          "description": "Select all the content of the note `busy_unicorn_final.md`.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Select all"
+          }
+        },
+        {
+          "thought": "The user wants me to copy the content of the note. I have already selected all the text. Now I need to click on the \"Copy\" button. The \"Copy\" button is at index 25.",
+          "description": "Copy the content of the note `busy_unicorn_final.md`.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Copy"
+          }
+        },
+        {
+          "thought": "The user wants me to go back to the file browser. I have successfully copied the content of the third note. Now I need to go back to the file browser to open the new note and paste the content. I will use the `back` action.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have pressed the back button, but it seems I am still on the same screen. I will try pressing the back button again to go back to the file browser.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File busy_unicorn_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File k3TK_glad_horse.txt 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File SdSg_fine_violin.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File 0WV0jAmG.md 10/15/2023, 15:51",
+            "bounds": "0,851,1080,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "busy_unicorn_final",
+            "bounds": "42,166,430,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "HmpJJzC1rQgg1wjfCagK\n",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,2216,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2227,115,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2227,230,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2227,345,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2227,460,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2227,575,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2227,690,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2227,805,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2227,920,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2227,1035,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2227,1080,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/floating_popup_container",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,222,536,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "42,222,208,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Select all",
+            "bounds": "208,222,415,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "415,222,536,348",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Cut",
+            "bounds": "129,170,257,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Copy",
+            "bounds": "257,170,399,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "399,170,551,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "☰",
+            "bounds": "551,170,677,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Share",
+            "bounds": "677,170,830,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "830,170,951,296",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The user wants me to open the note `0WV0jAmG`. I can see the file in the file browser. I will click on the file to open it. The file is at index 15.",
+          "description": "Open the note `0WV0jAmG`.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File 0WV0jAmG.md 10/15/2023, 15:51"
+          }
+        },
+        {
+          "thought": "The user wants me to add a new line and then paste the copied content. I will first add a new line by typing \"\\n\" into the text field. The text field is at index 11.",
+          "description": "Add a new line.",
+          "action": {
+            "action_type": "system_button",
+            "button": "enter"
+          }
+        },
+        {
+          "thought": "The user wants me to paste the copied content. I will long press on the text field to bring up the paste option. The text field is at index 11.",
+          "description": "Paste the copied content.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText",
+            "content": "jt7G9pH2mPrqp02r9AbY\n\neRTqUGPs5HT9BBS86DHI\n\n"
+          }
+        },
+        {
+          "thought": "The user wants me to paste the copied content. I have long-pressed the text field and now I see a \"Paste\" option. I will click on \"Paste\" to paste the content. The \"Paste\" option is at index 24.",
+          "description": "Click the \"Paste\" button.",
+          "action": {
+            "action_type": "click",
+            "class_name": "LinearLayout",
+            "content": "Paste"
+          }
+        },
+        {
+          "thought": "The user wants me to save the note `0WV0jAmG`. I can see a \"Save\" button in the toolbar at the top of the screen. I will click on this button to save the note. The \"Save\" button is at index 6.",
+          "description": "Save the note `0WV0jAmG`.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/action_save",
+            "class_name": "Button",
+            "content": "Save"
+          }
+        },
+        {
+          "thought": "The user wants me to go back to the file browser. I have successfully saved the note. Now I need to go back to the file browser. I will use the `back` action.",
+          "description": "Go back to the file browser.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File busy_unicorn_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File k3TK_glad_horse.txt 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File SdSg_fine_violin.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File 0WV0jAmG.md 10/15/2023, 15:51",
+            "bounds": "0,851,1080,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "0WV0jAmG",
+            "bounds": "42,166,313,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "jt7G9pH2mPrqp02r9AbY\n\neRTqUGPs5HT9BBS86DHI\n",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,2216,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2227,115,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2227,230,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2227,345,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2227,460,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2227,575,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2227,690,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2227,805,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2227,920,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2227,1035,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2227,1080,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "jt7G9pH2mPrqp02r9AbY\n\neRTqUGPs5HT9BBS86DHI\n\n",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/floating_popup_container",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,363,536,489",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Paste",
+            "bounds": "42,363,208,489",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "Select all",
+            "bounds": "208,363,415,489",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/overflow",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "415,363,536,489",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "jt7G9pH2mPrqp02r9AbY\n\neRTqUGPs5HT9BBS86DHI\n\nHmpJJzC1rQgg1wjfCagK\n",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Merge the contents of Markor notes k3TK_glad_horse.txt, SdSg_fine_violin.md and busy_unicorn_final.md (in the same order) into a new Markor note named 0WV0jAmG and save it. Add a new line ('\\n') between the content of each note.Use Copy and Paste operations to merge the notes. You must perform a paste operation after copying the content of each note before moving to the next note.You should back to the 'File Browser' page after saving the note."
+  ],
+  "plan": "1. Open the first source note and copy its entire content.\n2. Create a new note with the specified name and paste the first copied content.\n3. Return to the file browser, open the second source note, and copy its content.\n4. Open the new target note, add a newline, and paste the second copied content.\n5. Return to the file browser, open the third source note, and copy its content.\n6. Open the new target note, add a newline, and paste the third copied content.\n7. Save the merged note and navigate back to the File Browser."
+}

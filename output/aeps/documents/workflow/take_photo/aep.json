@@ -1,0 +1,47 @@
+{
+  "name": "take_photo",
+  "description": "Take a photo using the device camera",
+  "aep_level": "workflow",
+  "tags": [
+    "camera",
+    "photography",
+    "basic_action"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.android.camera2"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Camera"
+    ]
+  },
+  "script_path": "take_photo/take_photo.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Use open_app to open “Camera”.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Camera"
+      }
+    },
+    {
+      "description": "Tap the shutter button (com.android.camera2:id/shutter_button) once to take a photo.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.android.camera2:id/shutter_button",
+        "class_name": "ImageView",
+        "content": "Shutter"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Take one photo."
+  ],
+  "plan": ""
+}

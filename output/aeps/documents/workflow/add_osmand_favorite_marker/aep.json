@@ -1,0 +1,98 @@
+{
+  "name": "add_osmand_favorite_marker",
+  "description": "Add a favorite location marker in the OsmAnd maps app",
+  "aep_level": "workflow",
+  "tags": [
+    "navigation",
+    "maps",
+    "osmand"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.osmand.plus"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "OsmAnd~"
+    ]
+  },
+  "script_path": "add_osmand_favorite_marker/add_osmand_favorite_marker.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "latitude",
+      "description": "The latitude coordinate for the favorite location",
+      "param_type": "float",
+      "default_value": 47.1784977
+    },
+    {
+      "name": "longitude",
+      "description": "The longitude coordinate for the favorite location",
+      "param_type": "float",
+      "default_value": 9.5450163
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the OsmAnd app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "OsmAnd"
+      }
+    },
+    {
+      "description": "Tap the search button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/map_search_button",
+        "class_name": "FrameLayout",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"47.1784977, 9.5450163\" into the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.osmand.plus:id/searchEditText",
+        "class_name": "EditText",
+        "content": "Type to search all|Search 5874 mi away",
+        "input_text": "47.1784977, 9.5450163",
+        "clear": true
+      }
+    },
+    {
+      "description": "Tap the search result to view the location on the map.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/title",
+        "class_name": "TextView",
+        "content": "‎47.17850° N, 9.54502° E‬"
+      }
+    },
+    {
+      "description": "Tap the \"Add\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/text",
+        "class_name": "TextView",
+        "content": "Add"
+      }
+    },
+    {
+      "description": "Tap the \"Save\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/button_text",
+        "class_name": "TextView",
+        "content": "Save"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Add a favorite location marker for 47.1784977, 9.5450163 in the OsmAnd maps app."
+  ],
+  "plan": ""
+}

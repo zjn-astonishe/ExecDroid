@@ -1,0 +1,242 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.simplemobiletools.smsmessenger",
+    "activity_name": "SMS Messenger",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_coordinator",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,128,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Back",
+        "bounds": "0,138,147,285",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "+18253074398",
+        "bounds": "157,175,529,249",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/delete",
+        "class_name": "Button",
+        "content": "Delete",
+        "bounds": "594,148,721,274",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/dial_number",
+        "class_name": "Button",
+        "content": "Dial number",
+        "bounds": "721,148,848,274",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/manage_people",
+        "class_name": "Button",
+        "content": "Add Person",
+        "bounds": "848,148,975,274",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,148,1080,274",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_messages_list",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,296,1080,1991",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time_holder",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "0,1771,1080,1828",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time",
+        "class_name": "TextView",
+        "content": "15:34",
+        "bounds": "487,1771,593,1828",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,1839,1080,1970",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_sender_photo",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "42,1860,147,1965",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+        "class_name": "TextView",
+        "content": "Cleanliness is next to godliness.",
+        "bounds": "168,1844,828,1965",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_add_attachment",
+        "class_name": "ImageView",
+        "content": "Attachment",
+        "bounds": "11,1991,137,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+        "class_name": "EditText",
+        "content": "Your dentist appointment is scheduled for 2 PM on Thursday.",
+        "bounds": "148,1991,932,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+        "class_name": "Button",
+        "content": "SMS|OK",
+        "bounds": "943,1991,1069,2117",
+        "state": ""
+      }
+    ]
+  }
+}

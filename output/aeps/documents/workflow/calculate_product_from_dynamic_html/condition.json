@@ -1,0 +1,221 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Mon, Apr 20|Mon, Apr 20",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.android.chrome",
+    "activity_name": "Chrome",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,128,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "WebView",
+        "content": "Memory Task",
+        "bounds": "-286,275,1609,2119",
+        "state": ""
+      },
+      {
+        "resource_id": "form",
+        "class_name": "View",
+        "content": "",
+        "bounds": "-270,369,1593,441",
+        "state": ""
+      },
+      {
+        "resource_id": "answer",
+        "class_name": "EditText",
+        "content": "2268, Enter the product",
+        "bounds": "324,369,833,441",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "Button",
+        "content": "Submit",
+        "bounds": "839,369,998,441",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.chrome:id/home_button",
+        "class_name": "ImageButton",
+        "content": "Home",
+        "bounds": "0,128,126,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.chrome:id/location_bar",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "126,128,828,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.chrome:id/location_bar_status",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "137,128,221,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.chrome:id/location_bar_status_icon",
+        "class_name": "ImageView",
+        "content": "Your connection to this site is not secure",
+        "bounds": "147,128,210,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.chrome:id/url_bar",
+        "class_name": "EditText",
+        "content": "content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftask.html",
+        "bounds": "221,136,807,267",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.chrome:id/toolbar_buttons",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "828,128,1080,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.chrome:id/tab_switcher_button",
+        "class_name": "ImageButton",
+        "content": "Switch or close tabs",
+        "bounds": "828,128,954,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.chrome:id/menu_button",
+        "class_name": "ImageButton",
+        "content": "More options",
+        "bounds": "954,128,1080,275",
+        "state": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.arduia.expense",
+    "activity_name": "Pro Expense",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/dl_main",
+        "class_name": "DrawerLayout",
+        "content": "",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/cl_main",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/ml_home",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Home",
+        "bounds": "189,166,334,237",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/rv_home",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,275,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,275,1059,595",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_income_value",
+        "class_name": "TextView",
+        "content": "385.68",
+        "bounds": "105,275,289,344",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_income_symobol",
+        "class_name": "TextView",
+        "content": "USD",
+        "bounds": "289,275,359,324",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_outcome",
+        "class_name": "TextView",
+        "content": "OUTCOME",
+        "bounds": "105,386,259,422",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_outcome_value",
+        "class_name": "TextView",
+        "content": "1,778.15",
+        "bounds": "105,422,302,511",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_outcome_symbol",
+        "class_name": "TextView",
+        "content": "USD",
+        "bounds": "302,440,372,491",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,616,1059,1267",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_title",
+        "class_name": "TextView",
+        "content": "Expenses in this Week",
+        "bounds": "63,658,532,721",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date_range",
+        "class_name": "TextView",
+        "content": "OCT 15 - 22",
+        "bounds": "63,732,275,805",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,1288,1059,2316",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_recent_lists",
+        "class_name": "TextView",
+        "content": "Recent",
+        "bounds": "63,1330,210,1393",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/rv_recent_lists",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "42,1414,1038,2158",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/cd_expense",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "42,1414,1038,1600",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Salary",
+        "bounds": "270,1456,751,1513",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "Today 8:00 PM",
+        "bounds": "270,1515,496,1558",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "154.46",
+        "bounds": "772,1476,913,1542",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "USD",
+        "bounds": "924,1471,996,1542",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/cd_expense",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "42,1600,1038,1786",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Sponsorships",
+        "bounds": "270,1642,751,1699",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "Today 5:00 PM",
+        "bounds": "270,1701,496,1744",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "419.05",
+        "bounds": "772,1662,913,1728",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "USD",
+        "bounds": "924,1657,996,1728",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/cd_expense",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "42,1786,1038,1972",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Landscaping",
+        "bounds": "270,1828,756,1885",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "Today 4:00 PM",
+        "bounds": "270,1887,496,1930",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "293.61",
+        "bounds": "777,1848,913,1914",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "USD",
+        "bounds": "924,1843,996,1914",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/cd_expense",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "42,1972,1038,2158",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Shirt Purchase",
+        "bounds": "270,2014,744,2071",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "Today 3:39 PM",
+        "bounds": "270,2073,496,2116",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "286.53",
+        "bounds": "765,2034,913,2100",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "USD",
+        "bounds": "924,2029,996,2100",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/btn_more_logs",
+        "class_name": "Button",
+        "content": "MORE",
+        "bounds": "63,2158,1017,2305",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/fb_main_add",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "891,2106,1038,2253",
+        "state": ""
+      }
+    ]
+  }
+}

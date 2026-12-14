@@ -1,0 +1,152 @@
+{
+  "name": "delete_recipes_broccoli",
+  "description": "Delete specified recipes from the Broccoli app",
+  "aep_level": "workflow",
+  "tags": [
+    "app_navigation",
+    "data_management",
+    "ui_interaction"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.flauschcode.broccoli"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Broccoli"
+    ]
+  },
+  "script_path": "delete_recipes_broccoli/delete_recipes_broccoli.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "recipe_names",
+      "description": "List of recipe names to delete from the app",
+      "param_type": "list[string]",
+      "default_value": [
+        "Thai Peanut Noodle Salad",
+        "Chicken Alfredo Pasta",
+        "Salmon with Dill Sauce"
+      ]
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Broccoli app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Long-press on \"Thai Peanut Noodle Salad\" recipe card to access delete option",
+      "action": {
+        "action_type": "long_press",
+        "class_name": "CardView"
+      }
+    },
+    {
+      "description": "Click on the \"More options\" (three dots) button in the top right corner to access the menu",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click on \"Delete\" option in the menu to delete \"Thai Peanut Noodle Salad\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/title",
+        "class_name": "TextView",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click on \"DELETE\" button to confirm deletion of \"Thai Peanut Noodle Salad\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "DELETE"
+      }
+    },
+    {
+      "description": "Click on \"Chicken Alfredo Pasta\" recipe card to open it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Chicken Alfredo Pasta"
+      }
+    },
+    {
+      "description": "Click on \"More options\" (three dots) button in the top right corner",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click on \"Delete\" option in the menu to delete \"Chicken Alfredo Pasta\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/title",
+        "class_name": "TextView",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click on \"DELETE\" button to confirm deletion of \"Chicken Alfredo Pasta\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "DELETE"
+      }
+    },
+    {
+      "description": "Click on \"Salmon with Dill Sauce\" recipe card to open it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Salmon with Dill Sauce"
+      }
+    },
+    {
+      "description": "Click on \"More options\" (three dots) button in the top right corner",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click on \"Delete\" option in the menu to delete \"Salmon with Dill Sauce\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/title",
+        "class_name": "TextView",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click on \"DELETE\" button to confirm deletion of \"Salmon with Dill Sauce\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "DELETE"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete the following recipes from Broccoli app: Thai Peanut Noodle Salad, Chicken Alfredo Pasta, Salmon with Dill Sauce."
+  ],
+  "plan": ""
+}

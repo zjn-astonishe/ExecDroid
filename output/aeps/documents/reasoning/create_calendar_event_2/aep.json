@@ -1,0 +1,3495 @@
+{
+  "name": "create_calendar_event_2",
+  "description": "Create a new calendar event in Simple Calendar Pro with specific title, date, time, duration, and description.",
+  "aep_level": "reasoning",
+  "tags": [
+    "ui_navigation",
+    "calendar_management",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "create_calendar_event_2/create_calendar_event_2.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The user wants to create a calendar event in Simple Calendar Pro for tomorrow (October 16, 2023) at 19:00 with specific details. Currently, we are on the home screen, and the app \"Simple Calendar Pro\" is not visible. The first step is to open the app. Since the app name is known, I will use the `open_app` action to launch it directly.",
+        "description": "open_app(\"Simple Calendar Pro\")",
+        "action": {
+          "action_type": "open_app",
+          "package": "Simple Calendar Pro"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The app \"Simple Calendar Pro\" is now open, and the calendar view for October 2023 is visible. Today is October 15 (highlighted), and the user wants to create an event for **tomorrow**, i.e., **October 16**, at **19:00**.\n\nThe next step is to initiate creation of a new event. The floating action button (FAB) with a \"+\" icon at the bottom-right corner is typically used to add new events. Clicking it should open the event creation form.\n\nI will click the FAB to proceed.",
+          "description": "Click the floating action button (FAB) with the \"+\" icon to create a new event.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/calendar_fab",
+            "class_name": "ImageButton",
+            "content": "New Event"
+          }
+        },
+        {
+          "thought": "After clicking the FAB, the UI now shows an extended menu with two options: \"Task\" and \"Event\", each with its own button. Since the user wants to create a **calendar event**, I need to select the \"Event\" option (the blue calendar icon at bottom-right). This will open the event creation form.\n\nFrom the device state:\n- Index 59: TextView \"Event\"\n- Index 60: ImageButton \"New Event\" — but this is likely the original FAB still visible; however, the new extended menu shows a clear \"Event\" button (blue calendar icon) at bottom-right in the screenshot (visually confirmed), which corresponds to the lower of the two options.\n\nActually, based on the layout and typical behavior in Simple Calendar Pro, after tapping the FAB, it expands to show \"Task\" and \"Event\" buttons — and the \"Event\" button is the one we need. In the element list, index 59 is the label \"Event\", and there should be a clickable area associated with it. But more reliably, the blue calendar icon button (bottom-right, larger) is the actionable \"Event\" button — likely represented by a separate clickable element not fully enumerated above due to overlay, but visually present.\n\nGiven the screenshot shows the expanded FAB with two choices, and the user needs an *event*, I will click the **\"Event\"** option (the blue calendar icon button at bottom-right).\n\nAlternatively, if the system expects a precise index, note that index 60 is still the original FAB (\"New Event\"), but since the menu is expanded, the correct action is to click the *new* \"Event\" button — which in many versions appears as a floating button labeled \"Event\" with calendar icon. From the visual, it's the lower blue button.\n\nI’ll proceed by clicking the \"Event\" option — assuming it's the element at bottom-right with calendar icon (likely index corresponding to that). Since the list doesn’t explicitly include a separate button for \"Event\" beyond label, but the UI clearly shows it, and the previous click triggered expansion, the next logical step is to click the \"Event\" label/button area — safest is to click on the blue calendar icon button visible in the screenshot, which is at approximate position (891,2148,1038,2295) — but that’s the same as before. Wait: the expanded menu adds two new buttons: one for Task (checkmark) and one for Event (calendar). In the element list, index 57–60 are the expanded items. Index 59 is \"Event\" text, and index 60 is the original FAB. The actual clickable \"Event\" button is likely a composite — but in practice, tapping the \"Event\" text or its surrounding area triggers event creation.\n\nGiven standard behavior and the screenshot, I will click on the **\"Event\"** option (the blue calendar icon button at bottom-right), which corresponds to the lower of the two expanded FAB options. To be precise, I’ll click on the area where the \"Event\" button is — based on coordinates, the blue calendar icon is at bottom-right, likely overlapping or near index 60, but since index 60 is labeled \"New Event\", and the expanded menu shows \"Event\" as a distinct choice, I suspect the correct target is the new button that appeared — and in many cases, the system registers the tap on the label or its container.\n\nHowever, to avoid ambiguity, I can instead directly tap on the date **October 16** (tomorrow) in the calendar grid — because in Simple Calendar Pro, tapping a date also opens the event creation dialog for that day. That may be more reliable.\n\nLet me check: October 16 is visible (row 3, second cell), with text \"16\" and existing events \"Appointm\", \"Catch up\". Tapping that date should open the day view or event creation for Oct 16.\n\nGiven the goal is to create an event *for tomorrow (Oct 16)*, and the date is visible, clicking on **October 16** is a valid and direct way to start creating an event for that day.\n\nSo revised plan: click on the date \"16\" (tomorrow) in the calendar grid.\n\nFrom the device state, the date \"16\" is in the third row, second column — likely element index around 23 or 30? But better to use visual定位: in the screenshot, \"16\" is clearly visible under \"15\", and it's clickable. Since the full element list doesn’t label the date cells individually (they’re generic View with background), but they are interactive, I can click on the position of \"16\".\n\nBut per guidelines, I should use index if available. Looking back, elements 15–56 are month_view_background views — each represents a day cell. The grid is 7 columns × 6 rows. Today (15) is highlighted — let’s compute:\n\nRow 1: Oct 1–7  \nRow 2: 8–14  \nRow 3: 15–21 → so 15 is first in row 3, 16 is second.\n\nIndices 22–28 correspond to row 3 (since row 1: indices 15–21? Let's count):\n\n- Indices 15–21: row 2 (8–14)  \n- Indices 22–28: row 3 (15–21)  \n→ So index 22 = Oct 15, index 23 = Oct 16.\n\nYes: index 23 is `View: \"com.simplemobiletools.calendar.pro:id/month_view_background\" - (154,816,308,1120)` — this is the cell for Oct 16.\n\nSo I will click index 23 to select October 16, which should open the event creation interface for that day.\n\nThis is more reliable than guessing the expanded FAB behavior.",
+          "description": "Click on the date \"16\" (October 16) in the calendar grid (index 23) to open the event creation interface for tomorrow.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "class_name": "View"
+          }
+        },
+        {
+          "thought": "After clicking on index 23 (October 16), the screen still shows the month view — no event creation form has appeared. This suggests that tapping the date cell alone may not trigger event creation in this version of Simple Calendar Pro; instead, the standard flow is to use the FAB to create a new event, then set the date.\n\nGiven that the FAB was clicked earlier and expanded (showing \"Task\" and \"Event\"), and the current screenshot shows the FAB still visible as a blue \"+\" button at bottom-right (not expanded), it's likely the expansion was transient or not captured. The safest and most reliable method is:\n\n1. Click the FAB (+) again to ensure the creation menu appears.\n2. Then click the \"Event\" option (blue calendar icon) to open the event editor.\n\nAlternatively, since the FAB is clearly visible and labeled \"New Event\", I can directly click it — and in many versions, a single tap on the FAB opens the event creation form immediately (without needing to select \"Event\" separately). Let’s try that: click the FAB (index 56) again to open the event creation dialog.\n\nFrom the device state, index 56 is:\n`ImageButton: \"com.simplemobiletools.calendar.pro:id/calendar_fab\", \"New Event\" - (891,2148,1038,2295)`\n\nThis is the standard entry point. I will click it now to open the event creation form.",
+          "description": "Click the floating action button (FAB) with \"+\" icon (index 56) labeled \"New Event\" to open the event creation form.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/calendar_fab",
+            "class_name": "ImageButton",
+            "content": "New Event"
+          }
+        },
+        {
+          "thought": "The FAB was clicked and now the expanded menu is visible: two options — \"Task\" (index 57/58) and \"Event\" (index 59/60). The screenshot confirms the expanded FAB with blue circular buttons labeled \"Task\" (checkmark) and \"Event\" (calendar icon), and the \"Event\" option is clearly present at bottom-right.\n\nSince the user wants to create a **calendar event**, I must click the **\"Event\"** option — specifically, the blue calendar icon button (or its label area). From the element list:\n- Index 59: TextView \"Event\"\n- Index 60: ImageButton \"New Event\" — but this is likely the base FAB; however, the new expanded UI shows a distinct \"Event\" button that should be clickable.\n\nIn the visual screenshot, the \"Event\" button is the large blue circle with calendar icon at bottom-right (overlapping index 60 area), and it's the intended target.\n\nTo proceed reliably: click on the **\"Event\"** label/button — index 59 is the text, but the clickable area is likely the container including the icon. However, in practice, tapping the \"Event\" text or the blue calendar icon opens the event editor.\n\nGiven the expanded state is confirmed, the next correct action is to click the **\"Event\"** option (the blue calendar icon button), which corresponds to the lower of the two expanded choices.\n\nI will click index 59 (the \"Event\" TextView) — this should trigger the event creation form, as it's part of the clickable extended FAB item.",
+          "description": "Click on the \"Event\" option in the expanded FAB menu (index 59, TextView \"Event\") to open the event creation form.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/fab_event_label",
+            "class_name": "TextView",
+            "content": "Event"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.calendar.pro",
+        "activity_name": "Calendar",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/main_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Search",
+            "bounds": "42,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/change_view",
+            "className": "Button",
+            "text": "Change view",
+            "bounds": "668,149,795,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/settings",
+            "className": "Button",
+            "text": "Settings",
+            "bounds": "795,149,922,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "922,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/calendar_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,296,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "i",
+            "text": "",
+            "bounds": "0,296,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_left_arrow",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "0,296,147,438",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_value",
+            "className": "TextView",
+            "text": "October|October",
+            "bounds": "147,296,933,438",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_right_arrow",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "933,296,1080,438",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "0,512,154,816",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "154,512,308,816",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "309,512,463,816",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "463,512,617,816",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "617,512,771,816",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "771,512,925,816",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "926,512,1080,816",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "0,816,154,1120",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "154,816,308,1120",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "309,816,463,1120",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "463,816,617,1120",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "617,816,771,1120",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "771,816,925,1120",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "926,816,1080,1120",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "0,1120,154,1424",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "154,1120,308,1424",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "309,1120,463,1424",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "463,1120,617,1424",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "617,1120,771,1424",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "771,1120,925,1424",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "926,1120,1080,1424",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "0,1425,154,1729",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "154,1425,308,1729",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "309,1425,463,1729",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "463,1425,617,1729",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "617,1425,771,1729",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "771,1425,925,1729",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 41,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "926,1425,1080,1729",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 42,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "0,1729,154,2033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 43,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "154,1729,308,2033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 44,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "309,1729,463,2033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 45,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "463,1729,617,2033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 46,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "617,1729,771,2033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 47,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "771,1729,925,2033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 48,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "926,1729,1080,2033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 49,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "0,2033,154,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 50,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "154,2033,308,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 51,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "309,2033,463,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 52,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "463,2033,617,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 53,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "617,2033,771,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 54,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "771,2033,925,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 55,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "926,2033,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 56,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/calendar_fab",
+            "className": "ImageButton",
+            "text": "New Event",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/fab_extended_overlay",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,296,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "i",
+            "text": "",
+            "bounds": "0,296,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_left_arrow",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "0,296,147,438",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_value",
+            "className": "TextView",
+            "text": "October|October",
+            "bounds": "147,296,933,438",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/top_right_arrow",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "933,296,1080,438",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 56,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/month_view_background",
+            "className": "View",
+            "text": "",
+            "bounds": "926,2033,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 57,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/fab_task_label",
+            "className": "TextView",
+            "text": "Task",
+            "bounds": "749,2011,891,2096",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 58,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/fab_task_icon",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "912,2001,1017,2106",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 59,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/fab_event_label",
+            "className": "TextView",
+            "text": "Event",
+            "bounds": "733,2179,891,2264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 60,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/calendar_fab",
+            "className": "ImageButton",
+            "text": "New Event",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "Great! The event creation form is now open, and the title field is focused (keyboard visible). The current date is set to **October 15 (Sun)**, but the user wants the event for **tomorrow**, i.e., **October 16**, at **19:00**, lasting 30 minutes.\n\nSo the next steps are:\n1. Enter the title: `'Call with HR'`\n2. Change the start date to October 16\n3. Change the start time to 19:00\n4. Change the end time to 19:30 (30 mins later)\n5. Enter the description: `'We will prepare for annual budget.'`\n6. Save the event\n\nSince the title field is already focused, I should first type the title.\n\nTEXT_TASK is not needed here because we’re typing new text into an empty field — just use `type`.\n\nSo step 1: type \"Call with HR\" into the title field.",
+        "description": "Type \"Call with HR\" into the focused title field.",
+        "action": {
+          "action_type": "type",
+          "resource_id": "com.simplemobiletools.calendar.pro:id/event_title",
+          "class_name": "EditText",
+          "content": "Title|Title",
+          "input_text": "Call with HR",
+          "clear": true
+        }
+      },
+      "app_state": {
+        "package_name": "com.simplemobiletools.calendar.pro",
+        "activity_name": "Calendar",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Event",
+            "bounds": "157,175,414,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "953,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_nested_scrollview",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_title",
+            "className": "EditText",
+            "text": "Title",
+            "bounds": "42,338,1038,454",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_location",
+            "className": "EditText",
+            "text": "Location",
+            "bounds": "42,496,922,612",
+            "state_desc": "",
+            "hint": "Location"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_show_on_map",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "922,496,1038,612",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_description",
+            "className": "EditText",
+            "text": "Description",
+            "bounds": "42,654,1038,770",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "159,846,1080,1014",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day",
+            "className": "CheckBox",
+            "text": "All-day",
+            "bounds": "159,867,1038,993",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_date",
+            "className": "TextView",
+            "text": "October 15 (Sun)",
+            "bounds": "159,1014,541,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_time",
+            "className": "TextView",
+            "text": "16:00",
+            "bounds": "864,1014,1059,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_date",
+            "className": "TextView",
+            "text": "October 15 (Sun)",
+            "bounds": "159,1159,541,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_time",
+            "className": "TextView",
+            "text": "16:00",
+            "bounds": "864,1159,1059,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_1",
+            "className": "TextView",
+            "text": "10 minutes before",
+            "bounds": "159,1348,1080,1493",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_2",
+            "className": "TextView",
+            "text": "Add another reminder",
+            "bounds": "159,1493,1080,1638",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_repetition",
+            "className": "TextView",
+            "text": "No repetition",
+            "bounds": "159,1682,1080,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,1853,1080,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type",
+            "className": "TextView",
+            "text": "Regular event",
+            "bounds": "159,1853,1059,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,2022,1080,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_text",
+            "className": "TextView",
+            "text": "Event color",
+            "bounds": "159,2022,928,2147",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The title \"Call with HR\" has been successfully entered. Now I need to update the event date to **October 16** (tomorrow), since the current start and end dates are set to October 15.\n\nFrom the UI:\n- Index 13: `TextView: \"event_start_date\", \"October 15 (Sun)\"`\n- Index 15: `TextView: \"event_end_date\", \"October 15 (Sun)\"`\n\nBoth need to be changed to October 16. Typically, tapping the date field opens a date picker.\n\nI will first click on the **start date** field (index 13) to open the date picker and select October 16.",
+          "description": "Click on the start date field (index 13, text \"October 15 (Sun)\") to open the date picker.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/event_start_date",
+            "class_name": "TextView",
+            "content": "October 15 (Sun)"
+          }
+        },
+        {
+          "thought": "The date picker is now open, showing October 2023 with October 15 selected (highlighted in blue). The user wants the event for **tomorrow**, i.e., **October 16**.\n\nFrom the date picker grid:\n- October 16 is visible as the cell to the right of 15 (row 3, column 2).\n- In the element list, index 22 corresponds to `\"16|16 October 2023\"` — this is the clickable cell.\n\nI need to click on October 16 to select it.\n\nAfter selecting, I will confirm with \"OK\", but first: select the date.",
+          "description": "Click on the date \"16\" in the date picker (index 22) to select October 16.",
+          "action": {
+            "action_type": "click",
+            "class_name": "View",
+            "content": "16|16 October 2023"
+          }
+        },
+        {
+          "thought": "The date picker now shows October 16 selected (highlighted in blue), and the header reads \"Mon, Oct 16\", confirming the selection is correct. The next logical step is to confirm the date selection by clicking the **\"OK\"** button (index 42) to apply October 16 as the start date.\n\nAfter that, I will need to:\n- Set the start time to 19:00\n- Set the end time to 19:30\n- Enter the description\n- Save\n\nBut first: confirm the date.",
+          "description": "Click the \"OK\" button (index 42) to confirm the selected date (October 16).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.calendar.pro",
+        "activity_name": "Calendar",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Event",
+            "bounds": "157,175,414,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "953,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_nested_scrollview",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_title",
+            "className": "EditText",
+            "text": "Call with HR",
+            "bounds": "42,338,1038,454",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_location",
+            "className": "EditText",
+            "text": "Location",
+            "bounds": "42,496,922,612",
+            "state_desc": "",
+            "hint": "Location"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_show_on_map",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "922,496,1038,612",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_description",
+            "className": "EditText",
+            "text": "Description",
+            "bounds": "42,654,1038,770",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "159,846,1080,1014",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day",
+            "className": "CheckBox",
+            "text": "All-day",
+            "bounds": "159,867,1038,993",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_date",
+            "className": "TextView",
+            "text": "October 15 (Sun)",
+            "bounds": "159,1014,541,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_time",
+            "className": "TextView",
+            "text": "16:00",
+            "bounds": "864,1014,1059,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_date",
+            "className": "TextView",
+            "text": "October 15 (Sun)",
+            "bounds": "159,1159,541,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_time",
+            "className": "TextView",
+            "text": "16:00",
+            "bounds": "864,1159,1059,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_1",
+            "className": "TextView",
+            "text": "10 minutes before",
+            "bounds": "159,1348,1080,1493",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_2",
+            "className": "TextView",
+            "text": "Add another reminder",
+            "bounds": "159,1493,1080,1638",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_repetition",
+            "className": "TextView",
+            "text": "No repetition",
+            "bounds": "159,1682,1080,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,1853,1080,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type",
+            "className": "TextView",
+            "text": "Regular event",
+            "bounds": "159,1853,1059,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,2022,1080,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_text",
+            "className": "TextView",
+            "text": "Event color",
+            "bounds": "159,2022,928,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "android:id/date_picker_header_year",
+            "className": "TextView",
+            "text": "2023",
+            "bounds": "162,614,300,705",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "android:id/date_picker_header_date",
+            "className": "TextView",
+            "text": "Sun, Oct 15",
+            "bounds": "183,684,640,789",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "120,836,960,1724",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "android:id/day_picker_view_pager",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "120,836,960,1724",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "android:id/month_view",
+            "className": "View",
+            "text": "",
+            "bounds": "120,836,960,1724",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "1|01 October 2023",
+            "bounds": "173,1094,277,1199",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "View",
+            "text": "2|02 October 2023",
+            "bounds": "277,1094,381,1199",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "View",
+            "text": "3|03 October 2023",
+            "bounds": "381,1094,485,1199",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "View",
+            "text": "4|04 October 2023",
+            "bounds": "485,1094,589,1199",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "View",
+            "text": "5|05 October 2023",
+            "bounds": "589,1094,693,1199",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "View",
+            "text": "6|06 October 2023",
+            "bounds": "693,1094,797,1199",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "View",
+            "text": "7|07 October 2023",
+            "bounds": "797,1094,901,1199",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "View",
+            "text": "8|08 October 2023",
+            "bounds": "173,1199,277,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "View",
+            "text": "9|09 October 2023",
+            "bounds": "277,1199,381,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "View",
+            "text": "10|10 October 2023",
+            "bounds": "381,1199,485,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "View",
+            "text": "11|11 October 2023",
+            "bounds": "485,1199,589,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "View",
+            "text": "12|12 October 2023",
+            "bounds": "589,1199,693,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "View",
+            "text": "13|13 October 2023",
+            "bounds": "693,1199,797,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "View",
+            "text": "14|14 October 2023",
+            "bounds": "797,1199,901,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "View",
+            "text": "15|15 October 2023",
+            "bounds": "173,1304,277,1409",
+            "state_desc": "today",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "View",
+            "text": "16|16 October 2023",
+            "bounds": "277,1304,381,1409",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "",
+            "className": "View",
+            "text": "17|17 October 2023",
+            "bounds": "381,1304,485,1409",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "View",
+            "text": "18|18 October 2023",
+            "bounds": "485,1304,589,1409",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "View",
+            "text": "19|19 October 2023",
+            "bounds": "589,1304,693,1409",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "View",
+            "text": "20|20 October 2023",
+            "bounds": "693,1304,797,1409",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "View",
+            "text": "21|21 October 2023",
+            "bounds": "797,1304,901,1409",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "",
+            "className": "View",
+            "text": "22|22 October 2023",
+            "bounds": "173,1409,277,1514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "View",
+            "text": "23|23 October 2023",
+            "bounds": "277,1409,381,1514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "",
+            "className": "View",
+            "text": "24|24 October 2023",
+            "bounds": "381,1409,485,1514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "",
+            "className": "View",
+            "text": "25|25 October 2023",
+            "bounds": "485,1409,589,1514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "",
+            "className": "View",
+            "text": "26|26 October 2023",
+            "bounds": "589,1409,693,1514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "",
+            "className": "View",
+            "text": "27|27 October 2023",
+            "bounds": "693,1409,797,1514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "",
+            "className": "View",
+            "text": "28|28 October 2023",
+            "bounds": "797,1409,901,1514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "",
+            "className": "View",
+            "text": "29|29 October 2023",
+            "bounds": "173,1514,277,1619",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "",
+            "className": "View",
+            "text": "30|30 October 2023",
+            "bounds": "277,1514,381,1619",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "",
+            "className": "View",
+            "text": "31|31 October 2023",
+            "bounds": "381,1514,485,1619",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "android:id/prev",
+            "className": "ImageButton",
+            "text": "Previous month",
+            "bounds": "162,862,288,988",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "android:id/next",
+            "className": "ImageButton",
+            "text": "Next month",
+            "bounds": "792,862,918,988",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "android:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "120,1724,960,1872",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 41,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "560,1735,739,1861",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 42,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "760,1735,928,1861",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "android:id/date_picker_header_date",
+            "className": "TextView",
+            "text": "Mon, Oct 16",
+            "bounds": "183,684,665,789",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "Great! The date has been successfully updated to **October 16 (Mon)** for both start and end dates. Now I need to change the **start time** from `16:00` to `19:00`, and then the **end time** to `19:30`.\n\nFrom the UI:\n- Index 14: `TextView: \"event_start_time\", \"16:00\"`\n- Index 16: `TextView: \"event_end_time\", \"16:00\"`\n\nI will first click on the **start time** field (index 14) to open the time picker.",
+          "description": "Click on the start time field (index 14, text \"16:00\") to open the time picker.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/event_start_time",
+            "class_name": "TextView",
+            "content": "16:00"
+          }
+        },
+        {
+          "thought": "The time picker is now open, showing current time as 16:00. The user wants the event to start at **19:00**.\n\nFrom the clock face:\n- \"19\" is visible at approximately 7 o’clock position (bottom-left quadrant).\n- In the element list, index 24 is `TextView: \"19|19 hours\"` — this is the clickable hour selection for 19.\n\nI need to click on **19** to set the hour to 19, then confirm with \"OK\".\n\nSo step: click index 24 (the \"19\" hour on the clock).",
+          "description": "Click on the hour \"19\" in the time picker (index 24) to set the hour to 19.",
+          "action": {
+            "action_type": "click",
+            "class_name": "TextView",
+            "content": "19|19 hours"
+          }
+        },
+        {
+          "thought": "The hour has been successfully set to **19**, and the minutes are currently **00** — which is exactly what we want for the start time (19:00). The next step is to confirm this time by clicking the **\"OK\"** button (index 20) in the time picker dialog.\n\nAfter confirming, the start time will be updated to \"19:00\", and I can proceed to adjust the end time to \"19:30\".",
+          "description": "Click the \"OK\" button (index 20) in the time picker to confirm the start time of 19:00.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/material_timepicker_ok_button",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.calendar.pro",
+        "activity_name": "Calendar",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Event",
+            "bounds": "157,175,414,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "953,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_nested_scrollview",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_title",
+            "className": "EditText",
+            "text": "Call with HR",
+            "bounds": "42,338,1038,454",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_location",
+            "className": "EditText",
+            "text": "Location",
+            "bounds": "42,496,922,612",
+            "state_desc": "",
+            "hint": "Location"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_show_on_map",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "922,496,1038,612",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_description",
+            "className": "EditText",
+            "text": "Description",
+            "bounds": "42,654,1038,770",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "159,846,1080,1014",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day",
+            "className": "CheckBox",
+            "text": "All-day",
+            "bounds": "159,867,1038,993",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_date",
+            "className": "TextView",
+            "text": "October 16 (Mon)",
+            "bounds": "159,1014,554,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_time",
+            "className": "TextView",
+            "text": "16:00",
+            "bounds": "864,1014,1059,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_date",
+            "className": "TextView",
+            "text": "October 16 (Mon)",
+            "bounds": "159,1159,554,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_time",
+            "className": "TextView",
+            "text": "16:00",
+            "bounds": "864,1159,1059,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_1",
+            "className": "TextView",
+            "text": "10 minutes before",
+            "bounds": "159,1348,1080,1493",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_2",
+            "className": "TextView",
+            "text": "Add another reminder",
+            "bounds": "159,1493,1080,1638",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_repetition",
+            "className": "TextView",
+            "text": "No repetition",
+            "bounds": "159,1682,1080,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,1853,1080,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type",
+            "className": "TextView",
+            "text": "Regular event",
+            "bounds": "159,1853,1059,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,2022,1080,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_text",
+            "className": "TextView",
+            "text": "Event color",
+            "bounds": "159,2022,928,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "141,576,939,1889",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_hour_tv",
+            "className": "View",
+            "text": "16|16 hours",
+            "bounds": "257,713,509,923",
+            "state_desc": "checked",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_minute_tv",
+            "className": "View",
+            "text": "00|0 minutes",
+            "bounds": "572,713,824,923",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_clock_face",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "204,1018,876,1690",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "11|11 hours",
+            "bounds": "346,1065,473,1191",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "00|00 hours",
+            "bounds": "478,1030,604,1156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "10|10 hours",
+            "bounds": "251,1160,377,1287",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "23|23 hours",
+            "bounds": "391,1142,517,1268",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "12|12 hours",
+            "bounds": "478,1119,604,1245",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "13|13 hours",
+            "bounds": "564,1142,690,1268",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "1|1 hours",
+            "bounds": "609,1065,735,1191",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "2|2 hours",
+            "bounds": "704,1160,830,1287",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "9|9 hours",
+            "bounds": "216,1291,342,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "21|21 hours",
+            "bounds": "305,1291,431,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "22|22 hours",
+            "bounds": "328,1205,454,1331",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "14|14 hours",
+            "bounds": "627,1205,753,1331",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "20|20 hours",
+            "bounds": "328,1378,454,1504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "16|16 hours",
+            "bounds": "627,1378,753,1504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "15|15 hours",
+            "bounds": "651,1292,777,1418",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "3|3 hours",
+            "bounds": "740,1292,866,1418",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "8|8 hours",
+            "bounds": "251,1423,377,1549",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "7|7 hours",
+            "bounds": "347,1518,473,1644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "19|19 hours",
+            "bounds": "391,1441,517,1567",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "18|18 hours",
+            "bounds": "478,1465,604,1591",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "6|6 hours",
+            "bounds": "478,1554,604,1680",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "17|17 hours",
+            "bounds": "564,1441,690,1567",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "5|5 hours",
+            "bounds": "608,1518,735,1644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "4|4 hours",
+            "bounds": "704,1423,830,1549",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_mode_button",
+            "className": "Button",
+            "text": "Switch to text input mode for the time input.",
+            "bounds": "173,1753,300,1879",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_cancel_button",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "540,1758,729,1884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_ok_button",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "750,1758,918,1884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_hour_tv",
+            "className": "View",
+            "text": "19|19 hours",
+            "bounds": "257,713,509,923",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "55|55 minutes",
+            "bounds": "346,1065,473,1191",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "00|00 minutes",
+            "bounds": "478,1030,604,1156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "50|50 minutes",
+            "bounds": "251,1160,377,1287",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "05|05 minutes",
+            "bounds": "609,1065,735,1191",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "10|10 minutes",
+            "bounds": "704,1160,830,1287",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "45|45 minutes",
+            "bounds": "216,1291,342,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "15|15 minutes",
+            "bounds": "740,1292,866,1418",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "40|40 minutes",
+            "bounds": "251,1423,377,1549",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "35|35 minutes",
+            "bounds": "347,1518,473,1644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "30|30 minutes",
+            "bounds": "478,1554,604,1680",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "25|25 minutes",
+            "bounds": "608,1518,735,1644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "20|20 minutes",
+            "bounds": "704,1423,830,1549",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_mode_button",
+            "className": "Button",
+            "text": "Switch to text input mode for the time input.",
+            "bounds": "173,1753,300,1879",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_cancel_button",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "540,1758,729,1884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_ok_button",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "750,1758,918,1884",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The start time has been successfully updated to **19:00**, and the end time is still **19:00**. The event should last **30 minutes**, so the end time must be changed to **19:30**.\n\nFrom the UI:\n- Index 16: `TextView: \"event_end_time\", \"19:00\"`\n\nI need to click on the **end time** field (index 16) to open the time picker, then set minutes to 30.\n\nSo next step: click index 16 (end time field).",
+          "description": "Click on the end time field (index 16, text \"19:00\") to open the time picker.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/event_end_time",
+            "class_name": "TextView",
+            "content": "19:00"
+          }
+        },
+        {
+          "thought": "The time picker is open for the **end time**, and it currently shows **19:00**. The user wants the event to last 30 minutes, so the end time should be **19:30**.\n\nThe hour is already set to 19 (blue highlight), so I need to change the minutes from **00** to **30**.\n\nIn the time picker UI:\n- The minutes field is the right box showing \"00\".\n- To change minutes, I need to click on the minutes field (the white box with \"00\") to activate minute selection, then select \"30\".\n\nFrom the element list in the current device state:\n- Index 4: `View: \"com.simplemobiletools.calendar.pro:id/material_minute_tv\", \"00|0 minutes\"` — this is the minutes display and likely clickable to enter minute mode.\n\nAlternatively, in the visual screenshot, the minutes field (\"00\") is a separate editable box next to \"19\". Clicking it should allow selecting minutes (e.g., via a minute wheel or input).\n\nSo step: click on the minutes field (\"00\") to enable minute selection.",
+          "description": "Click on the minutes field (\"00\") in the time picker (index 4) to enable minute selection.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/material_minute_tv",
+            "class_name": "View",
+            "content": "00|0 minutes",
+            "state": "not checked"
+          }
+        },
+        {
+          "thought": "The time picker is open for the end time, showing **19:00**, and the minute selector is now active (the blue circle is on \"00\"). I need to set the minutes to **30**.\n\nFrom the current UI elements:\n- Index 15: `TextView: \"30|30 minutes\"` — this is the \"30\" minute option on the clock face (bottom center).\n\nClicking index 15 will select 30 minutes, changing the display to **19:30**, which is exactly what we need for a 30-minute event ending at 19:30.\n\nAfter selecting 30, I will confirm with \"OK\" (index 20).",
+          "description": "Click on the \"30\" minute option in the time picker (index 15) to set minutes to 30.",
+          "action": {
+            "action_type": "click",
+            "class_name": "TextView",
+            "content": "30|30 minutes"
+          }
+        },
+        {
+          "thought": "The end time has been successfully set to **19:30** (hour 19, minute 30), as shown in the time picker UI (19:30 highlighted). The next step is to confirm this selection by clicking the **\"OK\"** button (index 20) to apply the end time.\n\nAfter confirming, I will proceed to enter the description: `'We will prepare for annual budget.'`, then save the event.",
+          "description": "Click the \"OK\" button (index 20) in the time picker to confirm the end time of 19:30.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/material_timepicker_ok_button",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.calendar.pro",
+        "activity_name": "Calendar",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Event",
+            "bounds": "157,175,414,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "953,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_nested_scrollview",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_title",
+            "className": "EditText",
+            "text": "Call with HR",
+            "bounds": "42,338,1038,454",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_location",
+            "className": "EditText",
+            "text": "Location",
+            "bounds": "42,496,922,612",
+            "state_desc": "",
+            "hint": "Location"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_show_on_map",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "922,496,1038,612",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_description",
+            "className": "EditText",
+            "text": "Description",
+            "bounds": "42,654,1038,770",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "159,846,1080,1014",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day",
+            "className": "CheckBox",
+            "text": "All-day",
+            "bounds": "159,867,1038,993",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_date",
+            "className": "TextView",
+            "text": "October 16 (Mon)",
+            "bounds": "159,1014,554,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_time",
+            "className": "TextView",
+            "text": "19:00",
+            "bounds": "864,1014,1059,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_date",
+            "className": "TextView",
+            "text": "October 16 (Mon)",
+            "bounds": "159,1159,554,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_time",
+            "className": "TextView",
+            "text": "19:00",
+            "bounds": "864,1159,1059,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_1",
+            "className": "TextView",
+            "text": "10 minutes before",
+            "bounds": "159,1348,1080,1493",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_2",
+            "className": "TextView",
+            "text": "Add another reminder",
+            "bounds": "159,1493,1080,1638",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_repetition",
+            "className": "TextView",
+            "text": "No repetition",
+            "bounds": "159,1682,1080,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,1853,1080,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type",
+            "className": "TextView",
+            "text": "Regular event",
+            "bounds": "159,1853,1059,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,2022,1080,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_text",
+            "className": "TextView",
+            "text": "Event color",
+            "bounds": "159,2022,928,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "141,576,939,1889",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_hour_tv",
+            "className": "View",
+            "text": "19|19 hours",
+            "bounds": "257,713,509,923",
+            "state_desc": "checked",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_minute_tv",
+            "className": "View",
+            "text": "00|0 minutes",
+            "bounds": "572,713,824,923",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_clock_face",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "204,1018,876,1690",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "11|11 hours",
+            "bounds": "346,1065,473,1191",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "00|00 hours",
+            "bounds": "478,1030,604,1156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "10|10 hours",
+            "bounds": "251,1160,377,1287",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "23|23 hours",
+            "bounds": "391,1142,517,1268",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "12|12 hours",
+            "bounds": "478,1119,604,1245",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "13|13 hours",
+            "bounds": "564,1142,690,1268",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "1|1 hours",
+            "bounds": "609,1065,735,1191",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "2|2 hours",
+            "bounds": "704,1160,830,1287",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "9|9 hours",
+            "bounds": "216,1291,342,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "21|21 hours",
+            "bounds": "305,1291,431,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "22|22 hours",
+            "bounds": "328,1205,454,1331",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "14|14 hours",
+            "bounds": "627,1205,753,1331",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "20|20 hours",
+            "bounds": "328,1378,454,1504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "16|16 hours",
+            "bounds": "627,1378,753,1504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "15|15 hours",
+            "bounds": "651,1292,777,1418",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "3|3 hours",
+            "bounds": "740,1292,866,1418",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "8|8 hours",
+            "bounds": "251,1423,377,1549",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "7|7 hours",
+            "bounds": "347,1518,473,1644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "19|19 hours",
+            "bounds": "391,1441,517,1567",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "18|18 hours",
+            "bounds": "478,1465,604,1591",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "6|6 hours",
+            "bounds": "478,1554,604,1680",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "17|17 hours",
+            "bounds": "564,1441,690,1567",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "5|5 hours",
+            "bounds": "608,1518,735,1644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "4|4 hours",
+            "bounds": "704,1423,830,1549",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_mode_button",
+            "className": "Button",
+            "text": "Switch to text input mode for the time input.",
+            "bounds": "173,1753,300,1879",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_cancel_button",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "540,1758,729,1884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_ok_button",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "750,1758,918,1884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "55|55 minutes",
+            "bounds": "346,1065,473,1191",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "00|00 minutes",
+            "bounds": "478,1030,604,1156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "50|50 minutes",
+            "bounds": "251,1160,377,1287",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "05|05 minutes",
+            "bounds": "609,1065,735,1191",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "10|10 minutes",
+            "bounds": "704,1160,830,1287",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "45|45 minutes",
+            "bounds": "216,1291,342,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "15|15 minutes",
+            "bounds": "740,1292,866,1418",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "40|40 minutes",
+            "bounds": "251,1423,377,1549",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "35|35 minutes",
+            "bounds": "347,1518,473,1644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "30|30 minutes",
+            "bounds": "478,1554,604,1680",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "25|25 minutes",
+            "bounds": "608,1518,735,1644",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "20|20 minutes",
+            "bounds": "704,1423,830,1549",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_mode_button",
+            "className": "Button",
+            "text": "Switch to text input mode for the time input.",
+            "bounds": "173,1753,300,1879",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_cancel_button",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "540,1758,729,1884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_timepicker_ok_button",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "750,1758,918,1884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/material_minute_tv",
+            "className": "View",
+            "text": "30|30 minutes",
+            "bounds": "572,713,824,923",
+            "state_desc": "checked",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The event creation form is now fully configured:\n- Title: \"Call with HR\"\n- Date: October 16 (Mon)\n- Start time: 19:00\n- End time: 19:30\n- All other fields are default.\n\nThe next step is to enter the description: **\"We will prepare for annual budget.\"**\n\nThe description field is visible (index 10 in the element list, or visually the third input field labeled \"Description\"). It is currently empty and ready for input.\n\nI will click on the description field to focus it, then type the required text.",
+          "description": "Click on the description field (index 10, EditText with hint \"Description\") to focus it.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/event_description",
+            "class_name": "EditText",
+            "content": "Description|Description"
+          }
+        },
+        {
+          "thought": "The description field is now focused (keyboard visible), and the placeholder text \"Description\" is ready to be replaced. I need to type the exact description: **\"We will prepare for annual budget.\"**\n\nSince the field is focused, I can directly use `type` with `clear=true` to replace the placeholder.",
+          "description": "Type \"We will prepare for annual budget.\" into the focused description field (index 10), clearing any existing text.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.simplemobiletools.calendar.pro:id/event_description",
+            "class_name": "EditText",
+            "content": "Description|Description",
+            "input_text": "We will prepare for annual budget.",
+            "clear": true
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.calendar.pro",
+        "activity_name": "Calendar",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Event",
+            "bounds": "157,175,414,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "953,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_nested_scrollview",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_title",
+            "className": "EditText",
+            "text": "Call with HR",
+            "bounds": "42,338,1038,454",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_location",
+            "className": "EditText",
+            "text": "Location",
+            "bounds": "42,496,922,612",
+            "state_desc": "",
+            "hint": "Location"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_show_on_map",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "922,496,1038,612",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_description",
+            "className": "EditText",
+            "text": "Description",
+            "bounds": "42,654,1038,770",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "159,846,1080,1014",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day",
+            "className": "CheckBox",
+            "text": "All-day",
+            "bounds": "159,867,1038,993",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_date",
+            "className": "TextView",
+            "text": "October 16 (Mon)",
+            "bounds": "159,1014,554,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_time",
+            "className": "TextView",
+            "text": "19:00",
+            "bounds": "864,1014,1059,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_date",
+            "className": "TextView",
+            "text": "October 16 (Mon)",
+            "bounds": "159,1159,554,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_time",
+            "className": "TextView",
+            "text": "19:30",
+            "bounds": "864,1159,1059,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_1",
+            "className": "TextView",
+            "text": "10 minutes before",
+            "bounds": "159,1348,1080,1493",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_2",
+            "className": "TextView",
+            "text": "Add another reminder",
+            "bounds": "159,1493,1080,1638",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_repetition",
+            "className": "TextView",
+            "text": "No repetition",
+            "bounds": "159,1682,1080,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,1853,1080,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type",
+            "className": "TextView",
+            "text": "Regular event",
+            "bounds": "159,1853,1059,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,2022,1080,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_text",
+            "className": "TextView",
+            "text": "Event color",
+            "bounds": "159,2022,928,2147",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "All required fields are now correctly filled:\n- Title: \"Call with HR\"\n- Description: \"We will prepare for annual budget.\"\n- Date: October 16 (Mon)\n- Start time: 19:00\n- End time: 19:30\n\nThe only remaining step is to **save** the event. The \"Save\" button is visible at the top-right (index 5, `Button: \"Save\"`).\n\nI will click the \"Save\" button to finalize and create the event.",
+        "description": "Click the \"Save\" button (index 5) to save the event.",
+        "action": {
+          "action_type": "click",
+          "resource_id": "com.simplemobiletools.calendar.pro:id/save",
+          "class_name": "Button",
+          "content": "Save"
+        }
+      },
+      "app_state": {
+        "package_name": "com.simplemobiletools.calendar.pro",
+        "activity_name": "Calendar",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Event",
+            "bounds": "157,175,414,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "953,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_nested_scrollview",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_title",
+            "className": "EditText",
+            "text": "Call with HR",
+            "bounds": "42,338,1038,454",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_location",
+            "className": "EditText",
+            "text": "Location",
+            "bounds": "42,496,922,612",
+            "state_desc": "",
+            "hint": "Location"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_show_on_map",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "922,496,1038,612",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_description",
+            "className": "EditText",
+            "text": "We will prepare for annual budget.",
+            "bounds": "42,654,1038,770",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "159,846,1080,1014",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_all_day",
+            "className": "CheckBox",
+            "text": "All-day",
+            "bounds": "159,867,1038,993",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_date",
+            "className": "TextView",
+            "text": "October 16 (Mon)",
+            "bounds": "159,1014,554,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_start_time",
+            "className": "TextView",
+            "text": "19:00",
+            "bounds": "864,1014,1059,1159",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_date",
+            "className": "TextView",
+            "text": "October 16 (Mon)",
+            "bounds": "159,1159,554,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_end_time",
+            "className": "TextView",
+            "text": "19:30",
+            "bounds": "864,1159,1059,1304",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_1",
+            "className": "TextView",
+            "text": "10 minutes before",
+            "bounds": "159,1348,1080,1493",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_reminder_2",
+            "className": "TextView",
+            "text": "Add another reminder",
+            "bounds": "159,1493,1080,1638",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_repetition",
+            "className": "TextView",
+            "text": "No repetition",
+            "bounds": "159,1682,1080,1807",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,1853,1080,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_type",
+            "className": "TextView",
+            "text": "Regular event",
+            "bounds": "159,1853,1059,1978",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "148,2022,1080,2147",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.calendar.pro:id/event_color_text",
+            "className": "TextView",
+            "text": "Event color",
+            "bounds": "159,2022,928,2147",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Today is October 15, 2023.In Simple Calendar Pro, create a calendar event for tomorrow at 19h with the title 'Call with HR' and the description 'We will prepare for annual budget.'. The event should last for 30 mins."
+  ],
+  "plan": "1. Open Simple Calendar Pro.\n2. Initiate new event creation via the floating action button.\n3. Enter the event title.\n4. Set the event date to tomorrow.\n5. Set the start time to 19:00.\n6. Set the end time to 19:30 to ensure a 30-minute duration.\n7. Enter the event description.\n8. Save the event."
+}

@@ -1,0 +1,1461 @@
+{
+  "name": "delete_all_markor_notes",
+  "description": "Systematically delete all notes in the Markor app by selecting and confirming deletion for each individual file.",
+  "aep_level": "reasoning",
+  "tags": [
+    "data_deletion",
+    "app_navigation",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "delete_all_markor_notes/delete_all_markor_notes.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The user wants to delete all notes in the Markor app. Currently, we are on the home screen, and Markor is not visible. To proceed, I need to open the Markor app first. Since the app isn't visible on the home screen, I'll use the `open_app` action to launch it directly.",
+        "description": "Open the Markor app using the `open_app` action.",
+        "action": {
+          "action_type": "open_app",
+          "package": "Markor"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The Markor app is now open, and I can see a list of notes (`.md` files) in the Documents folder. To delete all notes, I need to select each note and delete it. Since there's no direct \"select all\" option visible, I'll start by long-pressing the first note to see if it enables selection mode or brings up a context menu with a delete option.",
+          "description": "Long-press the first note (\"2023_03_21_insurance_plan_comparison.md\") to bring up options (e.g., delete).",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File 2023_03_21_insurance_plan_comparison.md 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The long-press on the first note succeeded — it is now selected (indicated by the checkmark and \"(1 / 6)\" in the toolbar), and a \"Delete\" button is visible in the top action bar (index 8). The next logical step is to click the Delete button. This should trigger a confirmation dialog or directly delete the selected note. After that, I’ll repeat selection + deletion for remaining notes.",
+          "description": "Click the \"Delete\" button (index 8) in the toolbar.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+            "class_name": "Button",
+            "content": "Delete"
+          }
+        },
+        {
+          "thought": "The delete confirmation dialog is now visible, asking to confirm deletion of \"2023_03_21_insurance_plan_comparison.md\". To proceed with the user's request to delete all notes, I must confirm this deletion. The \"OK\" button (index 7) is the correct choice to confirm.\n\nAfter confirming, I expect the note to be deleted and the list to update (now showing 5 remaining notes). Then I’ll repeat: long-press the next note, click Delete, confirm — until all are gone.\n\nSo the next atomic action is to click \"OK\".",
+          "description": "Click the \"OK\" button in the confirmation dialog to delete the selected note.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        },
+        {
+          "thought": "The first note (\"2023_03_21_insurance_plan_comparison.md\") has been successfully deleted — it no longer appears in the list. Now 5 notes remain. To continue deleting all notes, I need to select the next one: \"backup_ACk20.md\" (index 12). Long-pressing it should enable selection mode and show the Delete button again.\n\nSo the next step is: long-press index 12 (\"backup_ACk20.md\").",
+          "description": "Long-press the note \"backup_ACk20.md\" (index 12) to select it.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File backup_ACk20.md 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The second note \"backup_ACk20.md\" is now selected (as shown by the checkmark and \"(1 / 5)\" in the toolbar), and the Delete button (index 8) is visible. The next step is to click Delete to initiate deletion, which will likely bring up a confirmation dialog.\n\nSo the atomic action is: `click(index=8)` to trigger deletion of the selected note.",
+          "description": "Click the Delete button (index 8) in the toolbar.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+            "class_name": "Button",
+            "content": "Delete"
+          }
+        },
+        {
+          "thought": "The confirmation dialog for deleting \"backup_ACk20.md\" is now visible, with \"OK\" and \"CANCEL\" buttons. To proceed with the user’s request to delete all notes, I must confirm this deletion by clicking \"OK\" (index 7). After this, the note will be removed, leaving 4 notes remaining. Then I’ll repeat the process for the next note.\n\nSo the next atomic action is: click index 7 (\"OK\").",
+          "description": "Click the \"OK\" button (index 7) to confirm deletion of \"backup_ACk20.md\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        },
+        {
+          "thought": "The confirmation for deleting \"backup_ACk20.md\" was successful — it is no longer in the list. Now 4 notes remain:  \n1. copy_personal_goals_2024.md  \n2. recipe_homemade_pizza_final.md  \n3. trip_reflections_recent_edited.md  \n4. wIm8_personal_goals_2024.md  \n\nTo continue, I need to select the next note: \"copy_personal_goals_2024.md\", which is at index 12 in the current UI list (as shown in the device_state). Long-pressing it will enable selection mode and reveal the Delete button.\n\nSo the next atomic action is: `long_press(index=12)`.",
+          "description": "Long-press the note \"copy_personal_goals_2024.md\" (index 12) to select it.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File copy_personal_goals_2024.md 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The note \"copy_personal_goals_2024.md\" is now selected (as shown by the red checkmark and \"(1 / 4)\" in the toolbar), and the Delete button (index 8) is visible. The next step is to click Delete to initiate deletion, which will likely bring up a confirmation dialog.\n\nSo the atomic action is: `click(index=8)`.",
+          "description": "Click the Delete button (index 8) in the toolbar.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+            "class_name": "Button",
+            "content": "Delete"
+          }
+        },
+        {
+          "thought": "The confirmation dialog for deleting \"copy_personal_goals_2024.md\" is now visible, with \"OK\" and \"CANCEL\" buttons. To continue fulfilling the user's request to delete all notes, I must confirm this deletion by clicking \"OK\" (index 7). After this, the note will be removed, leaving 3 notes remaining. Then I’ll repeat the process for the next note.\n\nSo the next atomic action is: `click(index=7)`.",
+          "description": "Click the \"OK\" button (index 7) to confirm deletion of \"copy_personal_goals_2024.md\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        },
+        {
+          "thought": "The confirmation for deleting \"copy_personal_goals_2024.md\" succeeded — it is no longer in the list. Now 3 notes remain:\n1. recipe_homemade_pizza_final.md  \n2. trip_reflections_recent_edited.md  \n3. wIm8_personal_goals_2024.md  \n\nTo continue, I need to select the next note: \"recipe_homemade_pizza_final.md\", which is at index 12 in the current UI list (as shown in the device_state). Long-pressing it will enable selection mode and reveal the Delete button.\n\nSo the next atomic action is: `long_press(index=12)`.",
+          "description": "Long-press the note \"recipe_homemade_pizza_final.md\" (index 12) to select it.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File recipe_homemade_pizza_final.md 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The note \"recipe_homemade_pizza_final.md\" is now selected (as indicated by the red checkmark and \"(1 / 3)\" in the toolbar), and the Delete button (index 8) is visible. The next step is to click Delete to initiate deletion, which will likely bring up a confirmation dialog.\n\nSo the atomic action is: `click(index=8)`.",
+          "description": "Click the Delete button (index 8) in the toolbar.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+            "class_name": "Button",
+            "content": "Delete"
+          }
+        },
+        {
+          "thought": "The confirmation dialog for deleting \"recipe_homemade_pizza_final.md\" is now visible, with \"OK\" and \"CANCEL\" buttons. To proceed with the user’s request to delete all notes, I must confirm this deletion by clicking \"OK\" (index 7). After this, the note will be removed, leaving 2 notes remaining. Then I’ll repeat the process for the next note.\n\nSo the next atomic action is: `click(index=7)`.",
+          "description": "Click the \"OK\" button (index 7) to confirm deletion of \"recipe_homemade_pizza_final.md\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        },
+        {
+          "thought": "The deletion of \"recipe_homemade_pizza_final.md\" was confirmed successfully — it is no longer in the list. Now only 2 notes remain:\n1. trip_reflections_recent_edited.md  \n2. wIm8_personal_goals_2024.md  \n\nTo continue, I need to select the next note: \"trip_reflections_recent_edited.md\", which is at index 12 in the current UI list (as shown in the device_state). Long-pressing it will enable selection mode and reveal the Delete button.\n\nSo the next atomic action is: `long_press(index=12)`.",
+          "description": "Long-press the note \"trip_reflections_recent_edited.md\" (index 12) to select it.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File trip_reflections_recent_edited.md 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The note \"trip_reflections_recent_edited.md\" is now selected (as shown by the red checkmark and \"(1 / 2)\" in the toolbar), and the Delete button (index 8) is visible. The next step is to click Delete, which will likely trigger a confirmation dialog.\n\nSo the atomic action is: `click(index=8)`.",
+          "description": "Click the Delete button (index 8) in the toolbar.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+            "class_name": "Button",
+            "content": "Delete"
+          }
+        },
+        {
+          "thought": "The confirmation dialog for deleting \"trip_reflections_recent_edited.md\" is visible, with \"OK\" and \"CANCEL\" buttons. To proceed with the user’s request to delete all notes, I must confirm this deletion by clicking \"OK\" (index 7). After this, only one note (\"wIm8_personal_goals_2024.md\") will remain, which I’ll delete next.\n\nSo the next atomic action is: `click(index=7)`.",
+          "description": "Click the \"OK\" button (index 7) to confirm deletion of \"trip_reflections_recent_edited.md\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        },
+        {
+          "thought": "The confirmation for deleting \"trip_reflections_recent_edited.md\" succeeded — it is no longer in the list. Now only **one** note remains: \"wIm8_personal_goals_2024.md\" (index 12). To complete the user’s request to delete *all* notes, I need to select and delete this final note.\n\nNext step: long-press index 12 (\"wIm8_personal_goals_2024.md\") to select it, which should enable the Delete button.",
+          "description": "Long-press the final note \"wIm8_personal_goals_2024.md\" (index 12) to select it.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The final note \"wIm8_personal_goals_2024.md\" is now selected (as shown by the red checkmark and \"(1 / 1)\" in the toolbar), and the Delete button (index 8) is visible. The next step is to click Delete to initiate deletion, which will likely bring up a confirmation dialog.\n\nSo the atomic action is: `click(index=8)`.",
+          "description": "Click the Delete button (index 8) in the toolbar.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+            "class_name": "Button",
+            "content": "Delete"
+          }
+        },
+        {
+          "thought": "The confirmation dialog for deleting the final note \"wIm8_personal_goals_2024.md\" is now visible. To complete the user’s request to delete *all* notes, I must confirm this deletion by clicking \"OK\" (index 7). After this, the list should be empty, and the task will be fully accomplished.\n\nSo the next atomic action is: `click(index=7)`.",
+          "description": "Click the \"OK\" button (index 7) to confirm deletion of the last note.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File 2023_03_21_insurance_plan_comparison.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,618",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File backup_ACk20.md 10/15/2023, 15:34",
+            "bounds": "0,621,1080,762",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File copy_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,765,1080,906",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File recipe_homemade_pizza_final.md 10/15/2023, 15:34",
+            "bounds": "0,909,1080,1050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File trip_reflections_recent_edited.md 10/15/2023, 15:34",
+            "bounds": "0,1053,1080,1194",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,1197,1080,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "(1 / 6)",
+            "bounds": "42,209,156,265",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_favourite",
+            "className": "Button",
+            "text": "Favourite",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_rename_selected_item",
+            "className": "Button",
+            "text": "Rename",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_info_selected_item",
+            "className": "Button",
+            "text": "Details",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_delete_selected_items",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Selected 2023_03_21_insurance_plan_comparison.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,618",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File backup_ACk20.md 10/15/2023, 15:34",
+            "bounds": "0,621,1080,762",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File copy_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,765,1080,906",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File recipe_homemade_pizza_final.md 10/15/2023, 15:34",
+            "bounds": "0,909,1080,1050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File trip_reflections_recent_edited.md 10/15/2023, 15:34",
+            "bounds": "0,1053,1080,1194",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,1197,1080,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Confirm Delete",
+            "bounds": "82,1057,998,1128",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "42,1138,1038,1264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "2023_03_21_insurance_plan_comparison.md",
+            "bounds": "42,1138,1038,1264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "42,1264,1038,1428",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "CANCEL",
+            "bounds": "636,1275,838,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "838,1275,1006,1417",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File backup_ACk20.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File copy_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File recipe_homemade_pizza_final.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File trip_reflections_recent_edited.md 10/15/2023, 15:34",
+            "bounds": "0,851,1080,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,995,1080,1136",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "(1 / 5)",
+            "bounds": "42,209,156,265",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Selected backup_ACk20.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File copy_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File recipe_homemade_pizza_final.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File trip_reflections_recent_edited.md 10/15/2023, 15:34",
+            "bounds": "0,851,1080,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,995,1080,1136",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "backup_ACk20.md",
+            "bounds": "42,1138,1038,1264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File copy_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File recipe_homemade_pizza_final.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File trip_reflections_recent_edited.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,851,1080,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "(1 / 4)",
+            "bounds": "42,209,156,265",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Selected copy_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "copy_personal_goals_2024.md",
+            "bounds": "42,1138,1038,1264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File recipe_homemade_pizza_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File trip_reflections_recent_edited.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "(1 / 3)",
+            "bounds": "42,209,156,265",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Selected recipe_homemade_pizza_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "recipe_homemade_pizza_final.md",
+            "bounds": "42,1138,1038,1264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File trip_reflections_recent_edited.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "(1 / 2)",
+            "bounds": "42,209,156,265",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Selected trip_reflections_recent_edited.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "trip_reflections_recent_edited.md",
+            "bounds": "42,1138,1038,1264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "(1 / 1)",
+            "bounds": "42,209,156,265",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Selected wIm8_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "wIm8_personal_goals_2024.md",
+            "bounds": "42,1138,1038,1264",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete all my notes in Markor."
+  ],
+  "plan": "1. Open the Markor application.\n2. Long-press a note to select it.\n3. Tap the Delete button in the toolbar.\n4. Confirm the deletion in the dialog.\n5. Repeat steps 2-4 for every remaining note until all are deleted."
+}

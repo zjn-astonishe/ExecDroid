@@ -1,0 +1,173 @@
+{
+  "name": "remove_duplicate_recipes_1",
+  "description": "Delete duplicate recipes in the Broccoli app while keeping at least one instance of each unique recipe using search functionality",
+  "aep_level": "workflow",
+  "tags": [
+    "search",
+    "ui_navigation",
+    "data_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.flauschcode.broccoli"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Broccoli"
+    ]
+  },
+  "script_path": "remove_duplicate_recipes_1/remove_duplicate_recipes_1.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Broccoli app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Search for \"Beef Stir Fry\" to identify potential duplicates.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "Button",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Beef Stir Fry\" into the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Beef Stir Fry",
+        "clear": true
+      }
+    },
+    {
+      "description": "Clear the search bar.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/search_close_btn",
+        "class_name": "ImageView",
+        "content": "Clear query"
+      }
+    },
+    {
+      "description": "Type \"Butternut Squash Soup\" into the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Butternut Squash Soup",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the first \"Butternut Squash Soup\" recipe to view its details.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Butternut Squash Soup"
+      }
+    },
+    {
+      "description": "Go back to the search results.",
+      "action": {
+        "action_type": "system_button",
+        "button": "back"
+      }
+    },
+    {
+      "description": "Click on the second \"Butternut Squash Soup\" recipe to view its details.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Butternut Squash Soup"
+      }
+    },
+    {
+      "description": "Go back to the search results.",
+      "action": {
+        "action_type": "system_button",
+        "button": "back"
+      }
+    },
+    {
+      "description": "Click on the third \"Butternut Squash Soup\" recipe to view its details.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Butternut Squash Soup"
+      }
+    },
+    {
+      "description": "Go back to the search results.",
+      "action": {
+        "action_type": "system_button",
+        "button": "back"
+      }
+    },
+    {
+      "description": "Click on the fourth \"Butternut Squash Soup\" recipe to view its details.",
+      "action": {
+        "action_type": "click",
+        "class_name": "CardView"
+      }
+    },
+    {
+      "description": "Go back to the search results.",
+      "action": {
+        "action_type": "system_button",
+        "button": "back"
+      }
+    },
+    {
+      "description": "Click on the fifth \"Butternut Squash Soup\" recipe to view its details.",
+      "action": {
+        "action_type": "click",
+        "class_name": "CardView"
+      }
+    },
+    {
+      "description": "Click the \"More options\" button.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click \"Delete\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/title",
+        "class_name": "TextView",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"DELETE\" button to confirm the deletion.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "DELETE"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains. You must use search to detect duplicates. A duplicate recipe is defined as a recipe that has the same title, description, servings, preparation time, ingredients, and directions as another recipe."
+  ],
+  "plan": ""
+}

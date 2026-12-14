@@ -1,0 +1,115 @@
+{
+  "name": "create_unsaved_contact",
+  "description": "Create a new unsaved contact entry with specified details in the Contacts app",
+  "aep_level": "workflow",
+  "tags": [
+    "ui_navigation",
+    "contacts",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.google.android.contacts"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Contacts"
+    ]
+  },
+  "script_path": "create_unsaved_contact/create_unsaved_contact.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "first_name",
+      "description": "The first name of the contact",
+      "param_type": "string",
+      "default_value": "Eva"
+    },
+    {
+      "name": "last_name",
+      "description": "The last name of the contact",
+      "param_type": "string",
+      "default_value": "Harris"
+    },
+    {
+      "name": "phone_number",
+      "description": "The phone number of the contact",
+      "param_type": "string",
+      "default_value": "450-441-5971"
+    },
+    {
+      "name": "phone_label",
+      "description": "The label for the phone number",
+      "param_type": "string",
+      "default_value": "Home"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the \"Contacts\" app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Contacts"
+      }
+    },
+    {
+      "description": "Click the \"Create contact\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.contacts:id/floating_action_button",
+        "class_name": "ImageButton",
+        "content": "Create contact"
+      }
+    },
+    {
+      "description": "Type \"Eva\" into the \"First name\" field.",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "First name|First name",
+        "input_text": "Eva"
+      }
+    },
+    {
+      "description": "Type \"Harris\" into the \"Last name\" field.",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "Last name|Last name",
+        "input_text": "Harris"
+      }
+    },
+    {
+      "description": "Type \"450-441-5971\" into the \"Phone\" field.",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "Phone|Phone",
+        "input_text": "450-441-5971"
+      }
+    },
+    {
+      "description": "Click the \"Mobile\" button to change the phone label.",
+      "action": {
+        "action_type": "click",
+        "class_name": "Spinner",
+        "content": "Label|Mobile|Mobile Phone"
+      }
+    },
+    {
+      "description": "Click the \"Home\" option.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.contacts:id/contact_editor_fragment",
+        "class_name": "ViewGroup"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Open 'Contacts' App. Go to the new contact screen and enter the following details: First Name: Eva, Last Name: Harris, Phone: 450-441-5971, Phone Label: Home. Do NOT hit save. (phone: 450-441-5971)"
+  ],
+  "plan": ""
+}

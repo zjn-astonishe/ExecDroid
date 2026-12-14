@@ -1,0 +1,571 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.simplemobiletools.calendar.pro",
+    "activity_name": "Calendar",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/main_coordinator",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_holder",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "42,149,1038,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search_icon",
+        "class_name": "ImageView",
+        "content": "Back",
+        "bounds": "42,149,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Call with Dr. Smith",
+        "bounds": "147,149,626,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/change_view",
+        "class_name": "Button",
+        "content": "Change view",
+        "bounds": "668,149,795,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/settings",
+        "class_name": "Button",
+        "content": "Settings",
+        "bounds": "795,149,922,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "922,149,1027,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/calendar_coordinator",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,296,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "i",
+        "content": "",
+        "bounds": "0,296,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_left_arrow",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "0,296,147,438",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_value",
+        "class_name": "TextView",
+        "content": "October|October",
+        "bounds": "147,296,933,438",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_right_arrow",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "933,296,1080,438",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,512,154,816",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "154,512,308,816",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "309,512,463,816",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "463,512,617,816",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "617,512,771,816",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "771,512,925,816",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "926,512,1080,816",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,816,154,1120",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "154,816,308,1120",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "309,816,463,1120",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "463,816,617,1120",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "617,816,771,1120",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "771,816,925,1120",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "926,816,1080,1120",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1120,154,1424",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "154,1120,308,1424",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "309,1120,463,1424",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "463,1120,617,1424",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "617,1120,771,1424",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "771,1120,925,1424",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "926,1120,1080,1424",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1425,154,1729",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "154,1425,308,1729",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "309,1425,463,1729",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "463,1425,617,1729",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "617,1425,771,1729",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "771,1425,925,1729",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "926,1425,1080,1729",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1729,154,2033",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "154,1729,308,2033",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "309,1729,463,2033",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "463,1729,617,2033",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "617,1729,771,2033",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "771,1729,925,2033",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "926,1729,1080,2033",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,2033,154,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "154,2033,308,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "309,2033,463,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "463,2033,617,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "617,2033,771,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "771,2033,925,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/month_view_background",
+        "class_name": "View",
+        "content": "",
+        "bounds": "926,2033,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/calendar_fab",
+        "class_name": "ImageButton",
+        "content": "New Event",
+        "bounds": "891,2148,1038,2295",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/search_holder",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "0,296,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/search_results_list",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,296,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_section_title",
+        "class_name": "TextView",
+        "content": "OCTOBER",
+        "bounds": "0,296,1080,417",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_section_title",
+        "class_name": "TextView",
+        "content": "22 Sunday",
+        "bounds": "42,417,1080,479",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_holder",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "42,479,1038,656",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_title",
+        "class_name": "TextView",
+        "content": "Call with Dr. Smith",
+        "bounds": "105,479,1038,548",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_time",
+        "class_name": "TextView",
+        "content": "16:00 - 17:00",
+        "bounds": "105,548,318,602",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_description",
+        "class_name": "TextView",
+        "content": "We will understand product launch. Please bring relevant documents.",
+        "bounds": "105,602,1038,656",
+        "state": ""
+      }
+    ]
+  }
+}

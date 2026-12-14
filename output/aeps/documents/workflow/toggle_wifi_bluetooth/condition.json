@@ -1,0 +1,214 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.android.settings",
+    "activity_name": "Settings",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/content_parent",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/collapsing_toolbar",
+        "class_name": "FrameLayout",
+        "content": "Bluetooth",
+        "bounds": "0,0,1080,598",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/switch_bar",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,598,1080,879",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/switch_text",
+        "class_name": "TextView",
+        "content": "Use Bluetooth",
+        "bounds": "116,703,776,774",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/switch_widget",
+        "class_name": "Switch",
+        "content": "",
+        "bounds": "839,675,985,801",
+        "state": "OFF"
+      },
+      {
+        "resource_id": "com.android.settings:id/recycler_view",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,879,1080,1358",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,879,1080,1085",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Pair new device",
+        "bounds": "189,921,558,992",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Bluetooth will turn on to pair",
+        "bounds": "189,992,649,1043",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1085,1080,1358",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "When Bluetooth is turned on, your device can communicate with other nearby Bluetooth devices.",
+        "bounds": "63,1201,1038,1358",
+        "state": ""
+      }
+    ]
+  }
+}

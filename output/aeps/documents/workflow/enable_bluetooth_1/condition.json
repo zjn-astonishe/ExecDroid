@@ -1,0 +1,277 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.android.settings",
+    "activity_name": "Settings",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/content_parent",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/collapsing_toolbar",
+        "class_name": "FrameLayout",
+        "content": "Connection preferences",
+        "bounds": "0,0,1080,709",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/recycler_view",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,709,1080,1894",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,709,1080,864",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Bluetooth",
+        "bounds": "189,751,415,822",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,864,1080,1070",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Cast",
+        "bounds": "189,906,297,977",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Not connected",
+        "bounds": "189,977,429,1028",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1070,1080,1276",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Printing",
+        "bounds": "189,1112,371,1183",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "1 print service on",
+        "bounds": "189,1183,472,1234",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1276,1080,1482",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Chromebook",
+        "bounds": "189,1318,492,1389",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Your phone is not linked to a Chromebook",
+        "bounds": "189,1389,872,1440",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1482,1080,1688",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Nearby Share",
+        "bounds": "189,1524,505,1595",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Share files with nearby devices",
+        "bounds": "189,1595,696,1646",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1688,1080,1894",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Android Auto",
+        "bounds": "189,1730,497,1801",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Use apps on your car screen",
+        "bounds": "189,1801,654,1852",
+        "state": ""
+      }
+    ]
+  }
+}

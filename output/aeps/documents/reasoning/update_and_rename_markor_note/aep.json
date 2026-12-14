@@ -1,0 +1,1367 @@
+{
+  "name": "update_and_rename_markor_note",
+  "description": "Prepend text to a Markor note and rename the file with a new extension.",
+  "aep_level": "reasoning",
+  "tags": [
+    "markor",
+    "file_editing",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "update_and_rename_markor_note/update_and_rename_markor_note.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The user wants to update a Markor note named `proud_snake_edited.md`, add a specific text at the beginning (with a blank line before existing content), and rename it to `27eq_funny_bear.txt`. To do this, I need to first open the Markor app. Since the current screen is the home screen and Markor is not visible, I should use `open_app` to launch Markor.\n\nOnce Markor is open, I will search for the file `proud_snake_edited.md`, open it, move the cursor to the very start, insert a blank line and the text `\"oKRLkNGU9fADUuru55Gc\"`, save and close the file, then rename it to `27eq_funny_bear.txt`.\n\nThe first step is to open the Markor app.",
+        "description": "Open the Markor app using `open_app(\"Markor\")`.",
+        "action": {
+          "action_type": "open_app",
+          "package": "Markor"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The Markor app is now open, and the file `proud_snake_edited.md` is visible in the file list. The next step is to open this file for editing. Since it's directly visible, I can click on it to open it — no need to use search yet (though search is available if needed later). Opening the file will allow me to move the cursor to the start and insert the required text.\n\nAt this point, the plan remains:\n2. Open the file `proud_snake_edited.md`.\n3. Move cursor to very beginning.\n4. Insert blank line + `\"oKRLkNGU9fADUuru55Gc\"`.\n5. Save & close.\n6. Rename to `27eq_funny_bear.txt`.\n\nSo the immediate action is to click on `proud_snake_edited.md`.",
+        "description": "Click on the file `proud_snake_edited.md` to open it for editing.",
+        "action": {
+          "action_type": "click",
+          "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+          "class_name": "LinearLayout",
+          "content": "File proud_snake_edited.md 10/15/2023, 15:34"
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File 91nS_budget_home_renovation.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File proud_snake_edited.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The text `\"oKRLkNGU9fADUuru55Gc\"` followed by a blank line and the original content `\"To be or not to be.\"` has been successfully inserted at the beginning — as confirmed by the current document view. The next step is to save the file before closing and renaming.\n\nThe Save button is visible in the toolbar (index 6, resource ID `action_save`). Clicking it will persist the changes.\n\nAfter saving, I’ll need to close the file (e.g., press back), then rename it to `27eq_funny_bear.txt`. Renaming likely requires long-press on the file in the file list or using the overflow menu.\n\nSo immediate next action: click Save.",
+        "description": "Click the Save button (toolbar icon with floppy disk, index 6) to save changes.",
+        "action": {
+          "action_type": "click",
+          "resource_id": "net.gsantner.markor:id/action_save",
+          "class_name": "Button",
+          "content": "Save"
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "proud_snake_edited",
+            "bounds": "42,166,430,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "oKRLkNGU9fADUuru55Gc\n\nTo be or not to be.",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,2216,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2227,115,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2227,230,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2227,345,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2227,460,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2227,575,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2227,690,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2227,805,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2227,920,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2227,1035,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2227,1080,2332",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The file has been edited correctly: the header `\"oKRLkNGU9fADUuru55Gc\"` and a blank line are now present before the original content. The Save button was clicked in the previous step, and the UI shows no unsaved indicator (e.g., no asterisk or dot in title), suggesting it’s saved.\n\nNow I need to close the file to return to the file list, so I can rename it. The standard way is to press the back button (system back), which should exit the editor and return to the file browser.\n\nAfter that, I’ll locate `proud_snake_edited.md`, long-press or use overflow menu to rename it to `27eq_funny_bear.txt`.\n\nSo next action: press back to close the editor.",
+        "description": "Press the system Back button to close the editor and return to the file list.",
+        "action": {
+          "action_type": "system_button",
+          "button": "Back"
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "proud_snake_edited",
+            "bounds": "42,166,430,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "oKRLkNGU9fADUuru55Gc\n\nTo be or not to be.",
+            "bounds": "0,275,1080,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,2216,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2227,115,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2227,230,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2227,345,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2227,460,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2227,575,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2227,690,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2227,805,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2227,920,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2227,1035,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2227,1080,2332",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "We are now back in the Markor file list, and `proud_snake_edited.md` is visible (index 13 in UI list, or third item in screenshot). The next step is to rename this file to `27eq_funny_bear.txt`.\n\nIn Markor, renaming is typically done by long-pressing the file entry, which brings up a context menu with \"Rename\" option.\n\nSo the immediate action is: long-press on `proud_snake_edited.md`.\n\nFrom the UI list, index 13 corresponds to that file. I’ll use `long_press(index=13)`.\n\nAfter that, a rename dialog should appear where I can type `27eq_funny_bear.txt`.",
+        "description": "Long-press on the file `proud_snake_edited.md` (UI index 13) to open context menu.",
+        "action": {
+          "action_type": "long_press",
+          "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+          "class_name": "LinearLayout",
+          "content": "File proud_snake_edited.md 10/15/2023, 15:35"
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File 91nS_budget_home_renovation.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File proud_snake_edited.md 10/15/2023, 15:35",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The long-press on `proud_snake_edited.md` succeeded — the file is now selected (red checkmark), and the top toolbar shows context actions including \"Rename\" (index 6, resource ID `action_rename_selected_item`). This confirms we’re in selection mode and ready to rename.\n\nPer plan, next step is to click the \"Rename\" button (index 6) to open the rename dialog.\n\nAfter that, I’ll type `27eq_funny_bear.txt` and confirm.\n\nSo immediate action: click Rename button.",
+        "description": "Click the \"Rename\" button (toolbar index 6, resource ID `action_rename_selected_item`).",
+        "action": {
+          "action_type": "click",
+          "resource_id": "net.gsantner.markor:id/action_rename_selected_item",
+          "class_name": "Button",
+          "content": "Rename"
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,138,213,209",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "(1 / 2)",
+            "bounds": "42,209,156,265",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_favourite",
+            "className": "Button",
+            "text": "Favourite",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_rename_selected_item",
+            "className": "Button",
+            "text": "Rename",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_info_selected_item",
+            "className": "Button",
+            "text": "Details",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_delete_selected_items",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File 91nS_budget_home_renovation.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Selected proud_snake_edited.md 10/15/2023, 15:35",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The rename dialog is now open, with the current filename `proud_snake_edited.md` in the EditText field, and the keyboard is active. The cursor is in the input field, ready for typing.\n\nPer the user request, I need to rename the file to `27eq_funny_bear.txt`. Since the entire current name is selected (or at least the field is focused), I can directly type the new name — this will replace the existing text.\n\nAfter typing, I’ll click \"OK\" to confirm.\n\nSo next action: type `27eq_funny_bear.txt`.",
+        "description": "Type `27eq_funny_bear.txt` into the rename input field (replacing current text).",
+        "action": {
+          "action_type": "type",
+          "resource_id": "net.gsantner.markor:id/new_name",
+          "class_name": "EditText",
+          "content": "Enter the name of your folder|proud_snake_edited.md",
+          "input_text": "27eq_funny_bear.txt",
+          "clear": true
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "176,790,904,1454",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/alertTitle",
+            "className": "TextView",
+            "text": "Rename",
+            "bounds": "281,879,799,950",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "net.gsantner.markor:id/dialog_message",
+            "className": "TextView",
+            "text": "",
+            "bounds": "260,992,820,1049",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/new_name",
+            "className": "EditText",
+            "text": "proud_snake_edited.md",
+            "bounds": "260,1049,820,1206",
+            "state_desc": "",
+            "hint": "Enter the name of your folder"
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "218,1248,862,1412",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "CANCEL",
+            "bounds": "460,1259,662,1401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "662,1259,830,1401",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The rename input field now contains `27eq_funny_bear.txt`, as intended. The next step is to confirm the rename by clicking the \"OK\" button (index 7). This will finalize the file rename.\n\nAfter confirmation, the file list should show the renamed file `27eq_funny_bear.txt` (and no longer `proud_snake_edited.md`), completing the user’s request:\n\n- Header added with blank line before original content ✅  \n- File saved ✅  \n- File renamed to `27eq_funny_bear.txt` ✅\n\nSo immediate action: click \"OK\".",
+        "description": "Click the \"OK\" button (index 7) to confirm the rename.",
+        "action": {
+          "action_type": "click",
+          "resource_id": "android:id/button1",
+          "class_name": "Button",
+          "content": "OK"
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "176,790,904,1454",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/alertTitle",
+            "className": "TextView",
+            "text": "Rename",
+            "bounds": "281,879,799,950",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "net.gsantner.markor:id/dialog_message",
+            "className": "TextView",
+            "text": "",
+            "bounds": "260,992,820,1049",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/new_name",
+            "className": "EditText",
+            "text": "27eq_funny_bear.txt",
+            "bounds": "260,1049,820,1206",
+            "state_desc": "",
+            "hint": "Enter the name of your folder"
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "218,1248,862,1412",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "CANCEL",
+            "bounds": "460,1259,662,1401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "662,1259,830,1401",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Update the Markor note proud_snake_edited.md by adding the following text, along with a new blank line before the existing content: \"oKRLkNGU9fADUuru55Gc\", and rename it to 27eq_funny_bear.txt.You can use 'search' to find the file.Move the cursor to the very start of the document before adding the header.Rename the file after saving and closing the file."
+  ],
+  "plan": "1. Open the Markor app.\n2. Locate and open the target markdown file.\n3. Move cursor to the start of the document.\n4. Insert the new text followed by a blank line before existing content.\n5. Save the changes.\n6. Close the editor to return to the file list.\n7. Long-press the file to open the context menu.\n8. Select the rename option.\n9. Enter the new filename with the desired extension.\n10. Confirm the rename operation."
+}

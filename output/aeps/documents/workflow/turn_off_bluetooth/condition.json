@@ -1,0 +1,305 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "99,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.android.systemui",
+    "activity_name": "System UI",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/notification_panel",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/qqs_tile_layout",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "42,126,1038,463",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "Switch",
+        "content": "On|Internet,AndroidWifi",
+        "bounds": "42,126,529,284",
+        "state": "On, Wifi signal full.,No internet"
+      },
+      {
+        "resource_id": "",
+        "class_name": "Switch",
+        "content": "On|Bluetooth.",
+        "bounds": "550,126,1037,284",
+        "state": "On, Not connected."
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "42,305,529,463",
+        "state": "Unavailable, Camera in use"
+      },
+      {
+        "resource_id": "",
+        "class_name": "Switch",
+        "content": "Off|Do Not Disturb.",
+        "bounds": "550,305,1037,463",
+        "state": "Off"
+      },
+      {
+        "resource_id": "com.android.systemui:id/notification_stack_scroller",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2316",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/header_label",
+        "class_name": "TextView",
+        "content": "Silent",
+        "bounds": "53,568,207,694",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/expandableNotificationRow",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "42,699,1038,1059",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/notification_top_line",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "42,699,891,846",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/app_name_text",
+        "class_name": "TextView",
+        "content": "Android System",
+        "bounds": "179,751,405,794",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/expand_button",
+        "class_name": "Button",
+        "content": "Collapse",
+        "bounds": "891,699,1038,846",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Serial console enabled",
+        "bounds": "179,830,996,887",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/text",
+        "class_name": "TextView",
+        "content": "Performance is impacted. To disable, check bootloader.",
+        "bounds": "179,903,996,1007",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/manage_text",
+        "class_name": "Button",
+        "content": "Manage|Manage",
+        "bounds": "84,1096,321,1222",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/dismiss_text",
+        "class_name": "Button",
+        "content": "Clear all|Clear all notifications.",
+        "bounds": "759,1096,996,1222",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/split_shade_status_bar",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,0,1080,126",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/clock",
+        "class_name": "TextView",
+        "content": "15:34|23:34",
+        "bounds": "50,0,150,126",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15",
+        "bounds": "171,31,481,94",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/carrier_group",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "784,0,1038,126",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/carrier1",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "884,0,1038,126",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/qs_carrier_text",
+        "class_name": "TextView",
+        "content": "T-Mobile",
+        "bounds": "884,37,1027,88",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/wifi_combo",
+        "class_name": "FrameLayout",
+        "content": "Wifi signal full.,No internet",
+        "bounds": "803,34,849,92",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/mobile_combo",
+        "class_name": "FrameLayout",
+        "content": "Phone signal full.",
+        "bounds": "849,34,888,92",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.systemui:id/batteryRemainingIcon",
+        "class_name": "LinearLayout",
+        "content": "Battery 100 percent.",
+        "bounds": "904,32,1027,95",
+        "state": ""
+      }
+    ]
+  }
+}

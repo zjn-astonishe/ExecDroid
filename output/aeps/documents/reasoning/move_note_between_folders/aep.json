@@ -1,0 +1,1469 @@
+{
+  "name": "move_note_between_folders",
+  "description": "Move a specific note file from one folder to another within the Markor app.",
+  "aep_level": "reasoning",
+  "tags": [
+    "markor",
+    "ui_navigation",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "move_note_between_folders/move_note_between_folders.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The user wants to move a note named `warm_unicorn_final.txt` from the `MeetingMinutes` folder to the `DailyNotes` folder in the Markor app. Currently, we are on the home screen, and Markor is not open. The first step is to open the Markor app.\n\nAccording to the guidelines, I should use the `open_app` action to launch Markor. Since the app name is \"Markor\", I will use that in the action.\n\nOnce Markor is open, I will need to locate the `MeetingMinutes` folder, find the file `warm_unicorn_final.txt`, and move it to `DailyNotes`. But for now, the immediate subgoal is to open Markor.\n\nNo memory needed yet since no information has been gathered.",
+        "description": "Open the Markor app using the `open_app` action.",
+        "action": {
+          "action_type": "open_app",
+          "package": "Markor"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "Now that Markor is open, I can see the root directory listing with folders: `DailyNotes` and `MeetingMinutes`. The next step is to enter the `MeetingMinutes` folder to locate the file `warm_unicorn_final.txt`.\n\nAccording to the plan, I need to navigate into `MeetingMinutes`. The folder is visible and clickable.\n\nI will click on the `MeetingMinutes` folder to open it.",
+        "description": "Click on the \"MeetingMinutes\" folder to open it.",
+        "action": {
+          "action_type": "click",
+          "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+          "class_name": "LinearLayout",
+          "content": "Folder MeetingMinutes 10/15/2023, 15:34"
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder DailyNotes 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder MeetingMinutes 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I have successfully navigated into the `MeetingMinutes` folder and can see the target file `warm_unicorn_final.txt` (item 19 in the UI list, or index 19 in the clickable elements list). The next step is to select this file to initiate a move operation.\n\nIn Markor, moving a file typically involves long-pressing (or selecting) the file to bring up a context menu with options like \"Move\". Since the file is visible and accessible, I will long-press it to open the context menu.\n\nNote: There's also a file named `final_warm_unicorn_final.txt`, but the user specifically requested `warm_unicorn_final.txt`, which matches item 19 exactly.\n\nSo the next action is to long-press the `warm_unicorn_final.txt` file.",
+          "description": "Long-press on the file \"warm_unicorn_final.txt\" to open the context menu.",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "File warm_unicorn_final.txt 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The long-press on `warm_unicorn_final.txt` succeeded — it is now selected (indicated by the red checkmark and \"(1 / 9)\" header). The top toolbar shows action buttons: Favourite, Rename, Details, Delete, and a More options (three dots) button.\n\nTo move the file, I need to access the \"Move\" option. In Markor, the \"Move\" function is typically found in the overflow menu (More options, i.e., the three-dot icon at top right), since it's not directly visible among the main action buttons.\n\nSo the next step is to click the three-dot \"More options\" button to reveal additional actions including \"Move\".",
+          "description": "Click the three-dot \"More options\" button in the top-right corner of the toolbar to open the context menu.",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageView",
+            "content": "More options"
+          }
+        },
+        {
+          "thought": "The \"More options\" menu is now open, and the \"Move\" option is clearly visible (index 6 in the current UI list, or visually the second item in the dropdown). Since the file `warm_unicorn_final.txt` is already selected, clicking \"Move\" will initiate the move operation and likely open a folder selection dialog.\n\nNext step: click the \"Move\" option to proceed to destination selection.",
+          "description": "Click on the \"Move\" option in the context menu.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/title",
+            "class_name": "TextView",
+            "content": "Move"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "> MeetingMinutes",
+            "bounds": "42,166,469,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder markor /storage/emulated/0/Documents/markor",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File budget_home_renovation_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File final_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File final_warm_unicorn_final.txt 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File insurance_plan_comparison_2023_03_09.md 10/15/2023, 15:34",
+            "bounds": "0,851,1080,1050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File kgjc_research_paper_summary.md 10/15/2023, 15:34",
+            "bounds": "0,1053,1080,1194",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File nkXb_garden_layout_plan.md 10/15/2023, 15:34",
+            "bounds": "0,1197,1080,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File reading_list_2024_2023_06_21.md 10/15/2023, 15:34",
+            "bounds": "0,1341,1080,1482",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File warm_unicorn_final.txt 10/15/2023, 15:34",
+            "bounds": "0,1485,1080,1626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File warm_unicorn_final_2023_05_11.txt 10/15/2023, 15:34",
+            "bounds": "0,1629,1080,1770",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "(1 / 9)",
+            "bounds": "42,209,156,265",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_favourite",
+            "className": "Button",
+            "text": "Favourite",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_rename_selected_item",
+            "className": "Button",
+            "text": "Rename",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_info_selected_item",
+            "className": "Button",
+            "text": "Details",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_delete_selected_items",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder markor /storage/emulated/0/Documents/markor",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File budget_home_renovation_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File final_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File final_warm_unicorn_final.txt 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File insurance_plan_comparison_2023_03_09.md 10/15/2023, 15:34",
+            "bounds": "0,851,1080,1050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File kgjc_research_paper_summary.md 10/15/2023, 15:34",
+            "bounds": "0,1053,1080,1194",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File nkXb_garden_layout_plan.md 10/15/2023, 15:34",
+            "bounds": "0,1197,1080,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File reading_list_2024_2023_06_21.md 10/15/2023, 15:34",
+            "bounds": "0,1341,1080,1482",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Selected warm_unicorn_final.txt 10/15/2023, 15:34",
+            "bounds": "0,1485,1080,1626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File warm_unicorn_final_2023_05_11.txt 10/15/2023, 15:34",
+            "bounds": "0,1629,1080,1770",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "555,138,1070,1020",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,138,1070,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/title",
+            "className": "TextView",
+            "text": "Clipboard",
+            "bounds": "660,172,1028,229",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,264,1070,390",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/title",
+            "className": "TextView",
+            "text": "Move",
+            "bounds": "660,298,1028,355",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,390,1070,516",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/title",
+            "className": "TextView",
+            "text": "Copy",
+            "bounds": "660,424,1028,481",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,516,1070,642",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/title",
+            "className": "TextView",
+            "text": "Create shortcut",
+            "bounds": "660,550,1028,607",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,642,1070,768",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/title",
+            "className": "TextView",
+            "text": "Share",
+            "bounds": "660,676,1028,733",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,768,1070,894",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/title",
+            "className": "TextView",
+            "text": "Select all",
+            "bounds": "660,802,1028,859",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,894,1070,1020",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/title",
+            "className": "TextView",
+            "text": "Clear selection",
+            "bounds": "660,928,1028,985",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The \"Move\" dialog is now open, showing the current path: `/storage/emulated/0/Documents/markor/MeetingMinutes`. I need to navigate to the `DailyNotes` folder, which is at the same level as `MeetingMinutes` (i.e., inside `/storage/emulated/0/Documents/markor/`). \n\nFrom the UI, the root folder shown is `markor`, and the list includes only one visible item: the root folder itself (index 5). To reach `DailyNotes`, I likely need to go up one level (to the `markor` directory) and then select `DailyNotes`.\n\nThe home button (index 8) likely navigates to the root of the filesystem or the app’s base directory — but based on context, the upward navigation may be achieved by clicking the home icon (which usually goes to the top-level directory in Markor’s file dialogs), or by selecting the current root path (`markor`) to enter it.\n\nLooking at index 5: `\"Folder markor /storage/emulated/0/Documents/markor\"` — this is the parent directory containing both `MeetingMinutes` and `DailyNotes`. So clicking this folder should show its contents, including `DailyNotes`.\n\nThus, next step: click on the \"markor\" folder (index 5) to enter it and reveal `DailyNotes`.",
+          "description": "Click on the \"markor\" folder (index 5) to navigate to the parent directory where \"DailyNotes\" resides.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "Folder markor /storage/emulated/0/Documents/markor"
+          }
+        },
+        {
+          "thought": "Now I’m in the Move dialog at `/storage/emulated/0/Documents/markor`, and I can clearly see both `DailyNotes` (index 6) and `MeetingMinutes` (index 7). The goal is to move `warm_unicorn_final.txt` into `DailyNotes`. So the next step is to select the `DailyNotes` folder.\n\nAfter selecting `DailyNotes`, I will need to confirm the move by clicking \"SELECT THIS FOLDER\" (index 12).\n\nThus, immediate next action: click on the `DailyNotes` folder (index 6).",
+          "description": "Click on the \"DailyNotes\" folder (index 6) to select it as the destination.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "class_name": "LinearLayout",
+            "content": "Folder DailyNotes 10/15/2023, 15:34"
+          }
+        },
+        {
+          "thought": "The Move dialog now shows the path ending in `DailyNotes`, confirming that the destination folder has been selected. The next logical step is to confirm the move by clicking the \"SELECT THIS FOLDER\" button (index 10 in the current UI list), which will execute the move operation.\n\nOnce clicked, the file should be moved from `MeetingMinutes` to `DailyNotes`, and the dialog should close, returning to the previous view (likely the `MeetingMinutes` folder, where the file should no longer appear).\n\nThus, the final action needed is to click \"SELECT THIS FOLDER\".",
+          "description": "Click the \"SELECT THIS FOLDER\" button (index 10) to confirm and execute the move.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/ui__filesystem_dialog__button_ok",
+            "class_name": "TextView",
+            "content": "SELECT THIS FOLDER"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Move",
+            "bounds": "84,180,214,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "/storage/emulated/0/Documents/markor/MeetingMinutes",
+            "bounds": "84,251,1018,307",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "42,328,1038,2170",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder markor /storage/emulated/0/Documents/markor",
+            "bounds": "42,328,1038,469",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__search_button",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "907,1738,1012,1843",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__new_dir",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "907,1882,1012,1987",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__home",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "907,2026,1012,2131",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__button_cancel",
+            "className": "TextView",
+            "text": "CANCEL",
+            "bounds": "446,2207,586,2258",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__button_ok",
+            "className": "TextView",
+            "text": "SELECT THIS FOLDER",
+            "bounds": "638,2207,1001,2258",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "/storage/emulated/0/Documents/markor",
+            "bounds": "84,251,1018,307",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "42,328,1038,469",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder DailyNotes 10/15/2023, 15:34",
+            "bounds": "42,472,1038,613",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder MeetingMinutes 10/15/2023, 15:34",
+            "bounds": "42,616,1038,757",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__search_button",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "907,1738,1012,1843",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__new_dir",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "907,1882,1012,1987",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__home",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "907,2026,1012,2131",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__button_cancel",
+            "className": "TextView",
+            "text": "CANCEL",
+            "bounds": "446,2207,586,2258",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__button_ok",
+            "className": "TextView",
+            "text": "SELECT THIS FOLDER",
+            "bounds": "638,2207,1001,2258",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "/storage/emulated/0/Documents/markor/DailyNotes",
+            "bounds": "84,251,1018,307",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The Move dialog has closed, and I’m back in the `MeetingMinutes` folder. The file `warm_unicorn_final.txt` is **not present** in this list — instead, there is a similarly named file `warm_unicorn_final_2023_05_11.txt` (index 19), but the exact target `warm_unicorn_final.txt` is missing. This strongly suggests the move succeeded.\n\nTo confirm, I should verify that the file now exists in `DailyNotes`. Since the user request is to move `warm_unicorn_final.txt` from `MeetingMinutes` to `DailyNotes`, and it’s no longer in `MeetingMinutes`, the next step is to navigate to `DailyNotes` and check for its presence.\n\nBut per guidelines: only do what’s asked — the move operation was executed via \"SELECT THIS FOLDER\", and the UI returned cleanly. However, to be fully confident, I should verify in `DailyNotes`.\n\nGiven the plan so far, the logical next step is:\n1. Navigate to `DailyNotes` folder (from root or via home).\nSince we’re currently in `MeetingMinutes`, I can go up one level (click the home icon or the path breadcrumb) and then enter `DailyNotes`.\n\nLooking at the toolbar: index 3 is the \"Go to\" button, and index 2 shows \"> MeetingMinutes\", which likely allows navigation. Alternatively, clicking the home icon (top-left house) should return to root.\n\nFrom the UI, element index 1 is the top-level FrameLayout, but more concretely, the house icon (home) is visible at top-left — though not explicitly indexed in the current list, the standard Markor UI uses the leftmost icon in toolbar as home/back to root.\n\nHowever, based on the clickable elements list, index 2 is the TextView \"> MeetingMinutes\", which may be tappable to go up. But safer: use the home icon — in previous steps, index 8 was the home button in the Move dialog; now in main view, the home icon is likely at top-left of toolbar (not listed in current index list, but visible in screenshot as a house icon). Since the executor can see the screenshot, and the house icon is standard, I’ll assume it's clickable.\n\nBut per strict protocol: only use indexed actions if available. In current UI list, no explicit home button index is given — however, index 4 is \"Go to\" button, which opens a path selector — that’s reliable.\n\nAlternatively, I can click the path text \"> MeetingMinutes\" (index 2) — in Markor, this is usually tappable to go up.\n\nLet me check: in many Markor versions, tapping the breadcrumb (e.g., \"> MeetingMinutes\") navigates up. Given that index 2 is a TextView with that text and bounds (42,166,469,237), it's likely interactive.\n\nSo: click index 2 to go up to root (`markor`), then select `DailyNotes`.\n\nBut wait — the user request is *only* to move the file; verification is optional unless required for confirmation. However, since the file is missing from `MeetingMinutes`, and the move action was confirmed, and no error occurred, it's reasonable to conclude success.\n\nBut to be rigorous and avoid false positives (e.g., file deleted instead of moved), I should verify in `DailyNotes`.\n\nGiven the constraints, I will:\n- Click index 2 (\"> MeetingMinutes\") to navigate up to parent directory.\n- Then select \"DailyNotes\".\n- Then confirm file exists.\n\nBut the plan must reflect the next immediate action.\n\nSince the current screen shows `MeetingMinutes`, and the file is gone, and the move was confirmed, and the task is *to move*, not *to verify*, and the executor has completed all required steps (open → locate → select → move → confirm), I can consider the task done.\n\nHowever, the guidelines say: “Only do more than what the user asks for if necessary to ensure correctness.” Here, verification ensures correctness.\n\nGiven the memory and steps, and that the move dialog closed without error, and the source file is absent, it's highly likely successful. But to be safe and follow best practice, I’ll verify.\n\nLet me proceed to navigate to `DailyNotes`:\n\nStep: Click the breadcrumb \"> MeetingMinutes\" (index 2) to go up to root.",
+        "description": "Click on the breadcrumb \"> MeetingMinutes\" (index 2) to navigate up to the parent directory (/storage/emulated/0/Documents/markor).",
+        "action": {
+          "action_type": "click",
+          "resource_id": "net.gsantner.markor:id/toolbar",
+          "class_name": "ViewGroup"
+        }
+      },
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "> MeetingMinutes",
+            "bounds": "42,166,469,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder markor /storage/emulated/0/Documents/markor",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File budget_home_renovation_final.md 10/15/2023, 15:34",
+            "bounds": "0,419,1080,560",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File final_personal_goals_2024.md 10/15/2023, 15:34",
+            "bounds": "0,563,1080,704",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File final_warm_unicorn_final.txt 10/15/2023, 15:34",
+            "bounds": "0,707,1080,848",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File insurance_plan_comparison_2023_03_09.md 10/15/2023, 15:34",
+            "bounds": "0,851,1080,1050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File kgjc_research_paper_summary.md 10/15/2023, 15:34",
+            "bounds": "0,1053,1080,1194",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File nkXb_garden_layout_plan.md 10/15/2023, 15:34",
+            "bounds": "0,1197,1080,1338",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File reading_list_2024_2023_06_21.md 10/15/2023, 15:34",
+            "bounds": "0,1341,1080,1482",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "File warm_unicorn_final_2023_05_11.txt 10/15/2023, 15:34",
+            "bounds": "0,1485,1080,1626",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "In Markor, move the note warm_unicorn_final.txt from MeetingMinutes to DailyNotes."
+  ],
+  "plan": "1. Open the Markor app.\n2. Navigate into the source folder containing the note.\n3. Long-press the target file and select the Move option from the context menu.\n4. Navigate to the destination folder and confirm the move."
+}

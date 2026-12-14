@@ -1,0 +1,277 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "net.gsantner.markor",
+    "activity_name": "Markor",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/toolbar",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,128,1080,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "note_VkLxB",
+        "bounds": "42,166,323,237",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/action_undo",
+        "class_name": "Button",
+        "content": "Undo",
+        "bounds": "450,138,555,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/action_redo",
+        "class_name": "Button",
+        "content": "Redo",
+        "bounds": "555,138,660,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/action_save",
+        "class_name": "Button",
+        "content": "Save",
+        "bounds": "660,138,765,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/action_preview",
+        "class_name": "Button",
+        "content": "View Mode",
+        "bounds": "765,138,870,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/action_search",
+        "class_name": "Button",
+        "content": "Search",
+        "bounds": "870,138,975,264",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,138,1080,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,275,1080,2185",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+        "class_name": "EditText",
+        "content": "Gym membership renewal due on the 20th.\n\nBook club meets next Tuesday to discuss '1984'.",
+        "bounds": "0,275,1080,2185",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+        "class_name": "HorizontalScrollView",
+        "content": "",
+        "bounds": "0,2216,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Ordered list",
+        "bounds": "0,2227,115,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Rotate",
+        "bounds": "115,2227,230,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Date and time",
+        "bounds": "230,2227,345,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Special Key",
+        "bounds": "345,2227,460,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Unordered list",
+        "bounds": "460,2227,575,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Inline code",
+        "bounds": "575,2227,690,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Bold",
+        "bounds": "690,2227,805,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Heading 2",
+        "bounds": "805,2227,920,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Heading 1",
+        "bounds": "920,2227,1035,2332",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "Horizontal line",
+        "bounds": "1035,2227,1080,2332",
+        "state": ""
+      }
+    ]
+  }
+}

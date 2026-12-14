@@ -1,0 +1,172 @@
+{
+  "name": "delete_relativeday_events",
+  "description": "Delete all events scheduled for a specific day in Simple Calendar Pro",
+  "aep_level": "workflow",
+  "tags": [
+    "event_deletion",
+    "calendar_management",
+    "ui_navigation"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.calendar.pro"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Calendar"
+    ]
+  },
+  "script_path": "delete_relativeday_events/delete_relativeday_events.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "target_date",
+      "description": "The date for which to delete all events",
+      "param_type": "string",
+      "default_value": "October 17, 2023"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open Simple Calendar Pro app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple Calendar Pro"
+      }
+    },
+    {
+      "description": "Click the \"Change view\" button to switch from monthly view to daily view",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/change_view",
+        "class_name": "Button",
+        "content": "Change view"
+      }
+    },
+    {
+      "description": "Click on \"Daily view\" radio button to switch to daily view",
+      "action": {
+        "action_type": "click",
+        "class_name": "RadioButton",
+        "content": "Daily view",
+        "state": "not selected"
+      }
+    },
+    {
+      "description": "Click on \"More options\" button (three dots icon) to open the menu",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click on \"Go to date\" option from the More options menu",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/title",
+        "class_name": "TextView",
+        "content": "Go to date"
+      }
+    },
+    {
+      "description": "Click on the day NumberPicker to change the day from 15 to 17",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/numberpicker_input",
+        "class_name": "EditText",
+        "content": "15"
+      }
+    },
+    {
+      "description": "Type \"17\" to change the day from 15 to 17",
+      "action": {
+        "action_type": "type",
+        "resource_id": "android:id/numberpicker_input",
+        "class_name": "EditText",
+        "content": "15",
+        "input_text": "17",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the date field \"17\" once more as per user instructions",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/numberpicker_input",
+        "class_name": "EditText",
+        "content": "17"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button to confirm the date selection",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Click on the first event \"Call with the Team\" to open its details",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_title",
+        "class_name": "TextView",
+        "content": "Call with the Team"
+      }
+    },
+    {
+      "description": "Click the \"Delete\" button to delete the \"Call with the Team\" event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/delete",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click \"Yes\" button to confirm deletion of \"Call with the Team\" event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "Yes"
+      }
+    },
+    {
+      "description": "Click on the \"Meeting with Dr. Smith\" event to open its details",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_title",
+        "class_name": "TextView",
+        "content": "Meeting with Dr. Smith"
+      }
+    },
+    {
+      "description": "Click the \"Delete\" button to delete the \"Meeting with Dr. Smith\" event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/delete",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click \"Yes\" button to confirm deletion of \"Meeting with Dr. Smith\" event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "Yes"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Today is October 15, 2023.In Simple Calendar Pro, delete all events scheduled for this Tuesday. Firstly, you should change the view to the daily view. Then 'Go to date' through 'More options'. After type the date, you should click it once again before click 'OK'."
+  ],
+  "plan": ""
+}

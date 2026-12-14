@@ -1,0 +1,196 @@
+{
+  "name": "delete_events_by_date",
+  "description": "Delete all calendar events on a specified date in Simple Calendar Pro by navigating to the daily view and using the go to date functionality",
+  "aep_level": "workflow",
+  "tags": [
+    "data_deletion",
+    "ui_navigation",
+    "calendar_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.calendar.pro"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Calendar"
+    ]
+  },
+  "script_path": "delete_events_by_date/delete_events_by_date.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "target_date",
+      "description": "The date for which all calendar events should be deleted",
+      "param_type": "string",
+      "default_value": "2023-10-24"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open Simple Calendar Pro app",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple Calendar Pro"
+      }
+    },
+    {
+      "description": "Click the \"Change view\" button to switch to daily view",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/change_view",
+        "class_name": "Button",
+        "content": "Change view"
+      }
+    },
+    {
+      "description": "Click \"Daily view\" option to switch to daily view",
+      "action": {
+        "action_type": "click",
+        "class_name": "RadioButton",
+        "content": "Daily view",
+        "state": "not selected"
+      }
+    },
+    {
+      "description": "Click \"More options\" button (index 8) to open the menu",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click \"Go to date\" option (index 4) from the menu",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/title",
+        "class_name": "TextView",
+        "content": "Go to date"
+      }
+    },
+    {
+      "description": "Click on the day EditText (index 9) to modify the day value",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/numberpicker_input",
+        "class_name": "EditText",
+        "content": "15"
+      }
+    },
+    {
+      "description": "Type \"24\" to set the day to 24",
+      "action": {
+        "action_type": "type",
+        "resource_id": "android:id/numberpicker_input",
+        "class_name": "EditText",
+        "content": "15",
+        "input_text": "24",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the date field (index 9) once again as per user instruction",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/numberpicker_input",
+        "class_name": "EditText",
+        "content": "24"
+      }
+    },
+    {
+      "description": "Click 'OK' button (index 17) to confirm the date",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Click on the first event \"Appointment for Campaign\" (index 15) to open it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_holder",
+        "class_name": "ViewGroup"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 6) to delete this event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/delete",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click \"Yes\" button (index 5) to confirm deletion of the first event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "Yes"
+      }
+    },
+    {
+      "description": "Click on the second event \"Catch up on Budget Planning\" (index 15) to open it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_holder",
+        "class_name": "ViewGroup"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 6) to delete this event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/delete",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click \"Yes\" button (index 5) to confirm deletion of the second event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "Yes"
+      }
+    },
+    {
+      "description": "Click on the event \"Workshop on Campaign\" (index 15) to open it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_holder",
+        "class_name": "ViewGroup"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 6) to delete this event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/delete",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click \"Yes\" button (index 5) to confirm deletion of the third event",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "Yes"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "In Simple Calendar Pro, delete all the calendar events on 2023-10-24. Firstly, you should change the view to the daily view. Then 'Go to date' through 'More options'. After type the date, you should click it once again before click 'OK'."
+  ],
+  "plan": ""
+}

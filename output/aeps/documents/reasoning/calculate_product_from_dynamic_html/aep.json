@@ -1,0 +1,1288 @@
+{
+  "name": "calculate_product_from_dynamic_html",
+  "description": "Open a local HTML file, extract five sequential numbers by interacting with the page, calculate their product, and submit the result.",
+  "aep_level": "reasoning",
+  "tags": [
+    "calculation",
+    "data_extraction",
+    "web_interaction",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "calculate_product_from_dynamic_html/calculate_product_from_dynamic_html.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "I'm starting from the home screen. The user wants me to open task.html from the Downloads folder in the file manager, then open it with Chrome. I need to first open the file manager app to navigate to the Downloads folder.",
+        "description": "Open the Files app (file manager) to access the Downloads folder",
+        "action": {
+          "action_type": "open_app",
+          "package": "Files"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Mon, Apr 20|Mon, Apr 20",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The Files app is open and I can see task.html in the Downloads folder. The next step is to click on the task.html file to open it. This should prompt me to choose an app to open it with, at which point I'll select Chrome.",
+          "description": "Click on task.html file to open it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/title",
+            "class_name": "TextView",
+            "content": "task.html"
+          }
+        },
+        {
+          "thought": "The dialog is prompting me to open the file with Chrome. I need to select \"Just once\" to open it with Chrome for this instance. This will allow me to proceed with reading the numbers and clicking the button as instructed.",
+          "description": "Click \"Just once\" to open task.html with Chrome",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button_once",
+            "class_name": "Button",
+            "content": "Just once"
+          }
+        },
+        {
+          "thought": "Chrome is showing the welcome screen with \"Accept & continue\" button. I need to click this button to proceed past the welcome screen and access the task.html file.",
+          "description": "Click \"Accept & continue\" to proceed past Chrome welcome screen",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.android.chrome:id/terms_accept",
+            "class_name": "Button",
+            "content": "Accept & continue"
+          }
+        },
+        {
+          "thought": "Chrome is showing a \"Turn on sync?\" prompt. I need to skip this by clicking \"No thanks\" to proceed to the task.html file. This is a standard Chrome setup flow that needs to be bypassed to access the actual content.",
+          "description": "Click \"No thanks\" to skip Chrome sync setup",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.android.chrome:id/negative_button",
+            "class_name": "Button",
+            "content": "No thanks"
+          }
+        },
+        {
+          "thought": "The \"No thanks\" button click may not have registered properly. I can see the \"No thanks\" text at the bottom left of the screen. I'll try clicking it again to dismiss the sync prompt and proceed to the task.html file.",
+          "description": "Click \"No thanks\" again to dismiss Chrome sync setup",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.android.chrome:id/negative_button",
+            "class_name": "Button",
+            "content": "No thanks"
+          }
+        },
+        {
+          "thought": "The previous attempt to open task.html with Chrome seems to have been interrupted. I'm back in the Files app showing the Downloads folder with task.html visible. I need to click on task.html again to open it, then select Chrome when prompted.",
+          "description": "Click on task.html file to open it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/title",
+            "class_name": "TextView",
+            "content": "task.html"
+          }
+        },
+        {
+          "thought": "The \"Open with Chrome\" dialog is displayed. I need to click \"Just once\" to open task.html with Chrome. This will allow me to proceed with the task of reading numbers and clicking the button.",
+          "description": "Click \"Just once\" to open task.html with Chrome",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button_once",
+            "class_name": "Button",
+            "content": "Just once"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.documentsui",
+        "activity_name": "Files",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.documentsui:id/coordinator_layout",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.documentsui:id/drawer_layout",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,667",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.google.android.documentsui:id/horizontal_breadcrumb",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,257,1080,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,257,288,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.google.android.documentsui:id/breadcrumb_text",
+            "className": "TextView",
+            "text": "Downloads",
+            "bounds": "0,257,288,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,383,1080,509",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "CompoundButton",
+            "text": "Images",
+            "bounds": "64,383,319,509",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "CompoundButton",
+            "text": "Audio",
+            "bounds": "341,383,571,509",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "CompoundButton",
+            "text": "Videos",
+            "bounds": "593,383,840,509",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "CompoundButton",
+            "text": "Documents",
+            "bounds": "862,383,1080,509",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.documentsui:id/header_title",
+            "className": "TextView",
+            "text": "Files in Downloads",
+            "bounds": "63,509,890,667",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.documentsui:id/sub_menu_list",
+            "className": "TextView",
+            "text": "List view",
+            "bounds": "890,525,1017,651",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Show roots",
+            "bounds": "0,128,147,254",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Downloads",
+            "bounds": "189,155,453,226",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.google.android.documentsui:id/option_menu_search",
+            "className": "TextView",
+            "text": "Search",
+            "bounds": "827,128,954,254",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "954,128,1080,254",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.google.android.documentsui:id/dir_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.google.android.documentsui:id/item_root",
+            "className": "CardView",
+            "text": "",
+            "bounds": "64,678,529,1279",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "task.html",
+            "bounds": "196,1164,349,1215",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.google.android.documentsui:id/details",
+            "className": "TextView",
+            "text": "2.23 kB",
+            "bounds": "196,1215,302,1258",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.google.android.documentsui:id/date",
+            "className": "TextView",
+            "text": "17:12",
+            "bounds": "313,1215,393,1258",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.google.android.documentsui:id/drawer_edge",
+            "className": "View",
+            "text": "",
+            "bounds": "0,128,32,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.google.android.documentsui:id/container_save",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2337,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "android:id/contentPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Open with Chrome",
+            "bounds": "126,1389,1017,1446",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/button_once",
+            "className": "Button",
+            "text": "Just once",
+            "bounds": "631,1557,853,1699",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "android:id/button_always",
+            "className": "Button",
+            "text": "Always",
+            "bounds": "853,1557,1033,1699",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Use a different app",
+            "bounds": "0,1723,1080,1890",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/profile_tabhost",
+            "className": "TabHost",
+            "text": "",
+            "bounds": "0,1890,1080,2397",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/profile_pager",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,1890,1080,2397",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "android:id/resolver_list",
+            "className": "ListView",
+            "text": "",
+            "bounds": "0,1890,1080,2397",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1890,1080,2038",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "HTML Viewer",
+            "bounds": "126,1935,378,1992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,2038,1080,2186",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "126,2083,256,2140",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,2186,1080,2334",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "Termux",
+            "bounds": "126,2231,263,2288",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.android.chrome:id/fre_pager",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.android.chrome:id/scroll_view",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2085",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.android.chrome:id/title",
+            "className": "TextView",
+            "text": "Welcome to Chrome",
+            "bounds": "278,1174,802,1252",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.android.chrome:id/tos_and_privacy",
+            "className": "TextView",
+            "text": "By continuing, you agree to the Terms of Service.\nTo help improve the app, Chrome sends usage and crash data to Google. Manage",
+            "bounds": "63,1336,1017,1507",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.android.chrome:id/terms_accept",
+            "className": "Button",
+            "text": "Accept & continue",
+            "bounds": "326,2148,754,2274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.android.chrome:id/signin_scroll_view",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.android.chrome:id/signin_title",
+            "className": "TextView",
+            "text": "Turn on sync?",
+            "bounds": "42,527,402,600",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.android.chrome:id/signin_sync_title",
+            "className": "TextView",
+            "text": "Sync your passwords, history & more on all devices",
+            "bounds": "42,642,1038,699",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.android.chrome:id/signin_sync_description",
+            "className": "TextView",
+            "text": "Google may use your history to personalize Search and other Google services",
+            "bounds": "42,699,1038,793",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.android.chrome:id/signin_details_description",
+            "className": "TextView",
+            "text": "You can always choose what to sync in settings.",
+            "bounds": "42,880,1038,931",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.android.chrome:id/negative_button",
+            "className": "Button",
+            "text": "No thanks",
+            "bounds": "42,2169,273,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.android.chrome:id/positive_button",
+            "className": "Button",
+            "text": "Add account",
+            "bounds": "692,2169,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The task.html file is now open in Chrome showing the number \"7\" and a \"Click Me\" button. I need to read the number first, then click the button, and repeat this 5 times. Let me start by reading the displayed number.",
+          "description": "Read the number displayed on the page (currently showing 7)",
+          "action": {
+            "action_type": "read",
+            "resource_id": "number",
+            "class_name": "TextView",
+            "content": "7"
+          }
+        },
+        {
+          "thought": "I've successfully read the first number: 7. Now I need to click the \"Click Me\" button to proceed to the next number. I'll continue this process 5 times total, tracking all numbers to calculate their product later.",
+          "description": "Click the \"Click Me\" button",
+          "action": {
+            "action_type": "click",
+            "resource_id": "button",
+            "class_name": "Button",
+            "content": "Click Me"
+          }
+        },
+        {
+          "thought": "After clicking \"Click Me\", the number changed from 7 to 3. I need to read this new number and continue the process. I've collected 2 numbers so far: 7 and 3. I need 3 more iterations to get all 5 numbers.",
+          "description": "Read the current number displayed (3)",
+          "action": {
+            "action_type": "read",
+            "resource_id": "number",
+            "class_name": "TextView",
+            "content": "2"
+          }
+        },
+        {
+          "thought": "I've successfully read the second number: 3. Now I need to click the \"Click Me\" button again to get the third number. I have collected 2 numbers so far (7 and 3) and need 3 more iterations to complete the 5 repetitions.",
+          "description": "Click the \"Click Me\" button to get the next number",
+          "action": {
+            "action_type": "click",
+            "resource_id": "button",
+            "class_name": "Button",
+            "content": "Click Me"
+          }
+        },
+        {
+          "thought": "After clicking \"Click Me\", the number changed to 2. I need to read this third number and continue the process. I have collected 3 numbers so far (7, 3, and 2) and need 2 more iterations to complete the 5 repetitions.",
+          "description": "Read the current number displayed (2)",
+          "action": {
+            "action_type": "read",
+            "resource_id": "number",
+            "class_name": "TextView",
+            "content": "6"
+          }
+        },
+        {
+          "thought": "I've successfully read the third number: 2. Now I need to click the \"Click Me\" button again to get the fourth number. I have collected 3 numbers so far (7, 3, and 2) and need 2 more iterations to complete the 5 repetitions.",
+          "description": "Click the \"Click Me\" button to get the next number",
+          "action": {
+            "action_type": "click",
+            "resource_id": "answer",
+            "class_name": "EditText",
+            "content": "Enter the product"
+          }
+        },
+        {
+          "thought": "After clicking \"Click Me\", the number changed to 9. I need to read this fourth number and continue the process. I have collected 4 numbers so far (7, 3, 2, and 9) and need 1 more iteration to complete the 5 repetitions.",
+          "description": "Read the current number displayed (9)",
+          "action": {
+            "action_type": "read",
+            "resource_id": "form",
+            "class_name": "View"
+          }
+        },
+        {
+          "thought": "I've successfully read the fourth number: 9. Now I need to click the \"Click Me\" button one more time to get the fifth and final number. I have collected 4 numbers so far (7, 3, 2, and 9) and need 1 more iteration to complete the 5 repetitions.",
+          "description": "Click the \"Click Me\" button to get the fifth number",
+          "action": {
+            "action_type": "click",
+            "resource_id": "answer",
+            "class_name": "EditText",
+            "content": "2268, Enter the product"
+          }
+        },
+        {
+          "thought": "After clicking \"Click Me\", the number changed to 6. This is the fifth and final number. I need to read this number and then calculate the product of all five numbers: 7 × 3 × 2 × 9 × 6.",
+          "description": "Read the fifth number displayed (6)",
+          "action": {
+            "action_type": "read",
+            "resource_id": "number",
+            "class_name": "TextView",
+            "content": "6"
+          }
+        },
+        {
+          "thought": "I have successfully collected all 5 numbers: 7, 3, 2, 9, and 6. The product is 7 × 3 × 2 × 9 × 6 = 2268. Now I need to find the form to enter this product. The current screen still shows the number and \"Click Me\" button. I may need to click \"Click Me\" again to reveal the form, or the form might appear after completing all iterations. Let me click \"Click Me\" to see what happens next.",
+          "description": "Click \"Click Me\" button to see if the form appears",
+          "action": {
+            "action_type": "click",
+            "resource_id": "button",
+            "class_name": "Button",
+            "content": "Click Me"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.android.chrome",
+        "activity_name": "Chrome",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "WebView",
+            "text": "Memory Task",
+            "bounds": "0,275,1082,2339",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "number",
+            "className": "TextView",
+            "text": "7",
+            "bounds": "8,329,1073,393",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "button",
+            "className": "Button",
+            "text": "Click Me",
+            "bounds": "466,414,616,472",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.android.chrome:id/home_button",
+            "className": "ImageButton",
+            "text": "Home",
+            "bounds": "0,128,126,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.android.chrome:id/location_bar",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "126,128,828,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.android.chrome:id/location_bar_status",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "137,128,221,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.android.chrome:id/location_bar_status_icon",
+            "className": "ImageView",
+            "text": "Your connection to this site is not secure",
+            "bounds": "147,128,210,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.android.chrome:id/url_bar",
+            "className": "EditText",
+            "text": "content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftask.html",
+            "bounds": "221,136,807,267",
+            "state_desc": "",
+            "hint": "Search or type web address"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.android.chrome:id/toolbar_buttons",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "828,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.android.chrome:id/tab_switcher_button",
+            "className": "ImageButton",
+            "text": "Switch or close tabs",
+            "bounds": "828,128,954,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.android.chrome:id/menu_button",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "954,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "number",
+            "className": "TextView",
+            "text": "3",
+            "bounds": "8,329,1073,393",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "number",
+            "className": "TextView",
+            "text": "2",
+            "bounds": "8,329,1073,393",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "number",
+            "className": "TextView",
+            "text": "9",
+            "bounds": "8,329,1073,393",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "number",
+            "className": "TextView",
+            "text": "6",
+            "bounds": "8,329,1073,393",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "form",
+            "className": "View",
+            "text": "",
+            "bounds": "8,329,1073,369",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "answer",
+            "className": "EditText",
+            "text": "Enter the product",
+            "bounds": "348,329,639,369",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "Button",
+            "text": "Submit",
+            "bounds": "642,329,733,369",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.android.chrome:id/home_button",
+            "className": "ImageButton",
+            "text": "Home",
+            "bounds": "0,128,126,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.android.chrome:id/location_bar",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "126,128,828,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.android.chrome:id/location_bar_status",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "137,128,221,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.android.chrome:id/location_bar_status_icon",
+            "className": "ImageView",
+            "text": "Your connection to this site is not secure",
+            "bounds": "147,128,210,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.android.chrome:id/url_bar",
+            "className": "EditText",
+            "text": "content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftask.html",
+            "bounds": "221,136,807,267",
+            "state_desc": "",
+            "hint": "Search or type web address"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.android.chrome:id/toolbar_buttons",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "828,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.android.chrome:id/tab_switcher_button",
+            "className": "ImageButton",
+            "text": "Switch or close tabs",
+            "bounds": "828,128,954,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.android.chrome:id/menu_button",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "954,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "answer",
+            "className": "EditText",
+            "text": "2268, Enter the product",
+            "bounds": "324,369,833,441",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The form is now visible with an input field and Submit button. I need to enter the product (2268) that I calculated from the five numbers (7 × 3 × 2 × 9 × 6 = 2268). I'll click on the input field first to focus it, then type the product value.",
+          "description": "Click on the input field \"Enter the product\" to focus it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "answer",
+            "class_name": "EditText",
+            "content": "Enter the product"
+          }
+        },
+        {
+          "thought": "The input field is focused and the keyboard is visible. I need to type the product value 2268 into the field. The calculated product from the five numbers (7 × 3 × 2 × 9 × 6) is 2268.",
+          "description": "Type \"2268\" into the focused input field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "answer",
+            "class_name": "EditText",
+            "content": "Enter the product",
+            "input_text": "2268",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The product value 2268 has been successfully entered into the input field. Now I need to click the \"Submit\" button to complete the task. The Submit button is visible on the screen next to the input field.",
+          "description": "Click the \"Submit\" button to submit the form with the product value 2268",
+          "action": {
+            "action_type": "click",
+            "class_name": "Button",
+            "content": "Submit"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.android.chrome",
+        "activity_name": "Chrome",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "WebView",
+            "text": "Memory Task",
+            "bounds": "0,275,1082,2339",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "form",
+            "className": "View",
+            "text": "",
+            "bounds": "8,329,1073,369",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "answer",
+            "className": "EditText",
+            "text": "Enter the product",
+            "bounds": "348,329,639,369",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "Button",
+            "text": "Submit",
+            "bounds": "642,329,733,369",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.android.chrome:id/home_button",
+            "className": "ImageButton",
+            "text": "Home",
+            "bounds": "0,128,126,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.android.chrome:id/location_bar",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "126,128,828,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.android.chrome:id/location_bar_status",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "137,128,221,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.android.chrome:id/location_bar_status_icon",
+            "className": "ImageView",
+            "text": "Your connection to this site is not secure",
+            "bounds": "147,128,210,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.android.chrome:id/url_bar",
+            "className": "EditText",
+            "text": "content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftask.html",
+            "bounds": "221,136,807,267",
+            "state_desc": "",
+            "hint": "Search or type web address"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.android.chrome:id/toolbar_buttons",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "828,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.android.chrome:id/tab_switcher_button",
+            "className": "ImageButton",
+            "text": "Switch or close tabs",
+            "bounds": "828,128,954,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.android.chrome:id/menu_button",
+            "className": "ImageButton",
+            "text": "More options",
+            "bounds": "954,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "answer",
+            "className": "EditText",
+            "text": "2268, Enter the product",
+            "bounds": "324,369,833,441",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Open the file task.html in Downloads in the file manager; when prompted open it with Chrome. Read the numbers displayed (You must use \"read\"), then click the \"Click Me\" button. Repeat 5 times, and enter their product in the form, then submit."
+  ],
+  "plan": "1. Open the file manager and navigate to the Downloads folder.\n2. Open task.html using Chrome and dismiss any initial setup prompts.\n3. Read the displayed number and click the 'Click Me' button.\n4. Repeat the read and click process until five numbers are collected.\n5. Calculate the product of the five extracted numbers.\n6. Enter the calculated product into the input field and submit the form."
+}

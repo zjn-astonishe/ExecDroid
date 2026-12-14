@@ -1,0 +1,167 @@
+{
+  "name": "copy_file_via_search",
+  "description": "Copy a file from one directory to another using search functionality to locate the target file",
+  "aep_level": "workflow",
+  "tags": [
+    "search",
+    "ui_navigation",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Gallery"
+    ]
+  },
+  "script_path": "copy_file_via_search/copy_file_via_search.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "source_directory",
+      "description": "The source directory where the file is located",
+      "param_type": "string",
+      "default_value": "DCIM"
+    },
+    {
+      "name": "target_directory",
+      "description": "The target directory where the file copy will be saved",
+      "param_type": "string",
+      "default_value": "Download"
+    },
+    {
+      "name": "file_name",
+      "description": "The name of the file to be copied",
+      "param_type": "string",
+      "default_value": "receipt_fancy_banana_copy.jpg"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Simple Gallery Pro app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple Gallery Pro"
+      }
+    },
+    {
+      "description": "Click on the search icon.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search_icon",
+        "class_name": "ImageView",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"receipt_fancy_banana_copy.jpg\" in the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Search folders|Search folders",
+        "input_text": "receipt_fancy_banana_copy.jpg",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on \"Switch to file search across all visible folders\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/directories_switch_searching",
+        "class_name": "TextView",
+        "content": "Switch to file search across all visible folders"
+      }
+    },
+    {
+      "description": "Type \"receipt_fancy_banana_copy.jpg\" in the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Search folders|Search files",
+        "input_text": "receipt_fancy_banana_copy.jpg",
+        "clear": true
+      }
+    },
+    {
+      "description": "Long press on the image to select it.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+        "class_name": "RelativeLayout"
+      }
+    },
+    {
+      "description": "Click on the \"More options\" button.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click on \"Copy to\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/title",
+        "class_name": "TextView",
+        "content": "Copy to"
+      }
+    },
+    {
+      "description": "Click on \"Other folder\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button3",
+        "class_name": "Button",
+        "content": "Other folder"
+      }
+    },
+    {
+      "description": "Click on \"Internal\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/breadcrumb_text",
+        "class_name": "TextView",
+        "content": "Internal"
+      }
+    },
+    {
+      "description": "Click on \"Internal\".",
+      "action": {
+        "action_type": "click",
+        "class_name": "RadioButton",
+        "content": "Internal",
+        "state": "selected"
+      }
+    },
+    {
+      "description": "Click on the \"Download\" folder.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/list_item_name",
+        "class_name": "TextView",
+        "content": "Download"
+      }
+    },
+    {
+      "description": "Click \"OK\" to paste the file.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "In Simple Gallery Pro, copy receipt_fancy_banana_copy.jpg in DCIM and save a copy with the same name in Download.Use search to find the target file."
+  ],
+  "plan": ""
+}

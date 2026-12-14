@@ -1,0 +1,127 @@
+{
+  "name": "move_note_between_folders",
+  "description": "Move a note between folders in the Markor app",
+  "aep_level": "workflow",
+  "tags": [
+    "markor",
+    "ui_navigation",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor"
+    ]
+  },
+  "script_path": "move_note_between_folders/move_note_between_folders.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "note_name",
+      "description": "The name of the note file to move",
+      "param_type": "string",
+      "default_value": "warm_unicorn_final.txt"
+    },
+    {
+      "name": "source_folder",
+      "description": "The folder to move the note from",
+      "param_type": "string",
+      "default_value": "MeetingMinutes"
+    },
+    {
+      "name": "destination_folder",
+      "description": "The folder to move the note to",
+      "param_type": "string",
+      "default_value": "DailyNotes"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using the `open_app` action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click on the \"MeetingMinutes\" folder to open it.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "Folder MeetingMinutes 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Long-press on the file \"warm_unicorn_final.txt\" to open the context menu.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File warm_unicorn_final.txt 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the three-dot \"More options\" button in the top-right corner of the toolbar to open the context menu.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click on the \"Move\" option in the context menu.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/title",
+        "class_name": "TextView",
+        "content": "Move"
+      }
+    },
+    {
+      "description": "Click on the \"markor\" folder (index 5) to navigate to the parent directory where \"DailyNotes\" resides.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "Folder markor /storage/emulated/0/Documents/markor"
+      }
+    },
+    {
+      "description": "Click on the \"DailyNotes\" folder (index 6) to select it as the destination.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "Folder DailyNotes 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the \"SELECT THIS FOLDER\" button (index 10) to confirm and execute the move.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/ui__filesystem_dialog__button_ok",
+        "class_name": "TextView",
+        "content": "SELECT THIS FOLDER"
+      }
+    },
+    {
+      "description": "Click on the breadcrumb \"> MeetingMinutes\" (index 2) to navigate up to the parent directory (/storage/emulated/0/Documents/markor).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/toolbar",
+        "class_name": "ViewGroup"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "In Markor, move the note warm_unicorn_final.txt from MeetingMinutes to DailyNotes."
+  ],
+  "plan": ""
+}

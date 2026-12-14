@@ -1,0 +1,408 @@
+{
+  "name": "add_recipes_from_image",
+  "description": "Add recipes from an image file in Simple Gallery Pro to the Broccoli recipe app",
+  "aep_level": "workflow",
+  "tags": [
+    "ui_navigation",
+    "cross_app_workflow",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.gallery.pro",
+      "com.flauschcode.broccoli"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Gallery",
+      "Broccoli"
+    ]
+  },
+  "script_path": "add_recipes_from_image/add_recipes_from_image.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "image_filename",
+      "description": "The filename of the image containing recipes to be added",
+      "param_type": "string",
+      "default_value": "recipes.jpg"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open Simple Gallery Pro app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple Gallery Pro"
+      }
+    },
+    {
+      "description": "Click on the search field in Simple Gallery Pro to activate it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Search folders|Search folders"
+      }
+    },
+    {
+      "description": "Type \"recipes.jpg\" in the search field to find the image",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Search folders|Search folders",
+        "input_text": "recipes.jpg",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on \"Switch to file search across all visible folders\" to expand search scope",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/directories_switch_searching",
+        "class_name": "TextView",
+        "content": "Switch to file search across all visible folders"
+      }
+    },
+    {
+      "description": "Click on the recipes.jpg thumbnail to open the image",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+        "class_name": "RelativeLayout"
+      }
+    },
+    {
+      "description": "Open the Broccoli recipe app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Click the \"+\" FAB button to start adding a new recipe",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Click on the Title field and type \"Lemon Garlic Tilapia\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Lemon Garlic Tilapia",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Description field and type \"An ideal recipe for experimenting with different flavors and ingredients.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "An ideal recipe for experimenting with different flavors and ingredients."
+      }
+    },
+    {
+      "description": "Click on the Servings field and type \"8 servings\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "8 servings"
+      }
+    },
+    {
+      "description": "Click on the Time field and type \"4 hrs\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "4 hrs"
+      }
+    },
+    {
+      "description": "Scroll down to reveal Ingredients and Directions fields",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          500,
+          750
+        ],
+        "coordinate2": [
+          500,
+          300
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click on the Ingredients field and type \"as needed\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "as needed"
+      }
+    },
+    {
+      "description": "Click on the Directions field and type \"Sauté tilapia in butter, add lemon juice and garlic. Serve with steamed vegetables. Try adding a pinch of your favorite spices for extra flavor.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Sauté tilapia in butter, add lemon juice and garlic. Serve with steamed vegetables. Try adding a pinch of your favorite spices for extra flavor."
+      }
+    },
+    {
+      "description": "Click the SAVE button to save Recipe 1",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click the back arrow to return to the main recipe list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click the \"+\" FAB button to add Recipe 2 (Tomato Basil Bruschetta)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Click on the Title field and type \"Tomato Basil Bruschetta\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title"
+      }
+    },
+    {
+      "description": "Type \"Tomato Basil Bruschetta\" in the Title field",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Tomato Basil Bruschetta",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Description field and type \"A quick and easy meal, perfect for busy weekdays.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "A quick and easy meal, perfect for busy weekdays.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Servings field and type \"3-4 servings\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "3-4 servings",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Time field and type \"2 hrs\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "2 hrs",
+        "clear": true
+      }
+    },
+    {
+      "description": "Scroll down to reveal Ingredients and Directions fields",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          700
+        ],
+        "coordinate2": [
+          540,
+          300
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click on the Ingredients field and type \"flexible ingredients\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "flexible ingredients",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Directions field and type \"Top sliced baguette with a mix of chopped tomatoes, basil, garlic, olive oil, salt, and pepper. Garnish with fresh herbs for a more vibrant taste.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Top sliced baguette with a mix of chopped tomatoes, basil, garlic, olive oil, salt, and pepper. Garnish with fresh herbs for a more vibrant taste.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the SAVE button to save Recipe 2",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click the back arrow to return to the main recipe list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click the \"+\" FAB button to add Recipe 3 (Lemon Garlic Tilapia - 2 hrs variant)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Click on the Title field and type \"Lemon Garlic Tilapia\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Lemon Garlic Tilapia",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Description field and type \"An ideal recipe for experimenting with different flavors and ingredients.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Servings field and type \"8 servings\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "8 servings",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Time field and type \"2 hrs\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "2 hrs",
+        "clear": true
+      }
+    },
+    {
+      "description": "Scroll down to reveal Ingredients and Directions fields",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          780
+        ],
+        "coordinate2": [
+          540,
+          300
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click on the Ingredients field and type \"flexible ingredients\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "flexible ingredients",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Directions field and type \"Sauté tilapia in butter, add lemon juice and garlic. Serve with steamed vegetables. Garnish with fresh herbs for a more vibrant taste.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Sauté tilapia in butter, add lemon juice and garlic. Serve with steamed vegetables. Garnish with fresh herbs for a more vibrant taste.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the SAVE button to save Recipe 3 (Lemon Garlic Tilapia - 2 hrs variant)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Add the recipes from recipes.jpg in Simple Gallery Pro to the Broccoli recipe app. Use search to find the \"recipes.jpg\" image in Simple Gallery Pro."
+  ],
+  "plan": ""
+}

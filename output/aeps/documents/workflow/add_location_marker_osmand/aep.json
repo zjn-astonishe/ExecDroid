@@ -1,0 +1,92 @@
+{
+  "name": "add_location_marker_osmand",
+  "description": "Add a location marker in the OsmAnd maps app",
+  "aep_level": "workflow",
+  "tags": [
+    "navigation",
+    "osmand",
+    "map_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.osmand.plus"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "OsmAnd~"
+    ]
+  },
+  "script_path": "add_location_marker_osmand/add_location_marker_osmand.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "location_name",
+      "description": "The name of the location to add as a marker",
+      "param_type": "string",
+      "default_value": "Malbun, Liechtenstein"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the OsmAnd app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "OsmAnd"
+      }
+    },
+    {
+      "description": "Click the search button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/map_search_button",
+        "class_name": "FrameLayout",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Malbun, Liechtenstein\" into the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.osmand.plus:id/searchEditText",
+        "class_name": "EditText",
+        "content": "Type to search all|Search 5875 mi away",
+        "input_text": "Malbun, Liechtenstein",
+        "clear": true
+      }
+    },
+    {
+      "description": "Select the search result for \"Malbun\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/title",
+        "class_name": "TextView",
+        "content": "Malbun"
+      }
+    },
+    {
+      "description": "Click the \"SHOW MALBUN ON THE MAP\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/buttonToolbarTitle",
+        "class_name": "TextView",
+        "content": "SHOW MALBUN ON THE MAP"
+      }
+    },
+    {
+      "description": "Click the \"Marker\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/text",
+        "class_name": "TextView",
+        "content": "Marker"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Add a location marker for Malbun, Liechtenstein in the OsmAnd maps app."
+  ],
+  "plan": ""
+}

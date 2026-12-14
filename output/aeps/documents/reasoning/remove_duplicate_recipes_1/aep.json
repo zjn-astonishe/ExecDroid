@@ -1,0 +1,1796 @@
+{
+  "name": "remove_duplicate_recipes_1",
+  "description": "Identify and delete exact duplicate recipes in the Broccoli app while retaining one instance of each.",
+  "aep_level": "reasoning",
+  "tags": [
+    "search",
+    "ui_navigation",
+    "data_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "remove_duplicate_recipes_1/remove_duplicate_recipes_1.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "",
+        "description": "Open the Broccoli app.",
+        "action": {
+          "action_type": "open_app",
+          "package": "Broccoli"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I have opened the Broccoli app. Now I need to get a list of all recipe titles. From the screenshot, I can see the following recipe titles: \"Beef Stir Fry\" and \"Butternut Squash Soup\". I will add these to my memory. Then, I will proceed to the next step, which is to search for each recipe title to identify potential duplicates. I will start with \"Beef Stir Fry\".",
+          "description": "Search for \"Beef Stir Fry\" to identify potential duplicates.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/action_search",
+            "class_name": "Button",
+            "content": "Search"
+          }
+        },
+        {
+          "thought": "I have clicked the search button and now I see a search bar. I need to type \"Beef Stir Fry\" into the search bar. The search bar has the text \"Search in ALL RECIPES\" and index 9.",
+          "description": "Type \"Beef Stir Fry\" into the search bar.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+            "class_name": "AutoCompleteTextView",
+            "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+            "input_text": "Beef Stir Fry",
+            "clear": true
+          }
+        },
+        {
+          "thought": "I have searched for \"Beef Stir Fry\" and the search results show one recipe with that title. This means there are no duplicates of \"Beef Stir Fry\". I will now move on to the next recipe, \"Butternut Squash Soup\". I need to clear the search bar and then search for \"Butternut Squash Soup\".",
+          "description": "Clear the search bar.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/search_close_btn",
+            "class_name": "ImageView",
+            "content": "Clear query"
+          }
+        },
+        {
+          "thought": "I have cleared the search bar. Now I need to search for \"Butternut Squash Soup\". I will type \"Butternut Squash Soup\" into the search bar, which is element 9.",
+          "description": "Type \"Butternut Squash Soup\" into the search bar.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+            "class_name": "AutoCompleteTextView",
+            "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+            "input_text": "Butternut Squash Soup",
+            "clear": true
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.flauschcode.broccoli",
+        "activity_name": "Broccoli",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.flauschcode.broccoli:id/drawer_layout",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Open navigation drawer",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Recipes",
+            "bounds": "189,166,382,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.flauschcode.broccoli:id/spinner",
+            "className": "Spinner",
+            "text": "Categories",
+            "bounds": "42,285,953,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "All recipes",
+            "bounds": "42,312,827,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "953,285,1080,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "Recipes",
+            "bounds": "0,422,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,443,1059,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,443,336,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Beef Stir Fry",
+            "bounds": "336,494,1059,562",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "336,562,1059,656",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,656,1059,707",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,779,1059,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,779,336,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,830,1059,898",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "336,898,1059,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,992,1059,1043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1115,1059,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1115,336,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,1166,1059,1234",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,1234,1059,1328",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1328,1059,1379",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1451,1059,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1451,336,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,1502,1059,1570",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,1570,1059,1664",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1664,1059,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1787,1059,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1787,336,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,1838,1059,1906",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,1906,1059,2000",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,2000,1059,2051",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,2123,1059,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,2123,336,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,2174,1059,2242",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,2242,1059,2336",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Collapse",
+            "bounds": "0,275,147,422",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.flauschcode.broccoli:id/action_search",
+            "className": "LinearLayoutCompat",
+            "text": "",
+            "bounds": "147,285,1080,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/search_src_text",
+            "className": "AutoCompleteTextView",
+            "text": "Search in ALL RECIPES",
+            "bounds": "168,300,1059,395",
+            "state_desc": "",
+            "hint": "Search in ALL RECIPES"
+          },
+          {
+            "index": 36,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,1928,1038,2075",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/search_src_text",
+            "className": "AutoCompleteTextView",
+            "text": "Beef Stir Fry",
+            "bounds": "168,300,954,395",
+            "state_desc": "",
+            "hint": "Search in ALL RECIPES"
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/search_close_btn",
+            "className": "ImageView",
+            "text": "Clear query",
+            "bounds": "954,285,1059,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "Recipes",
+            "bounds": "0,422,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,443,1059,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,443,336,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Beef Stir Fry",
+            "bounds": "336,494,1059,562",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "336,562,1059,656",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,656,1059,707",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,1928,1038,2075",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "",
+          "description": "Click on the first \"Butternut Squash Soup\" recipe to view its details.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Butternut Squash Soup"
+          }
+        },
+        {
+          "thought": "I have opened the first \"Butternut Squash Soup\" recipe. I will now record its details in memory.\n\n**Recipe 1 Details:**\n*   **Title:** Butternut Squash Soup\n*   **Description:** A quick and easy meal, perfect for busy weekdays.\n*   **Servings:** 8 servings\n*   **Preparation Time:** 4 hrs\n*   **Ingredients:** per individual taste\n*   **Directions:** Sauté onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Feel free to substitute with ingredients you have on hand.\n\nNow I need to go back to the search results to check the other recipes. I will use the \"Navigate up\" button at index 5.",
+          "description": "Go back to the search results.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have returned to the search results. Now I need to click on the second \"Butternut Squash Soup\" recipe to view its details. The second recipe is at index 19.",
+          "description": "Click on the second \"Butternut Squash Soup\" recipe to view its details.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Butternut Squash Soup"
+          }
+        },
+        {
+          "thought": "I have opened the second \"Butternut Squash Soup\" recipe. I will now record its details in memory and compare them to the first recipe.\n\n**Recipe 2 Details:**\n*   **Title:** Butternut Squash Soup\n*   **Description:** An ideal recipe for experimenting with different flavors and ingredients.\n*   **Servings:** 2 servings\n*   **Preparation Time:** 10 mins\n*   **Ingredients:** as per recipe\n*   **Directions:** Sauté onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Garnish with fresh herbs for a more vibrant taste.\n\nComparing Recipe 2 to Recipe 1, I can see that the description, servings, preparation time, ingredients, and directions are all different. Therefore, this is not a duplicate.\n\nI will now go back to the search results and check the third recipe. I will use the \"Navigate up\" button at index 5.",
+          "description": "Go back to the search results.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have returned to the search results. Now I need to click on the third \"Butternut Squash Soup\" recipe to view its details. The third recipe is at index 24.",
+          "description": "Click on the third \"Butternut Squash Soup\" recipe to view its details.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+            "class_name": "TextView",
+            "content": "Butternut Squash Soup"
+          }
+        },
+        {
+          "thought": "",
+          "description": "Go back to the search results.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have returned to the search results. Now I need to click on the fourth \"Butternut Squash Soup\" recipe to view its details. The fourth recipe is at index 29.",
+          "description": "Click on the fourth \"Butternut Squash Soup\" recipe to view its details.",
+          "action": {
+            "action_type": "click",
+            "class_name": "CardView"
+          }
+        },
+        {
+          "thought": "I have opened the fourth \"Butternut Squash Soup\" recipe. I will now record its details in memory and compare them to the previous recipes.\n\n**Recipe 4 Details:**\n*   **Title:** Butternut Squash Soup\n*   **Description:** A delicious and healthy choice for any time of the day.\n*   **Servings:** 6 servings\n*   **Preparation Time:** 10 mins\n*   **Ingredients:** n/a\n*   **Directions:** Sauté onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Feel free to substitute with ingredients you have on hand.\n\nComparing Recipe 4 to the previous recipes, I can see that it is not a duplicate of any of them.\n\nI will now go back to the search results and check the fifth and final recipe. I will use the \"Navigate up\" button at index 5.",
+          "description": "Go back to the search results.",
+          "action": {
+            "action_type": "system_button",
+            "button": "back"
+          }
+        },
+        {
+          "thought": "I have returned to the search results. Now I need to click on the fifth \"Butternut Squash Soup\" recipe to view its details. The fifth recipe is at index 32.",
+          "description": "Click on the fifth \"Butternut Squash Soup\" recipe to view its details.",
+          "action": {
+            "action_type": "click",
+            "class_name": "CardView"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.flauschcode.broccoli",
+        "activity_name": "Broccoli",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.flauschcode.broccoli:id/drawer_layout",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Open navigation drawer",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Recipes",
+            "bounds": "189,166,382,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Collapse",
+            "bounds": "0,275,147,422",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.flauschcode.broccoli:id/action_search",
+            "className": "LinearLayoutCompat",
+            "text": "",
+            "bounds": "147,285,1080,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/search_src_text",
+            "className": "AutoCompleteTextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "168,300,954,395",
+            "state_desc": "",
+            "hint": "Search in ALL RECIPES"
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/search_close_btn",
+            "className": "ImageView",
+            "text": "Clear query",
+            "bounds": "954,285,1059,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "Recipes",
+            "bounds": "0,422,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,443,1059,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,443,336,758",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,494,1059,562",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "336,562,1059,656",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,656,1059,707",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,779,1059,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,779,336,1094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,830,1059,898",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,898,1059,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,992,1059,1043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1115,1059,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1115,336,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,1166,1059,1234",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,1234,1059,1328",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1328,1059,1379",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1451,1059,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1451,336,1766",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,1502,1059,1570",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "336,1570,1059,1664",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,1664,1059,1715",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1787,1059,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.flauschcode.broccoli:id/card_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "21,1787,336,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "336,1838,1059,1906",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "336,1906,1059,2000",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.flauschcode.broccoli:id/card_text_view_source",
+            "className": "TextView",
+            "text": "",
+            "bounds": "336,2000,1059,2051",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,1928,1038,2075",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.flauschcode.broccoli:id/toolbar_layout",
+            "className": "FrameLayout",
+            "text": "Butternut Squash Soup",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.flauschcode.broccoli:id/backdrop",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.flauschcode.broccoli:id/action_details_like",
+            "className": "Button",
+            "text": "Mark as favorite",
+            "bounds": "848,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.flauschcode.broccoli:id/scroll_view",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/details_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "42,317,1038,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/details_icon_servings",
+            "className": "ImageView",
+            "text": "Servings",
+            "bounds": "42,437,105,494",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "8 servings",
+            "bounds": "105,437,419,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/details_icon_preparation_time",
+            "className": "ImageView",
+            "text": "Time",
+            "bounds": "419,437,482,494",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/details_preparation_time",
+            "className": "TextView",
+            "text": "4 hrs",
+            "bounds": "495,437,577,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/details_description",
+            "className": "TextView",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "42,536,870,587",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Ingredients",
+            "bounds": "42,642,276,705",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "per individual taste",
+            "bounds": "42,718,353,769",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Directions",
+            "bounds": "42,811,253,874",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.flauschcode.broccoli:id/direction_position",
+            "className": "TextView",
+            "text": "1",
+            "bounds": "55,900,76,951",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Sauté onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Feel free to substitute with ingredients you have on hand.",
+            "bounds": "102,900,1025,1080",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.flauschcode.broccoli:id/fab_cooking_assistant",
+            "className": "ImageButton",
+            "text": "Cook",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "2 servings",
+            "bounds": "105,437,419,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/details_preparation_time",
+            "className": "TextView",
+            "text": "10 mins",
+            "bounds": "495,437,626,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/details_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "42,536,1038,630",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "as per recipe",
+            "bounds": "42,761,255,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Sauté onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Garnish with fresh herbs for a more vibrant taste.",
+            "bounds": "102,943,1025,1123",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "1 serving",
+            "bounds": "105,437,400,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/details_preparation_time",
+            "className": "TextView",
+            "text": "30 mins",
+            "bounds": "476,437,607,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "to preference",
+            "bounds": "42,761,262,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Sauté onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Try adding a pinch of your favorite spices for extra flavor.",
+            "bounds": "102,943,1025,1123",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "6 servings",
+            "bounds": "105,437,419,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/details_description",
+            "className": "TextView",
+            "text": "A delicious and healthy choice for any time of the day.",
+            "bounds": "42,536,922,587",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "n/a",
+            "bounds": "42,718,97,769",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I have opened the fifth \"Butternut Squash Soup\" recipe. I will now record its details in memory and compare them to the previous recipes.\n\n**Recipe 5 Details:**\n*   **Title:** Butternut Squash Soup\n*   **Description:** An ideal recipe for experimenting with different flavors and ingredients.\n*   **Servings:** 8 servings\n*   **Preparation Time:** 2 hrs\n*   **Ingredients:** to preference\n*   **Directions:** Sauté onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Garnish with fresh herbs for a more vibrant taste.\n\nComparing Recipe 5 to the previous recipes, I can see that it is a duplicate of Recipe 2. I will now delete this recipe. To do this, I will click the \"More options\" button at index 7, then click \"Delete\".",
+          "description": "Click the \"More options\" button.",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageView",
+            "content": "More options"
+          }
+        },
+        {
+          "thought": "I have clicked the \"More options\" button. Now I need to click \"Delete\". The \"Delete\" button is at index 12.",
+          "description": "Click \"Delete\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/title",
+            "class_name": "TextView",
+            "content": "Delete"
+          }
+        },
+        {
+          "thought": "I have clicked \"Delete\" and now I see a confirmation dialog. I need to click the \"DELETE\" button to confirm the deletion. The \"DELETE\" button is at index 6.",
+          "description": "Click the \"DELETE\" button to confirm the deletion.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "DELETE"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.flauschcode.broccoli",
+        "activity_name": "Broccoli",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.flauschcode.broccoli:id/toolbar_layout",
+            "className": "FrameLayout",
+            "text": "Butternut Squash Soup",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.flauschcode.broccoli:id/backdrop",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "0,0,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.flauschcode.broccoli:id/action_details_like",
+            "className": "Button",
+            "text": "Mark as favorite",
+            "bounds": "848,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.flauschcode.broccoli:id/scroll_view",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/details_title",
+            "className": "TextView",
+            "text": "Butternut Squash Soup",
+            "bounds": "42,317,1038,395",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/details_icon_servings",
+            "className": "ImageView",
+            "text": "Servings",
+            "bounds": "42,437,105,494",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/details_servings",
+            "className": "TextView",
+            "text": "8 servings",
+            "bounds": "105,437,419,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/details_icon_preparation_time",
+            "className": "ImageView",
+            "text": "Time",
+            "bounds": "419,437,482,494",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/details_preparation_time",
+            "className": "TextView",
+            "text": "2 hrs",
+            "bounds": "495,437,577,488",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/details_description",
+            "className": "TextView",
+            "text": "An ideal recipe for experimenting with different flavors and ingredients.",
+            "bounds": "42,536,1038,630",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Ingredients",
+            "bounds": "42,685,276,748",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/ingredient_text",
+            "className": "TextView",
+            "text": "to preference",
+            "bounds": "42,761,262,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Directions",
+            "bounds": "42,854,253,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.flauschcode.broccoli:id/direction_position",
+            "className": "TextView",
+            "text": "1",
+            "bounds": "55,943,76,994",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.flauschcode.broccoli:id/direction_text",
+            "className": "TextView",
+            "text": "Sauté onions and garlic, add cubed butternut squash and broth. Puree until smooth and season with nutmeg, salt, and pepper. Garnish with fresh herbs for a more vibrant taste.",
+            "bounds": "102,943,1025,1123",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.flauschcode.broccoli:id/fab_cooking_assistant",
+            "className": "ImageButton",
+            "text": "Cook",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ListView",
+            "text": "",
+            "bounds": "555,160,1070,916",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,160,1070,286",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.flauschcode.broccoli:id/title",
+            "className": "TextView",
+            "text": "Share",
+            "bounds": "597,194,1028,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,286,1070,412",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.flauschcode.broccoli:id/title",
+            "className": "TextView",
+            "text": "Share as file",
+            "bounds": "597,320,1028,377",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,412,1070,538",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.flauschcode.broccoli:id/title",
+            "className": "TextView",
+            "text": "Edit",
+            "bounds": "597,446,1028,503",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,538,1070,664",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/title",
+            "className": "TextView",
+            "text": "Duplicate",
+            "bounds": "597,572,1028,629",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,664,1070,790",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/title",
+            "className": "TextView",
+            "text": "Delete",
+            "bounds": "597,698,1028,755",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "555,790,1070,916",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/title",
+            "className": "TextView",
+            "text": "Create PDF",
+            "bounds": "597,824,1028,881",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.flauschcode.broccoli:id/scrollView",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "70,1076,1010,1180",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "android:id/message",
+            "className": "TextView",
+            "text": "Delete this recipe?",
+            "bounds": "70,1123,1010,1180",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.flauschcode.broccoli:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "70,1202,1010,1389",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "CANCEL",
+            "bounds": "499,1213,743,1378",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "DELETE",
+            "bounds": "743,1213,978,1378",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains. You must use search to detect duplicates. A duplicate recipe is defined as a recipe that has the same title, description, servings, preparation time, ingredients, and directions as another recipe."
+  ],
+  "plan": "1. Open the Broccoli app.\n2. Search for specific recipe titles to identify potential duplicates.\n3. Inspect details of each search result to confirm exact matches.\n4. Delete confirmed duplicate entries, keeping one original."
+}

@@ -1,0 +1,165 @@
+{
+  "name": "save_osmand_route_as_track",
+  "description": "Save a track with specified waypoints in the OsmAnd maps app in a particular order",
+  "aep_level": "workflow",
+  "tags": [
+    "navigation",
+    "osmand",
+    "gpx_export"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.osmand.plus"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "OsmAnd~"
+    ]
+  },
+  "script_path": "save_osmand_route_as_track/save_osmand_route_as_track.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "waypoints",
+      "description": "List of locations to include in the track in the specified order",
+      "param_type": "list[string]",
+      "default_value": [
+        "Malbun, Liechtenstein",
+        "Balzers, Liechtenstein"
+      ]
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open OsmAnd using the open_app action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "OsmAnd"
+      }
+    },
+    {
+      "description": "Tap “Route” to open route planning.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/map_route_info_button",
+        "class_name": "FrameLayout",
+        "content": "Route"
+      }
+    },
+    {
+      "description": "Tap “From: My Position” and change start point to “Malbun”.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/fromText",
+        "class_name": "TextView",
+        "content": "My Position"
+      }
+    },
+    {
+      "description": "Tap “Malbun” under Markers to set it as the starting point.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/title",
+        "class_name": "TextView",
+        "content": "Malbun"
+      }
+    },
+    {
+      "description": "Tap “To: Set destination”.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/toText",
+        "class_name": "TextView",
+        "content": "Set destination"
+      }
+    },
+    {
+      "description": "Tap “Search” on the Set destination sheet.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/first_title",
+        "class_name": "TextView",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type “Balzers, Liechtenstein” in the search box and submit.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.osmand.plus:id/searchEditText",
+        "class_name": "EditText",
+        "content": "Type to search all|Search 9464 km away",
+        "input_text": "Balzers, Liechtenstein",
+        "clear": true
+      }
+    },
+    {
+      "description": "Tap the search result “Balzers” (Village) to select it as the destination.",
+      "action": {
+        "action_type": "click",
+        "class_name": "LinearLayout"
+      }
+    },
+    {
+      "description": "Tap “SELECT BALZERS” to confirm Balzers as the destination.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/buttonToolbarTitle",
+        "class_name": "TextView",
+        "content": "SELECT BALZERS"
+      }
+    },
+    {
+      "description": "Tap the route planning overflow menu (⋮) on the route sheet.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/app_modes_options",
+        "class_name": "ImageView",
+        "content": "Choose app modes"
+      }
+    },
+    {
+      "description": "Tap “Close” to dismiss the App profiles dialog.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/button_text",
+        "class_name": "TextView",
+        "content": "Close"
+      }
+    },
+    {
+      "description": "Tap “Details”.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/button_text",
+        "class_name": "TextView",
+        "content": "Details"
+      }
+    },
+    {
+      "description": "Tap the “Save as new track file” (GPX) icon.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/save_as_gpx",
+        "class_name": "ImageView",
+        "content": "Save as new track file"
+      }
+    },
+    {
+      "description": "Tap “Save” in the “Save as new track” dialog to save the GPX track.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.osmand.plus:id/button_text",
+        "class_name": "TextView",
+        "content": "Save"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Save a track with waypoints Malbun, Liechtenstein, Balzers, Liechtenstein in the OsmAnd maps app in the same order as listed."
+  ],
+  "plan": ""
+}

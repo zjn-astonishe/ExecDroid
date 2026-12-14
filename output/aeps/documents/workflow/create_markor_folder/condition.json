@@ -1,0 +1,263 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "net.gsantner.markor",
+    "activity_name": "Markor",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,598,1080,1647",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__root",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "42,640,1038,1441",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Name",
+        "bounds": "68,666,1012,709",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__name",
+        "class_name": "EditText",
+        "content": "folder_20260408_171812",
+        "bounds": "68,696,744,804",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__ext",
+        "class_name": "EditText",
+        "content": ".md",
+        "bounds": "744,696,970,804",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Format",
+        "bounds": "68,804,1012,847",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__name_format",
+        "class_name": "EditText",
+        "content": "{{title}}",
+        "bounds": "68,834,970,942",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__name_format_spinner",
+        "class_name": "TextView",
+        "content": "Choose format",
+        "bounds": "854,856,970,919",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Type",
+        "bounds": "68,953,136,996",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__type",
+        "class_name": "Spinner",
+        "content": "",
+        "bounds": "68,996,1012,1122",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/text1",
+        "class_name": "CheckedTextView",
+        "content": "Markdown",
+        "bounds": "68,996,886,1122",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Template",
+        "bounds": "68,1133,201,1176",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__template",
+        "class_name": "Spinner",
+        "content": "",
+        "bounds": "68,1176,1012,1302",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/text1",
+        "class_name": "CheckedTextView",
+        "content": "Empty file",
+        "bounds": "68,1176,886,1302",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "- Folder is created without file extension",
+        "bounds": "68,1355,1012,1398",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "- Files and folders are not overwritten",
+        "bounds": "68,1398,1012,1441",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/buttonPanel",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "42,1441,1038,1605",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/button3",
+        "class_name": "Button",
+        "content": "FOLDER",
+        "bounds": "74,1452,269,1594",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/button2",
+        "class_name": "Button",
+        "content": "CANCEL",
+        "bounds": "636,1452,838,1594",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK",
+        "bounds": "838,1452,1006,1594",
+        "state": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name": "send_sms_appointment_reminder",
+  "description": "Send an SMS appointment reminder to a specified phone number with a custom message",
+  "aep_level": "workflow",
+  "tags": [
+    "messaging",
+    "sms",
+    "communication"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.smsmessenger"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "SMS Messenger"
+    ]
+  },
+  "script_path": "send_sms_appointment_reminder/send_sms_appointment_reminder.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "phone_number",
+      "description": "The phone number to send the SMS reminder to",
+      "param_type": "string",
+      "default_value": "+18253074398"
+    },
+    {
+      "name": "message",
+      "description": "The appointment reminder message to send",
+      "param_type": "string",
+      "default_value": "Your dentist appointment is scheduled for 2 PM on Thursday."
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the \"Simple SMS Messenger\" app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple SMS Messenger"
+      }
+    },
+    {
+      "description": "Create a new message.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+        "class_name": "ImageButton"
+      }
+    },
+    {
+      "description": "Enter the recipient's phone number: \"+18253074398\".",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+        "class_name": "EditText",
+        "content": "Add Contact or Number…|Add Contact or Number…",
+        "input_text": "+18253074398"
+      }
+    },
+    {
+      "description": "Confirm the phone number.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_confirm",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Enter the message: \"Your dentist appointment is scheduled for 2 PM on Thursday.\".",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+        "class_name": "EditText",
+        "content": "Type a message…|Type a message…",
+        "input_text": "Your dentist appointment is scheduled for 2 PM on Thursday."
+      }
+    },
+    {
+      "description": "Send the message.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+        "class_name": "Button",
+        "content": "SMS|OK"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Reply to +18253074398 with message: Your dentist appointment is scheduled for 2 PM on Thursday. in Simple SMS Messenger (phone: +18253074398, message: Your dentist appointment is scheduled for 2 PM on Thursday.)"
+  ],
+  "plan": ""
+}

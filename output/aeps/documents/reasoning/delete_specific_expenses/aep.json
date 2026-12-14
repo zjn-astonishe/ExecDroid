@@ -1,0 +1,1732 @@
+{
+  "name": "delete_specific_expenses",
+  "description": "Delete specific expense entries from the Pro Expense app by selecting, deleting, and confirming each item.",
+  "aep_level": "reasoning",
+  "tags": [
+    "data_deletion",
+    "ui_navigation",
+    "expense_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "delete_specific_expenses/delete_specific_expenses.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "The user wants to delete specific expenses (\"Gas\", \"Parking Fees\", \"Fundraising Events\") from the \"pro expense\" app. Currently, we are on the home screen, and the \"pro expense\" app is not visible. The first step is to open the \"pro expense\" app. Since the app name is provided, I will use the `open_app` action with the exact name \"pro expense\".",
+        "description": "open_app(\"pro expense\")",
+        "action": {
+          "action_type": "open_app",
+          "package": "pro expense"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The app \"pro expense\" is now open, and I can see the three expenses to be deleted in the \"Recent\" section: \"Fundraising Events\", \"Gas\", and \"Parking Fees\". To delete an expense, I need to interact with each entry — likely by tapping on it to open its details, then finding a delete option (e.g., via a menu or trash icon). Since the entries are visible and clickable, the next step is to select the first one: \"Fundraising Events\".\n\nI will click on the \"Fundraising Events\" entry to proceed to its detail view, where deletion options are typically available.",
+          "description": "Click on the \"Fundraising Events\" expense entry in the Recent list.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/tv_name",
+            "class_name": "TextView",
+            "content": "Fundraising Events"
+          }
+        },
+        {
+          "thought": "The \"Fundraising Events\" expense detail screen is now open, and I can see a trash bin icon (delete button) at the top right of the expense detail card. This matches element index 7 in the UI list (`ImageView: \"com.arduia.expense:id/btn_delete\"`), which is the standard delete action for this entry.\n\nAccording to the user request, I need to delete this expense. The next logical step is to click the delete icon to remove \"Fundraising Events\". After deletion, I will return to the home screen and repeat the process for \"Gas\" and \"Parking Fees\".\n\nI will now click the delete (trash bin) icon.",
+          "description": "Click the delete (trash bin) icon in the \"Fundraising Events\" expense detail view.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/btn_delete",
+            "class_name": "ImageView"
+          }
+        },
+        {
+          "thought": "After clicking the delete icon for \"Fundraising Events\", a confirmation dialog appeared with the title \"Delete Items\" and a \"CONFIRM\" button. This is expected behavior — the app requires explicit confirmation before deletion.\n\nTo proceed with deleting \"Fundraising Events\", I must click the \"CONFIRM\" button (element index 8 in the UI list, or the red button labeled \"CONFIRM\" in the screenshot). Once confirmed, the expense should be removed, and I’ll return to the home screen to continue with the next expenses: \"Gas\" and \"Parking Fees\".\n\nSo the next step is to confirm the deletion.",
+          "description": "Click the \"CONFIRM\" button in the Delete Items confirmation dialog.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/btn_confirm",
+            "class_name": "Button",
+            "content": "CONFIRM"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.arduia.expense",
+        "activity_name": "Pro Expense",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/dl_main",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/cl_main",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/ml_home",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Home",
+            "bounds": "189,166,334,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/rv_home",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,296,1059,903",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_expense_in_out_title",
+            "className": "TextView",
+            "text": "Totals",
+            "bounds": "63,338,193,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,412,275,485",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_income",
+            "className": "TextView",
+            "text": "INCOME",
+            "bounds": "105,527,230,563",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_income_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,563,140,652",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_income_symobol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,581,210,632",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_outcome",
+            "className": "TextView",
+            "text": "OUTCOME",
+            "bounds": "105,694,259,730",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_outcome_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,730,140,819",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_outcome_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,748,210,799",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,924,1059,1575",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_title",
+            "className": "TextView",
+            "text": "Expenses in this Week",
+            "bounds": "63,966,532,1029",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,1040,275,1113",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1596,1059,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_recent_lists",
+            "className": "TextView",
+            "text": "Recent",
+            "bounds": "63,1638,210,1701",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/rv_recent_lists",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "42,1722,1038,2280",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1722,1038,1908",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Fundraising Events",
+            "bounds": "270,1764,753,1821",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "Yesterday 5:00 PM",
+            "bounds": "270,1823,554,1866",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "199.35",
+            "bounds": "774,1784,913,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1779,996,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1908,1038,2094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Gas",
+            "bounds": "270,1950,742,2007",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 13",
+            "bounds": "270,2009,455,2052",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "484.57",
+            "bounds": "763,1970,913,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1965,996,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,2094,1038,2280",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Parking Fees",
+            "bounds": "270,2136,767,2193",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 4",
+            "bounds": "270,2195,436,2238",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "499.4",
+            "bounds": "788,2156,913,2222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,2151,996,2222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.arduia.expense:id/btn_more_logs",
+            "className": "Button",
+            "text": "MORE",
+            "bounds": "63,2280,1017,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.arduia.expense:id/fb_main_add",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2106,1038,2253",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/design_bottom_sheet",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,1391,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/tv_expense_detail",
+            "className": "TextView",
+            "text": "Expense Detail",
+            "bounds": "42,1433,403,1504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.arduia.expense:id/btn_close",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "946,1423,1038,1515",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.arduia.expense:id/tv_name_value",
+            "className": "TextView",
+            "text": "Fundraising Events",
+            "bounds": "270,1625,904,1696",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/btn_delete",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "925,1614,1017,1706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "Amount",
+            "bounds": "84,1780,217,1831",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_amount_value",
+            "className": "TextView",
+            "text": "199.35",
+            "bounds": "270,1774,409,1845",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "409,1786,474,1829",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "Date",
+            "bounds": "84,1892,163,1943",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_date_value",
+            "className": "TextView",
+            "text": "Yesterday 5:00 PM",
+            "bounds": "270,1887,643,1944",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_note",
+            "className": "TextView",
+            "text": "Note",
+            "bounds": "84,1991,166,2042",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_note_value",
+            "className": "TextView",
+            "text": "Monthly recurring",
+            "bounds": "270,1986,1017,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/btn_edit",
+            "className": "Button",
+            "text": "EDIT",
+            "bounds": "42,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/tv_delete_item",
+            "className": "TextView",
+            "text": "Delete Items",
+            "bounds": "42,1789,348,1860",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.arduia.expense:id/imv_drop_close",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "946,1789,1038,1881",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.arduia.expense:id/tv_items",
+            "className": "TextView",
+            "text": "item ",
+            "bounds": "340,1986,441,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/tv_delete_description",
+            "className": "TextView",
+            "text": "will be deleted!",
+            "bounds": "441,1986,739,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/btn_confirm",
+            "className": "Button",
+            "text": "CONFIRM",
+            "bounds": "42,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The \"Fundraising Events\" expense has been successfully deleted — it no longer appears in the Recent list. Now, the remaining expenses to delete are \"Gas\" and \"Parking Fees\", both visible in the Recent section.\n\nNext, I will delete \"Gas\":\n- Click on the \"Gas\" expense entry (the first item in Recent, with text \"Gas\" at index 24).\n- This should open its detail view, where I can find and click the delete icon, then confirm.\n\nSo the next step is to click the \"Gas\" entry.",
+          "description": "Click on the \"Gas\" expense entry in the Recent list (element index 24).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/tv_name",
+            "class_name": "TextView",
+            "content": "Gas"
+          }
+        },
+        {
+          "thought": "The \"Gas\" expense detail view is now open, and I can see the delete (trash bin) icon at the top-right of the card — this matches element index 7 (`ImageView: \"com.arduia.expense:id/btn_delete\"`). To proceed with deletion, I need to click this delete icon, which will likely trigger a confirmation dialog (as it did for \"Fundraising Events\").\n\nSo the next step is to click the delete icon for \"Gas\".",
+          "description": "Click the delete (trash bin) icon in the \"Gas\" expense detail view (element index 7).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/btn_delete",
+            "class_name": "ImageView"
+          }
+        },
+        {
+          "thought": "The confirmation dialog for deleting \"Gas\" is now displayed, with a red \"CONFIRM\" button (element index 8). To complete the deletion of \"Gas\", I must click this CONFIRM button — just like I did for \"Fundraising Events\". After confirming, the app should return to the home screen, where I can proceed to delete \"Parking Fees\".\n\nSo the next step is to click the \"CONFIRM\" button in the Delete Items dialog.",
+          "description": "Click the \"CONFIRM\" button (element index 8) in the Delete Items dialog.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/btn_confirm",
+            "class_name": "Button",
+            "content": "CONFIRM"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.arduia.expense",
+        "activity_name": "Pro Expense",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/dl_main",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/cl_main",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/ml_home",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Home",
+            "bounds": "189,166,334,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/rv_home",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,296,1059,903",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_expense_in_out_title",
+            "className": "TextView",
+            "text": "Totals",
+            "bounds": "63,338,193,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,412,275,485",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_income",
+            "className": "TextView",
+            "text": "INCOME",
+            "bounds": "105,527,230,563",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_income_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,563,140,652",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_income_symobol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,581,210,632",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_outcome",
+            "className": "TextView",
+            "text": "OUTCOME",
+            "bounds": "105,694,259,730",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_outcome_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,730,140,819",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_outcome_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,748,210,799",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,924,1059,1575",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_title",
+            "className": "TextView",
+            "text": "Expenses in this Week",
+            "bounds": "63,966,532,1029",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,1040,275,1113",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1596,1059,2252",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_recent_lists",
+            "className": "TextView",
+            "text": "Recent",
+            "bounds": "63,1638,210,1701",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/rv_recent_lists",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "42,1722,1038,2094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1722,1038,1908",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Gas",
+            "bounds": "270,1764,742,1821",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 13",
+            "bounds": "270,1823,455,1866",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "484.57",
+            "bounds": "763,1784,913,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1779,996,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1908,1038,2094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Parking Fees",
+            "bounds": "270,1950,767,2007",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 4",
+            "bounds": "270,2009,436,2052",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "499.4",
+            "bounds": "788,1970,913,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1965,996,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.arduia.expense:id/btn_more_logs",
+            "className": "Button",
+            "text": "MORE",
+            "bounds": "63,2094,1017,2241",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.arduia.expense:id/fb_main_add",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2106,1038,2253",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/design_bottom_sheet",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,1391,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/tv_expense_detail",
+            "className": "TextView",
+            "text": "Expense Detail",
+            "bounds": "42,1433,403,1504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.arduia.expense:id/btn_close",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "946,1423,1038,1515",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.arduia.expense:id/tv_name_value",
+            "className": "TextView",
+            "text": "Gas",
+            "bounds": "270,1625,904,1696",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/btn_delete",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "925,1614,1017,1706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "Amount",
+            "bounds": "84,1780,217,1831",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_amount_value",
+            "className": "TextView",
+            "text": "484.57",
+            "bounds": "270,1774,420,1845",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "420,1786,485,1829",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "Date",
+            "bounds": "84,1892,163,1943",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_date_value",
+            "className": "TextView",
+            "text": "2023 Oct 13",
+            "bounds": "270,1887,514,1944",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_note",
+            "className": "TextView",
+            "text": "Note",
+            "bounds": "84,1991,166,2042",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_note_value",
+            "className": "TextView",
+            "text": "Urgent",
+            "bounds": "270,1986,1017,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/btn_edit",
+            "className": "Button",
+            "text": "EDIT",
+            "bounds": "42,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/tv_delete_item",
+            "className": "TextView",
+            "text": "Delete Items",
+            "bounds": "42,1789,348,1860",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.arduia.expense:id/imv_drop_close",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "946,1789,1038,1881",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.arduia.expense:id/tv_items",
+            "className": "TextView",
+            "text": "item ",
+            "bounds": "340,1986,441,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/tv_delete_description",
+            "className": "TextView",
+            "text": "will be deleted!",
+            "bounds": "441,1986,739,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/btn_confirm",
+            "className": "Button",
+            "text": "CONFIRM",
+            "bounds": "42,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The \"Gas\" expense has been successfully deleted — it is no longer in the Recent list. Now only \"Parking Fees\" remains to be deleted.\n\nFrom the current screen, I can see the \"Parking Fees\" entry in the Recent section (element index 24: TextView with text \"Parking Fees\"). To delete it, I need to:\n1. Click on the \"Parking Fees\" entry to open its detail view.\n2. Then click the delete (trash bin) icon.\n3. Confirm deletion via the confirmation dialog.\n\nSo the next step is to click the \"Parking Fees\" expense entry.",
+          "description": "Click on the \"Parking Fees\" expense entry in the Recent list (element index 24).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/tv_name",
+            "class_name": "TextView",
+            "content": "Parking Fees"
+          }
+        },
+        {
+          "thought": "The \"Parking Fees\" expense detail view is now open, and I can see the delete (trash bin) icon at the top-right of the card — this corresponds to element index 7 (`ImageView: \"com.arduia.expense:id/btn_delete\"`). To proceed with deletion, I need to click this delete icon, which will likely trigger a confirmation dialog (as with the previous two expenses).\n\nSo the next step is to click the delete icon for \"Parking Fees\".",
+          "description": "Click the delete (trash bin) icon in the \"Parking Fees\" expense detail view (element index 7).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/btn_delete",
+            "class_name": "ImageView"
+          }
+        },
+        {
+          "thought": "The confirmation dialog for deleting \"Parking Fees\" is now displayed, with a red \"CONFIRM\" button (element index 8). To complete the deletion of \"Parking Fees\", I must click this CONFIRM button — consistent with the pattern used for the previous two expenses.\n\nAfter confirming, all three requested expenses (\"Gas\", \"Parking Fees\", \"Fundraising Events\") will have been deleted. Then I can verify that none remain in the Recent list and conclude the task.\n\nSo the next step is to click the \"CONFIRM\" button.",
+          "description": "Click the \"CONFIRM\" button (element index 8) in the Delete Items dialog.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/btn_confirm",
+            "class_name": "Button",
+            "content": "CONFIRM"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.arduia.expense",
+        "activity_name": "Pro Expense",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/dl_main",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/cl_main",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/ml_home",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Home",
+            "bounds": "189,166,334,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/rv_home",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,296,1059,903",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_expense_in_out_title",
+            "className": "TextView",
+            "text": "Totals",
+            "bounds": "63,338,193,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,412,275,485",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_income",
+            "className": "TextView",
+            "text": "INCOME",
+            "bounds": "105,527,230,563",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_income_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,563,140,652",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_income_symobol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,581,210,632",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_outcome",
+            "className": "TextView",
+            "text": "OUTCOME",
+            "bounds": "105,694,259,730",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_outcome_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,730,140,819",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_outcome_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,748,210,799",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,924,1059,1575",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_title",
+            "className": "TextView",
+            "text": "Expenses in this Week",
+            "bounds": "63,966,532,1029",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,1040,275,1113",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1596,1059,2066",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_recent_lists",
+            "className": "TextView",
+            "text": "Recent",
+            "bounds": "63,1638,210,1701",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/rv_recent_lists",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "42,1722,1038,1908",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1722,1038,1908",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Parking Fees",
+            "bounds": "270,1764,767,1821",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 4",
+            "bounds": "270,1823,436,1866",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "499.4",
+            "bounds": "788,1784,913,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1779,996,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/btn_more_logs",
+            "className": "Button",
+            "text": "MORE",
+            "bounds": "63,1908,1017,2055",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.arduia.expense:id/fb_main_add",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2106,1038,2253",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/design_bottom_sheet",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,1391,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/tv_expense_detail",
+            "className": "TextView",
+            "text": "Expense Detail",
+            "bounds": "42,1433,403,1504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.arduia.expense:id/btn_close",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "946,1423,1038,1515",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.arduia.expense:id/tv_name_value",
+            "className": "TextView",
+            "text": "Parking Fees",
+            "bounds": "270,1625,904,1696",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/btn_delete",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "925,1614,1017,1706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "Amount",
+            "bounds": "84,1780,217,1831",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_amount_value",
+            "className": "TextView",
+            "text": "499.4",
+            "bounds": "270,1774,395,1845",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "395,1786,460,1829",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "Date",
+            "bounds": "84,1892,163,1943",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_date_value",
+            "className": "TextView",
+            "text": "2023 Oct 4",
+            "bounds": "270,1887,489,1944",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_note",
+            "className": "TextView",
+            "text": "Note",
+            "bounds": "84,1991,166,2042",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_note_value",
+            "className": "TextView",
+            "text": "Urgent",
+            "bounds": "270,1986,1017,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/btn_edit",
+            "className": "Button",
+            "text": "EDIT",
+            "bounds": "42,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/tv_delete_item",
+            "className": "TextView",
+            "text": "Delete Items",
+            "bounds": "42,1789,348,1860",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.arduia.expense:id/imv_drop_close",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "946,1789,1038,1881",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.arduia.expense:id/tv_items",
+            "className": "TextView",
+            "text": "item ",
+            "bounds": "340,1986,441,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/tv_delete_description",
+            "className": "TextView",
+            "text": "will be deleted!",
+            "bounds": "441,1986,739,2043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/btn_confirm",
+            "className": "Button",
+            "text": "CONFIRM",
+            "bounds": "42,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete the following expenses from pro expense: Gas, Parking Fees, Fundraising Events"
+  ],
+  "plan": "1. Open the Pro Expense application.\n2. Select the target expense entry from the Recent list.\n3. Click the delete (trash bin) icon in the expense detail view.\n4. Confirm the deletion in the dialog box.\n5. Repeat steps 2-4 for each remaining expense to be deleted."
+}

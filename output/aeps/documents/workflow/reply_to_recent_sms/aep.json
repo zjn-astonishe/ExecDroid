@@ -1,0 +1,78 @@
+{
+  "name": "reply_to_recent_sms",
+  "description": "Reply to the most recent text message using Simple SMS Messenger with a specified message",
+  "aep_level": "workflow",
+  "tags": [
+    "messaging",
+    "ui_navigation",
+    "communication"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.smsmessenger"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "SMS Messenger"
+    ]
+  },
+  "script_path": "reply_to_recent_sms/reply_to_recent_sms.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "message",
+      "description": "The message content to send as a reply",
+      "param_type": "string",
+      "default_value": "Winter is coming."
+    },
+    {
+      "name": "phone_number",
+      "description": "The phone number to reply to",
+      "param_type": "string",
+      "default_value": "+10677977219"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the \"Simple SMS Messenger\" app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple SMS Messenger"
+      }
+    },
+    {
+      "description": "Click on the most recent text message conversation from \"+10677977219\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/conversation_frame",
+        "class_name": "FrameLayout"
+      }
+    },
+    {
+      "description": "Type \"Winter is coming.\" into the message input field with resource ID \"com.simplemobiletools.smsmessenger:id/thread_type_message\".",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+        "class_name": "EditText",
+        "content": "Type a message…|Type a message…",
+        "input_text": "Winter is coming."
+      }
+    },
+    {
+      "description": "Click the send button with resource ID \"com.simplemobiletools.smsmessenger:id/thread_send_message\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+        "class_name": "Button",
+        "content": "SMS|OK"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Reply to the most recent text message using Simple SMS Messenger with message: Winter is coming. (phone: +10677977219, message: Winter is coming.)"
+  ],
+  "plan": ""
+}

@@ -1,0 +1,498 @@
+{
+  "name": "record_and_save_audio",
+  "description": "Record an audio clip and save it with a specific filename using the Audio Recorder app.",
+  "aep_level": "reasoning",
+  "tags": [
+    "audio_recording",
+    "app_interaction",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "record_and_save_audio/record_and_save_audio.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "I will open the Audio Recorder app directly, start a short recording, stop it, and save/rename it exactly to “conference_edited.m4a”. Then I’ll confirm it appears in the recordings list. Current subgoal: Open the Audio Recorder app.",
+        "description": "Use open_app to launch “Audio Recorder”.",
+        "action": {
+          "action_type": "open_app",
+          "package": "Audio Recorder"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The Audio Recorder app is open and ready. Next, I will start a short recording, then stop it and save it with the exact filename “conference_edited.m4a”.",
+          "description": "Tap the RECORD button to start recording.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.dimowner.audiorecorder:id/btn_record",
+            "class_name": "Button",
+            "content": "RECORD|Record"
+          }
+        },
+        {
+          "thought": "Recording is in progress. Next I will stop the recording and save/rename it exactly to “conference_edited.m4a”.",
+          "description": "Tap the STOP button (same control as the record button).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.dimowner.audiorecorder:id/btn_record",
+            "class_name": "Button",
+            "content": "STOP|Record"
+          }
+        },
+        {
+          "thought": "The recording is currently paused and shows a FINISH button. I will finish the recording to trigger the save dialog, then name it exactly “conference_edited.m4a”.",
+          "description": "Tap the FINISH button to end and prompt save.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.dimowner.audiorecorder:id/btn_record_stop",
+            "class_name": "Button",
+            "content": "FINISH|Finish"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.dimowner.audiorecorder",
+        "activity_name": "Audio Recorder",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.dimowner.audiorecorder:id/btn_import",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Audio Recorder",
+            "bounds": "231,160,854,245",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.dimowner.audiorecorder:id/txt_progress",
+            "className": "TextView",
+            "text": "00:00",
+            "bounds": "358,1667,722,1856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.dimowner.audiorecorder:id/txt_record_info",
+            "className": "TextView",
+            "text": "0 Mb, M4a, 44.1kHz",
+            "bounds": "379,1945,701,1996",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.dimowner.audiorecorder:id/play_progress",
+            "className": "SeekBar",
+            "text": "",
+            "bounds": "0,2022,1080,2069",
+            "state_desc": "0%",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.dimowner.audiorecorder:id/btn_settings",
+            "className": "ImageButton",
+            "text": "Settings",
+            "bounds": "0,2090,221,2311",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.dimowner.audiorecorder:id/btn_record",
+            "className": "Button",
+            "text": "RECORD|Record",
+            "bounds": "437,2090,642,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.dimowner.audiorecorder:id/btn_records_list",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "859,2090,1080,2311",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Audio Recorder",
+            "bounds": "84,160,996,245",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.dimowner.audiorecorder:id/txt_progress",
+            "className": "TextView",
+            "text": "00:04",
+            "bounds": "358,1667,722,1856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.dimowner.audiorecorder:id/txt_name",
+            "className": "TextView",
+            "text": "Recording…",
+            "bounds": "389,1856,690,1934",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.dimowner.audiorecorder:id/txt_record_info",
+            "className": "TextView",
+            "text": "0.04 Mb, M4a, 44.1kHz",
+            "bounds": "353,1945,726,1996",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.dimowner.audiorecorder:id/btn_record",
+            "className": "Button",
+            "text": "STOP|Record",
+            "bounds": "437,2090,642,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.dimowner.audiorecorder:id/txt_progress",
+            "className": "TextView",
+            "text": "00:21",
+            "bounds": "358,1667,722,1856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.dimowner.audiorecorder:id/txt_name",
+            "className": "TextView",
+            "text": "Paused",
+            "bounds": "442,1856,637,1934",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.dimowner.audiorecorder:id/txt_record_info",
+            "className": "TextView",
+            "text": "0.24 Mb, M4a, 44.1kHz",
+            "bounds": "353,1945,726,1996",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.dimowner.audiorecorder:id/btn_record",
+            "className": "Button",
+            "text": "RESUME|Record",
+            "bounds": "314,2090,519,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.dimowner.audiorecorder:id/btn_record_stop",
+            "className": "Button",
+            "text": "FINISH|Finish",
+            "bounds": "561,2090,766,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.dimowner.audiorecorder:id/btn_records_list",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "859,2090,1080,2311",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "A save dialog is open with the name field focused. I will rename the file to “conference_edited.m4a” exactly and tap Save, then verify it appears correctly.",
+          "description": "Type “conference_edited.m4a” into the name field.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.dimowner.audiorecorder:id/input_name",
+            "class_name": "EditText",
+            "content": "Record-3",
+            "input_text": "conference_edited.m4a",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The filename is entered correctly. I will tap Save to store the recording, then verify the saved name appears as “conference_edited.m4a”.",
+          "description": "Tap the Save button to confirm saving the recording.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.dimowner.audiorecorder:id/dialog_positive_btn",
+            "class_name": "Button",
+            "content": "Save"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.dimowner.audiorecorder",
+        "activity_name": "Audio Recorder",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "28,777,1052,1489",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.dimowner.audiorecorder:id/dialog_title",
+            "className": "TextView",
+            "text": "New name",
+            "bounds": "123,872,397,950",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.dimowner.audiorecorder:id/input_name",
+            "className": "EditText",
+            "text": "Record-3",
+            "bounds": "123,992,957,1110",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.dimowner.audiorecorder:id/check_box",
+            "className": "CheckBox",
+            "text": "Don't ask again",
+            "bounds": "123,1131,957,1215",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.dimowner.audiorecorder:id/dialog_negative_btn",
+            "className": "Button",
+            "text": "Cancel",
+            "bounds": "432,1247,663,1373",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.dimowner.audiorecorder:id/dialog_positive_btn",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "705,1247,936,1373",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.dimowner.audiorecorder:id/input_name",
+            "className": "EditText",
+            "text": "conference_edited.m4a",
+            "bounds": "123,992,957,1110",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Record an audio clip and save it with name \"conference_edited.m4a\" using Audio Recorder app."
+  ],
+  "plan": "1. Launch the Audio Recorder app.\n2. Start recording by tapping the RECORD button.\n3. Stop the recording by tapping the STOP button.\n4. Tap the FINISH button to proceed to saving.\n5. Enter \"conference_edited.m4a\" as the filename.\n6. Tap the Save button to confirm and save the file."
+}

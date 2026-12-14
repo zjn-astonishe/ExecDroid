@@ -1,0 +1,1667 @@
+{
+  "name": "create_note_and_send_sms",
+  "description": "Create a text note in Markor and share its content via SMS using Simple SMS Messenger.",
+  "aep_level": "reasoning",
+  "tags": [
+    "messaging",
+    "note_taking",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "create_note_and_send_sms/create_note_and_send_sms.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I'm starting from the home screen. The user wants me to create a note in Markor named \"fancy_fish_cx7h.txt\" with specific text, and then share that text via SMS using Simple SMS Messenger. The first step is to open the Markor application. Since it's not visible on the home screen, I'll use the open_app action.",
+          "description": "Open the Markor app using the open_app action.",
+          "action": {
+            "action_type": "open_app",
+            "package": "Markor"
+          }
+        },
+        {
+          "thought": "I have successfully opened the Markor app. The current screen shows the Documents folder which is empty. To create a new note named \"fancy_fish_cx7h.txt\", I need to click the red floating action button with the plus sign at the bottom right corner, which is used to create new files or folders.",
+          "description": "Click the red floating action button (plus sign) to create a new file.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+            "class_name": "ImageButton",
+            "content": "Create a new file or folder"
+          }
+        },
+        {
+          "thought": "The \"New file\" dialog is open. The \"Name\" field is focused. I need to type the filename \"fancy_fish_cx7h\". After that, I will need to change the extension to \".txt\" and click OK.",
+          "description": "Type \"fancy_fish_cx7h\" into the Name field.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "net.gsantner.markor:id/new_file_dialog__name",
+            "class_name": "EditText",
+            "content": "Title|Title",
+            "input_text": "fancy_fish_cx7h",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The filename \"fancy_fish_cx7h\" is entered. The extension is currently \".md\". I need to change it to \".txt\". I will click on the extension field (index 5) to modify it.",
+          "description": "Click on the extension field (index 5) to change \".md\" to \".txt\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/new_file_dialog__ext",
+            "class_name": "EditText",
+            "content": ".md ...|.md"
+          }
+        },
+        {
+          "thought": "The extension field is focused. I need to replace \".md\" with \".txt\".",
+          "description": "Type \".txt\" into the extension field (index 5).",
+          "action": {
+            "action_type": "type",
+            "resource_id": "net.gsantner.markor:id/new_file_dialog__ext",
+            "class_name": "EditText",
+            "content": ".md ...|.md",
+            "input_text": ".txt",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The filename and extension are correctly set to \"fancy_fish_cx7h.txt\". I need to click the \"OK\" button to create the file.",
+          "description": "Click the \"OK\" button (index 20) to create the file.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/button1",
+            "class_name": "Button",
+            "content": "OK"
+          }
+        },
+        {
+          "thought": "The file \"fancy_fish_cx7h.txt\" has been successfully created and is open in the editor. The next step is to type the content \"It's a bird, it's a plane..\" into the note. I will click on the editor area to ensure focus and then type the text.",
+          "description": "Click on the editor area (index 11) to focus.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText"
+          }
+        },
+        {
+          "thought": "The editor is focused and the keyboard is visible. I need to type the text \"It's a bird, it's a plane..\" into the note.",
+          "description": "Type \"It's a bird, it's a plane..\" into the note.",
+          "action": {
+            "action_type": "type",
+            "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "class_name": "EditText",
+            "input_text": "It's a bird, it's a plane.."
+          }
+        },
+        {
+          "thought": "The text \"It's a bird, it's a plane..\" has been typed into the note. Now I need to save the note by clicking the \"Save\" button (index 6).",
+          "description": "Click the \"Save\" button (index 6) to save the note.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "net.gsantner.markor:id/action_save",
+            "class_name": "Button",
+            "content": "Save"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Markor",
+            "bounds": "42,166,213,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_go_to",
+            "className": "Button",
+            "text": "Go to",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_sort",
+            "className": "Button",
+            "text": "Sort by",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/main__view_pager_container",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/opoc_filesystem_item__root",
+            "className": "LinearLayout",
+            "text": "Folder Documents /storage/emulated/0/Documents",
+            "bounds": "0,275,1080,416",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/empty_hint",
+            "className": "TextView",
+            "text": "¯\\_(ツ)_/¯",
+            "bounds": "0,1056,1080,1408",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/fab_add_new_item",
+            "className": "ImageButton",
+            "text": "Create a new file or folder",
+            "bounds": "891,2001,1038,2148",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "net.gsantner.markor:id/nav_notebook",
+            "className": "FrameLayout",
+            "text": "Files",
+            "bounds": "0,2190,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "net.gsantner.markor:id/nav_todo",
+            "className": "FrameLayout",
+            "text": "To-Do",
+            "bounds": "270,2190,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/nav_quicknote",
+            "className": "FrameLayout",
+            "text": "QuickNote",
+            "bounds": "540,2190,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "net.gsantner.markor:id/nav_more",
+            "className": "FrameLayout",
+            "text": "More",
+            "bounds": "810,2190,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__root",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "42,640,1038,1441",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Name",
+            "bounds": "68,666,1012,709",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__name",
+            "className": "EditText",
+            "text": "Title",
+            "bounds": "68,696,744,804",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__ext",
+            "className": "EditText",
+            "text": ".md",
+            "bounds": "744,696,970,804",
+            "state_desc": "",
+            "hint": ".md ..."
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Format",
+            "bounds": "68,804,1012,847",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__name_format",
+            "className": "EditText",
+            "text": "{{title}}",
+            "bounds": "68,834,970,942",
+            "state_desc": "",
+            "hint": "{{title}}"
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__name_format_spinner",
+            "className": "TextView",
+            "text": "Choose format",
+            "bounds": "854,856,970,919",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Type",
+            "bounds": "68,953,136,996",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__type",
+            "className": "Spinner",
+            "text": "",
+            "bounds": "68,996,1012,1122",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/text1",
+            "className": "CheckedTextView",
+            "text": "Markdown",
+            "bounds": "68,996,886,1122",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Template",
+            "bounds": "68,1133,201,1176",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__template",
+            "className": "Spinner",
+            "text": "",
+            "bounds": "68,1176,1012,1302",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/text1",
+            "className": "CheckedTextView",
+            "text": "Empty file",
+            "bounds": "68,1176,886,1302",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "- Folder is created without file extension",
+            "bounds": "68,1355,1012,1398",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "- Files and folders are not overwritten",
+            "bounds": "68,1398,1012,1441",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "net.gsantner.markor:id/buttonPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "42,1441,1038,1605",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/button3",
+            "className": "Button",
+            "text": "FOLDER",
+            "bounds": "74,1452,269,1594",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "android:id/button2",
+            "className": "Button",
+            "text": "CANCEL",
+            "bounds": "636,1452,838,1594",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "android:id/button1",
+            "className": "Button",
+            "text": "OK",
+            "bounds": "838,1452,1006,1594",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__name",
+            "className": "EditText",
+            "text": "fancy_fish_cx7h",
+            "bounds": "68,696,744,804",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/new_file_dialog__ext",
+            "className": "EditText",
+            "text": ".txt",
+            "bounds": "744,696,970,804",
+            "state_desc": "",
+            "hint": ".md ..."
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "fancy_fish_cx7h",
+            "bounds": "42,166,423,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,1996,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2007,115,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2007,230,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2007,345,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2007,460,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2007,575,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2007,690,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2007,805,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2007,920,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2007,1035,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2007,1080,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "It's a bird, it's a plane..",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The note \"fancy_fish_cx7h.txt\" has been created and saved with the content \"It's a bird, it's a plane..\". The next step is to open Simple SMS Messenger to send the SMS.",
+          "description": "Open Simple SMS Messenger using the open_app action.",
+          "action": {
+            "action_type": "open_app",
+            "package": "Simple SMS Messenger"
+          }
+        },
+        {
+          "thought": "The Simple SMS Messenger app is open and shows no stored conversations. I need to start a new conversation to send the SMS. I will click the blue floating action button with the plus sign (index 12) to compose a new message.",
+          "description": "Click the blue floating action button (index 12) to start a new conversation.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+            "class_name": "ImageButton"
+          }
+        },
+        {
+          "thought": "The \"Add Contact or Number...\" field is focused. I need to type the phone number +10257761707 into this field.",
+          "description": "Type \"+10257761707\" into the \"Add Contact or Number...\" field (index 5).",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+            "class_name": "EditText",
+            "content": "Add Contact or Number…|Add Contact or Number…",
+            "input_text": "+10257761707"
+          }
+        },
+        {
+          "thought": "The phone number \"+10257761707\" is entered. I need to click the checkmark icon (index 6) to confirm and proceed to the message composition screen.",
+          "description": "Click the checkmark icon (index 6) to confirm the phone number.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_confirm",
+            "class_name": "ImageView"
+          }
+        },
+        {
+          "thought": "The message composition screen is open with the recipient \"+10257761707\" confirmed. The text input field \"Type a message…\" (index 10) is focused. I need to type the message content \"It's a bird, it's a plane.\" into this field.",
+          "description": "Type \"It's a bird, it's a plane.\" into the message input field (index 10).",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "class_name": "EditText",
+            "content": "Type a message…|Type a message…",
+            "input_text": "It's a bird, it's a plane."
+          }
+        },
+        {
+          "thought": "The message \"It's a bird, it's a plane.\" is typed in the input field. I need to click the send button (index 11) to send the SMS to +10257761707.",
+          "description": "Click the send button (index 11) to send the SMS.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "class_name": "Button",
+            "content": "SMS|OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "net.gsantner.markor",
+        "activity_name": "Markor",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "net.gsantner.markor:id/toolbar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "fancy_fish_cx7h",
+            "bounds": "42,166,423,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "net.gsantner.markor:id/action_undo",
+            "className": "Button",
+            "text": "Undo",
+            "bounds": "450,138,555,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "net.gsantner.markor:id/action_redo",
+            "className": "Button",
+            "text": "Redo",
+            "bounds": "555,138,660,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "net.gsantner.markor:id/action_save",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "660,138,765,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "net.gsantner.markor:id/action_preview",
+            "className": "Button",
+            "text": "View Mode",
+            "bounds": "765,138,870,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "net.gsantner.markor:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "870,138,975,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+            "className": "EditText",
+            "text": "It's a bird, it's a plane..",
+            "bounds": "0,275,1080,1965",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,1996,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Ordered list",
+            "bounds": "0,2007,115,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Rotate",
+            "bounds": "115,2007,230,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Date and time",
+            "bounds": "230,2007,345,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Special Key",
+            "bounds": "345,2007,460,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Unordered list",
+            "bounds": "460,2007,575,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Inline code",
+            "bounds": "575,2007,690,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Bold",
+            "bounds": "690,2007,805,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 2",
+            "bounds": "805,2007,920,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Heading 1",
+            "bounds": "920,2007,1035,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Horizontal line",
+            "bounds": "1035,2007,1080,2112",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/main_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Search",
+            "bounds": "42,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/settings",
+            "className": "Button",
+            "text": "Settings",
+            "bounds": "668,149,795,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/about",
+            "className": "Button",
+            "text": "About",
+            "bounds": "795,149,922,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "922,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/main_coordinator_wrapper",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/no_conversations_placeholder",
+            "className": "TextView",
+            "text": "No stored conversations have been found",
+            "bounds": "0,349,1080,406",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/no_conversations_placeholder_2",
+            "className": "TextView",
+            "text": "Start a conversation",
+            "bounds": "310,406,769,547",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New conversation",
+            "bounds": "157,175,595,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+            "className": "EditText",
+            "text": "Add Contact or Number…",
+            "bounds": "42,296,1038,422",
+            "state_desc": "",
+            "hint": "Add Contact or Number…"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,424,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,424,1080,592",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Adam Mohammed",
+            "bounds": "169,446,1048,514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+14304048233",
+            "bounds": "169,514,1048,571",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,597,1080,765",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Charlie Gonzalez",
+            "bounds": "169,619,1048,687",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+19278913542",
+            "bounds": "169,687,1048,744",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,770,1080,938",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Elias Liu",
+            "bounds": "169,792,1048,860",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+12358087345",
+            "bounds": "169,860,1048,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,943,1080,1111",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Eva Alves",
+            "bounds": "169,965,1048,1033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+11412645838",
+            "bounds": "169,1033,1048,1090",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1116,1080,1284",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Henry Mohammed",
+            "bounds": "169,1138,1048,1206",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+14680227371",
+            "bounds": "169,1206,1048,1263",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1289,1080,1457",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Liam Garcia",
+            "bounds": "169,1311,1048,1379",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+19363088772",
+            "bounds": "169,1379,1048,1436",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1462,1080,1630",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Lina Chen",
+            "bounds": "169,1484,1048,1552",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+18813061159",
+            "bounds": "169,1552,1048,1609",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1635,1080,1803",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Martina Liu",
+            "bounds": "169,1657,1048,1725",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+12935471528",
+            "bounds": "169,1725,1048,1782",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1808,1080,1976",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Nikola Ahmed",
+            "bounds": "169,1830,1048,1898",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+10838807332",
+            "bounds": "169,1898,1048,1955",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1981,1080,2149",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Omar Lopez",
+            "bounds": "169,2003,1048,2071",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+10204537359",
+            "bounds": "169,2071,1048,2128",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2154,1080,2322",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Sofia Ahmed",
+            "bounds": "169,2176,1048,2244",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+13139920158",
+            "bounds": "169,2244,1048,2301",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2327,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 41,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Valentina Ali",
+            "bounds": "169,2349,1048,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 42,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_letter_fastscroller",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "996,424,1080,1099",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 43,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "A\nC\nE\nH\nL\nM\nN\nO\nS\nV",
+            "bounds": "996,487,1080,1036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+            "className": "EditText",
+            "text": "+10257761707",
+            "bounds": "42,296,912,422",
+            "state_desc": "",
+            "hint": "Add Contact or Number…"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_confirm",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "954,296,1080,422",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_letter_fastscroller",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "996,296,1080,422",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/no_contacts_placeholder",
+            "className": "TextView",
+            "text": "No contacts found",
+            "bounds": "0,477,1080,534",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "+10257761707",
+            "bounds": "157,175,529,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/dial_number",
+            "className": "Button",
+            "text": "Dial number",
+            "bounds": "721,148,848,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/manage_people",
+            "className": "Button",
+            "text": "Add Person",
+            "bounds": "848,148,975,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_messages_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,1991",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_add_attachment",
+            "className": "ImageView",
+            "text": "Attachment",
+            "bounds": "11,1991,137,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "className": "EditText",
+            "text": "Type a message…",
+            "bounds": "148,1991,932,2117",
+            "state_desc": "",
+            "hint": "Type a message…"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "className": "Button",
+            "text": "SMS|OK",
+            "bounds": "943,1991,1069,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "className": "EditText",
+            "text": "It's a bird, it's a plane.",
+            "bounds": "148,1991,932,2117",
+            "state_desc": "",
+            "hint": "Type a message…"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Create a new note in Markor named fancy_fish_cx7h.txt with the following text: It's a bird, it's a plane.. Share the entire content of the note with the phone number +10257761707 via SMS using Simple SMS Messenger (message: It's a bird, it's a plane., phone: +10257761707)"
+  ],
+  "plan": "1. Open Markor and create a new file with the specified name and .txt extension.\n2. Enter the required text into the note and save it.\n3. Open Simple SMS Messenger and start a new conversation.\n4. Enter the recipient's phone number and confirm.\n5. Type the message content and send the SMS."
+}

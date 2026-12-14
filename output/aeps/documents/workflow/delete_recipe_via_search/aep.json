@@ -1,0 +1,98 @@
+{
+  "name": "delete_recipe_via_search",
+  "description": "Delete a recipe from the Broccoli app using search functionality to locate the target recipe",
+  "aep_level": "workflow",
+  "tags": [
+    "search",
+    "app_navigation",
+    "data_deletion"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.flauschcode.broccoli"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Broccoli"
+    ]
+  },
+  "script_path": "delete_recipe_via_search/delete_recipe_via_search.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "recipe_name",
+      "description": "Name of the recipe to be deleted",
+      "param_type": "string",
+      "default_value": "Garlic Butter Shrimp"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Broccoli app using the `open_app` action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Click the search icon (magnifying glass) at the top right corner to open the search interface.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "Button",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Garlic Butter Shrimp\" into the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Garlic Butter Shrimp",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the \"Garlic Butter Shrimp\" recipe card to open it.",
+      "action": {
+        "action_type": "click",
+        "class_name": "CardView"
+      }
+    },
+    {
+      "description": "Click the \"More options\" button (index 7) at the top right corner.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click the \"Delete\" option (index 12) in the menu.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/title",
+        "class_name": "TextView",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"DELETE\" button (index 6) to confirm the deletion.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "DELETE"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete the following recipes from Broccoli app: Garlic Butter Shrimp. Use search to find target recipe."
+  ],
+  "plan": ""
+}

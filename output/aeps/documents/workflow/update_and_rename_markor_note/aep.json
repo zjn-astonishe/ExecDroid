@@ -1,0 +1,120 @@
+{
+  "name": "update_and_rename_markor_note",
+  "description": "Update a Markor note by adding text at the beginning and rename the file",
+  "aep_level": "workflow",
+  "tags": [
+    "markor",
+    "file_editing",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor"
+    ]
+  },
+  "script_path": "update_and_rename_markor_note/update_and_rename_markor_note.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "note_filename",
+      "description": "The filename of the Markor note to update",
+      "param_type": "string",
+      "default_value": "proud_snake_edited.md"
+    },
+    {
+      "name": "text_to_add",
+      "description": "The text to add at the beginning of the note",
+      "param_type": "string",
+      "default_value": "oKRLkNGU9fADUuru55Gc"
+    },
+    {
+      "name": "new_filename",
+      "description": "The new filename after renaming",
+      "param_type": "string",
+      "default_value": "27eq_funny_bear.txt"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using `open_app(\"Markor\")`.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click on the file `proud_snake_edited.md` to open it for editing.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File proud_snake_edited.md 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the Save button (toolbar icon with floppy disk, index 6) to save changes.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_save",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    },
+    {
+      "description": "Press the system Back button to close the editor and return to the file list.",
+      "action": {
+        "action_type": "system_button",
+        "button": "Back"
+      }
+    },
+    {
+      "description": "Long-press on the file `proud_snake_edited.md` (UI index 13) to open context menu.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File proud_snake_edited.md 10/15/2023, 15:35"
+      }
+    },
+    {
+      "description": "Click the \"Rename\" button (toolbar index 6, resource ID `action_rename_selected_item`).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_rename_selected_item",
+        "class_name": "Button",
+        "content": "Rename"
+      }
+    },
+    {
+      "description": "Type `27eq_funny_bear.txt` into the rename input field (replacing current text).",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/new_name",
+        "class_name": "EditText",
+        "content": "Enter the name of your folder|proud_snake_edited.md",
+        "input_text": "27eq_funny_bear.txt",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 7) to confirm the rename.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Update the Markor note proud_snake_edited.md by adding the following text, along with a new blank line before the existing content: \"oKRLkNGU9fADUuru55Gc\", and rename it to 27eq_funny_bear.txt.You can use 'search' to find the file.Move the cursor to the very start of the document before adding the header.Rename the file after saving and closing the file."
+  ],
+  "plan": ""
+}

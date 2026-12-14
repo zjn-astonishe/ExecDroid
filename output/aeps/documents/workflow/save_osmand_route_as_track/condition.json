@@ -1,0 +1,284 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "net.osmand.plus",
+    "activity_name": "OsmAnd~",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/touch_outside",
+        "class_name": "View",
+        "content": "Close the dialog",
+        "bounds": "0,128,1080,1350",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/content_container",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,1350,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1350,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/scroll_view",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,1390,1080,2179",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/title",
+        "class_name": "TextView",
+        "content": "Save as new track",
+        "bounds": "0,1390,1080,1527",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/name_edit_text",
+        "class_name": "EditText",
+        "content": "Sun 15 Oct 2023",
+        "bounds": "42,1527,1038,1673",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/title",
+        "class_name": "TextView",
+        "content": "Select folder",
+        "bounds": "0,1727,899,1778",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/select_folder_button",
+        "class_name": "TextView",
+        "content": "List",
+        "bounds": "899,1705,1080,1800",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/recycler_view",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,1800,1080,1958",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "42,1800,305,1958",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/outlineRect",
+        "class_name": "ImageView",
+        "content": "Add to group",
+        "bounds": "42,1800,305,1958",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/groupName",
+        "class_name": "TextView",
+        "content": "Tracks",
+        "bounds": "42,1800,305,1935",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "326,1800,589,1958",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/outlineRect",
+        "class_name": "ImageView",
+        "content": "Add to group",
+        "bounds": "326,1800,589,1958",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/groupName",
+        "class_name": "TextView",
+        "content": "Add new folder",
+        "bounds": "326,1800,589,1935",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "42,2021,1038,2147",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/title",
+        "class_name": "TextView",
+        "content": "Show on map",
+        "bounds": "74,2053,848,2110",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/compound_button",
+        "class_name": "Switch",
+        "content": "",
+        "bounds": "880,2021,1006,2147",
+        "state": "ON"
+      },
+      {
+        "resource_id": "net.osmand.plus:id/button_wrapper",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "42,2195,519,2321",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/button_text",
+        "class_name": "TextView",
+        "content": "Cancel",
+        "bounds": "192,2210,369,2305",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/button_wrapper",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "561,2195,1038,2321",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/button_text",
+        "class_name": "TextView",
+        "content": "Save",
+        "bounds": "727,2210,871,2305",
+        "state": ""
+      }
+    ]
+  }
+}

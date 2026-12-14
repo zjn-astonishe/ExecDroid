@@ -1,0 +1,889 @@
+{
+  "name": "add_recipe_to_broccoli_app",
+  "description": "Create and save a new recipe entry in the Broccoli app with specified details.",
+  "aep_level": "reasoning",
+  "tags": [
+    "recipe_management",
+    "app_interaction",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "add_recipe_to_broccoli_app/add_recipe_to_broccoli_app.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I need to add a recipe to the Broccoli app. Currently, I'm on the home screen and don't see the Broccoli app icon visible. I'll use the open_app action to launch the Broccoli app directly, which is the recommended approach according to the guidelines.",
+          "description": "Open the Broccoli app using the open_app action",
+          "action": {
+            "action_type": "open_app",
+            "package": "Broccoli"
+          }
+        },
+        {
+          "thought": "The Broccoli app is now open successfully. I can see the main recipes screen with \"No recipes found\" and options to create a new recipe. There's a floating action button (FAB) with a \"+\" icon at the bottom right corner labeled \"New Recipe\" which is the standard way to add a new recipe. I'll click this button to start creating the new recipe.",
+          "description": "Click the \"New Recipe\" FAB button (green + icon at bottom right) to start creating a new recipe",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+            "class_name": "ImageButton",
+            "content": "New Recipe"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Thu, Apr 9|Thu, Apr 9",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.flauschcode.broccoli:id/drawer_layout",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Open navigation drawer",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Recipes",
+            "bounds": "189,166,382,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.flauschcode.broccoli:id/spinner",
+            "className": "Spinner",
+            "text": "Categories",
+            "bounds": "42,285,953,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "All recipes",
+            "bounds": "42,312,827,383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/action_search",
+            "className": "Button",
+            "text": "Search",
+            "bounds": "953,285,1080,411",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "Recipes",
+            "bounds": "0,422,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "No recipes found.",
+            "bounds": "131,1134,587,1254",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "create a new recipe",
+            "bounds": "131,1254,717,1332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "import a recipe from a website",
+            "bounds": "131,1332,949,1478",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/fab_recipes",
+            "className": "ImageButton",
+            "text": "New Recipe",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The New Recipe form is now open with all the necessary fields visible. I need to fill in each field with the recipe information. I'll start with the Title field (element 9) and enter \"Sausage and Peppers AEPet\".",
+          "description": "Click on the Title field (element 9) and type \"Sausage and Peppers AEPet\"",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/new_title",
+            "class_name": "EditText",
+            "content": "Title|Title",
+            "input_text": "Sausage and Peppers AEPet",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The Title field has been successfully filled with \"Sausage and Peppers AEPet\". Now I need to continue filling in the remaining fields. The next field to fill is the Description field (element 11). I'll click on it and type the description text.",
+          "description": "Click on the Description field (element 11) and type \"A quick and easy meal, perfect for busy weekdays.\"",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/new_description",
+            "class_name": "EditText",
+            "content": "Description|Description",
+            "input_text": "A quick and easy meal, perfect for busy weekdays.",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The Description field has been successfully filled. Now I need to continue with the Servings field. I can see element 13 is the Servings field. I'll click on it and type \"8 servings\".",
+          "description": "Click on the Servings field (element 13) and type \"8 servings\"",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/new_servings",
+            "class_name": "EditText",
+            "content": "Servings|Servings",
+            "input_text": "8 servings",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The Servings field has been successfully filled with \"8 servings\". Now I need to continue with the Time field (element 14). I'll click on it and type \"4 hrs\".",
+          "description": "Click on the Time field (element 14) and type \"4 hrs\"",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+            "class_name": "EditText",
+            "content": "Time|Time",
+            "input_text": "4 hrs",
+            "clear": true
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.flauschcode.broccoli",
+        "activity_name": "Broccoli",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Recipe",
+            "bounds": "189,166,475,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.flauschcode.broccoli:id/button_save_recipe",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "838,138,1069,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.flauschcode.broccoli:id/new_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "42,317,1038,790",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Change photo",
+            "bounds": "949,701,1012,764",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/new_title",
+            "className": "EditText",
+            "text": "Title",
+            "bounds": "42,846,1038,993",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/new_categories",
+            "className": "EditText",
+            "text": "Categories",
+            "bounds": "42,1049,1038,1196",
+            "state_desc": "",
+            "hint": "Categories"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/new_description",
+            "className": "EditText",
+            "text": "Description",
+            "bounds": "42,1252,1038,1399",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/new_source",
+            "className": "EditText",
+            "text": "Source",
+            "bounds": "42,1455,1038,1602",
+            "state_desc": "",
+            "hint": "Source"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/new_servings",
+            "className": "EditText",
+            "text": "Servings",
+            "bounds": "42,1658,1038,1805",
+            "state_desc": "",
+            "hint": "Servings"
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/new_preparation_time",
+            "className": "EditText",
+            "text": "Time",
+            "bounds": "42,1861,1038,2008",
+            "state_desc": "",
+            "hint": "Time"
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/new_ingredients",
+            "className": "EditText",
+            "text": "Ingredients",
+            "bounds": "42,2064,1038,2211",
+            "state_desc": "",
+            "hint": "Ingredients"
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/new_directions",
+            "className": "EditText",
+            "text": "Directions",
+            "bounds": "42,2267,1038,2337",
+            "state_desc": "",
+            "hint": "Directions"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/new_title",
+            "className": "EditText",
+            "text": "Sausage and Peppers AEPet",
+            "bounds": "42,846,1038,993",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/new_description",
+            "className": "EditText",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "42,1252,1038,1448",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/new_servings",
+            "className": "EditText",
+            "text": "8 servings",
+            "bounds": "42,1707,1038,1854",
+            "state_desc": "",
+            "hint": "Servings"
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The Time field has been successfully filled with \"4 hrs\". Now I need to scroll down to find the Ingredients and Directions fields, as they are not currently visible on the screen. I'll scroll down to reveal these fields.",
+          "description": "Scroll down to reveal the Ingredients and Directions fields",
+          "action": {
+            "action_type": "swipe",
+            "coordinate1": [
+              540,
+              700
+            ],
+            "coordinate2": [
+              540,
+              300
+            ],
+            "duration": 1.0
+          }
+        },
+        {
+          "thought": "The scroll action successfully revealed the Ingredients field (element 15) and Directions field (element 16). Now I can proceed to fill in the Ingredients field with \"see directions\".",
+          "description": "Click on the Ingredients field (element 15) and type \"see directions\"",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+            "class_name": "EditText",
+            "content": "Ingredients|Ingredients",
+            "input_text": "see directions",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The Ingredients field has been successfully filled with \"see directions\". Now I need to fill in the Directions field (element 16) with the full directions text. The Directions field is visible on the screen with placeholder text \"Directions\". I'll click on it and type the directions.",
+          "description": "Click on the Directions field (element 16) and type \"Sauté sliced sausage, bell peppers, and onions until browned. Serve with mustard or on a hoagie roll. Garnish with fresh herbs for a more vibrant taste.\"",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.flauschcode.broccoli:id/new_directions",
+            "class_name": "EditText",
+            "content": "Directions|Directions",
+            "input_text": "Sauté sliced sausage, bell peppers, and onions until browned. Serve with mustard or on a hoagie roll. Garnish with fresh herbs for a more vibrant taste.",
+            "clear": true
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.flauschcode.broccoli",
+        "activity_name": "Broccoli",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Recipe",
+            "bounds": "189,166,475,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.flauschcode.broccoli:id/button_save_recipe",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "838,138,1069,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.flauschcode.broccoli:id/new_image",
+            "className": "ImageView",
+            "text": "Recipe photo",
+            "bounds": "42,317,1038,790",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Change photo",
+            "bounds": "949,701,1012,764",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/new_title",
+            "className": "EditText",
+            "text": "Sausage and Peppers AEPet",
+            "bounds": "42,846,1038,993",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/new_categories",
+            "className": "EditText",
+            "text": "Categories",
+            "bounds": "42,1049,1038,1196",
+            "state_desc": "",
+            "hint": "Categories"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/new_description",
+            "className": "EditText",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "42,1252,1038,1448",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/new_source",
+            "className": "EditText",
+            "text": "Source",
+            "bounds": "42,1504,1038,1651",
+            "state_desc": "",
+            "hint": "Source"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/new_servings",
+            "className": "EditText",
+            "text": "8 servings",
+            "bounds": "42,1707,1038,1854",
+            "state_desc": "",
+            "hint": "Servings"
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/new_preparation_time",
+            "className": "EditText",
+            "text": "4 hrs",
+            "bounds": "42,1910,1038,2057",
+            "state_desc": "",
+            "hint": "Time"
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/new_ingredients",
+            "className": "EditText",
+            "text": "Ingredients",
+            "bounds": "42,1721,1038,1868",
+            "state_desc": "",
+            "hint": "Ingredients"
+          },
+          {
+            "index": 16,
+            "resourceId": "com.flauschcode.broccoli:id/new_directions",
+            "className": "EditText",
+            "text": "Directions",
+            "bounds": "42,1924,1038,2071",
+            "state_desc": "",
+            "hint": "Directions"
+          },
+          {
+            "index": 15,
+            "resourceId": "com.flauschcode.broccoli:id/new_ingredients",
+            "className": "EditText",
+            "text": "see directions",
+            "bounds": "42,1721,1038,1868",
+            "state_desc": "",
+            "hint": "Ingredients"
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "All recipe fields have been successfully filled with the correct information:\n- Title: \"Sausage and Peppers AEPet\"\n- Description: \"A quick and easy meal, perfect for busy weekdays.\"\n- Servings: \"8 servings\"\n- Time: \"4 hrs\"\n- Ingredients: \"see directions\"\n- Directions: \"Sauté sliced sausage, bell peppers, and onions until browned. Serve with mustard or on a hoagie roll. Garnish with fresh herbs for a more vibrant taste.\"\n\nNow I need to save the recipe by clicking the SAVE button (element 5) at the top right corner of the screen.",
+        "description": "Click the SAVE button (element 5) to save the recipe",
+        "action": {
+          "action_type": "click",
+          "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+          "class_name": "Button",
+          "content": "SAVE"
+        }
+      },
+      "app_state": {
+        "package_name": "com.flauschcode.broccoli",
+        "activity_name": "Broccoli",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New Recipe",
+            "bounds": "189,166,475,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.flauschcode.broccoli:id/button_save_recipe",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "838,138,1069,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.flauschcode.broccoli:id/new_title",
+            "className": "EditText",
+            "text": "Sausage and Peppers AEPet",
+            "bounds": "42,297,1038,444",
+            "state_desc": "",
+            "hint": "Title"
+          },
+          {
+            "index": 8,
+            "resourceId": "com.flauschcode.broccoli:id/new_categories",
+            "className": "EditText",
+            "text": "Categories",
+            "bounds": "42,500,1038,647",
+            "state_desc": "",
+            "hint": "Categories"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.flauschcode.broccoli:id/new_description",
+            "className": "EditText",
+            "text": "A quick and easy meal, perfect for busy weekdays.",
+            "bounds": "42,703,1038,899",
+            "state_desc": "",
+            "hint": "Description"
+          },
+          {
+            "index": 10,
+            "resourceId": "com.flauschcode.broccoli:id/new_source",
+            "className": "EditText",
+            "text": "Source",
+            "bounds": "42,955,1038,1102",
+            "state_desc": "",
+            "hint": "Source"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.flauschcode.broccoli:id/new_servings",
+            "className": "EditText",
+            "text": "8 servings",
+            "bounds": "42,1158,1038,1305",
+            "state_desc": "",
+            "hint": "Servings"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.flauschcode.broccoli:id/new_preparation_time",
+            "className": "EditText",
+            "text": "4 hrs",
+            "bounds": "42,1361,1038,1508",
+            "state_desc": "",
+            "hint": "Time"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.flauschcode.broccoli:id/new_ingredients",
+            "className": "EditText",
+            "text": "see directions",
+            "bounds": "42,1564,1038,1711",
+            "state_desc": "",
+            "hint": "Ingredients"
+          },
+          {
+            "index": 14,
+            "resourceId": "com.flauschcode.broccoli:id/new_directions",
+            "className": "EditText",
+            "text": "Sauté sliced sausage, bell peppers, and onions until browned. Serve with mustard or on a hoagie roll. Garnish with fresh herbs for a more vibrant taste.",
+            "bounds": "42,1767,1038,2061",
+            "state_desc": "",
+            "hint": "Directions"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Add the following recipes into the Broccoli app:\nRecipe: Sausage and Peppers AEPet\n description: A quick and easy meal, perfect for busy weekdays.\n servings: 8 servings\n preparationTime: 4 hrs\n ingredients: see directions\n directions: Sauté sliced sausage, bell peppers, and onions until browned. Serve with mustard or on a hoagie roll. Garnish with fresh herbs for a more vibrant taste.\n"
+  ],
+  "plan": "1. Open the Broccoli app and tap the 'New Recipe' button.\n2. Enter the recipe title, description, servings, and preparation time.\n3. Scroll down and input the ingredients and cooking directions.\n4. Tap the 'SAVE' button to store the new recipe."
+}

@@ -1,0 +1,200 @@
+{
+  "name": "delete_all_markor_notes",
+  "description": "Delete all notes in the Markor app",
+  "aep_level": "workflow",
+  "tags": [
+    "data_deletion",
+    "app_navigation",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor"
+    ]
+  },
+  "script_path": "delete_all_markor_notes/delete_all_markor_notes.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using the `open_app` action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Long-press the first note (\"2023_03_21_insurance_plan_comparison.md\") to bring up options (e.g., delete).",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File 2023_03_21_insurance_plan_comparison.md 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the \"Delete\" button (index 8) in the toolbar.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button in the confirmation dialog to delete the selected note.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Long-press the note \"backup_ACk20.md\" (index 12) to select it.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File backup_ACk20.md 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 8) in the toolbar.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 7) to confirm deletion of \"backup_ACk20.md\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Long-press the note \"copy_personal_goals_2024.md\" (index 12) to select it.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File copy_personal_goals_2024.md 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 8) in the toolbar.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 7) to confirm deletion of \"copy_personal_goals_2024.md\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Long-press the note \"recipe_homemade_pizza_final.md\" (index 12) to select it.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File recipe_homemade_pizza_final.md 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 8) in the toolbar.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 7) to confirm deletion of \"recipe_homemade_pizza_final.md\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Long-press the note \"trip_reflections_recent_edited.md\" (index 12) to select it.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File trip_reflections_recent_edited.md 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 8) in the toolbar.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 7) to confirm deletion of \"trip_reflections_recent_edited.md\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Long-press the final note \"wIm8_personal_goals_2024.md\" (index 12) to select it.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File wIm8_personal_goals_2024.md 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 8) in the toolbar.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 7) to confirm deletion of the last note.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete all my notes in Markor."
+  ],
+  "plan": ""
+}

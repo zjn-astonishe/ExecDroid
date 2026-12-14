@@ -1,0 +1,228 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.flauschcode.broccoli",
+    "activity_name": "Broccoli",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "New Recipe",
+        "bounds": "189,166,475,237",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE",
+        "bounds": "838,138,1069,264",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,275,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_categories",
+        "class_name": "EditText",
+        "content": "Categories",
+        "bounds": "42,275,1038,349",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "A delicious and healthy choice for any time of the day.",
+        "bounds": "42,405,1038,601",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_source",
+        "class_name": "EditText",
+        "content": "Source",
+        "bounds": "42,657,1038,804",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "3-4 servings",
+        "bounds": "42,860,1038,1007",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "1 hrs",
+        "bounds": "42,1063,1038,1210",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "optional ingredients",
+        "bounds": "42,1266,1038,1413",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Garnish with fresh herbs for a more vibrant taste.",
+        "bounds": "42,1469,1038,1812",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_nutritional_values",
+        "class_name": "EditText",
+        "content": "Nutrition",
+        "bounds": "42,1868,1038,2015",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_notes",
+        "class_name": "EditText",
+        "content": "Notes",
+        "bounds": "42,2071,1038,2117",
+        "state": ""
+      }
+    ]
+  }
+}

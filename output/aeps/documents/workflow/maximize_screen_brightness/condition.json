@@ -1,0 +1,361 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.android.settings",
+    "activity_name": "Settings",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/settings_homepage_container",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/homepage_title",
+        "class_name": "TextView",
+        "content": "Settings",
+        "bounds": "63,128,408,137",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/search_action_bar",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "42,200,1038,337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/search_action_bar_title",
+        "class_name": "TextView",
+        "content": "Search settings",
+        "bounds": "200,233,553,304",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/main_content_scrollable_container",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,379,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/homepage_container",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,379,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/recycler_view",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,379,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,379,1080,610",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Network & internet",
+        "bounds": "189,433,625,504",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Mobile, Wi‑Fi, hotspot",
+        "bounds": "189,504,540,555",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,610,1080,841",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Connected devices",
+        "bounds": "189,664,636,735",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Bluetooth, pairing",
+        "bounds": "189,735,476,786",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,841,1080,1072",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Apps",
+        "bounds": "189,895,311,966",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Assistant, recent apps, default apps",
+        "bounds": "189,966,774,1017",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1072,1080,1303",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Notifications",
+        "bounds": "189,1126,489,1197",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Notification history, conversations",
+        "bounds": "189,1197,745,1248",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1303,1080,1534",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Battery",
+        "bounds": "189,1357,357,1428",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "100%",
+        "bounds": "189,1428,279,1479",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1534,1080,1765",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Storage",
+        "bounds": "189,1588,371,1659",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "75% used - 8.06 GB free",
+        "bounds": "189,1659,580,1710",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1765,1080,1996",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Sound & vibration",
+        "bounds": "189,1819,601,1890",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Volume, haptics, Do Not Disturb",
+        "bounds": "189,1890,707,1941",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1996,1080,2227",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Display",
+        "bounds": "189,2050,361,2121",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Dark theme, font size, brightness",
+        "bounds": "189,2121,725,2172",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,2227,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Wallpaper & style",
+        "bounds": "189,2281,595,2337",
+        "state": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "edit_markor_note",
+  "description": "Edit a note in Markor",
+  "aep_level": "workflow",
+  "tags": [
+    "note_editing",
+    "text_input",
+    "markor"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor"
+    ]
+  },
+  "script_path": "edit_markor_note/edit_markor_note.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "note_name",
+      "description": "The name of the note file to edit",
+      "param_type": "string",
+      "default_value": "note_VkLxB.md"
+    },
+    {
+      "name": "content_to_add",
+      "description": "The content to add to the note",
+      "param_type": "string",
+      "default_value": "Book club meets next Tuesday to discuss '1984'"
+    },
+    {
+      "name": "edit_type",
+      "description": "Action to perform: 'append' (add to the bottom), 'prepend' (add to the top), or 'overwrite' (replace entire content)",
+      "param_type": "string",
+      "default_value": "append"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using the `open_app` action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click on the file `note_VkLxB.md` to open it for editing.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File note_VkLxB.md 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the Save button (index 6, resource ID `action_save`) to persist the changes.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_save",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Edit note_VkLxB.md in Markor. Add to the bottom of the note Book club meets next Tuesday to discuss '1984'."
+  ],
+  "plan": ""
+}

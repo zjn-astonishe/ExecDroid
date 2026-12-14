@@ -1,0 +1,227 @@
+{
+  "name": "remove_duplicate_recipes",
+  "description": "Delete duplicate recipes in the Broccoli app while keeping at least one instance of each unique recipe using search functionality",
+  "aep_level": "workflow",
+  "tags": [
+    "search",
+    "ui_navigation",
+    "data_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.flauschcode.broccoli"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Broccoli"
+    ]
+  },
+  "script_path": "remove_duplicate_recipes/remove_duplicate_recipes.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "app_name",
+      "description": "The name of the app where recipes are stored",
+      "param_type": "string",
+      "default_value": "Broccoli"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Broccoli app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Click the search button to open the search interface",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "Button",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Tomato Basil Bruschetta\" in the search field to find all instances of this recipe",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Tomato Basil Bruschetta",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the second \"Tomato Basil Bruschetta\" recipe (the bottom one) to open it and look for delete options",
+      "action": {
+        "action_type": "click",
+        "class_name": "CardView"
+      }
+    },
+    {
+      "description": "Click on the \"More options\" button (three dots) in the top right corner to access the menu",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageView",
+        "content": "More options"
+      }
+    },
+    {
+      "description": "Click on the \"Delete\" option in the menu to delete this duplicate recipe",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/title",
+        "class_name": "TextView",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"DELETE\" button to confirm deletion of this duplicate recipe",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "DELETE"
+      }
+    },
+    {
+      "description": "Clear the current search by clicking the \"Clear query\" button (X icon)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/search_close_btn",
+        "class_name": "ImageView",
+        "content": "Clear query"
+      }
+    },
+    {
+      "description": "Type \"Greek Salad Pita Pockets\" in the search field to check for duplicates",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Greek Salad Pita Pockets",
+        "clear": true
+      }
+    },
+    {
+      "description": "Clear the current search by clicking the \"Clear query\" button (X icon)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/search_close_btn",
+        "class_name": "ImageView",
+        "content": "Clear query"
+      }
+    },
+    {
+      "description": "Type \"Mango Chicken Curry\" in the search field to check for duplicates",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Mango Chicken Curry",
+        "clear": true
+      }
+    },
+    {
+      "description": "Clear the current search by clicking the \"Clear query\" button (X icon)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/search_close_btn",
+        "class_name": "ImageView",
+        "content": "Clear query"
+      }
+    },
+    {
+      "description": "Type \"Vegetable Stir Fry with Tofu\" in the search field to check for duplicates",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Vegetable Stir Fry with Tofu",
+        "clear": true
+      }
+    },
+    {
+      "description": "Clear the current search by clicking the \"Clear query\" button (X icon)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/search_close_btn",
+        "class_name": "ImageView",
+        "content": "Clear query"
+      }
+    },
+    {
+      "description": "Scroll down to check if there are any additional recipes below the visible ones",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          700
+        ],
+        "coordinate2": [
+          540,
+          300
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Close the search interface by clicking the back arrow to return to the normal recipe list view",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Collapse"
+      }
+    },
+    {
+      "description": "Click the search button to open the search interface",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "Button",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Eggplant Parmesan\" in the search field to check for duplicates",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Eggplant Parmesan",
+        "clear": true
+      }
+    },
+    {
+      "description": "Clear the search by clicking the \"Clear query\" button (X icon)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/search_close_btn",
+        "class_name": "ImageView",
+        "content": "Clear query"
+      }
+    },
+    {
+      "description": "Close the search interface by clicking the back arrow (Collapse button)",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Collapse"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains. You must use search to detect duplicates."
+  ],
+  "plan": ""
+}

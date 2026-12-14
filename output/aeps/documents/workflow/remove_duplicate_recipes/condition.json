@@ -1,0 +1,375 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.flauschcode.broccoli",
+    "activity_name": "Broccoli",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/drawer_layout",
+        "class_name": "DrawerLayout",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,128,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Open navigation drawer",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Recipes",
+        "bounds": "189,166,382,237",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,275,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Collapse",
+        "bounds": "0,275,147,422",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "LinearLayoutCompat",
+        "content": "",
+        "bounds": "147,285,1080,411",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES",
+        "bounds": "168,300,1059,395",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/recycler_view",
+        "class_name": "RecyclerView",
+        "content": "Recipes",
+        "bounds": "0,422,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,443,1059,758",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,443,336,758",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Eggplant Parmesan",
+        "bounds": "336,494,1059,562",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "A delicious and healthy choice for any time of the day.",
+        "bounds": "336,562,1059,656",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,656,1059,707",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,779,1059,1094",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,779,336,1094",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Greek Salad Pita Pockets",
+        "bounds": "336,830,1059,898",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "bounds": "336,898,1059,992",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,992,1059,1043",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,1115,1059,1430",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,1115,336,1430",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Mango Chicken Curry",
+        "bounds": "336,1166,1059,1234",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "bounds": "336,1234,1059,1328",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,1328,1059,1379",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,1451,1059,1766",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,1451,336,1766",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Tomato Basil Bruschetta",
+        "bounds": "336,1502,1059,1570",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "A quick and easy meal, perfect for busy weekdays.",
+        "bounds": "336,1570,1059,1664",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,1664,1059,1715",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,1787,1059,2102",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,1787,336,2102",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Vegetable Stir Fry with Tofu",
+        "bounds": "336,1804,1059,1940",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "A quick and easy meal, perfect for busy weekdays.",
+        "bounds": "336,1940,1059,2034",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,2034,1059,2085",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe",
+        "bounds": "891,1928,1038,2075",
+        "state": ""
+      }
+    ]
+  }
+}

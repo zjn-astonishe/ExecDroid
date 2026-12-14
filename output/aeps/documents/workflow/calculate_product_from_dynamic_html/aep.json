@@ -1,0 +1,230 @@
+{
+  "name": "calculate_product_from_dynamic_html",
+  "description": "Calculate the product of numbers extracted from dynamic HTML content by repeatedly clicking a button and reading the displayed numbers",
+  "aep_level": "workflow",
+  "tags": [
+    "calculation",
+    "data_extraction",
+    "web_interaction",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.google.android.documentsui",
+      "android",
+      "com.android.chrome"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Files",
+      "Android System",
+      "Chrome"
+    ]
+  },
+  "script_path": "calculate_product_from_dynamic_html/calculate_product_from_dynamic_html.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "interaction_count",
+      "description": "Number of times to click the button and read numbers",
+      "param_type": "integer",
+      "default_value": 5
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Files app (file manager) to access the Downloads folder",
+      "action": {
+        "action_type": "open_app",
+        "package": "Files"
+      }
+    },
+    {
+      "description": "Click on task.html file to open it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "task.html"
+      }
+    },
+    {
+      "description": "Click \"Just once\" to open task.html with Chrome",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button_once",
+        "class_name": "Button",
+        "content": "Just once"
+      }
+    },
+    {
+      "description": "Click \"Accept & continue\" to proceed past Chrome welcome screen",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.android.chrome:id/terms_accept",
+        "class_name": "Button",
+        "content": "Accept & continue"
+      }
+    },
+    {
+      "description": "Click \"No thanks\" to skip Chrome sync setup",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.android.chrome:id/negative_button",
+        "class_name": "Button",
+        "content": "No thanks"
+      }
+    },
+    {
+      "description": "Click \"No thanks\" again to dismiss Chrome sync setup",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.android.chrome:id/negative_button",
+        "class_name": "Button",
+        "content": "No thanks"
+      }
+    },
+    {
+      "description": "Click on task.html file to open it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "task.html"
+      }
+    },
+    {
+      "description": "Click \"Just once\" to open task.html with Chrome",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button_once",
+        "class_name": "Button",
+        "content": "Just once"
+      }
+    },
+    {
+      "description": "Read the number displayed on the page (currently showing 7)",
+      "action": {
+        "action_type": "read",
+        "resource_id": "number",
+        "class_name": "TextView",
+        "content": "7"
+      }
+    },
+    {
+      "description": "Click the \"Click Me\" button",
+      "action": {
+        "action_type": "click",
+        "resource_id": "button",
+        "class_name": "Button",
+        "content": "Click Me"
+      }
+    },
+    {
+      "description": "Read the current number displayed (3)",
+      "action": {
+        "action_type": "read",
+        "resource_id": "number",
+        "class_name": "TextView",
+        "content": "2"
+      }
+    },
+    {
+      "description": "Click the \"Click Me\" button to get the next number",
+      "action": {
+        "action_type": "click",
+        "resource_id": "button",
+        "class_name": "Button",
+        "content": "Click Me"
+      }
+    },
+    {
+      "description": "Read the current number displayed (2)",
+      "action": {
+        "action_type": "read",
+        "resource_id": "number",
+        "class_name": "TextView",
+        "content": "6"
+      }
+    },
+    {
+      "description": "Click the \"Click Me\" button to get the next number",
+      "action": {
+        "action_type": "click",
+        "resource_id": "answer",
+        "class_name": "EditText",
+        "content": "Enter the product"
+      }
+    },
+    {
+      "description": "Read the current number displayed (9)",
+      "action": {
+        "action_type": "read",
+        "resource_id": "form",
+        "class_name": "View"
+      }
+    },
+    {
+      "description": "Click the \"Click Me\" button to get the fifth number",
+      "action": {
+        "action_type": "click",
+        "resource_id": "answer",
+        "class_name": "EditText",
+        "content": "2268, Enter the product"
+      }
+    },
+    {
+      "description": "Read the fifth number displayed (6)",
+      "action": {
+        "action_type": "read",
+        "resource_id": "number",
+        "class_name": "TextView",
+        "content": "6"
+      }
+    },
+    {
+      "description": "Click \"Click Me\" button to see if the form appears",
+      "action": {
+        "action_type": "click",
+        "resource_id": "button",
+        "class_name": "Button",
+        "content": "Click Me"
+      }
+    },
+    {
+      "description": "Click on the input field \"Enter the product\" to focus it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "answer",
+        "class_name": "EditText",
+        "content": "Enter the product"
+      }
+    },
+    {
+      "description": "Type \"2268\" into the focused input field",
+      "action": {
+        "action_type": "type",
+        "resource_id": "answer",
+        "class_name": "EditText",
+        "content": "Enter the product",
+        "input_text": "2268",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"Submit\" button to submit the form with the product value 2268",
+      "action": {
+        "action_type": "click",
+        "class_name": "Button",
+        "content": "Submit"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Open the file task.html in Downloads in the file manager; when prompted open it with Chrome. Read the numbers displayed (You must use \"read\"), then click the \"Click Me\" button. Repeat 5 times, and enter their product in the form, then submit."
+  ],
+  "plan": ""
+}

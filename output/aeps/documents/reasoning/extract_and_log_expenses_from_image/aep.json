@@ -1,0 +1,4111 @@
+{
+  "name": "extract_and_log_expenses_from_image",
+  "description": "Extract expense details from an image using OCR and manually enter them into an expense tracking app.",
+  "aep_level": "reasoning",
+  "tags": [
+    "financial_management",
+    "ui_navigation",
+    "ocr",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "extract_and_log_expenses_from_image/extract_and_log_expenses_from_image.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I'm starting from the home screen. The user wants to add expenses from expenses.jpg in Simple Gallery Pro to the \"pro expense\" app. I need to:\n1. First open Simple Gallery Pro to view expenses.jpg\n2. Extract the expense information from the image\n3. Open the \"pro expense\" app\n4. Add the expenses to pro expense\n\nI'll start by opening Simple Gallery Pro to access the image file.",
+          "description": "Open Simple Gallery Pro app to access expenses.jpg",
+          "action": {
+            "action_type": "open_app",
+            "package": "Simple Gallery Pro"
+          }
+        },
+        {
+          "thought": "Simple Gallery Pro is now open. I can see some expense information displayed on the screen, but I need to properly locate and open the expenses.jpg file to ensure I'm reading the correct content. I'll use the search function to find expenses.jpg quickly.",
+          "description": "Use the search bar to search for \"expenses.jpg\" file",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "class_name": "EditText",
+            "content": "Search folders|Search folders"
+          }
+        },
+        {
+          "thought": "The search bar is now active and the keyboard is visible. I need to type \"expenses.jpg\" to search for the specific file. The search field is focused and ready for input.",
+          "description": "Type \"expenses.jpg\" in the search bar to locate the file",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "class_name": "EditText",
+            "content": "Search folders|Search folders",
+            "input_text": "expenses.jpg",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The search for \"expenses.jpg\" returned \"No items found.\" This indicates the file is not in the current folder being searched. I can see a link \"Switch to file search across all visible folders\" which will expand the search to all folders. I need to click this link to find the expenses.jpg file across the entire gallery.",
+          "description": "Click on \"Switch to file search across all visible folders\" to expand search scope",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/directories_switch_searching",
+            "class_name": "TextView",
+            "content": "Switch to file search across all visible folders"
+          }
+        },
+        {
+          "thought": "The search has successfully found \"expenses.jpg\" (element 22) in the results. I can see it's displayed in the grid with a thumbnail showing expense information. I need to click on this file to open it and view the full expense details. The file appears to contain expenses like Event Tickets ($77.08), Unexpected Expenses ($31.36), and Membership Fees ($223.66) based on the visible thumbnail.",
+          "description": "Click on \"expenses.jpg\" file (element 22) to open it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "class_name": "TextView",
+            "content": "expenses.jpg"
+          }
+        },
+        {
+          "thought": "The expenses.jpg file is now open and displaying the expense information clearly. I can see 3 expenses with their details. I need to use OCR to extract all the text content from this image and store it in memory before proceeding to add them to the pro expense app.",
+          "description": "Use OCR (read action with content_type \"picture\") to extract all expense text from the image",
+          "action": {
+            "action_type": "read",
+            "resource_id": "com.simplemobiletools.gallery.pro:id/subsampling_view",
+            "class_name": "ImageView"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Search",
+            "bounds": "42,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search folders",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/open_camera",
+            "className": "Button",
+            "text": "Open camera",
+            "bounds": "668,149,795,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/show_all",
+            "className": "Button",
+            "text": "Show all folders content",
+            "bounds": "795,149,922,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "922,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_grid",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dir_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,296,540,836",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/dir_name",
+            "className": "TextView",
+            "text": "DCIM",
+            "bounds": "22,711,518,773",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/photo_cnt",
+            "className": "TextView",
+            "text": "11",
+            "bounds": "22,773,518,824",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Back",
+            "bounds": "42,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "expenses.jpg",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_switch_searching",
+            "className": "TextView",
+            "text": "Switch to file search across all visible folders",
+            "bounds": "0,296,1080,431",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/directories_empty_placeholder",
+            "className": "TextView",
+            "text": "No items found.",
+            "bounds": "0,431,1080,530",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/search_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search files",
+            "bounds": "147,149,858,275",
+            "state_desc": "",
+            "hint": "Search folders"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/toggle_filename",
+            "className": "Button",
+            "text": "Toggle filename visibility",
+            "bounds": "900,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/search_grid",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/thumbnail_section",
+            "className": "TextView",
+            "text": "07.05.2026",
+            "bounds": "0,296,1080,437",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,437,360,797",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_4.jpg",
+            "bounds": "1,742,359,796",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "360,437,720,797",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_5.jpg",
+            "bounds": "361,742,719,796",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "720,437,1080,797",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_6.jpg",
+            "bounds": "721,742,1079,796",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,797,360,1157",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_7.jpg",
+            "bounds": "1,1102,359,1156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "360,797,720,1157",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_8.jpg",
+            "bounds": "361,1102,719,1156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "720,797,1080,1157",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_9.jpg",
+            "bounds": "721,1102,1079,1156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,1157,360,1517",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "expenses.jpg",
+            "bounds": "1,1462,359,1516",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "360,1157,720,1517",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_0.jpg",
+            "bounds": "361,1462,719,1516",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "720,1157,1080,1517",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_1.jpg",
+            "bounds": "721,1462,1079,1516",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,1517,360,1877",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_2.jpg",
+            "bounds": "1,1822,359,1876",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "360,1517,720,1877",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "old_expenses_3.jpg",
+            "bounds": "361,1822,719,1876",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/thumbnail_section",
+            "className": "TextView",
+            "text": "Today",
+            "bounds": "0,1877,1080,2018",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,2018,360,2378",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "receipt_2023_05_26_smart_lion.jpg",
+            "bounds": "1,2285,359,2377",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "360,2018,720,2378",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/file_type",
+            "className": "TextView",
+            "text": "SVG",
+            "bounds": "372,2030,453,2087",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/medium_name",
+            "className": "TextView",
+            "text": "ipsum_active_nest_qfVX.svg",
+            "bounds": "361,2285,719,2377",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/view_pager",
+            "className": "b",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/gestures_view",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/subsampling_view",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/slide_info",
+            "className": "TextView",
+            "text": "",
+            "bounds": "498,1965,582,2085",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "expenses.jpg",
+            "bounds": "157,173,499,251",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/menu_rotate",
+            "className": "Button",
+            "text": "Rotate",
+            "bounds": "721,148,848,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/menu_properties",
+            "className": "Button",
+            "text": "Properties",
+            "bounds": "848,148,975,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/bottom_favorite",
+            "className": "ImageView",
+            "text": "Toggle favorite",
+            "bounds": "132,2190,237,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/bottom_edit",
+            "className": "ImageView",
+            "text": "Edit",
+            "bounds": "369,2190,474,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/bottom_share",
+            "className": "ImageView",
+            "text": "Share",
+            "bounds": "606,2190,711,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.gallery.pro:id/bottom_delete",
+            "className": "ImageView",
+            "text": "Delete",
+            "bounds": "843,2190,948,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The OCR successfully extracted all expense information from expenses.jpg. I have the complete details for 3 expenses stored in memory. Now I need to open the \"pro expense\" app to add these expenses. The next step is to open the pro expense app.",
+          "description": "Open the \"pro expense\" app",
+          "action": {
+            "action_type": "open_app",
+            "package": "pro expense"
+          }
+        },
+        {
+          "thought": "The Pro Expense app is now open and showing the home screen. I can see existing expenses in the \"Recent\" section. To add new expenses from expenses.jpg, I need to click the floating action button (blue \"+\" button at bottom right, element 40) to open the expense entry form. I'll start with the first expense: Event Tickets ($77.08, Social category, \"Remember to transfer funds\" note).",
+          "description": "Click the floating action button (blue \"+\" button) to open the expense entry form",
+          "action": {
+            "action_type": "click"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.gallery.pro",
+        "activity_name": "Gallery",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/dl_main",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/cl_main",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/ml_home",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Home",
+            "bounds": "189,166,334,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/rv_home",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,296,1059,903",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_expense_in_out_title",
+            "className": "TextView",
+            "text": "Totals",
+            "bounds": "63,338,193,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,412,275,485",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_income",
+            "className": "TextView",
+            "text": "INCOME",
+            "bounds": "105,527,230,563",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_income_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,563,140,652",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_income_symobol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,581,210,632",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_outcome",
+            "className": "TextView",
+            "text": "OUTCOME",
+            "bounds": "105,694,259,730",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_outcome_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,730,140,819",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_outcome_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,748,210,799",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,924,1059,1575",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_title",
+            "className": "TextView",
+            "text": "Expenses in this Week",
+            "bounds": "63,966,532,1029",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,1040,275,1113",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1596,1059,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_recent_lists",
+            "className": "TextView",
+            "text": "Recent",
+            "bounds": "63,1638,210,1701",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/rv_recent_lists",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "42,1722,1038,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1722,1038,1908",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Fundraising Events",
+            "bounds": "270,1764,743,1821",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 11",
+            "bounds": "270,1823,455,1866",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "368.38",
+            "bounds": "764,1784,913,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1779,996,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1908,1038,2094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Bakery Items",
+            "bounds": "270,1950,763,2007",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 10",
+            "bounds": "270,2009,455,2052",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "127.77",
+            "bounds": "784,1970,913,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1965,996,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,2094,1038,2280",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Wedding Gift",
+            "bounds": "270,2136,782,2193",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 8",
+            "bounds": "270,2195,436,2238",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "471.8",
+            "bounds": "803,2156,913,2222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,2151,996,2222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,2280,1038,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Snacks",
+            "bounds": "270,2322,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "com.arduia.expense:id/fb_main_add",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2106,1038,2253",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Expense Entry",
+            "bounds": "189,138,535,209",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "15 Oct 2023 3:37 PM",
+            "bounds": "189,209,559,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/time",
+            "className": "TextView",
+            "text": "Time",
+            "bounds": "826,138,953,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/calendar",
+            "className": "TextView",
+            "text": "Calendar",
+            "bounds": "953,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/sv_entry",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,352,1017,504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_name",
+            "className": "EditText",
+            "text": "Name",
+            "bounds": "63,352,1017,504",
+            "state_desc": "",
+            "hint": "Name"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "Amount",
+            "bounds": "63,560,1017,715",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,757,1059,882",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "73,757,207,872",
+            "state_desc": "Checked",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,778,186,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "227,757,404,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,778,383,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "424,757,614,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,778,593,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "634,757,786,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,778,765,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,757,1059,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,778,1059,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,938,1017,1187",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1229,844,1376",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1245,1017,1360",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The expense entry form is open and the Name field is focused and ready for input. I'll start entering the first expense from expenses.jpg: Event Tickets. I need to type \"Event Tickets\" in the Name field, then enter the amount, select the Social category, add the note, and save.",
+          "description": "Type \"Event Tickets\" in the Name field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/edt_amount",
+            "class_name": "EditText",
+            "content": "Amount|Amount",
+            "input_text": "Event Tickets",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The Name field has been successfully filled with \"Event Tickets\". Now I need to enter the amount for this expense. The Amount field is element 12 in the current UI. I'll click on it to focus and then type \"77.08\".",
+          "description": "Click on the Amount field (element 12) to focus it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/textinput_placeholder",
+            "class_name": "TextView"
+          }
+        },
+        {
+          "thought": "The Amount field is now focused and ready for input. I need to type \"77.08\" into this field. The keyboard is visible, so I can proceed with typing the amount.",
+          "description": "Type \"77.08\" in the Amount field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/textinput_suffix_text",
+            "class_name": "TextView",
+            "content": "USD",
+            "input_text": "77.08",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The amount \"77.08\" has been successfully entered in the Amount field. Now I need to select the \"Social\" category for this expense. The \"Social\" category button is visible in the category row (element 22). After selecting the category, I'll need to add the note \"Remember to transfer funds\" and then save the expense.",
+          "description": "Click on \"Social\" category (element 22) to select it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/tv_name",
+            "class_name": "TextView",
+            "content": "Social"
+          }
+        },
+        {
+          "thought": "The \"Social\" category has been successfully selected as shown by the blue highlight. Now I need to enter the note \"Remember to transfer funds\" in the Note field. The Note field is visible and ready for input (element 25). I'll click on it to focus and then type the note.",
+          "description": "Click on the Note field (element 25) to focus it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/textinput_placeholder",
+            "class_name": "TextView"
+          }
+        },
+        {
+          "thought": "The Note field is now focused and ready for input. I need to type \"Remember to transfer funds\" into this field. The keyboard is visible, so I can proceed with typing the note.",
+          "description": "Type \"Remember to transfer funds\" in the Note field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/btn_save",
+            "class_name": "Button",
+            "content": "SAVE",
+            "input_text": "Remember to transfer funds",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The note \"Remember to transfer funds\" has been successfully entered. All fields for the first expense are now complete:\n- Name: Event Tickets\n- Amount: 77.08\n- Category: Social (selected)\n- Note: Remember to transfer funds\n\nNow I need to click the SAVE button to save this first expense. After saving, I'll need to add the second and third expenses from expenses.jpg.",
+          "description": "Click SAVE button to save the first expense",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/tv_amount",
+            "class_name": "TextView",
+            "content": "77.08"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.arduia.expense",
+        "activity_name": "Pro Expense",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/dl_main",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,128,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/cl_main",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Expense Entry",
+            "bounds": "189,138,535,209",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "15 Oct 2023 3:37 PM",
+            "bounds": "189,209,559,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/time",
+            "className": "TextView",
+            "text": "Time",
+            "bounds": "826,138,953,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/calendar",
+            "className": "TextView",
+            "text": "Calendar",
+            "bounds": "953,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/sv_entry",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/edt_name",
+            "className": "EditText",
+            "text": "Event Tickets",
+            "bounds": "63,352,1017,509",
+            "state_desc": "",
+            "hint": "Name"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "Amount",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,762,1059,887",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "73,762,207,877",
+            "state_desc": "Checked",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,783,186,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "227,762,404,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,783,383,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "424,762,614,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,783,593,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "634,762,786,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,783,765,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,762,1059,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1234,844,1381",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1250,1017,1365",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "Amount",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/textinput_suffix_text",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "901,565,1017,706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,762,1059,887",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,783,186,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,783,383,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,783,593,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,783,765,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,762,1059,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1234,844,1381",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1250,1017,1365",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "77.08",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/textinput_suffix_text",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "901,565,1017,706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,762,1059,887",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "73,762,207,877",
+            "state_desc": "Checked",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,783,186,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "227,762,404,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,783,383,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "424,762,614,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,783,593,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "634,762,786,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,783,765,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,762,1059,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1234,844,1381",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1250,1017,1365",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Remember to transfer funds",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/ml_home",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Home",
+            "bounds": "189,166,334,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/rv_home",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,296,1059,903",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_expense_in_out_title",
+            "className": "TextView",
+            "text": "Totals",
+            "bounds": "63,338,193,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,412,275,485",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_income",
+            "className": "TextView",
+            "text": "INCOME",
+            "bounds": "105,527,230,563",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_income_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,563,140,652",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_income_symobol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,581,210,632",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_outcome",
+            "className": "TextView",
+            "text": "OUTCOME",
+            "bounds": "105,694,259,730",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_outcome_value",
+            "className": "TextView",
+            "text": "77.08",
+            "bounds": "105,730,250,819",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_outcome_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "250,748,320,799",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,924,1059,1575",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_title",
+            "className": "TextView",
+            "text": "Expenses in this Week",
+            "bounds": "63,966,532,1029",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,1040,275,1113",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1596,1059,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_recent_lists",
+            "className": "TextView",
+            "text": "Recent",
+            "bounds": "63,1638,210,1701",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/rv_recent_lists",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "42,1722,1038,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1722,1038,1908",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Event Tickets",
+            "bounds": "270,1764,773,1821",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "Today 3:37 PM",
+            "bounds": "270,1823,496,1866",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "77.08",
+            "bounds": "794,1784,913,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1779,996,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1908,1038,2094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Fundraising Events",
+            "bounds": "270,1950,743,2007",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 11",
+            "bounds": "270,2009,455,2052",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "368.38",
+            "bounds": "764,1970,913,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1965,996,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,2094,1038,2280",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Bakery Items",
+            "bounds": "270,2136,763,2193",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 10",
+            "bounds": "270,2195,455,2238",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "127.77",
+            "bounds": "784,2156,913,2222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,2151,996,2222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,2280,1038,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Wedding Gift",
+            "bounds": "270,2322,782,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "com.arduia.expense:id/fb_main_add",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2106,1038,2253",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The first expense \"Event Tickets\" has been successfully saved and is now visible in the Recent section showing \"77.08 USD\" with \"Today 3:37 PM\". The outcome total also shows 77.08 USD. Now I need to add the second expense: Unexpected Expenses ($31.36, Others category, \"Monthly recurring\" note). I'll click the floating action button (element 40) to open the expense entry form again.",
+          "description": "Click the floating action button (element 40) to open the expense entry form",
+          "action": {
+            "action_type": "click"
+          }
+        },
+        {
+          "thought": "The expense entry form is open with the Name field focused and ready for input. I need to enter the second expense from expenses.jpg: \"Unexpected Expenses\". I'll type this name first, then proceed with the amount, category, and note.",
+          "description": "Type \"Unexpected Expenses\" in the Name field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/edt_amount",
+            "class_name": "EditText",
+            "content": "Amount|Amount",
+            "input_text": "Unexpected Expenses",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The Name field has been successfully filled with \"Unexpected Expenses\". Now I need to enter the amount for this expense. The Amount field is element 12 in the current UI. I'll click on it to focus and then type \"31.36\". After that, I need to select the \"Others\" category, but I don't see it in the visible categories (Food, Income, Housing, Social, Entertainment). I may need to swipe the category row to find \"Others\".",
+          "description": "Click on the Amount field (element 12) to focus it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/textinput_placeholder",
+            "class_name": "TextView"
+          }
+        },
+        {
+          "thought": "The Amount field is now focused and ready for input. I need to type \"31.36\" into this field. The keyboard is visible, so I can proceed with typing the amount. After entering the amount, I'll need to find the \"Others\" category which is not currently visible in the category row (I can see Food, Income, Housing, Social, Entertainment). I'll need to swipe the category row to find \"Others\".",
+          "description": "Type \"31.36\" in the Amount field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/textinput_suffix_text",
+            "class_name": "TextView",
+            "content": "USD",
+            "input_text": "31.36",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The amount \"31.36\" has been successfully entered in the Amount field. Now I need to select the \"Others\" category for this expense. The visible categories are Food, Income, Housing, Social, and Entertainment, but \"Others\" is not visible. The category row (element 14, RecyclerView) appears to be horizontally scrollable. I need to swipe left on the category row to reveal more categories including \"Others\".",
+          "description": "Swipe left on the category row (element 14) to find the \"Others\" category",
+          "action": {
+            "action_type": "swipe",
+            "coordinate1": [
+              900,
+              824
+            ],
+            "coordinate2": [
+              200,
+              824
+            ],
+            "duration": 1.0
+          }
+        },
+        {
+          "thought": "The swipe revealed more categories (Social, Entertainment, Transportation, Clothes, Health Care), but \"Others\" is still not visible. I need to swipe the category row again to the left to find the \"Others\" category. The category row is a RecyclerView that can be scrolled horizontally.",
+          "description": "Swipe left again on the category row to find the \"Others\" category",
+          "action": {
+            "action_type": "swipe",
+            "coordinate1": [
+              900,
+              824
+            ],
+            "coordinate2": [
+              200,
+              824
+            ],
+            "duration": 1.0
+          }
+        },
+        {
+          "thought": "The second swipe successfully revealed the \"Others\" category (element 24) which is now visible on the right side of the category row. I can see it's showing \"Oth\" text. I need to click on this \"Others\" category to select it for the second expense (Unexpected Expenses, $31.36). After selecting the category, I'll enter the note \"Monthly recurring\" and save the expense.",
+          "description": "Click on \"Others\" category (element 24) to select it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/tv_name",
+            "class_name": "TextView",
+            "content": "Others"
+          }
+        },
+        {
+          "thought": "The \"Others\" category has been successfully selected as shown by the blue/teal highlight. The Name field shows \"Unexpected Expenses\", Amount shows \"31.36\", and Others category is selected. Now I need to enter the note \"Monthly recurring\" in the Note field (element 25). After entering the note, I'll click SAVE to save the second expense.",
+          "description": "Click on the Note field (element 25) to focus it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/textinput_placeholder",
+            "class_name": "TextView"
+          }
+        },
+        {
+          "thought": "The Note field is now focused and ready for input. I need to type \"Monthly recurring\" into this field. The keyboard is visible, so I can proceed with typing the note. After entering the note, I'll click SAVE to save the second expense.",
+          "description": "Type \"Monthly recurring\" in the Note field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/btn_save",
+            "class_name": "Button",
+            "content": "SAVE",
+            "input_text": "Monthly recurring"
+          }
+        },
+        {
+          "thought": "The note \"Monthly recurring\" has been successfully entered. All fields for the second expense are now complete: Name \"Unexpected Expenses\", Amount \"31.36\", Category \"Others\" (selected), and Note \"Monthly recurring\". Now I need to click the SAVE button (element 26) to save this second expense. After saving, I'll add the third expense: Membership Fees ($223.66, Others category, \"Paid by card\" note).",
+          "description": "Click SAVE button (element 26) to save the second expense",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/tv_amount",
+            "class_name": "TextView",
+            "content": "31.36"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.arduia.expense",
+        "activity_name": "Pro Expense",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/dl_main",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/cl_main",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Expense Entry",
+            "bounds": "189,138,535,209",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "15 Oct 2023 3:40 PM",
+            "bounds": "189,209,559,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/time",
+            "className": "TextView",
+            "text": "Time",
+            "bounds": "826,138,953,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/calendar",
+            "className": "TextView",
+            "text": "Calendar",
+            "bounds": "953,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/sv_entry",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,352,1017,504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_name",
+            "className": "EditText",
+            "text": "Name",
+            "bounds": "63,352,1017,504",
+            "state_desc": "",
+            "hint": "Name"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "Amount",
+            "bounds": "63,560,1017,715",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,757,1059,882",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "73,757,207,872",
+            "state_desc": "Checked",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,778,186,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "227,757,404,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,778,383,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "424,757,614,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,778,593,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "634,757,786,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,778,765,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,757,1059,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,778,1059,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,938,1017,1187",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1229,844,1376",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1245,1017,1360",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/edt_name",
+            "className": "EditText",
+            "text": "Unexpected Expenses",
+            "bounds": "63,352,1017,509",
+            "state_desc": "",
+            "hint": "Name"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "Amount",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,762,1059,887",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "73,762,207,877",
+            "state_desc": "Checked",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,783,186,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "227,762,404,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,783,383,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "424,762,614,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,783,593,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "634,762,786,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,783,765,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,762,1059,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1234,844,1381",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1250,1017,1365",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/textinput_suffix_text",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "901,565,1017,706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,762,1059,887",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,783,186,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,783,383,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,783,593,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,783,765,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,762,1059,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1234,844,1381",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1250,1017,1365",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "31.36",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/textinput_suffix_text",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "901,565,1017,706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "21,783,37,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "99,783,362,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Transportation",
+            "bounds": "424,783,698,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Clothes",
+            "bounds": "760,783,897,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Health Care",
+            "bounds": "959,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Clothes",
+            "bounds": "41,783,178,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Health Care",
+            "bounds": "240,783,457,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Education",
+            "bounds": "519,783,702,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Donation",
+            "bounds": "764,783,932,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Others",
+            "bounds": "994,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Monthly recurring",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 4,
+            "resourceId": "com.arduia.expense:id/ml_home",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Home",
+            "bounds": "189,166,334,237",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.arduia.expense:id/rv_home",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,296,1059,903",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/tv_expense_in_out_title",
+            "className": "TextView",
+            "text": "Totals",
+            "bounds": "63,338,193,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,412,275,485",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/tv_income",
+            "className": "TextView",
+            "text": "INCOME",
+            "bounds": "105,527,230,563",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/tv_income_value",
+            "className": "TextView",
+            "text": "0",
+            "bounds": "105,563,140,652",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/tv_income_symobol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "140,581,210,632",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/tv_outcome",
+            "className": "TextView",
+            "text": "OUTCOME",
+            "bounds": "105,694,259,730",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_outcome_value",
+            "className": "TextView",
+            "text": "108.44",
+            "bounds": "105,730,277,819",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_outcome_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "277,748,347,799",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,924,1059,1575",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_title",
+            "className": "TextView",
+            "text": "Expenses in this Week",
+            "bounds": "63,966,532,1029",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_date_range",
+            "className": "TextView",
+            "text": "OCT 15 - 22",
+            "bounds": "63,1040,275,1113",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "CardView",
+            "text": "",
+            "bounds": "21,1596,1059,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_recent_lists",
+            "className": "TextView",
+            "text": "Recent",
+            "bounds": "63,1638,210,1701",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/rv_recent_lists",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "42,1722,1038,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1722,1038,1908",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Unexpected Expenses",
+            "bounds": "270,1764,783,1821",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "Today 3:40 PM",
+            "bounds": "270,1823,496,1866",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "31.36",
+            "bounds": "804,1784,913,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1779,996,1850",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,1908,1038,2094",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Event Tickets",
+            "bounds": "270,1950,773,2007",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "Today 3:37 PM",
+            "bounds": "270,2009,496,2052",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "77.08",
+            "bounds": "794,1970,913,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,1965,996,2036",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,2094,1038,2280",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Fundraising Events",
+            "bounds": "270,2136,743,2193",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.arduia.expense:id/tv_date",
+            "className": "TextView",
+            "text": "2023 Oct 11",
+            "bounds": "270,2195,455,2238",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.arduia.expense:id/tv_amount",
+            "className": "TextView",
+            "text": "368.38",
+            "bounds": "764,2156,913,2222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.arduia.expense:id/tv_currency_symbol",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "924,2151,996,2222",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.arduia.expense:id/cd_expense",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,2280,1038,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Bakery Items",
+            "bounds": "270,2322,763,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 40,
+            "resourceId": "com.arduia.expense:id/fb_main_add",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2106,1038,2253",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The second expense \"Unexpected Expenses\" has been successfully saved and is now visible in the Recent section showing \"31.36 USD\" with \"Today 3:40 PM\". The outcome total now shows 108.44 USD (77.08 + 31.36 = 108.44). Now I need to add the third and final expense from expenses.jpg: Membership Fees ($223.66, Others category, \"Paid by card\" note). I'll click the floating action button (element 40) to open the expense entry form again.",
+          "description": "Click the floating action button (element 40) to open the expense entry form",
+          "action": {
+            "action_type": "click"
+          }
+        },
+        {
+          "thought": "The expense entry form is open with the Name field focused and ready for input. I need to enter the third expense from expenses.jpg: \"Membership Fees\". I'll type this name first, then proceed with the amount, category, and note.",
+          "description": "Type \"Membership Fees\" in the Name field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/edt_amount",
+            "class_name": "EditText",
+            "content": "Amount|Amount",
+            "input_text": "Membership Fees"
+          }
+        },
+        {
+          "thought": "The Name field has been successfully filled with \"Membership Fees\". Now I need to enter the amount for this expense. The Amount field is element 12 in the current UI. I'll click on it to focus and then type \"223.66\". After that, I need to find and select the \"Others\" category which is not currently visible in the category row (I can see Food, Income, Housing, Social, Entertainment). I'll need to swipe the category row to find \"Others\".",
+          "description": "Click on the Amount field (element 12) to focus it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/textinput_placeholder",
+            "class_name": "TextView"
+          }
+        },
+        {
+          "thought": "The Amount field is now focused and ready for input. I need to type \"223.66\" into this field. The keyboard is visible, so I can proceed with typing the amount. After entering the amount, I need to find and select the \"Others\" category which is not currently visible in the category row (I can see Food, Income, Housing, Social, Entertainment). I'll need to swipe the category row to find \"Others\".",
+          "description": "Type \"223.66\" in the Amount field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/textinput_suffix_text",
+            "class_name": "TextView",
+            "content": "USD",
+            "input_text": "223.66",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The amount \"223.66\" has been successfully entered in the Amount field. Now I need to select the \"Others\" category for this expense. The visible categories are Food, Income, Housing, Social, and Entertainment, but \"Others\" is not visible. I need to swipe the category row to the left to find the \"Others\" category, just like I did for the second expense.",
+          "description": "Swipe left on the category row (element 14) to find the \"Others\" category",
+          "action": {
+            "action_type": "swipe",
+            "coordinate1": [
+              900,
+              824
+            ],
+            "coordinate2": [
+              200,
+              824
+            ],
+            "duration": 1.0
+          }
+        },
+        {
+          "thought": "The swipe revealed more categories (Social, Entertainment, Transportation, Clothes, Health Care), but \"Others\" is still not visible. I need to swipe the category row again to the left to find the \"Others\" category. The category row is a RecyclerView that can be scrolled horizontally.",
+          "description": "Swipe left again on the category row to find the \"Others\" category",
+          "action": {
+            "action_type": "swipe",
+            "coordinate1": [
+              900,
+              824
+            ],
+            "coordinate2": [
+              200,
+              824
+            ],
+            "duration": 1.0
+          }
+        },
+        {
+          "thought": "The second swipe successfully revealed the \"Others\" category (element 24) which is now visible on the right side of the category row. I can see it's showing \"Oth\" text. I need to click on this \"Others\" category to select it for the third expense (Membership Fees, $223.66). After selecting the category, I'll enter the note \"Paid by card\" and save the expense.",
+          "description": "Click on \"Others\" category (element 24) to select it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/tv_name",
+            "class_name": "TextView",
+            "content": "Others"
+          }
+        },
+        {
+          "thought": "The \"Others\" category has been successfully selected as shown by the blue/teal highlight. The Name field shows \"Membership Fees\", Amount shows \"223.66\", and Others category is selected. Now I need to enter the note \"Paid by card\" in the Note field (element 25). After entering the note, I'll click SAVE to save the third expense.",
+          "description": "Click on the Note field (element 25) to focus it",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/textinput_placeholder",
+            "class_name": "TextView"
+          }
+        },
+        {
+          "thought": "The Note field is now focused and ready for input. I need to type \"Paid by card\" into this field. The keyboard is visible, so I can proceed with typing the note. After entering the note, I'll click SAVE to save the third expense.",
+          "description": "Type \"Paid by card\" in the Note field",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.arduia.expense:id/btn_save",
+            "class_name": "Button",
+            "content": "SAVE",
+            "input_text": "Paid by card",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The note \"Paid by card\" has been successfully entered. All fields for the third expense are now complete: Name \"Membership Fees\", Amount \"223.66\", Category \"Others\" (selected), and Note \"Paid by card\". Now I need to click the SAVE button (element 26) to save this third and final expense. After saving, I'll verify all three expenses from expenses.jpg have been added successfully.",
+          "description": "Click SAVE button (element 26) to save the third expense",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.arduia.expense:id/btn_save",
+            "class_name": "Button",
+            "content": "SAVE"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.arduia.expense",
+        "activity_name": "Pro Expense",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.arduia.expense:id/dl_main",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.arduia.expense:id/cl_main",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Expense Entry",
+            "bounds": "189,138,535,209",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "15 Oct 2023 3:45 PM",
+            "bounds": "189,209,559,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.arduia.expense:id/time",
+            "className": "TextView",
+            "text": "Time",
+            "bounds": "826,138,953,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.arduia.expense:id/calendar",
+            "className": "TextView",
+            "text": "Calendar",
+            "bounds": "953,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.arduia.expense:id/sv_entry",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,275,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,352,1017,504",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_name",
+            "className": "EditText",
+            "text": "Name",
+            "bounds": "63,352,1017,504",
+            "state_desc": "",
+            "hint": "Name"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "Amount",
+            "bounds": "63,560,1017,715",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,757,1059,882",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "73,757,207,872",
+            "state_desc": "Checked",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,778,186,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "227,757,404,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,778,383,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "424,757,614,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,778,593,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "634,757,786,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,778,765,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,757,1059,872",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,778,1059,851",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,938,1017,1187",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1229,844,1376",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1245,1017,1360",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.arduia.expense:id/edt_name",
+            "className": "EditText",
+            "text": "Membership Fees",
+            "bounds": "63,352,1017,509",
+            "state_desc": "",
+            "hint": "Name"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "Amount",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,762,1059,887",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "73,762,207,877",
+            "state_desc": "Checked",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,783,186,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "227,762,404,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,783,383,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "424,762,614,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,783,593,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "634,762,786,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,783,765,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,762,1059,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1234,844,1381",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1250,1017,1365",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.arduia.expense:id/textinput_suffix_text",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "901,565,1017,706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.arduia.expense:id/rv_category",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "21,762,1059,887",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Food",
+            "bounds": "94,783,186,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Income",
+            "bounds": "248,783,383,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Housing",
+            "bounds": "445,783,593,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "655,783,765,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/cd_category",
+            "className": "CardView",
+            "text": "",
+            "bounds": "806,762,1059,877",
+            "state_desc": "Unchecked",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "827,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Note",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          },
+          {
+            "index": 27,
+            "resourceId": "com.arduia.expense:id/btn_save",
+            "className": "Button",
+            "text": "SAVE",
+            "bounds": "63,1234,844,1381",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.arduia.expense:id/cv_lock",
+            "className": "CardView",
+            "text": "",
+            "bounds": "886,1250,1017,1365",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.arduia.expense:id/edt_amount",
+            "className": "EditText",
+            "text": "223.66",
+            "bounds": "63,565,1017,720",
+            "state_desc": "",
+            "hint": "Amount"
+          },
+          {
+            "index": 13,
+            "resourceId": "com.arduia.expense:id/textinput_suffix_text",
+            "className": "TextView",
+            "text": "USD",
+            "bounds": "901,565,1017,706",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Social",
+            "bounds": "21,783,49,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Entertainment",
+            "bounds": "111,783,374,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Transportation",
+            "bounds": "436,783,710,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Clothes",
+            "bounds": "772,783,909,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Health Care",
+            "bounds": "971,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Clothes",
+            "bounds": "44,783,181,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Health Care",
+            "bounds": "243,783,460,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Education",
+            "bounds": "522,783,705,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Donation",
+            "bounds": "767,783,935,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.arduia.expense:id/tv_name",
+            "className": "TextView",
+            "text": "Others",
+            "bounds": "997,783,1059,856",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/textinput_placeholder",
+            "className": "TextView",
+            "text": "",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.arduia.expense:id/edt_note",
+            "className": "EditText",
+            "text": "Paid by card",
+            "bounds": "63,943,1017,1192",
+            "state_desc": "",
+            "hint": "Note"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Add the expenses from expenses.jpg in Simple Gallery Pro to pro expense."
+  ],
+  "plan": "1. Open Simple Gallery Pro and locate expenses.jpg\n2. Use OCR to extract text details from the image\n3. Open the Pro Expense app\n4. Enter each extracted expense item via the floating action button\n5. Fill in Name, Amount, Category, and Note fields for each item\n6. Save each expense entry individually"
+}

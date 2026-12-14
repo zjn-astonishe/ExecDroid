@@ -1,0 +1,441 @@
+{
+  "name": "transfer_recipes_by_preparation_time",
+  "description": "Transfer recipes from a text file that match a specified preparation time into a recipe app",
+  "aep_level": "workflow",
+  "tags": [
+    "app_navigation",
+    "text_processing",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor",
+      "com.flauschcode.broccoli"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor",
+      "Broccoli"
+    ]
+  },
+  "script_path": "transfer_recipes_by_preparation_time/transfer_recipes_by_preparation_time.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "source_file",
+      "description": "The text file containing recipes to search through",
+      "param_type": "string",
+      "default_value": "recipes.txt"
+    },
+    {
+      "name": "preparation_time",
+      "description": "The preparation time to filter recipes by",
+      "param_type": "string",
+      "default_value": "1 hrs"
+    },
+    {
+      "name": "target_app",
+      "description": "The recipe app to add the filtered recipes to",
+      "param_type": "string",
+      "default_value": "Broccoli recipe app"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Open the `recipes.txt` file.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File recipes.txt 4/13/2026, 05:53"
+      }
+    },
+    {
+      "description": "Search for \"1 hrs\" in the file.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_search",
+        "class_name": "Button",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"1 hrs\" into the search bar.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/searchEditText",
+        "class_name": "EditText",
+        "content": "Search|Search",
+        "input_text": "1 hrs",
+        "clear": true
+      }
+    },
+    {
+      "description": "Open the Broccoli recipe app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Click the \"New Recipe\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Type \"Grilled Cheese with Tomato and Basil\" into the \"Title\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Grilled Cheese with Tomato and Basil",
+        "clear": true
+      }
+    },
+    {
+      "description": "Type \"A quick and easy meal, perfect for busy weekdays.\" into the \"Description\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "A quick and easy meal, perfect for busy weekdays.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Type \"8 servings\" into the \"Servings\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "8 servings",
+        "clear": true
+      }
+    },
+    {
+      "description": "Type \"1 hrs\" into the \"Time\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "1 hrs",
+        "clear": true
+      }
+    },
+    {
+      "description": "Swipe up to scroll down and reveal the \"Ingredients\" and \"Directions\" fields.",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          1800
+        ],
+        "coordinate2": [
+          540,
+          600
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Type \"adjustable\" into the \"Ingredients\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "adjustable"
+      }
+    },
+    {
+      "description": "Type \"Butter bread slices, layer with cheese, tomato slices, and basil. Grill until bread is toasted and cheese is melted. Feel free to substitute with ingredients you have on hand.\" into the \"Directions\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Butter bread slices, layer with cheese, tomato slices, and basil. Grill until bread is toasted and cheese is melted. Feel free to substitute with ingredients you have on hand.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"SAVE\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Open the Markor app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click the \"Next Match\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/nextImageButton",
+        "class_name": "ImageButton",
+        "content": "Next Match"
+      }
+    },
+    {
+      "description": "Open the Broccoli app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Click the \"Navigate up\" button to go back to the main screen.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click the \"New Recipe\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Type \"Beef Stir Fry\" into the \"Title\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Beef Stir Fry"
+      }
+    },
+    {
+      "description": "Type \"An ideal recipe for experimenting with different flavors and ingredients.\" into the \"Description\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "An ideal recipe for experimenting with different flavors and ingredients."
+      }
+    },
+    {
+      "description": "Type \"8 servings\" into the \"Servings\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "8 servings"
+      }
+    },
+    {
+      "description": "Type \"1 hrs\" into the \"Time\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "1 hrs"
+      }
+    },
+    {
+      "description": "Swipe up to scroll down and reveal the \"Ingredients\" and \"Directions\" fields.",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          1800
+        ],
+        "coordinate2": [
+          540,
+          600
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Type \"per individual taste\" into the \"Ingredients\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "per individual taste"
+      }
+    },
+    {
+      "description": "Type \"Stir-fry beef slices with broccoli, bell peppers, and onions in soy sauce and garlic. Serve over rice or noodles. Try adding a pinch of your favorite spices for extra flavor.\" into the \"Directions\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Stir-fry beef slices with broccoli, bell peppers, and onions in soy sauce and garlic. Serve over rice or noodles. Try adding a pinch of your favorite spices for extra flavor."
+      }
+    },
+    {
+      "description": "Click the \"SAVE\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Open the Markor app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click the \"Next Match\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/nextImageButton",
+        "class_name": "ImageButton",
+        "content": "Next Match"
+      }
+    },
+    {
+      "description": "Open the Broccoli app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Click the \"Navigate up\" button to go back to the main screen.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click the \"New Recipe\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Type \"Mango Chicken Curry\" into the \"Title\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Mango Chicken Curry"
+      }
+    },
+    {
+      "description": "Type \"A delicious and healthy choice for any time of the day.\" into the \"Description\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "A delicious and healthy choice for any time of the day."
+      }
+    },
+    {
+      "description": "Type \"3-4 servings\" into the \"Servings\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "3-4 servings"
+      }
+    },
+    {
+      "description": "Type \"1 hrs\" into the \"Time\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "1 hrs"
+      }
+    },
+    {
+      "description": "Swipe up to scroll down and reveal the \"Ingredients\" and \"Directions\" fields.",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          1800
+        ],
+        "coordinate2": [
+          540,
+          600
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Type \"optional ingredients\" into the \"Ingredients\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "optional ingredients"
+      }
+    },
+    {
+      "description": "Type \"Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Garnish with fresh herbs for a more vibrant taste.\" into the \"Directions\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Garnish with fresh herbs for a more vibrant taste."
+      }
+    },
+    {
+      "description": "Click the \"SAVE\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Add the recipes from recipes.txt in Markor that take 1 hrs to prepare into the Broccoli recipe app.Use search to find \"1 hrs\" in \"recipes.txt\".Notice that the fields just include \"title\", \"description\", \"servings\", \"preparationTime\", \"ingredients\", \"directions\"."
+  ],
+  "plan": ""
+}

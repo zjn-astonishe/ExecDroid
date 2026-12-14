@@ -1,0 +1,111 @@
+{
+  "name": "create_markor_note",
+  "description": "Create a new note in Markor with a specified filename and text content",
+  "aep_level": "workflow",
+  "tags": [
+    "markor",
+    "note_taking",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor"
+    ]
+  },
+  "script_path": "create_markor_note/create_markor_note.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "filename",
+      "description": "The name of the file to create including extension",
+      "param_type": "string",
+      "default_value": "AIZp_fierce_queen.md"
+    },
+    {
+      "name": "content",
+      "description": "The text content to add to the note",
+      "param_type": "string",
+      "default_value": "Parents' evening at school this Wednesday."
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using the `open_app` action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click the red \"+\" button to create a new file.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+        "class_name": "ImageButton",
+        "content": "Create a new file or folder"
+      }
+    },
+    {
+      "description": "Type `AIZp_fierce_queen` into the \"Name\" field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__name",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "AIZp_fierce_queen",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"OK\" button to create the file `AIZp_fierce_queen.md`.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Type the text \"Parents' evening at school this Wednesday.\" into the note.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+        "class_name": "EditText",
+        "input_text": "Parents' evening at school this Wednesday."
+      }
+    },
+    {
+      "description": "Click the save button (disk icon) at index 6 to save the note.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_save",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    },
+    {
+      "description": "Click the back button (index 25) to return to the File Browser page.",
+      "action": {
+        "action_type": "click"
+      }
+    },
+    {
+      "description": "Click at coordinates (66, 66) to simulate a system back press and return to the File Browser page.",
+      "action": {
+        "action_type": "system_button",
+        "button": "Back"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Create a new note in Markor named AIZp_fierce_queen.md with the following text: Parents' evening at school this Wednesday.You should back to the 'File Browser' page after saving the note. (message: Parents' evening at school this Wednesday.)"
+  ],
+  "plan": ""
+}

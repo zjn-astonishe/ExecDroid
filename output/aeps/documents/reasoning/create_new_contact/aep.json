@@ -1,0 +1,856 @@
+{
+  "name": "create_new_contact",
+  "description": "Create a new contact entry with specified name and phone number in the Contacts app.",
+  "aep_level": "reasoning",
+  "tags": [
+    "app_interaction",
+    "contacts",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "create_new_contact/create_new_contact.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I will open the Contacts app directly, create a new contact, enter the provided name and phone number, and save. I’ll confirm the contact appears after saving.",
+          "description": "Open the Contacts app using the open_app action.",
+          "action": {
+            "action_type": "open_app",
+            "package": "Contacts"
+          }
+        },
+        {
+          "thought": "The Contacts app is open on the empty list screen. Next, I should create a new contact using the + (Create contact) button, enter the provided name and phone, then save and verify the contact is created.",
+          "description": "Tap the \"Create contact\" (+) floating action button.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.google.android.contacts:id/floating_action_button",
+            "class_name": "ImageButton",
+            "content": "Create contact"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.contacts:id/drawer_layout",
+            "className": "DrawerLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.google.android.contacts:id/root",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "SlidingPaneLayout",
+            "text": "",
+            "bounds": "0,0,1080,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.google.android.contacts:id/contact_list_fragment",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.google.android.contacts:id/contact_list",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.google.android.contacts:id/open_search_bar",
+            "className": "EditText",
+            "text": "Search contacts",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": "Search contacts"
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Open navigation drawer",
+            "bounds": "53,149,179,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.google.android.contacts:id/selected_account_disc",
+            "className": "FrameLayout",
+            "text": "Signed in as Device\nAccount and settings.",
+            "bounds": "904,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.google.android.contacts:id/chips_container",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,308,1080,434",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.contacts:id/chip_group",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "42,308,1080,434",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "Button",
+            "text": "Phone contacts",
+            "bounds": "42,308,440,434",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "Button",
+            "text": "Email contacts",
+            "bounds": "461,308,841,434",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "Button",
+            "text": "Company",
+            "bounds": "862,308,1080,434",
+            "state_desc": "not checked",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.google.android.contacts:id/empty_view",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,434,1080,2127",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "No contacts yet",
+            "bounds": "316,1487,765,1567",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.google.android.contacts:id/floating_action_button",
+            "className": "ImageButton",
+            "text": "Create contact",
+            "bounds": "870,1938,1017,2085",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.google.android.contacts:id/contacts",
+            "className": "FrameLayout",
+            "text": "Contacts",
+            "bounds": "0,2127,360,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.google.android.contacts:id/highlights",
+            "className": "FrameLayout",
+            "text": "Highlights",
+            "bounds": "360,2127,720,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.google.android.contacts:id/nav_manage",
+            "className": "FrameLayout",
+            "text": "Fix & manage",
+            "bounds": "720,2127,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "We’re on the Create contact screen. Next, I should fill in the First name, Last name, and Phone fields, then tap Save and verify the details on the contact page.",
+          "description": "Tap the \"First name\" field (index 10) and type: Sarah",
+          "action": {
+            "action_type": "type",
+            "class_name": "EditText",
+            "content": "First name|First name",
+            "input_text": "Sarah"
+          }
+        },
+        {
+          "thought": "First name is entered. Next, I should enter the last name, then the phone number, save, and verify the contact.",
+          "description": "Type \"Liu\" into the Last name field (index 11).",
+          "action": {
+            "action_type": "type",
+            "class_name": "EditText",
+            "content": "Last name|Last name",
+            "input_text": "Liu"
+          }
+        },
+        {
+          "thought": "Last name is entered. Next, I should add the phone number, then save and verify the contact details.",
+          "description": "Type \"+12345817039\" into the Phone field (index 15).",
+          "action": {
+            "action_type": "type",
+            "class_name": "EditText",
+            "content": "Phone|Phone",
+            "input_text": "+12345817039"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.contacts",
+        "activity_name": "Contacts",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.contacts:id/contact_editor_fragment",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Cancel",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Create contact",
+            "bounds": "157,175,551,248",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.google.android.contacts:id/toolbar_button",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "723,148,954,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "954,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.google.android.contacts:id/contact_editor_scroller",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.google.android.contacts:id/photo_update_clickable",
+            "className": "FrameLayout",
+            "text": "Add contact photo",
+            "bounds": "382,349,697,664",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.google.android.contacts:id/button_change_photo",
+            "className": "Button",
+            "text": "Add picture",
+            "bounds": "406,664,673,790",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "First name",
+            "bounds": "137,858,933,1007",
+            "state_desc": "",
+            "hint": "First name"
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Last name",
+            "bounds": "137,1043,933,1192",
+            "state_desc": "",
+            "hint": "Last name"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.contacts:id/expansion_view_container",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "933,843,1080,990",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.contacts:id/expansion_view",
+            "className": "ImageView",
+            "text": "Show more name fields",
+            "bounds": "933,843,1080,990",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Company",
+            "bounds": "137,1249,933,1398",
+            "state_desc": "",
+            "hint": "Company"
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Phone",
+            "bounds": "137,1455,933,1604",
+            "state_desc": "",
+            "hint": "Phone"
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "Spinner",
+            "text": "Mobile|Mobile Phone",
+            "bounds": "137,1640,586,1789",
+            "state_desc": "",
+            "hint": "Label"
+          },
+          {
+            "index": 17,
+            "resourceId": "com.google.android.contacts:id/text_input_end_icon",
+            "className": "ImageButton",
+            "text": "Show dropdown menu",
+            "bounds": "460,1651,586,1777",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Email",
+            "bounds": "137,1851,933,2000",
+            "state_desc": "",
+            "hint": "Email"
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "Spinner",
+            "text": "Home|Home Email",
+            "bounds": "137,2036,557,2185",
+            "state_desc": "",
+            "hint": "Label"
+          },
+          {
+            "index": 20,
+            "resourceId": "com.google.android.contacts:id/text_input_end_icon",
+            "className": "ImageButton",
+            "text": "Show dropdown menu",
+            "bounds": "431,2047,557,2173",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Significant date",
+            "bounds": "137,2247,933,2337",
+            "state_desc": "",
+            "hint": "Significant date"
+          },
+          {
+            "index": 22,
+            "resourceId": "com.google.android.contacts:id/text_input_end_icon",
+            "className": "ImageButton",
+            "text": "Show date picker",
+            "bounds": "807,2258,933,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Sarah",
+            "bounds": "137,858,933,1007",
+            "state_desc": "",
+            "hint": "First name"
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Liu",
+            "bounds": "137,1043,933,1192",
+            "state_desc": "",
+            "hint": "Last name"
+          }
+        ]
+      }
+    },
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "All required fields are filled (First name, Last name, Phone). The next step is to save the new contact and then verify the details on the contact page.",
+        "description": "Tap the Save button (index 5).",
+        "action": {
+          "action_type": "click",
+          "resource_id": "com.google.android.contacts:id/toolbar_button",
+          "class_name": "Button",
+          "content": "Save"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.contacts",
+        "activity_name": "Contacts",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.contacts:id/contact_editor_fragment",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Cancel",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Create contact",
+            "bounds": "157,175,551,248",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.google.android.contacts:id/toolbar_button",
+            "className": "Button",
+            "text": "Save",
+            "bounds": "723,148,954,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "954,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.google.android.contacts:id/contact_editor_scroller",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,296,1080,2139",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.google.android.contacts:id/photo_update_clickable",
+            "className": "FrameLayout",
+            "text": "Add contact photo",
+            "bounds": "382,349,697,664",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.google.android.contacts:id/button_change_photo",
+            "className": "Button",
+            "text": "Add picture",
+            "bounds": "406,664,673,790",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Sarah",
+            "bounds": "137,858,933,1007",
+            "state_desc": "",
+            "hint": "First name"
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Liu",
+            "bounds": "137,1043,933,1192",
+            "state_desc": "",
+            "hint": "Last name"
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.contacts:id/expansion_view_container",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "933,843,1080,990",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.contacts:id/expansion_view",
+            "className": "ImageView",
+            "text": "Show more name fields",
+            "bounds": "933,843,1080,990",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Company",
+            "bounds": "137,1249,933,1398",
+            "state_desc": "",
+            "hint": "Company"
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "+1 234-581-7039",
+            "bounds": "137,1455,933,1604",
+            "state_desc": "",
+            "hint": "Phone"
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "Spinner",
+            "text": "Mobile|Mobile Phone",
+            "bounds": "137,1640,586,1789",
+            "state_desc": "",
+            "hint": "Label"
+          },
+          {
+            "index": 17,
+            "resourceId": "com.google.android.contacts:id/text_input_end_icon",
+            "className": "ImageButton",
+            "text": "Show dropdown menu",
+            "bounds": "460,1651,586,1777",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.google.android.contacts:id/delete_button_container",
+            "className": "FrameLayout",
+            "text": "Delete Mobile Phone",
+            "bounds": "933,1440,1080,1587",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.google.android.contacts:id/delete_button",
+            "className": "ImageView",
+            "text": "delete",
+            "bounds": "933,1440,1080,1587",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "EditText",
+            "text": "Phone",
+            "bounds": "137,1851,933,2000",
+            "state_desc": "",
+            "hint": "Phone"
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "Spinner",
+            "text": "Home|Home Phone",
+            "bounds": "137,2036,586,2139",
+            "state_desc": "",
+            "hint": "Label"
+          },
+          {
+            "index": 22,
+            "resourceId": "com.google.android.contacts:id/text_input_end_icon",
+            "className": "ImageButton",
+            "text": "Show dropdown menu",
+            "bounds": "460,2047,586,2139",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Open 'Contacts' App. Create a new contact for Sarah Liu. Their number is +12345817039. (name: Sarah Liu, phone: +12345817039)"
+  ],
+  "plan": "1. Open the Contacts app.\n2. Tap the create new contact button.\n3. Enter the first name, last name, and phone number.\n4. Save the new contact."
+}

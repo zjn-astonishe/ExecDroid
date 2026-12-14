@@ -1,0 +1,2019 @@
+{
+  "name": "toggle_wifi_bluetooth",
+  "description": "Disable WiFi and enable Bluetooth through the device settings menu.",
+  "aep_level": "reasoning",
+  "tags": [
+    "settings",
+    "ui_navigation",
+    "connectivity"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "toggle_wifi_bluetooth/toggle_wifi_bluetooth.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I am on the home screen and need to turn off WiFi and enable Bluetooth. The first step is to open the Settings app to access these controls. I will use the `open_app` action to launch Settings.",
+          "description": "Open the Settings app using `open_app`.",
+          "action": {
+            "action_type": "open_app",
+            "package": "Settings"
+          }
+        },
+        {
+          "thought": "The Settings app is open. I need to turn off WiFi first. The \"Network & internet\" option is visible on the screen, which contains WiFi settings. I will click on \"Network & internet\" to proceed.",
+          "description": "Click on \"Network & internet\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/title",
+            "class_name": "TextView",
+            "content": "Network & internet"
+          }
+        },
+        {
+          "thought": "I am in the \"Network & internet\" menu. To turn off WiFi, I need to access the specific internet settings where the WiFi toggle is located. The \"Internet\" option at the top (index 7) is the correct entry point.",
+          "description": "Click on \"Internet\".",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/title",
+            "class_name": "TextView",
+            "content": "Internet"
+          }
+        },
+        {
+          "thought": "I am on the \"Internet\" settings page. The Wi-Fi toggle is visible and currently ON. I need to click it to turn off Wi-Fi. The toggle is at index 14.",
+          "description": "Click the Wi-Fi toggle (index 14) to turn it off.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/switch_widget",
+            "class_name": "Switch",
+            "state": "ON"
+          }
+        },
+        {
+          "thought": "Wi-Fi is successfully turned off. Now I need to enable Bluetooth. I will navigate back to the main Settings menu to find the Bluetooth settings.",
+          "description": "Click the back arrow (index 4) to return to the main Settings menu.",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Navigate up"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.android.settings:id/settings_homepage_container",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.android.settings:id/account_avatar",
+            "className": "ImageView",
+            "text": "Profile picture, double tap to open Google Account",
+            "bounds": "891,275,1017,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.android.settings:id/homepage_title",
+            "className": "TextView",
+            "text": "Settings",
+            "bounds": "63,401,408,528",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.android.settings:id/search_action_bar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "42,591,1038,728",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.android.settings:id/search_action_bar_title",
+            "className": "TextView",
+            "text": "Search settings",
+            "bounds": "200,624,553,695",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.android.settings:id/main_content_scrollable_container",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,770,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.android.settings:id/homepage_container",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,770,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.android.settings:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,770,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,770,1080,1001",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Network & internet",
+            "bounds": "189,824,625,895",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Mobile, Wi‑Fi, hotspot",
+            "bounds": "189,895,540,946",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1001,1080,1232",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Connected devices",
+            "bounds": "189,1055,636,1126",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Bluetooth, pairing",
+            "bounds": "189,1126,476,1177",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1232,1080,1463",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Apps",
+            "bounds": "189,1286,311,1357",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Assistant, recent apps, default apps",
+            "bounds": "189,1357,774,1408",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1463,1080,1694",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Notifications",
+            "bounds": "189,1517,489,1588",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Notification history, conversations",
+            "bounds": "189,1588,745,1639",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1694,1080,1925",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Battery",
+            "bounds": "189,1748,357,1819",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "100%",
+            "bounds": "189,1819,279,1870",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1925,1080,2156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Storage",
+            "bounds": "189,1979,371,2050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "75% used - 8.07 GB free",
+            "bounds": "189,2050,580,2101",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,2156,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Sound & vibration",
+            "bounds": "189,2210,601,2281",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Volume, haptics, Do Not Disturb",
+            "bounds": "189,2281,707,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.android.settings:id/content_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.android.settings:id/collapsing_toolbar",
+            "className": "FrameLayout",
+            "text": "Network & internet",
+            "bounds": "0,0,1080,598",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.android.settings:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,598,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,598,1080,804",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Internet",
+            "bounds": "189,640,369,711",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Networks available",
+            "bounds": "189,711,502,762",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,804,1080,1010",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Calls & SMS",
+            "bounds": "189,846,473,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "T-Mobile",
+            "bounds": "189,917,329,968",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1010,1080,1216",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "SIMs",
+            "bounds": "189,1052,307,1123",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "T-Mobile",
+            "bounds": "189,1123,329,1174",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1216,1080,1371",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Airplane mode",
+            "bounds": "189,1258,531,1329",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "android:id/switch_widget",
+            "className": "Switch",
+            "text": "",
+            "bounds": "892,1230,1038,1356",
+            "state_desc": "OFF",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1371,1080,1577",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Hotspot & tethering",
+            "bounds": "189,1413,646,1484",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Off",
+            "bounds": "189,1484,240,1535",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1577,1080,1783",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Data Saver",
+            "bounds": "189,1619,444,1690",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Off",
+            "bounds": "189,1690,240,1741",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1783,1080,1989",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "VPN",
+            "bounds": "189,1825,294,1896",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": " ",
+            "bounds": "189,1896,198,1947",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1989,1080,2144",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Mobile plan",
+            "bounds": "63,2031,337,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,2144,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Private DNS",
+            "bounds": "63,2186,344,2257",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Automatic",
+            "bounds": "63,2257,232,2308",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.android.settings:id/collapsing_toolbar",
+            "className": "FrameLayout",
+            "text": "Internet",
+            "bounds": "0,0,1080,598",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Fix connectivity",
+            "bounds": "954,138,1080,264",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.android.settings:id/progress_bar_animation",
+            "className": "ProgressBar",
+            "text": "",
+            "bounds": "0,598,1080,606",
+            "state_desc": "in progress",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.android.settings:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,606,1080,1888",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,606,1080,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "T-Mobile",
+            "bounds": "189,648,390,719",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Mobile data won't auto‑connect",
+            "bounds": "189,719,700,770",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.android.settings:id/settings_button",
+            "className": "ImageView",
+            "text": "Settings",
+            "bounds": "849,606,1038,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Wi-Fi",
+            "bounds": "63,854,180,925",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/switch_widget",
+            "className": "Switch",
+            "text": "",
+            "bounds": "892,826,1038,952",
+            "state_desc": "ON",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Searching for networks…",
+            "bounds": "63,1009,469,1060",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1102,1080,1270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Add network",
+            "bounds": "189,1150,486,1221",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.android.settings:id/button_icon",
+            "className": "ImageButton",
+            "text": "Scan QR code",
+            "bounds": "849,1123,1038,1249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1270,1080,1476",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Network preferences",
+            "bounds": "63,1312,553,1383",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Wi‑Fi turns back on automatically",
+            "bounds": "63,1383,605,1434",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1476,1080,1682",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Saved networks",
+            "bounds": "63,1518,436,1589",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "1 network",
+            "bounds": "63,1589,226,1640",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1682,1080,1888",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Non-carrier data usage",
+            "bounds": "63,1724,601,1795",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "2.38 GB used Sep 17 – Oct 15",
+            "bounds": "63,1795,554,1846",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.android.settings:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,606,1080,2059",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,606,1080,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "T-Mobile",
+            "bounds": "189,648,390,719",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Mobile data won't auto‑connect",
+            "bounds": "189,719,700,770",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.android.settings:id/settings_button",
+            "className": "ImageView",
+            "text": "Settings",
+            "bounds": "849,606,1038,812",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,812,1080,967",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Wi-Fi",
+            "bounds": "63,854,180,925",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/switch_widget",
+            "className": "Switch",
+            "text": "",
+            "bounds": "892,826,1038,952",
+            "state_desc": "OFF",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,967,1080,1173",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Network preferences",
+            "bounds": "63,1009,553,1080",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Wi‑Fi turns back on automatically",
+            "bounds": "63,1080,605,1131",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Saved networks",
+            "bounds": "63,1215,436,1286",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "1 network",
+            "bounds": "63,1286,226,1337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Non-carrier data usage",
+            "bounds": "63,1421,601,1492",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "2.38 GB used Sep 17 – Oct 15",
+            "bounds": "63,1492,554,1543",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "To improve device experience, apps and services can still scan for Wi‑Fi networks at any time, even when Wi‑Fi is off. This can be used, for example, to improve location-based features and services. You can change this in Wi‑Fi scanning settings.",
+            "bounds": "63,1701,1038,1987",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.android.settings:id/settingslib_learn_more",
+            "className": "TextView",
+            "text": "Change",
+            "bounds": "63,1987,188,2059",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I am currently in the \"Network & internet\" menu. To enable Bluetooth, I need to go back to the main Settings menu where \"Connected devices\" is located. I will click the back arrow (index 4) to return to the main menu.",
+          "description": "Click the back arrow (index 4) to return to the main Settings menu.",
+          "action": {
+            "action_type": "click",
+            "class_name": "ImageButton",
+            "content": "Navigate up"
+          }
+        },
+        {
+          "thought": "I am back at the main Settings menu. I need to click on \"Connected devices\" (index 14) to access Bluetooth settings and turn it on.",
+          "description": "Click on \"Connected devices\" (index 14).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/title",
+            "class_name": "TextView",
+            "content": "Connected devices"
+          }
+        },
+        {
+          "thought": "I am in the \"Connected devices\" menu. To enable Bluetooth, I need to access the specific Bluetooth settings. The \"Connection preferences\" option (index 15) mentions \"Bluetooth\" and is likely where the toggle is located. I will click on \"Connection preferences\".",
+          "description": "Click on \"Connection preferences\" (index 15).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/title",
+            "class_name": "TextView",
+            "content": "Connection preferences"
+          }
+        },
+        {
+          "thought": "I am in the \"Connection preferences\" menu. The \"Bluetooth\" option is visible at index 7. I need to click on it to access the Bluetooth settings and turn it on.",
+          "description": "Click on \"Bluetooth\" (index 7).",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/title",
+            "class_name": "TextView",
+            "content": "Bluetooth"
+          }
+        },
+        {
+          "thought": "I am on the Bluetooth settings page. The \"Use Bluetooth\" toggle is visible at index 7 and is currently OFF. I need to click it to turn on Bluetooth.",
+          "description": "Click the \"Use Bluetooth\" toggle (index 7) to turn it on.",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/switch_widget",
+            "class_name": "Switch",
+            "state": "OFF"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.android.settings",
+        "activity_name": "Settings",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.android.settings:id/content_parent",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.android.settings:id/collapsing_toolbar",
+            "className": "FrameLayout",
+            "text": "Network & internet",
+            "bounds": "0,0,1080,598",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Navigate up",
+            "bounds": "0,128,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.android.settings:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,598,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,598,1080,804",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Internet",
+            "bounds": "189,640,369,711",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Networks available",
+            "bounds": "189,711,502,762",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,804,1080,1010",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Calls & SMS",
+            "bounds": "189,846,473,917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "T-Mobile",
+            "bounds": "189,917,329,968",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1010,1080,1216",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "SIMs",
+            "bounds": "189,1052,307,1123",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "T-Mobile",
+            "bounds": "189,1123,329,1174",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1216,1080,1371",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Airplane mode",
+            "bounds": "189,1258,531,1329",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "android:id/switch_widget",
+            "className": "Switch",
+            "text": "",
+            "bounds": "892,1230,1038,1356",
+            "state_desc": "OFF",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1371,1080,1577",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Hotspot & tethering",
+            "bounds": "189,1413,646,1484",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Off",
+            "bounds": "189,1484,240,1535",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1577,1080,1783",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Data Saver",
+            "bounds": "189,1619,444,1690",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Off",
+            "bounds": "189,1690,240,1741",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1783,1080,1989",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "VPN",
+            "bounds": "189,1825,294,1896",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": " ",
+            "bounds": "189,1896,198,1947",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1989,1080,2144",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Mobile plan",
+            "bounds": "63,2031,337,2102",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,2144,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Private DNS",
+            "bounds": "63,2186,344,2257",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Automatic",
+            "bounds": "63,2257,232,2308",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.android.settings:id/settings_homepage_container",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.android.settings:id/account_avatar",
+            "className": "ImageView",
+            "text": "Profile picture, double tap to open Google Account",
+            "bounds": "891,275,1017,401",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.android.settings:id/homepage_title",
+            "className": "TextView",
+            "text": "Settings",
+            "bounds": "63,401,408,528",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.android.settings:id/search_action_bar",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "42,591,1038,728",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.android.settings:id/search_action_bar_title",
+            "className": "TextView",
+            "text": "Search settings",
+            "bounds": "200,624,553,695",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.android.settings:id/main_content_scrollable_container",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,770,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.android.settings:id/homepage_container",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,770,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.android.settings:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,770,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,770,1080,1001",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Network & internet",
+            "bounds": "189,824,625,895",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Mobile, Wi‑Fi, hotspot",
+            "bounds": "189,895,540,946",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1001,1080,1232",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Connected devices",
+            "bounds": "189,1055,636,1126",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Bluetooth, pairing",
+            "bounds": "189,1126,476,1177",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1232,1080,1463",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Apps",
+            "bounds": "189,1286,311,1357",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Assistant, recent apps, default apps",
+            "bounds": "189,1357,774,1408",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1463,1080,1694",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Notifications",
+            "bounds": "189,1517,489,1588",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Notification history, conversations",
+            "bounds": "189,1588,745,1639",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1694,1080,1925",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Battery",
+            "bounds": "189,1748,357,1819",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "100%",
+            "bounds": "189,1819,279,1870",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1925,1080,2156",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Storage",
+            "bounds": "189,1979,371,2050",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "75% used - 8.07 GB free",
+            "bounds": "189,2050,580,2101",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,2156,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Sound & vibration",
+            "bounds": "189,2210,601,2281",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Volume, haptics, Do Not Disturb",
+            "bounds": "189,2281,707,2332",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.android.settings:id/collapsing_toolbar",
+            "className": "FrameLayout",
+            "text": "Connected devices",
+            "bounds": "0,0,1080,598",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Pair new device",
+            "bounds": "189,640,558,711",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Bluetooth will turn on to pair",
+            "bounds": "189,711,649,762",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Saved devices",
+            "bounds": "63,867,1038,918",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,939,1080,1145",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "See all",
+            "bounds": "189,981,344,1052",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Bluetooth will turn on",
+            "bounds": "189,1052,535,1103",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1145,1080,1351",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Connection preferences",
+            "bounds": "63,1187,623,1258",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Bluetooth, Android Auto",
+            "bounds": "63,1258,451,1309",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1351,1080,1581",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Turn on Bluetooth to connect to other devices.",
+            "bounds": "63,1467,816,1581",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.android.settings:id/collapsing_toolbar",
+            "className": "FrameLayout",
+            "text": "Connection preferences",
+            "bounds": "0,0,1080,709",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Bluetooth",
+            "bounds": "189,751,415,822",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,864,1080,1070",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Cast",
+            "bounds": "189,906,297,977",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Not connected",
+            "bounds": "189,977,429,1028",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Printing",
+            "bounds": "189,1112,371,1183",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "1 print service on",
+            "bounds": "189,1183,472,1234",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Chromebook",
+            "bounds": "189,1318,492,1389",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Your phone is not linked to a Chromebook",
+            "bounds": "189,1389,872,1440",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Nearby Share",
+            "bounds": "189,1524,505,1595",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Share files with nearby devices",
+            "bounds": "189,1595,696,1646",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1688,1080,1894",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Android Auto",
+            "bounds": "189,1730,497,1801",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Use apps on your car screen",
+            "bounds": "189,1801,654,1852",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.android.settings:id/collapsing_toolbar",
+            "className": "FrameLayout",
+            "text": "Bluetooth",
+            "bounds": "0,0,1080,598",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.android.settings:id/switch_bar",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,598,1080,879",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.android.settings:id/switch_text",
+            "className": "TextView",
+            "text": "Use Bluetooth",
+            "bounds": "116,703,776,774",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/switch_widget",
+            "className": "Switch",
+            "text": "",
+            "bounds": "839,675,985,801",
+            "state_desc": "OFF",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.android.settings:id/recycler_view",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,879,1080,1358",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "Pair new device",
+            "bounds": "189,921,558,992",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/summary",
+            "className": "TextView",
+            "text": "Bluetooth will turn on to pair",
+            "bounds": "189,992,649,1043",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/title",
+            "className": "TextView",
+            "text": "When Bluetooth is turned on, your device can communicate with other nearby Bluetooth devices.",
+            "bounds": "63,1201,1038,1358",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Turn off WiFi, then enable bluetooth"
+  ],
+  "plan": "1. Open the Settings app.\n2. Navigate to Network & internet > Internet.\n3. Turn off the Wi-Fi toggle.\n4. Return to the main Settings menu.\n5. Navigate to Connected devices > Connection preferences > Bluetooth.\n6. Turn on the Bluetooth toggle."
+}

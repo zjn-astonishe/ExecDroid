@@ -1,0 +1,1310 @@
+{
+  "name": "forward_event_address_via_sms",
+  "description": "Forward a specific address message from one contact to another using Simple SMS Messenger.",
+  "aep_level": "reasoning",
+  "tags": [
+    "messaging",
+    "ui_navigation",
+    "communication"
+  ],
+  "app": {
+    "package_name": [
+      "unknown"
+    ],
+    "activity_name": [
+      "unknown"
+    ]
+  },
+  "script_path": "forward_event_address_via_sms/forward_event_address_via_sms.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "type": "standalone",
+      "step": {
+        "thought": "I'm starting from the home screen. The user wants me to text an address to Liam Garcia using Simple SMS Messenger. The address is \"968 Spruce St, Hartford, CT, 06103\" which was sent by Sofia Ahmed. I need to:\n1. Open Simple SMS Messenger\n2. Search for the message from Sofia Ahmed containing the address\n3. Forward that message to Liam Garcia at +19363088772\n\nI don't see Simple SMS Messenger on the home screen, so I'll open it using the open_app action.",
+        "description": "Open Simple SMS Messenger app",
+        "action": {
+          "action_type": "open_app",
+          "package": "Simple SMS Messenger"
+        }
+      },
+      "app_state": {
+        "package_name": "com.google.android.apps.nexuslauncher",
+        "activity_name": "Pixel Launcher",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/workspace",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/date",
+            "className": "TextView",
+            "text": "Sun, Oct 15|Sun, Oct 15",
+            "bounds": "57,292,1023,354",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Gmail|Gmail",
+            "bounds": "309,1479,519,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Photos|Photos",
+            "bounds": "561,1479,771,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "YouTube|YouTube",
+            "bounds": "813,1479,1023,1751",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "View",
+            "text": "Home",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Phone|Phone",
+            "bounds": "76,1873,249,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Messages|Messages",
+            "bounds": "328,1873,501,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Chrome|Chrome",
+            "bounds": "580,1873,753,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Droidrun Portal|Predicted app: Droidrun Portal",
+            "bounds": "832,1873,1004,2068",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+            "className": "FrameLayout",
+            "text": "Search",
+            "bounds": "75,2125,1004,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/g_icon",
+            "className": "ImageView",
+            "text": "Google app",
+            "bounds": "86,2144,212,2270",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/mic_icon",
+            "className": "ImageView",
+            "text": "Voice search",
+            "bounds": "741,2125,867,2290",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.google.android.apps.nexuslauncher:id/lens_icon",
+            "className": "ImageButton",
+            "text": "Google Lens",
+            "bounds": "867,2125,993,2290",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "The Simple SMS Messenger app is now open. I can see Sofia Ahmed's conversation with the address \"968 Spruce St, Hartford, CT, 06103\" is visible in the conversation list. However, the user specifically requested to \"Use search to find\" the message. I need to click on the search bar to search for Sofia Ahmed's message first, then open it and use the forward function to send it to Liam Garcia.",
+          "description": "Click on the search bar to search for Sofia Ahmed's message",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/top_toolbar_search",
+            "class_name": "EditText",
+            "content": "Search|Search"
+          }
+        },
+        {
+          "thought": "The search bar is now active with the keyboard visible. I can see Sofia Ahmed's conversation is already displayed. To properly follow the user's instruction to \"Use search to find\", I should type \"Sofia Ahmed\" in the search bar to search for the conversation, then open it to access the message and use the forward function.",
+          "description": "Type \"Sofia Ahmed\" in the search bar to search for the conversation",
+          "action": {
+            "action_type": "type",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/top_toolbar_search",
+            "class_name": "EditText",
+            "content": "Search|Search",
+            "input_text": "Sofia Ahmed",
+            "clear": true
+          }
+        },
+        {
+          "thought": "The search for \"Sofia Ahmed\" has been completed successfully. The search result shows Sofia Ahmed's conversation with phone number +13139920158. Now I need to click on this search result to open the conversation thread, where I can then find the message with the address and use the forward function to send it to Liam Garcia.",
+          "description": "Click on Sofia Ahmed's search result to open the conversation",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/search_result_title",
+            "class_name": "TextView",
+            "content": "Sofia Ahmed"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.smsmessenger",
+        "activity_name": "SMS Messenger",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/main_coordinator",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "42,149,1038,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search_icon",
+            "className": "ImageView",
+            "text": "Search",
+            "bounds": "42,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Search",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/settings",
+            "className": "Button",
+            "text": "Settings",
+            "bounds": "668,149,795,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/about",
+            "className": "Button",
+            "text": "About",
+            "bounds": "795,149,922,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "922,149,1027,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/main_coordinator_wrapper",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversations_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversation_frame",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,296,1080,550",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversation_address",
+            "className": "TextView",
+            "text": "Sofia Ahmed",
+            "bounds": "201,338,1048,406",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversation_body_short",
+            "className": "TextView",
+            "text": "968 Spruce St, Hartford, CT, 06103",
+            "bounds": "201,406,1048,457",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversation_date",
+            "className": "TextView",
+            "text": "15:35",
+            "bounds": "201,462,1048,508",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/top_toolbar_search",
+            "className": "EditText",
+            "text": "Sofia Ahmed",
+            "bounds": "147,149,626,275",
+            "state_desc": "",
+            "hint": "Search"
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/search_results_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/search_result_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,317,1080,527",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/search_result_title",
+            "className": "TextView",
+            "text": "Sofia Ahmed",
+            "bounds": "200,359,954,427",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/search_result_date",
+            "className": "TextView",
+            "text": "15:35",
+            "bounds": "954,364,1038,427",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/search_result_snippet",
+            "className": "TextView",
+            "text": "+13139920158",
+            "bounds": "200,427,1038,478",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+            "className": "ImageButton",
+            "text": "",
+            "bounds": "891,2148,1038,2295",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "merged",
+      "steps": [
+        {
+          "thought": "I've successfully opened Sofia Ahmed's conversation and can see the message containing the address \"968 Spruce St, Hartford, CT, 06103\". Now I need to long press on this message to access the context menu that should contain the forward option. The message is displayed in the thread and I need to interact with it to forward it to Liam Garcia.",
+          "description": "Long press on the message containing \"968 Spruce St, Hartford, CT, 06103\" to access message options",
+          "action": {
+            "action_type": "long_press",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+            "class_name": "TextView",
+            "content": "968 Spruce St, Hartford, CT, 06103"
+          }
+        },
+        {
+          "thought": "The long press successfully selected the message and activated the action mode toolbar. I can see several options including \"Copy to clipboard\", \"Share\", and \"Delete\". Since the user requested to \"Use forward to send\", the \"Share\" button (index 21) is the appropriate option to forward this message. I'll click on the Share button to proceed with forwarding the message to Liam Garcia.",
+          "description": "Click on the \"Share\" button to forward the selected message",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/cab_share",
+            "class_name": "Button",
+            "content": "Share"
+          }
+        },
+        {
+          "thought": "The share dialog is now open with the address \"968 Spruce St, Hartford, CT, 06103\" ready to be shared. I can see \"SMS Messenger\" (index 14) as one of the sharing options, which is the Simple SMS Messenger app we need to use. I'll click on this option to proceed with forwarding the message, then enter Liam Garcia's phone number as the recipient.",
+          "description": "Click on \"SMS Messenger\" option in the share dialog",
+          "action": {
+            "action_type": "click",
+            "resource_id": "android:id/text1",
+            "class_name": "TextView",
+            "content": "SMS Messenger"
+          }
+        },
+        {
+          "thought": "The SMS Messenger app's new conversation screen is now open after clicking the SMS Messenger share option. I can see Liam Garcia in the contact list with phone number +19363088772, which matches the user's request. I need to click on Liam Garcia's contact entry to select him as the recipient for the forwarded message.",
+          "description": "Click on Liam Garcia's contact entry to select him as the recipient",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "class_name": "ViewGroup"
+          }
+        },
+        {
+          "thought": "The conversation with Liam Garcia is now open and the address \"968 Spruce St, Hartford, CT, 06103\" is already populated in the message input field. The send button (SMS button) is visible on the right side of the input field. I need to click the send button to complete the task of forwarding the address to Liam Garcia.",
+          "description": "Click the send button (SMS button) to send the message with the address to Liam Garcia",
+          "action": {
+            "action_type": "click",
+            "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "class_name": "Button",
+            "content": "SMS|OK"
+          }
+        }
+      ],
+      "app_state": {
+        "package_name": "com.simplemobiletools.smsmessenger",
+        "activity_name": "SMS Messenger",
+        "ui_state": [
+          {
+            "index": 1,
+            "resourceId": "",
+            "className": "FrameLayout",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "",
+            "className": "ImageButton",
+            "text": "Back",
+            "bounds": "0,138,147,285",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Sofia Ahmed",
+            "bounds": "157,175,469,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/delete",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "594,148,721,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/dial_number",
+            "className": "Button",
+            "text": "Dial number",
+            "bounds": "721,148,848,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/manage_people",
+            "className": "Button",
+            "text": "Add Person",
+            "bounds": "848,148,975,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_messages_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,2211",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_date_time_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,1942,1080,1999",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_date_time",
+            "className": "TextView",
+            "text": "15:35",
+            "bounds": "487,1942,593,1999",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2010,1080,2190",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_sender_photo",
+            "className": "ImageView",
+            "text": "",
+            "bounds": "42,2080,147,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+            "className": "TextView",
+            "text": "968 Spruce St, Hartford, CT, 06103",
+            "bounds": "168,2015,839,2185",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_add_attachment",
+            "className": "ImageView",
+            "text": "Attachment",
+            "bounds": "11,2211,137,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "className": "EditText",
+            "text": "Type a message…",
+            "bounds": "148,2211,932,2337",
+            "state_desc": "",
+            "hint": "Type a message…"
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "className": "Button",
+            "text": "SMS|OK",
+            "bounds": "943,2211,1069,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/action_mode_close_button",
+            "className": "ImageView",
+            "text": "Done",
+            "bounds": "0,149,147,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/actionbar_title",
+            "className": "TextView",
+            "text": "1 / 1",
+            "bounds": "189,128,323,296",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/cab_copy_to_clipboard",
+            "className": "Button",
+            "text": "Copy to clipboard",
+            "bounds": "594,149,721,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/cab_share",
+            "className": "Button",
+            "text": "Share",
+            "bounds": "721,149,848,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/cab_delete",
+            "className": "Button",
+            "text": "Delete",
+            "bounds": "848,149,975,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,149,1080,275",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "android:id/contentPanel",
+            "className": "ScrollView",
+            "text": "",
+            "bounds": "0,0,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 3,
+            "resourceId": "android:id/profile_tabhost",
+            "className": "TabHost",
+            "text": "",
+            "bounds": "0,1379,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "android:id/profile_pager",
+            "className": "ViewPager",
+            "text": "",
+            "bounds": "0,1379,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "android:id/resolver_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,1379,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "android:id/content_preview_text_area",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1379,1080,1650",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "android:id/content_preview_text",
+            "className": "TextView",
+            "text": "968 Spruce St, Hartford, CT, 06103",
+            "bounds": "63,1379,1017,1430",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "android:id/chooser_copy_button",
+            "className": "Button",
+            "text": "Copy",
+            "bounds": "298,1477,529,1603",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "android:id/chooser_nearby_button",
+            "className": "Button",
+            "text": "Nearby",
+            "bounds": "549,1477,782,1603",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1650,1080,1991",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "android:id/chooser_row_text_option",
+            "className": "TextView",
+            "text": "No recommended people to share with",
+            "bounds": "0,1795,1080,1846",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1991,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "android:id/item",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,1991,270,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "SMS Messenger",
+            "bounds": "32,2219,238,2262",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "android:id/item",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "270,1991,540,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "Drive",
+            "bounds": "368,2219,441,2262",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "android:id/item",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "540,1991,810,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "Messages",
+            "bounds": "601,2219,749,2262",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "android:id/item",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "810,1991,1080,2337",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "android:id/text1",
+            "className": "TextView",
+            "text": "Bluetooth",
+            "bounds": "876,2219,1013,2262",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "Apps list",
+            "bounds": "0,2337,1080,2384",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "android:id/item",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "0,2384,270,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "android:id/item",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "270,2384,540,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "android:id/item",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "540,2384,810,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "android:id/item",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "810,2384,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 2,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_coordinator",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,128,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "New conversation",
+            "bounds": "157,175,595,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+            "className": "EditText",
+            "text": "Add Contact or Number…",
+            "bounds": "42,296,1038,422",
+            "state_desc": "",
+            "hint": "Add Contact or Number…"
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/suggestions_label",
+            "className": "TextView",
+            "text": "SUGGESTIONS",
+            "bounds": "42,424,286,559",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/suggestions_scrollview",
+            "className": "HorizontalScrollView",
+            "text": "",
+            "bounds": "0,580,168,884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/suggested_contact_holder",
+            "className": "RelativeLayout",
+            "text": "",
+            "bounds": "0,580,168,884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/suggested_contact_name",
+            "className": "TextView",
+            "text": "Sofia Ahmed",
+            "bounds": "0,748,168,884",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,905,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,905,1080,1073",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 12,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Adam Mohammed",
+            "bounds": "169,927,1048,995",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 13,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+14304048233",
+            "bounds": "169,995,1048,1052",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 14,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1078,1080,1246",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 15,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Charlie Gonzalez",
+            "bounds": "169,1100,1048,1168",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 16,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+19278913542",
+            "bounds": "169,1168,1048,1225",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 17,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1251,1080,1419",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 18,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Elias Liu",
+            "bounds": "169,1273,1048,1341",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 19,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+12358087345",
+            "bounds": "169,1341,1048,1398",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 20,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1424,1080,1592",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 21,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Eva Alves",
+            "bounds": "169,1446,1048,1514",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 22,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+11412645838",
+            "bounds": "169,1514,1048,1571",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 23,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1597,1080,1765",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 24,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Henry Mohammed",
+            "bounds": "169,1619,1048,1687",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 25,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+14680227371",
+            "bounds": "169,1687,1048,1744",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 26,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1770,1080,1938",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 27,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Liam Garcia",
+            "bounds": "169,1792,1048,1860",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 28,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+19363088772",
+            "bounds": "169,1860,1048,1917",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 29,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,1943,1080,2111",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 30,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Lina Chen",
+            "bounds": "169,1965,1048,2033",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 31,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+18813061159",
+            "bounds": "169,2033,1048,2090",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 32,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2116,1080,2284",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 33,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Martina Liu",
+            "bounds": "169,2138,1048,2206",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 34,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+12935471528",
+            "bounds": "169,2206,1048,2263",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 35,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_frame",
+            "className": "ViewGroup",
+            "text": "",
+            "bounds": "0,2289,1080,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 36,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_name",
+            "className": "TextView",
+            "text": "Nikola Ahmed",
+            "bounds": "169,2311,1048,2379",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 37,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/item_contact_number",
+            "className": "TextView",
+            "text": "+10838807332",
+            "bounds": "169,2379,1048,2400",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 38,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/contacts_letter_fastscroller",
+            "className": "LinearLayout",
+            "text": "",
+            "bounds": "996,905,1080,1580",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 39,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "A\nC\nE\nH\nL\nM\nN\nO\nS\nV",
+            "bounds": "996,968,1080,1517",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 4,
+            "resourceId": "",
+            "className": "TextView",
+            "text": "Liam Garcia",
+            "bounds": "157,175,450,249",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 5,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/dial_number",
+            "className": "Button",
+            "text": "Dial number",
+            "bounds": "721,148,848,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 6,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/manage_people",
+            "className": "Button",
+            "text": "Add Person",
+            "bounds": "848,148,975,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 7,
+            "resourceId": "",
+            "className": "ImageView",
+            "text": "More options",
+            "bounds": "975,148,1080,274",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 8,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_messages_list",
+            "className": "RecyclerView",
+            "text": "",
+            "bounds": "0,296,1080,1991",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 9,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_add_attachment",
+            "className": "ImageView",
+            "text": "Attachment",
+            "bounds": "11,1991,137,2117",
+            "state_desc": "",
+            "hint": ""
+          },
+          {
+            "index": 10,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+            "className": "EditText",
+            "text": "968 Spruce St, Hartford, CT, 06103",
+            "bounds": "148,1991,932,2117",
+            "state_desc": "",
+            "hint": "Type a message…"
+          },
+          {
+            "index": 11,
+            "resourceId": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+            "className": "Button",
+            "text": "SMS|OK",
+            "bounds": "943,1991,1069,2117",
+            "state_desc": "",
+            "hint": ""
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Text the address of the event to Liam Garcia that Sofia Ahmed just sent me in Simple SMS Messenger.Use search to find. Use forward to send. (phone: +19363088772, message: 968 Spruce St, Hartford, CT, 06103)"
+  ],
+  "plan": "1. Open Simple SMS Messenger app\n2. Search for the sender's name and open the conversation\n3. Long press the address message and select Share\n4. Choose SMS Messenger as the sharing method\n5. Select the recipient contact and send the message"
+}

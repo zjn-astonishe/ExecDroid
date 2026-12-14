@@ -1,0 +1,2829 @@
+{
+  "\n": [
+    "add_multiple_expenses",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "extract_receipt_data_to_csv",
+    "add_expense_entry"
+  ],
+  "\n\n": [
+    "add_multiple_recipes",
+    "add_expense_entry"
+  ],
+  "\n ": [
+    "add_multiple_recipes",
+    "add_expense_entry",
+    "add_recipe_to_broccoli_app"
+  ],
+  "$": [
+    "add_expense_entry",
+    "extract_receipt_data_to_csv"
+  ],
+  "+10053593356": [
+    "send_clipboard_message_simple_sms"
+  ],
+  "+10257761707": [
+    "create_note_and_send_sms"
+  ],
+  "+10677977219": [
+    "reply_to_recent_sms"
+  ],
+  "+12345817039": [
+    "create_new_contact"
+  ],
+  "+15356245210": [
+    "send_sms_simple_messenger"
+  ],
+  "+18253074398": [
+    "send_sms_appointment_reminder"
+  ],
+  "+19278913542": [
+    "resend_sms_message"
+  ],
+  "+19363088772": [
+    "forward_event_address_via_sms"
+  ],
+  "04": [
+    "extract_receipt_data_to_csv"
+  ],
+  "05": [
+    "extract_receipt_data_to_csv"
+  ],
+  "06103": [
+    "forward_event_address_via_sms"
+  ],
+  "0h": [
+    "create_calendar_event_3"
+  ],
+  "0wv0jamg": [
+    "merge_markor_notes"
+  ],
+  "1": [
+    "add_multiple_recipes",
+    "transfer_recipes_by_preparation_time"
+  ],
+  "10": [
+    "delete_events_by_date",
+    "create_calendar_event",
+    "create_recurring_calendar_event",
+    "search_and_delete_calendar_event"
+  ],
+  "13h": [
+    "create_calendar_event_1"
+  ],
+  "15": [
+    "create_recurring_calendar_event",
+    "delete_relativeday_events",
+    "create_calendar_event_1",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "16h": [
+    "search_and_delete_calendar_event"
+  ],
+  "17": [
+    "set_timer_duration"
+  ],
+  "18": [
+    "create_recurring_calendar_event"
+  ],
+  "1984": [
+    "edit_markor_note"
+  ],
+  "19h": [
+    "create_calendar_event_2"
+  ],
+  "2": [
+    "add_multiple_recipes",
+    "send_sms_appointment_reminder"
+  ],
+  "2023": [
+    "create_recurring_calendar_event",
+    "search_and_delete_calendar_event",
+    "extract_receipt_data_to_csv",
+    "create_calendar_event",
+    "delete_events_by_date"
+  ],
+  "2023.in": [
+    "create_calendar_event_1",
+    "create_calendar_event_3",
+    "delete_relativeday_events",
+    "create_calendar_event_2"
+  ],
+  "2023_09_18_fair_fox.md": [
+    "update_and_rename_markdown_file"
+  ],
+  "21": [
+    "extract_receipt_data_to_csv"
+  ],
+  "21h": [
+    "create_calendar_event",
+    "create_recurring_calendar_event"
+  ],
+  "22": [
+    "create_calendar_event",
+    "extract_receipt_data_to_csv",
+    "search_and_delete_calendar_event"
+  ],
+  "24": [
+    "delete_events_by_date"
+  ],
+  "27eq_funny_bear.txt": [
+    "update_and_rename_markor_note"
+  ],
+  "30": [
+    "create_calendar_event_2"
+  ],
+  "37": [
+    "set_timer_duration"
+  ],
+  "39": [
+    "set_timer_duration"
+  ],
+  "4": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "407.41": [
+    "add_expense_entry"
+  ],
+  "42.50": [
+    "extract_receipt_data_to_csv"
+  ],
+  "441": [
+    "create_unsaved_contact"
+  ],
+  "45": [
+    "create_calendar_event",
+    "create_calendar_event_3"
+  ],
+  "450": [
+    "create_unsaved_contact"
+  ],
+  "47.1784977": [
+    "add_osmand_favorite_marker"
+  ],
+  "5": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "57.19": [
+    "extract_receipt_data_to_csv"
+  ],
+  "5971": [
+    "create_unsaved_contact"
+  ],
+  "6": [
+    "add_multiple_recipes"
+  ],
+  "77": [
+    "create_and_populate_playlist"
+  ],
+  "77p4_recording_67_raw.mp4": [
+    "create_vlc_playlist_with_search"
+  ],
+  "8": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "9.5450163": [
+    "add_osmand_favorite_marker"
+  ],
+  "918": [
+    "create_and_export_playlist"
+  ],
+  "968": [
+    "forward_event_address_via_sms"
+  ],
+  "\\n": [
+    "merge_markor_notes"
+  ],
+  "add": [
+    "extract_and_log_expenses_from_image",
+    "merge_markor_notes",
+    "transfer_recipes_by_preparation_time",
+    "add_multiple_expenses",
+    "add_multiple_recipes",
+    "add_songs_to_queue",
+    "add_recipe_to_broccoli_app",
+    "add_recipes_from_image",
+    "transfer_recipes_from_markor_to_broccoli",
+    "add_osmand_favorite_marker",
+    "add_expense_entry",
+    "add_location_marker_osmand",
+    "edit_markor_note"
+  ],
+  "adding": [
+    "update_and_rename_markor_note",
+    "merge_markor_notes",
+    "edit_markor_note",
+    "update_and_rename_markdown_file"
+  ],
+  "address": [
+    "forward_event_address_via_sms"
+  ],
+  "adipiscing_super_elephant_wqch.png": [
+    "save_drawing_to_specific_folder"
+  ],
+  "aepet": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "ahmed": [
+    "forward_event_address_via_sms"
+  ],
+  "aizp_fierce_queen.md": [
+    "create_markor_note"
+  ],
+  "alfredo": [
+    "delete_recipes_broccoli"
+  ],
+  "amount\"": [
+    "extract_receipt_data_to_csv"
+  ],
+  "amount_dollars": [
+    "add_expense_entry"
+  ],
+  "amounts": [
+    "add_multiple_recipes",
+    "add_expense_entry",
+    "add_multiple_expenses"
+  ],
+  "amusement": [
+    "delete_specific_expenses_1"
+  ],
+  "android": [
+    "delete_specific_android_file",
+    "move_file_between_folders"
+  ],
+  "annual": [
+    "create_calendar_event_1",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "anthems": [
+    "create_and_populate_playlist"
+  ],
+  "app": [
+    "delete_markor_note",
+    "delete_recipe_via_search",
+    "transfer_recipes_by_preparation_time",
+    "create_unsaved_contact",
+    "remove_duplicate_recipes",
+    "delete_all_markor_notes",
+    "remove_duplicate_recipes_1",
+    "turn_off_wifi_1",
+    "add_songs_to_queue",
+    "enable_wifi_and_open_app",
+    "forward_event_address_via_sms",
+    "save_osmand_route_as_track",
+    "delete_recipes_via_search",
+    "update_and_rename_markdown_file",
+    "record_and_save_audio",
+    "add_multiple_recipes",
+    "enable_wifi",
+    "add_recipe_to_broccoli_app",
+    "transfer_recipes_from_markor_to_broccoli",
+    "add_location_marker_osmand",
+    "enable_wifi_via_settings",
+    "delete_recipes_with_ingredient",
+    "turn_off_wifi",
+    "add_recipes_from_image",
+    "delete_recipe_broccoli",
+    "move_note_between_folders",
+    "sort_and_delete_newest_note",
+    "create_new_contact",
+    "delete_recipes_broccoli",
+    "add_osmand_favorite_marker"
+  ],
+  "app_interaction": [
+    "create_markor_folder",
+    "record_and_save_audio",
+    "add_recipe_to_broccoli_app",
+    "create_new_contact"
+  ],
+  "app_navigation": [
+    "delete_recipe_via_search",
+    "transfer_recipes_by_preparation_time",
+    "delete_recipes_with_ingredient",
+    "delete_recipes_via_search",
+    "run_stopwatch",
+    "delete_all_markor_notes",
+    "log_reimbursable_expenses",
+    "delete_recipes_broccoli",
+    "add_multiple_recipes",
+    "enable_wifi_and_open_app",
+    "transfer_recipes_from_markor_to_broccoli",
+    "delete_recipe_broccoli"
+  ],
+  "application": [
+    "create_calendar_event_1",
+    "delete_specific_expense",
+    "delete_specific_expenses_1"
+  ],
+  "appointment": [
+    "create_calendar_event_3",
+    "send_sms_appointment_reminder"
+  ],
+  "area": [
+    "delete_specific_android_file",
+    "move_file_between_folders",
+    "save_drawing_to_specific_folder"
+  ],
+  "assorted": [
+    "add_multiple_recipes"
+  ],
+  "assume": [
+    "create_calendar_event_3"
+  ],
+  "attendance": [
+    "create_calendar_event"
+  ],
+  "audio": [
+    "delete_specific_android_file",
+    "record_and_save_audio"
+  ],
+  "audio_recording": [
+    "record_and_save_audio"
+  ],
+  "audiobooks": [
+    "delete_specific_android_file",
+    "move_file_between_folders"
+  ],
+  "backup_moment_69_.mp4": [
+    "create_vlc_playlists"
+  ],
+  "bakery": [
+    "delete_specific_expenses_1"
+  ],
+  "balzers": [
+    "save_osmand_route_as_track"
+  ],
+  "based": [
+    "search_and_delete_calendar_event"
+  ],
+  "basic_action": [
+    "take_photo"
+  ],
+  "beginning": [
+    "update_and_rename_markor_note"
+  ],
+  "bell": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "bird": [
+    "create_note_and_send_sms"
+  ],
+  "blank": [
+    "update_and_rename_markor_note"
+  ],
+  "bluetooth": [
+    "turn_off_bluetooth_1",
+    "enable_bluetooth_1",
+    "enable_bluetooth",
+    "toggle_wifi_bluetooth",
+    "turn_off_bluetooth"
+  ],
+  "book": [
+    "edit_markor_note"
+  ],
+  "breaks": [
+    "merge_markor_notes"
+  ],
+  "brightness": [
+    "set_brightness_to_minimum",
+    "set_brightness_to_maximum",
+    "maximize_screen_brightness",
+    "set_brightness_to_minimum_1"
+  ],
+  "broccoli": [
+    "delete_recipe_via_search",
+    "transfer_recipes_by_preparation_time",
+    "delete_recipes_with_ingredient",
+    "remove_duplicate_recipes",
+    "delete_recipes_via_search",
+    "remove_duplicate_recipes_1",
+    "delete_recipes_broccoli",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "add_recipes_from_image",
+    "transfer_recipes_from_markor_to_broccoli",
+    "delete_recipe_broccoli"
+  ],
+  "broccoli_app": [
+    "delete_recipe_broccoli"
+  ],
+  "broth": [
+    "add_multiple_recipes"
+  ],
+  "browned": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "browser": [
+    "create_markor_note",
+    "merge_markor_notes"
+  ],
+  "budget": [
+    "create_calendar_event_1",
+    "create_recurring_calendar_event",
+    "create_calendar_event_2"
+  ],
+  "business": [
+    "create_recurring_calendar_event"
+  ],
+  "busy": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "busy_unicorn_final.md": [
+    "merge_markor_notes"
+  ],
+  "butter": [
+    "delete_recipe_via_search"
+  ],
+  "butternut": [
+    "add_multiple_recipes",
+    "delete_recipes_via_search"
+  ],
+  "button": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "caesar": [
+    "delete_recipes_with_ingredient"
+  ],
+  "cake": [
+    "send_sms_simple_messenger"
+  ],
+  "calculate": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "calculation": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "calendar": [
+    "create_recurring_calendar_event",
+    "search_and_delete_calendar_event",
+    "delete_relativeday_events",
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "delete_events_by_date",
+    "create_calendar_event_2"
+  ],
+  "calendar_management": [
+    "create_recurring_calendar_event",
+    "search_and_delete_calendar_event",
+    "delete_relativeday_events",
+    "create_calendar_event_3",
+    "delete_events_by_date",
+    "create_calendar_event_2"
+  ],
+  "called": [
+    "extract_receipt_data_to_csv"
+  ],
+  "camera": [
+    "take_photo",
+    "record_video"
+  ],
+  "catch": [
+    "create_recurring_calendar_event"
+  ],
+  "categories": [
+    "delete_specific_expenses"
+  ],
+  "category_name": [
+    "add_expense_entry"
+  ],
+  "change": [
+    "sort_and_delete_newest_note",
+    "update_and_rename_markdown_file",
+    "delete_relativeday_events",
+    "delete_events_by_date"
+  ],
+  "charity": [
+    "add_expense_entry"
+  ],
+  "charlie": [
+    "resend_sms_message"
+  ],
+  "chicken": [
+    "delete_recipes_broccoli"
+  ],
+  "chickpea": [
+    "delete_recipes_via_search"
+  ],
+  "chili": [
+    "delete_recipes_via_search"
+  ],
+  "chrome": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "clever_rabbit_backup": [
+    "delete_markor_note"
+  ],
+  "click": [
+    "calculate_product_from_dynamic_html",
+    "set_timer_duration",
+    "delete_relativeday_events",
+    "copy_text_to_clipboard",
+    "delete_events_by_date"
+  ],
+  "clicking": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "clip": [
+    "record_and_save_audio"
+  ],
+  "clip_62_export_1yud.mp4": [
+    "create_vlc_playlists"
+  ],
+  "clipboard": [
+    "send_clipboard_message_simple_sms",
+    "copy_text_to_clipboard"
+  ],
+  "clock_app": [
+    "pause_stopwatch"
+  ],
+  "closing": [
+    "update_and_rename_markor_note",
+    "update_and_rename_markdown_file"
+  ],
+  "club": [
+    "edit_markor_note"
+  ],
+  "code": [
+    "copy_text_to_clipboard"
+  ],
+  "coming": [
+    "reply_to_recent_sms"
+  ],
+  "communication": [
+    "resend_sms_message",
+    "send_sms_simple_messenger",
+    "reply_to_recent_sms",
+    "send_sms_appointment_reminder",
+    "forward_event_address_via_sms"
+  ],
+  "complete": [
+    "copy_text_to_clipboard"
+  ],
+  "conference_edited.m4a": [
+    "record_and_save_audio"
+  ],
+  "confirm": [
+    "create_calendar_event"
+  ],
+  "connectivity": [
+    "turn_off_bluetooth_1",
+    "enable_bluetooth_1",
+    "enable_bluetooth",
+    "toggle_wifi_bluetooth",
+    "turn_off_wifi",
+    "turn_off_bluetooth",
+    "enable_wifi_and_open_app"
+  ],
+  "contact": [
+    "resend_sms_message",
+    "forward_event_address_via_sms",
+    "create_unsaved_contact",
+    "create_new_contact"
+  ],
+  "contacts": [
+    "enable_wifi_and_open_app",
+    "create_unsaved_contact",
+    "create_new_contact"
+  ],
+  "contain": [
+    "delete_recipes_with_ingredient"
+  ],
+  "content": [
+    "calculate_product_from_dynamic_html",
+    "create_and_save_markor_note",
+    "merge_markor_notes",
+    "create_note_and_send_sms",
+    "update_and_rename_markdown_file",
+    "send_clipboard_message_simple_sms",
+    "create_markor_note",
+    "update_and_rename_markor_note",
+    "edit_markor_note"
+  ],
+  "contents": [
+    "merge_markor_notes"
+  ],
+  "contract": [
+    "create_calendar_event"
+  ],
+  "cooked": [
+    "add_multiple_recipes"
+  ],
+  "copy": [
+    "copy_text_to_clipboard",
+    "copy_file_via_search",
+    "merge_markor_notes"
+  ],
+  "copying": [
+    "merge_markor_notes"
+  ],
+  "create": [
+    "create_and_populate_playlist",
+    "create_and_save_markor_note",
+    "create_vlc_playlists",
+    "create_unsaved_contact",
+    "create_markor_folder",
+    "set_timer_duration",
+    "create_note_and_send_sms",
+    "create_recurring_calendar_event",
+    "create_new_contact",
+    "save_drawing_to_specific_folder",
+    "create_markor_note",
+    "create_and_export_playlist",
+    "extract_receipt_data_to_csv",
+    "create_vlc_playlist_with_search",
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "cross_app_workflow": [
+    "add_recipes_from_image"
+  ],
+  "csv": [
+    "extract_receipt_data_to_csv"
+  ],
+  "ct": [
+    "forward_event_address_via_sms"
+  ],
+  "cubed": [
+    "add_multiple_recipes"
+  ],
+  "cubes": [
+    "add_multiple_recipes"
+  ],
+  "cursor": [
+    "update_and_rename_markor_note",
+    "update_and_rename_markdown_file"
+  ],
+  "custom": [
+    "send_sms_appointment_reminder"
+  ],
+  "daily": [
+    "delete_relativeday_events",
+    "delete_events_by_date"
+  ],
+  "dailynotes": [
+    "move_note_between_folders"
+  ],
+  "data": [
+    "log_reimbursable_expenses",
+    "extract_receipt_data_to_csv"
+  ],
+  "data_cleanup": [
+    "remove_duplicate_expenses_1"
+  ],
+  "data_deletion": [
+    "delete_recipe_via_search",
+    "delete_specific_expenses_1",
+    "delete_all_markor_notes",
+    "delete_specific_expenses",
+    "search_and_delete_calendar_event",
+    "delete_specific_expense",
+    "delete_events_by_date"
+  ],
+  "data_entry": [
+    "transfer_recipes_by_preparation_time",
+    "create_unsaved_contact",
+    "add_multiple_expenses",
+    "create_new_contact",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "extract_receipt_data_to_csv",
+    "add_recipes_from_image",
+    "transfer_recipes_from_markor_to_broccoli",
+    "add_expense_entry",
+    "extract_and_log_expenses_from_image",
+    "create_calendar_event_2"
+  ],
+  "data_extraction": [
+    "calculate_product_from_dynamic_html",
+    "log_reimbursable_expenses"
+  ],
+  "data_management": [
+    "delete_recipes_with_ingredient",
+    "remove_duplicate_recipes",
+    "delete_recipes_via_search",
+    "remove_duplicate_recipes_1",
+    "delete_recipes_broccoli",
+    "delete_recipe_broccoli",
+    "remove_duplicate_expenses"
+  ],
+  "date": [
+    "sort_and_delete_newest_note",
+    "create_recurring_calendar_event",
+    "search_and_delete_calendar_event",
+    "extract_receipt_data_to_csv",
+    "delete_relativeday_events",
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "delete_events_by_date",
+    "create_calendar_event_2"
+  ],
+  "day": [
+    "delete_relativeday_events"
+  ],
+  "dcim": [
+    "move_file_between_folders",
+    "copy_file_via_search"
+  ],
+  "defined": [
+    "remove_duplicate_recipes_1"
+  ],
+  "delete": [
+    "delete_markor_note",
+    "delete_recipe_via_search",
+    "remove_duplicate_recipes",
+    "delete_all_markor_notes",
+    "remove_duplicate_recipes_1",
+    "search_and_delete_calendar_event",
+    "delete_specific_expense",
+    "remove_duplicate_expenses",
+    "delete_recipes_via_search",
+    "delete_specific_expenses",
+    "delete_events_by_date",
+    "delete_recipes_with_ingredient",
+    "delete_specific_android_file",
+    "delete_recipe_broccoli",
+    "sort_and_delete_newest_note",
+    "delete_specific_expenses_1",
+    "delete_recipes_broccoli",
+    "remove_duplicate_expenses_1",
+    "delete_relativeday_events"
+  ],
+  "dentist": [
+    "send_sms_appointment_reminder"
+  ],
+  "description": [
+    "transfer_recipes_by_preparation_time",
+    "create_recurring_calendar_event",
+    "remove_duplicate_recipes_1",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "designated": [
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "details": [
+    "create_unsaved_contact",
+    "add_multiple_expenses",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "create_calendar_event",
+    "add_expense_entry"
+  ],
+  "detect": [
+    "remove_duplicate_recipes",
+    "remove_duplicate_recipes_1"
+  ],
+  "device": [
+    "turn_off_bluetooth_1",
+    "set_brightness_to_minimum",
+    "take_photo",
+    "set_brightness_to_minimum_1",
+    "create_and_export_playlist",
+    "turn_off_bluetooth",
+    "delete_specific_android_file",
+    "set_brightness_to_maximum"
+  ],
+  "different": [
+    "add_multiple_recipes"
+  ],
+  "dill": [
+    "delete_recipes_broccoli",
+    "delete_recipe_broccoli"
+  ],
+  "directions": [
+    "transfer_recipes_by_preparation_time",
+    "delete_recipes_with_ingredient",
+    "remove_duplicate_recipes_1",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "directory": [
+    "copy_file_via_search",
+    "create_and_export_playlist"
+  ],
+  "disco": [
+    "create_and_export_playlist"
+  ],
+  "discount": [
+    "copy_text_to_clipboard"
+  ],
+  "discuss": [
+    "edit_markor_note"
+  ],
+  "display": [
+    "set_brightness_to_minimum",
+    "maximize_screen_brightness",
+    "set_brightness_to_minimum_1"
+  ],
+  "display_settings": [
+    "set_brightness_to_maximum"
+  ],
+  "displayed": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "distant": [
+    "add_songs_to_queue"
+  ],
+  "document": [
+    "update_and_rename_markor_note",
+    "update_and_rename_markdown_file"
+  ],
+  "documentary": [
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "donation": [
+    "add_expense_entry"
+  ],
+  "download": [
+    "copy_file_via_search"
+  ],
+  "downloads": [
+    "calculate_product_from_dynamic_html",
+    "create_and_export_playlist"
+  ],
+  "dr.": [
+    "search_and_delete_calendar_event"
+  ],
+  "draw": [
+    "save_drawing_to_specific_folder"
+  ],
+  "drawing": [
+    "save_drawing_to_specific_folder"
+  ],
+  "drawing_app": [
+    "save_drawing_to_specific_folder"
+  ],
+  "dreams": [
+    "create_and_export_playlist"
+  ],
+  "dressing": [
+    "delete_recipes_with_ingredient"
+  ],
+  "duplicate": [
+    "remove_duplicate_recipes_1",
+    "remove_duplicate_recipes",
+    "remove_duplicate_expenses_1",
+    "remove_duplicate_expenses"
+  ],
+  "duplicates": [
+    "remove_duplicate_recipes_1",
+    "remove_duplicate_recipes",
+    "remove_duplicate_expenses_1",
+    "remove_duplicate_expenses"
+  ],
+  "duration": [
+    "set_timer_duration",
+    "create_recurring_calendar_event",
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "dynamic": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "easy": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "edit": [
+    "edit_markor_note"
+  ],
+  "edittext": [
+    "log_reimbursable_expenses"
+  ],
+  "eggs": [
+    "add_multiple_recipes"
+  ],
+  "enable": [
+    "toggle_wifi_bluetooth"
+  ],
+  "endless": [
+    "add_songs_to_queue"
+  ],
+  "ensure": [
+    "delete_recipes_with_ingredient"
+  ],
+  "ensuring": [
+    "remove_duplicate_recipes_1",
+    "remove_duplicate_recipes",
+    "remove_duplicate_expenses_1",
+    "remove_duplicate_expenses"
+  ],
+  "enter": [
+    "calculate_product_from_dynamic_html",
+    "set_timer_duration",
+    "extract_receipt_data_to_csv",
+    "create_unsaved_contact"
+  ],
+  "entire": [
+    "create_note_and_send_sms"
+  ],
+  "entry": [
+    "add_expense_entry",
+    "create_unsaved_contact"
+  ],
+  "episode_90_export_2vej.mp4use": [
+    "create_vlc_playlist_with_search"
+  ],
+  "essentials": [
+    "create_vlc_playlists"
+  ],
+  "eva": [
+    "create_unsaved_contact"
+  ],
+  "evening": [
+    "create_markor_note"
+  ],
+  "event": [
+    "create_recurring_calendar_event",
+    "search_and_delete_calendar_event",
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "forward_event_address_via_sms",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "event_creation": [
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "create_recurring_calendar_event"
+  ],
+  "event_deletion": [
+    "delete_relativeday_events"
+  ],
+  "events": [
+    "delete_specific_expenses",
+    "delete_relativeday_events",
+    "delete_events_by_date"
+  ],
+  "exact": [
+    "remove_duplicate_recipes_1",
+    "remove_duplicate_recipes",
+    "remove_duplicate_expenses_1",
+    "remove_duplicate_expenses"
+  ],
+  "example": [
+    "set_timer_duration"
+  ],
+  "existing": [
+    "update_and_rename_markor_note"
+  ],
+  "expense": [
+    "delete_specific_expenses_1",
+    "log_reimbursable_expenses",
+    "delete_specific_expenses",
+    "add_multiple_expenses",
+    "delete_specific_expense",
+    "remove_duplicate_expenses_1",
+    "add_expense_entry",
+    "extract_and_log_expenses_from_image",
+    "remove_duplicate_expenses"
+  ],
+  "expense_management": [
+    "delete_specific_expenses_1",
+    "delete_specific_expense",
+    "remove_duplicate_expenses_1",
+    "delete_specific_expenses"
+  ],
+  "expense_tracking": [
+    "log_reimbursable_expenses",
+    "remove_duplicate_expenses"
+  ],
+  "expenses": [
+    "delete_specific_expenses_1",
+    "delete_specific_expenses",
+    "add_multiple_expenses",
+    "delete_specific_expense",
+    "remove_duplicate_expenses_1",
+    "add_expense_entry",
+    "extract_and_log_expenses_from_image",
+    "remove_duplicate_expenses"
+  ],
+  "expenses.jpg": [
+    "extract_and_log_expenses_from_image"
+  ],
+  "experimenting": [
+    "add_multiple_recipes"
+  ],
+  "export": [
+    "create_and_export_playlist"
+  ],
+  "extract": [
+    "extract_receipt_data_to_csv",
+    "toggle_wifi_bluetooth",
+    "run_stopwatch",
+    "extract_and_log_expenses_from_image"
+  ],
+  "extracted": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "extracting": [
+    "log_reimbursable_expenses",
+    "edit_markor_note"
+  ],
+  "fancy_fish_cx7h.txt": [
+    "create_note_and_send_sms"
+  ],
+  "favorite": [
+    "add_osmand_favorite_marker"
+  ],
+  "feel": [
+    "add_multiple_recipes"
+  ],
+  "fees": [
+    "delete_specific_expenses"
+  ],
+  "fever": [
+    "create_and_export_playlist"
+  ],
+  "fields": [
+    "transfer_recipes_by_preparation_time"
+  ],
+  "file": [
+    "calculate_product_from_dynamic_html",
+    "transfer_recipes_by_preparation_time",
+    "merge_markor_notes",
+    "move_file_between_folders",
+    "log_reimbursable_expenses",
+    "update_and_rename_markdown_file",
+    "create_markor_note",
+    "update_and_rename_markor_note",
+    "extract_receipt_data_to_csv",
+    "add_recipes_from_image",
+    "delete_specific_android_file",
+    "transfer_recipes_from_markor_to_broccoli",
+    "copy_file_via_search",
+    "extract_and_log_expenses_from_image"
+  ],
+  "file_editing": [
+    "update_and_rename_markor_note"
+  ],
+  "file_export": [
+    "create_and_export_playlist"
+  ],
+  "file_management": [
+    "calculate_product_from_dynamic_html",
+    "delete_markor_note",
+    "merge_markor_notes",
+    "delete_all_markor_notes",
+    "create_markor_note",
+    "update_and_rename_markdown_file",
+    "save_drawing_to_specific_folder",
+    "record_and_save_audio",
+    "update_and_rename_markor_note",
+    "transfer_recipes_from_markor_to_broccoli",
+    "create_note_and_send_sms",
+    "extract_receipt_data_to_csv",
+    "delete_specific_android_file",
+    "create_and_save_markor_note",
+    "move_note_between_folders",
+    "sort_and_delete_newest_note",
+    "create_markor_folder",
+    "move_file_between_folders",
+    "copy_file_via_search"
+  ],
+  "filename": [
+    "create_markor_note",
+    "create_and_save_markor_note",
+    "save_drawing_to_specific_folder"
+  ],
+  "files": [
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "filesystem": [
+    "delete_specific_android_file",
+    "move_file_between_folders"
+  ],
+  "finalize": [
+    "create_calendar_event_3"
+  ],
+  "finance": [
+    "add_expense_entry",
+    "add_multiple_expenses"
+  ],
+  "financial_management": [
+    "extract_and_log_expenses_from_image"
+  ],
+  "find": [
+    "create_vlc_playlists",
+    "delete_recipe_via_search",
+    "transfer_recipes_by_preparation_time",
+    "delete_recipes_with_ingredient",
+    "move_file_between_folders",
+    "delete_recipes_via_search",
+    "log_reimbursable_expenses",
+    "update_and_rename_markdown_file",
+    "update_and_rename_markor_note",
+    "extract_receipt_data_to_csv",
+    "create_vlc_playlist_with_search",
+    "add_recipes_from_image",
+    "transfer_recipes_from_markor_to_broccoli",
+    "copy_file_via_search",
+    "forward_event_address_via_sms"
+  ],
+  "firstly": [
+    "delete_relativeday_events",
+    "delete_events_by_date"
+  ],
+  "flavors": [
+    "add_multiple_recipes"
+  ],
+  "folder": [
+    "create_vlc_playlists",
+    "create_markor_folder",
+    "move_file_between_folders",
+    "save_drawing_to_specific_folder",
+    "create_vlc_playlist_with_search",
+    "delete_specific_android_file"
+  ],
+  "folder_20260408_171812": [
+    "create_markor_folder"
+  ],
+  "folders": [
+    "move_note_between_folders"
+  ],
+  "following": [
+    "create_and_populate_playlist",
+    "delete_recipe_via_search",
+    "create_unsaved_contact",
+    "create_markor_note",
+    "add_songs_to_queue",
+    "delete_specific_expense",
+    "copy_text_to_clipboard",
+    "add_expense_entry",
+    "create_vlc_playlists",
+    "delete_recipes_via_search",
+    "delete_specific_expenses",
+    "add_multiple_recipes",
+    "update_and_rename_markor_note",
+    "add_recipe_to_broccoli_app",
+    "create_vlc_playlist_with_search",
+    "create_note_and_send_sms",
+    "add_multiple_expenses",
+    "delete_recipe_broccoli",
+    "delete_specific_expenses_1",
+    "delete_recipes_broccoli",
+    "create_and_export_playlist"
+  ],
+  "footage_7__copy.mp4": [
+    "create_vlc_playlists"
+  ],
+  "force": [
+    "send_clipboard_message_simple_sms"
+  ],
+  "forever": [
+    "create_and_populate_playlist",
+    "create_recurring_calendar_event"
+  ],
+  "form": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "format": [
+    "extract_receipt_data_to_csv"
+  ],
+  "forward": [
+    "forward_event_address_via_sms"
+  ],
+  "free": [
+    "add_multiple_recipes"
+  ],
+  "fresh": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "fried": [
+    "add_multiple_recipes"
+  ],
+  "fry": [
+    "add_multiple_recipes"
+  ],
+  "functionality": [
+    "create_vlc_playlists",
+    "delete_recipe_via_search",
+    "remove_duplicate_recipes",
+    "delete_recipes_via_search",
+    "remove_duplicate_recipes_1",
+    "create_vlc_playlist_with_search",
+    "copy_file_via_search",
+    "delete_events_by_date"
+  ],
+  "fundraising": [
+    "delete_specific_expenses"
+  ],
+  "funds": [
+    "add_expense_entry"
+  ],
+  "gallery": [
+    "extract_receipt_data_to_csv",
+    "copy_file_via_search",
+    "extract_and_log_expenses_from_image",
+    "add_recipes_from_image"
+  ],
+  "gaming": [
+    "create_vlc_playlists"
+  ],
+  "garcia": [
+    "forward_event_address_via_sms"
+  ],
+  "garlic": [
+    "add_multiple_recipes",
+    "delete_recipe_via_search"
+  ],
+  "garnish": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "gas": [
+    "delete_specific_expenses"
+  ],
+  "given": [
+    "create_and_populate_playlist",
+    "save_drawing_to_specific_folder"
+  ],
+  "goal": [
+    "toggle_wifi_bluetooth",
+    "run_stopwatch",
+    "edit_markor_note"
+  ],
+  "golden": [
+    "add_multiple_recipes"
+  ],
+  "gonzalez": [
+    "resend_sms_message"
+  ],
+  "gpx_export": [
+    "save_osmand_route_as_track"
+  ],
+  "gxltgymer81zuntxtyap": [
+    "update_and_rename_markdown_file"
+  ],
+  "h": [
+    "set_timer_duration"
+  ],
+  "hall": [
+    "create_and_export_playlist"
+  ],
+  "hand": [
+    "add_multiple_recipes"
+  ],
+  "harris": [
+    "create_unsaved_contact"
+  ],
+  "hartford": [
+    "forward_event_address_via_sms"
+  ],
+  "header": [
+    "update_and_rename_markor_note",
+    "extract_receipt_data_to_csv",
+    "update_and_rename_markdown_file"
+  ],
+  "herbs": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "hh": [
+    "set_timer_duration"
+  ],
+  "highest": [
+    "maximize_screen_brightness"
+  ],
+  "highlight_22__backup.mp4": [
+    "create_vlc_playlists"
+  ],
+  "hit": [
+    "create_unsaved_contact"
+  ],
+  "hoagie": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "home": [
+    "create_unsaved_contact"
+  ],
+  "hot": [
+    "add_multiple_recipes"
+  ],
+  "hour": [
+    "set_timer_duration"
+  ],
+  "hours": [
+    "set_timer_duration"
+  ],
+  "hr": [
+    "create_calendar_event",
+    "create_calendar_event_2"
+  ],
+  "hrs": [
+    "add_multiple_recipes",
+    "transfer_recipes_by_preparation_time",
+    "add_recipe_to_broccoli_app"
+  ],
+  "html": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "ideal": [
+    "add_multiple_recipes"
+  ],
+  "image": [
+    "extract_receipt_data_to_csv",
+    "extract_and_log_expenses_from_image",
+    "add_recipes_from_image"
+  ],
+  "image_viewing": [
+    "extract_receipt_data_to_csv"
+  ],
+  "include": [
+    "transfer_recipes_by_preparation_time",
+    "add_expense_entry",
+    "add_multiple_expenses"
+  ],
+  "including": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "extract_receipt_data_to_csv"
+  ],
+  "income|$283.76|income|a": [
+    "add_multiple_expenses"
+  ],
+  "information": [
+    "extract_receipt_data_to_csv"
+  ],
+  "ingredient": [
+    "delete_recipes_with_ingredient"
+  ],
+  "ingredients": [
+    "add_multiple_recipes",
+    "transfer_recipes_by_preparation_time",
+    "add_recipe_to_broccoli_app",
+    "remove_duplicate_recipes_1"
+  ],
+  "input": [
+    "add_expense_entry",
+    "add_multiple_expenses"
+  ],
+  "insights": [
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "instance": [
+    "remove_duplicate_recipes_1",
+    "remove_duplicate_recipes",
+    "remove_duplicate_expenses_1",
+    "remove_duplicate_expenses"
+  ],
+  "interest": [
+    "add_multiple_expenses"
+  ],
+  "internal": [
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "item": [
+    "extract_receipt_data_to_csv"
+  ],
+  "items": [
+    "delete_specific_expenses_1"
+  ],
+  "journey": [
+    "create_and_populate_playlist"
+  ],
+  "k3tk_glad_horse.txt": [
+    "merge_markor_notes"
+  ],
+  "keeping": [
+    "remove_duplicate_recipes_1",
+    "remove_duplicate_recipes",
+    "remove_duplicate_expenses_1",
+    "remove_duplicate_expenses"
+  ],
+  "keyboard": [
+    "set_timer_duration"
+  ],
+  "label": [
+    "create_unsaved_contact"
+  ],
+  "lasts": [
+    "create_recurring_calendar_event"
+  ],
+  "left": [
+    "record_video"
+  ],
+  "liam": [
+    "forward_event_address_via_sms"
+  ],
+  "lie": [
+    "send_sms_simple_messenger"
+  ],
+  "liechtenstein": [
+    "save_osmand_route_as_track",
+    "add_location_marker_osmand"
+  ],
+  "line": [
+    "update_and_rename_markor_note",
+    "merge_markor_notes"
+  ],
+  "listed": [
+    "save_osmand_route_as_track"
+  ],
+  "liu": [
+    "create_new_contact"
+  ],
+  "locate": [
+    "create_vlc_playlists",
+    "copy_file_via_search",
+    "create_vlc_playlist_with_search",
+    "delete_recipe_via_search"
+  ],
+  "located": [
+    "delete_specific_android_file",
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "location": [
+    "add_osmand_favorite_marker",
+    "add_location_marker_osmand"
+  ],
+  "log": [
+    "log_reimbursable_expenses",
+    "extract_and_log_expenses_from_image"
+  ],
+  "m": [
+    "set_timer_duration"
+  ],
+  "malbun": [
+    "save_osmand_route_as_track",
+    "add_location_marker_osmand"
+  ],
+  "manager": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "map_management": [
+    "add_location_marker_osmand"
+  ],
+  "maps": [
+    "save_osmand_route_as_track",
+    "add_osmand_favorite_marker",
+    "add_location_marker_osmand"
+  ],
+  "marathon": [
+    "create_vlc_playlist_with_search"
+  ],
+  "markdown": [
+    "update_and_rename_markdown_file"
+  ],
+  "marker": [
+    "add_osmand_favorite_marker",
+    "add_location_marker_osmand"
+  ],
+  "markor": [
+    "delete_markor_note",
+    "create_and_save_markor_note",
+    "merge_markor_notes",
+    "move_note_between_folders",
+    "sort_and_delete_newest_note",
+    "transfer_recipes_by_preparation_time",
+    "create_markor_folder",
+    "create_note_and_send_sms",
+    "delete_all_markor_notes",
+    "log_reimbursable_expenses",
+    "update_and_rename_markdown_file",
+    "create_markor_note",
+    "update_and_rename_markor_note",
+    "extract_receipt_data_to_csv",
+    "transfer_recipes_from_markor_to_broccoli",
+    "edit_markor_note"
+  ],
+  "match": [
+    "transfer_recipes_by_preparation_time"
+  ],
+  "max": [
+    "set_brightness_to_maximum",
+    "maximize_screen_brightness"
+  ],
+  "maximize": [
+    "maximize_screen_brightness"
+  ],
+  "maximum": [
+    "set_brightness_to_maximum"
+  ],
+  "meal": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "media_capture": [
+    "record_video"
+  ],
+  "media_management": [
+    "create_and_populate_playlist",
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "medical": [
+    "add_multiple_expenses"
+  ],
+  "meeting": [
+    "create_calendar_event"
+  ],
+  "meetingminutes": [
+    "move_note_between_folders"
+  ],
+  "meets": [
+    "edit_markor_note"
+  ],
+  "memories": [
+    "add_songs_to_queue"
+  ],
+  "memory": [
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "merge": [
+    "merge_markor_notes"
+  ],
+  "message": [
+    "resend_sms_message",
+    "send_sms_simple_messenger",
+    "reply_to_recent_sms",
+    "create_note_and_send_sms",
+    "send_clipboard_message_simple_sms",
+    "create_markor_note",
+    "extract_receipt_data_to_csv",
+    "send_sms_appointment_reminder",
+    "forward_event_address_via_sms"
+  ],
+  "messaging": [
+    "resend_sms_message",
+    "send_sms_simple_messenger",
+    "create_note_and_send_sms",
+    "reply_to_recent_sms",
+    "send_clipboard_message_simple_sms",
+    "send_sms_appointment_reminder",
+    "forward_event_address_via_sms"
+  ],
+  "messenger": [
+    "resend_sms_message",
+    "send_sms_simple_messenger",
+    "create_note_and_send_sms",
+    "reply_to_recent_sms",
+    "send_clipboard_message_simple_sms",
+    "send_sms_appointment_reminder",
+    "forward_event_address_via_sms"
+  ],
+  "milestones": [
+    "create_calendar_event_3"
+  ],
+  "military": [
+    "create_calendar_event_3"
+  ],
+  "min": [
+    "set_brightness_to_minimum",
+    "set_brightness_to_minimum_1"
+  ],
+  "minimum": [
+    "set_brightness_to_minimum",
+    "set_brightness_to_minimum_1"
+  ],
+  "mins": [
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "minutes": [
+    "set_timer_duration",
+    "create_recurring_calendar_event"
+  ],
+  "mm": [
+    "set_timer_duration"
+  ],
+  "mode": [
+    "record_video"
+  ],
+  "money": [
+    "add_expense_entry",
+    "add_multiple_expenses"
+  ],
+  "monitor": [
+    "extract_receipt_data_to_csv"
+  ],
+  "moroccan": [
+    "delete_recipes_via_search"
+  ],
+  "moving": [
+    "merge_markor_notes"
+  ],
+  "multiple": [
+    "add_multiple_recipes",
+    "merge_markor_notes",
+    "add_multiple_expenses"
+  ],
+  "music": [
+    "create_and_populate_playlist",
+    "add_songs_to_queue",
+    "create_and_export_playlist"
+  ],
+  "music_management": [
+    "create_and_export_playlist"
+  ],
+  "mustard": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "my_expenses.txt": [
+    "log_reimbursable_expenses"
+  ],
+  "mystic": [
+    "create_and_populate_playlist"
+  ],
+  "named": [
+    "delete_markor_note",
+    "create_and_save_markor_note",
+    "merge_markor_notes",
+    "create_markor_folder",
+    "create_note_and_send_sms",
+    "create_markor_note"
+  ],
+  "name|amount_dollars|category_name|note": [
+    "add_multiple_expenses"
+  ],
+  "nature_pics.jpg": [
+    "move_file_between_folders"
+  ],
+  "navigating": [
+    "delete_events_by_date"
+  ],
+  "navigation": [
+    "save_osmand_route_as_track",
+    "add_osmand_favorite_marker",
+    "add_location_marker_osmand"
+  ],
+  "need": [
+    "copy_text_to_clipboard",
+    "add_multiple_expenses"
+  ],
+  "networking": [
+    "turn_off_wifi_1",
+    "enable_wifi",
+    "turn_off_wifi",
+    "enable_wifi_via_settings"
+  ],
+  "new": [
+    "merge_markor_notes",
+    "create_unsaved_contact",
+    "create_markor_folder",
+    "create_note_and_send_sms",
+    "create_new_contact",
+    "save_drawing_to_specific_folder",
+    "create_markor_note",
+    "update_and_rename_markor_note"
+  ],
+  "newest": [
+    "sort_and_delete_newest_note"
+  ],
+  "noodle": [
+    "delete_recipes_broccoli"
+  ],
+  "noodles": [
+    "add_multiple_recipes"
+  ],
+  "note": [
+    "delete_markor_note",
+    "create_and_save_markor_note",
+    "merge_markor_notes",
+    "move_note_between_folders",
+    "sort_and_delete_newest_note",
+    "create_note_and_send_sms",
+    "create_markor_note",
+    "update_and_rename_markor_note",
+    "add_expense_entry",
+    "edit_markor_note"
+  ],
+  "note_editing": [
+    "edit_markor_note"
+  ],
+  "note_taking": [
+    "create_markor_note",
+    "create_and_save_markor_note",
+    "create_note_and_send_sms"
+  ],
+  "note_vklxb.md": [
+    "edit_markor_note"
+  ],
+  "notes": [
+    "merge_markor_notes",
+    "delete_all_markor_notes",
+    "sort_and_delete_newest_note"
+  ],
+  "notice": [
+    "transfer_recipes_by_preparation_time"
+  ],
+  "number": [
+    "send_sms_simple_messenger",
+    "set_timer_duration",
+    "create_note_and_send_sms",
+    "create_new_contact",
+    "send_clipboard_message_simple_sms",
+    "send_sms_appointment_reminder"
+  ],
+  "numbers": [
+    "calculate_product_from_dynamic_html",
+    "set_timer_duration"
+  ],
+  "nutmeg": [
+    "add_multiple_recipes"
+  ],
+  "objectives": [
+    "create_recurring_calendar_event"
+  ],
+  "obtain": [
+    "log_reimbursable_expenses"
+  ],
+  "occurrence": [
+    "create_recurring_calendar_event"
+  ],
+  "ocr": [
+    "extract_and_log_expenses_from_image"
+  ],
+  "october": [
+    "create_calendar_event_1",
+    "create_calendar_event_3",
+    "delete_relativeday_events",
+    "create_calendar_event_2"
+  ],
+  "ok": [
+    "delete_relativeday_events",
+    "delete_events_by_date"
+  ],
+  "okrlkngu9faduuru55gc": [
+    "update_and_rename_markor_note"
+  ],
+  "onions": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "open": [
+    "calculate_product_from_dynamic_html",
+    "enable_wifi_and_open_app",
+    "create_unsaved_contact",
+    "create_new_contact"
+  ],
+  "operation": [
+    "create_and_save_markor_note",
+    "merge_markor_notes"
+  ],
+  "operations": [
+    "merge_markor_notes"
+  ],
+  "optional": [
+    "add_multiple_recipes"
+  ],
+  "options": [
+    "delete_relativeday_events",
+    "delete_events_by_date"
+  ],
+  "orbiting": [
+    "create_and_populate_playlist"
+  ],
+  "order": [
+    "create_and_populate_playlist",
+    "create_vlc_playlists",
+    "merge_markor_notes",
+    "save_osmand_route_as_track",
+    "set_timer_duration",
+    "add_songs_to_queue",
+    "create_and_export_playlist",
+    "create_vlc_playlist_with_search"
+  ],
+  "osmand": [
+    "save_osmand_route_as_track",
+    "add_osmand_favorite_marker",
+    "add_location_marker_osmand"
+  ],
+  "page": [
+    "create_markor_note",
+    "merge_markor_notes"
+  ],
+  "parents": [
+    "create_markor_note"
+  ],
+  "park": [
+    "delete_specific_expenses_1"
+  ],
+  "parking": [
+    "delete_specific_expenses"
+  ],
+  "particular": [
+    "save_osmand_route_as_track"
+  ],
+  "pasta": [
+    "delete_recipes_broccoli"
+  ],
+  "paste": [
+    "send_clipboard_message_simple_sms",
+    "create_and_save_markor_note",
+    "merge_markor_notes"
+  ],
+  "pattern": [
+    "create_recurring_calendar_event"
+  ],
+  "pause": [
+    "pause_stopwatch"
+  ],
+  "peanut": [
+    "delete_recipes_broccoli"
+  ],
+  "pepper": [
+    "add_multiple_recipes"
+  ],
+  "peppers": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "perfect": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "perform": [
+    "create_and_save_markor_note",
+    "merge_markor_notes"
+  ],
+  "phone": [
+    "resend_sms_message",
+    "create_unsaved_contact",
+    "send_sms_simple_messenger",
+    "create_note_and_send_sms",
+    "reply_to_recent_sms",
+    "create_new_contact",
+    "send_clipboard_message_simple_sms",
+    "send_sms_appointment_reminder",
+    "forward_event_address_via_sms"
+  ],
+  "photo": [
+    "take_photo"
+  ],
+  "photography": [
+    "take_photo"
+  ],
+  "pictures": [
+    "save_drawing_to_specific_folder"
+  ],
+  "plan": [
+    "create_calendar_event_1",
+    "create_recurring_calendar_event"
+  ],
+  "plane": [
+    "create_note_and_send_sms"
+  ],
+  "planning": [
+    "create_recurring_calendar_event"
+  ],
+  "playing": [
+    "add_songs_to_queue"
+  ],
+  "playlist": [
+    "create_and_populate_playlist",
+    "create_and_export_playlist",
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "playlist_creation": [
+    "create_and_populate_playlist",
+    "create_and_export_playlist",
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "pm": [
+    "send_sms_appointment_reminder"
+  ],
+  "populate": [
+    "create_and_populate_playlist"
+  ],
+  "preparation": [
+    "add_multiple_recipes",
+    "transfer_recipes_by_preparation_time",
+    "add_recipe_to_broccoli_app",
+    "remove_duplicate_recipes_1"
+  ],
+  "preparationtime": [
+    "add_multiple_recipes",
+    "transfer_recipes_by_preparation_time",
+    "add_recipe_to_broccoli_app"
+  ],
+  "prepare": [
+    "create_calendar_event",
+    "transfer_recipes_by_preparation_time",
+    "create_calendar_event_2"
+  ],
+  "primary": [
+    "toggle_wifi_bluetooth",
+    "run_stopwatch",
+    "edit_markor_note"
+  ],
+  "pro": [
+    "search_and_delete_calendar_event",
+    "delete_specific_expense",
+    "add_expense_entry",
+    "extract_and_log_expenses_from_image",
+    "create_calendar_event_3",
+    "remove_duplicate_expenses",
+    "create_calendar_event_2",
+    "log_reimbursable_expenses",
+    "delete_specific_expenses",
+    "save_drawing_to_specific_folder",
+    "create_calendar_event",
+    "delete_events_by_date",
+    "add_multiple_expenses",
+    "create_recurring_calendar_event",
+    "extract_receipt_data_to_csv",
+    "add_recipes_from_image",
+    "delete_specific_expenses_1",
+    "remove_duplicate_expenses_1",
+    "delete_relativeday_events",
+    "create_calendar_event_1",
+    "copy_file_via_search"
+  ],
+  "processing": [
+    "log_reimbursable_expenses"
+  ],
+  "product": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "project": [
+    "create_calendar_event_3"
+  ],
+  "prompted": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "proud_ant_final.md": [
+    "create_and_save_markor_note"
+  ],
+  "proud_snake_edited.md": [
+    "update_and_rename_markor_note"
+  ],
+  "provided": [
+    "create_calendar_event_1"
+  ],
+  "public": [
+    "delete_specific_expense"
+  ],
+  "puree": [
+    "add_multiple_recipes"
+  ],
+  "queue": [
+    "add_songs_to_queue"
+  ],
+  "queue_management": [
+    "add_songs_to_queue"
+  ],
+  "quick": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "read": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "reading": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "receipt": [
+    "extract_receipt_data_to_csv"
+  ],
+  "receipt.md": [
+    "extract_receipt_data_to_csv"
+  ],
+  "receipt.png": [
+    "extract_receipt_data_to_csv"
+  ],
+  "receipt_fancy_banana_copy.jpg": [
+    "copy_file_via_search"
+  ],
+  "recent": [
+    "reply_to_recent_sms"
+  ],
+  "recipe": [
+    "delete_recipe_via_search",
+    "transfer_recipes_by_preparation_time",
+    "remove_duplicate_recipes",
+    "delete_recipes_via_search",
+    "remove_duplicate_recipes_1",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "add_recipes_from_image",
+    "transfer_recipes_from_markor_to_broccoli"
+  ],
+  "recipe_management": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "recipes": [
+    "delete_recipe_via_search",
+    "transfer_recipes_by_preparation_time",
+    "delete_recipes_with_ingredient",
+    "remove_duplicate_recipes",
+    "delete_recipes_via_search",
+    "remove_duplicate_recipes_1",
+    "delete_recipes_broccoli",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "add_recipes_from_image",
+    "transfer_recipes_from_markor_to_broccoli",
+    "delete_recipe_broccoli"
+  ],
+  "recipes.jpg": [
+    "add_recipes_from_image"
+  ],
+  "recipes.txt": [
+    "transfer_recipes_from_markor_to_broccoli",
+    "transfer_recipes_by_preparation_time"
+  ],
+  "recipes.txt\"": [
+    "transfer_recipes_by_preparation_time"
+  ],
+  "record": [
+    "record_and_save_audio"
+  ],
+  "recorder": [
+    "record_and_save_audio"
+  ],
+  "recording": [
+    "record_video"
+  ],
+  "recurrence": [
+    "create_recurring_calendar_event"
+  ],
+  "recurring": [
+    "create_recurring_calendar_event"
+  ],
+  "recurs": [
+    "create_recurring_calendar_event"
+  ],
+  "reimbursable": [
+    "log_reimbursable_expenses"
+  ],
+  "remains": [
+    "remove_duplicate_recipes",
+    "remove_duplicate_expenses_1",
+    "remove_duplicate_expenses"
+  ],
+  "remainsyou": [
+    "remove_duplicate_recipes_1"
+  ],
+  "remember": [
+    "create_calendar_event",
+    "add_expense_entry"
+  ],
+  "reminder": [
+    "send_sms_appointment_reminder"
+  ],
+  "remove": [
+    "delete_recipes_via_search"
+  ],
+  "rename": [
+    "update_and_rename_markor_note",
+    "update_and_rename_markdown_file"
+  ],
+  "repeat": [
+    "calculate_product_from_dynamic_html",
+    "add_multiple_expenses"
+  ],
+  "repeatedly": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "reply": [
+    "reply_to_recent_sms",
+    "send_sms_appointment_reminder"
+  ],
+  "report": [
+    "create_calendar_event_1",
+    "create_calendar_event_3"
+  ],
+  "research|$132.22|donation|urgent": [
+    "add_multiple_expenses"
+  ],
+  "resend": [
+    "resend_sms_message"
+  ],
+  "retro": [
+    "create_and_populate_playlist",
+    "add_songs_to_queue",
+    "create_and_export_playlist"
+  ],
+  "rice": [
+    "add_multiple_recipes"
+  ],
+  "right": [
+    "record_video"
+  ],
+  "rock": [
+    "create_and_populate_playlist"
+  ],
+  "roll": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "romans": [
+    "resend_sms_message"
+  ],
+  "rome": [
+    "resend_sms_message"
+  ],
+  "run": [
+    "run_stopwatch"
+  ],
+  "running": [
+    "pause_stopwatch"
+  ],
+  "s": [
+    "set_timer_duration"
+  ],
+  "salad": [
+    "delete_recipes_broccoli"
+  ],
+  "salmon": [
+    "delete_recipes_broccoli",
+    "delete_recipe_broccoli"
+  ],
+  "salt": [
+    "add_multiple_recipes"
+  ],
+  "sarah": [
+    "create_new_contact"
+  ],
+  "sauce": [
+    "delete_recipes_broccoli",
+    "add_multiple_recipes",
+    "delete_recipe_broccoli"
+  ],
+  "sausage": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "sauté": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "save": [
+    "create_and_save_markor_note",
+    "merge_markor_notes",
+    "create_unsaved_contact",
+    "save_osmand_route_as_track",
+    "save_drawing_to_specific_folder",
+    "record_and_save_audio",
+    "copy_file_via_search"
+  ],
+  "save20": [
+    "copy_text_to_clipboard"
+  ],
+  "saving": [
+    "create_markor_note",
+    "update_and_rename_markor_note",
+    "merge_markor_notes",
+    "update_and_rename_markdown_file"
+  ],
+  "scheduled": [
+    "send_sms_appointment_reminder",
+    "delete_relativeday_events"
+  ],
+  "scheduling": [
+    "create_calendar_event_1"
+  ],
+  "school": [
+    "create_markor_note"
+  ],
+  "scrambled": [
+    "add_multiple_recipes"
+  ],
+  "screen": [
+    "maximize_screen_brightness",
+    "create_unsaved_contact"
+  ],
+  "sdk_gphone_x86_64": [
+    "delete_specific_android_file",
+    "move_file_between_folders",
+    "save_drawing_to_specific_folder"
+  ],
+  "sdsg_fine_violin.md": [
+    "merge_markor_notes"
+  ],
+  "search": [
+    "create_vlc_playlists",
+    "delete_recipe_via_search",
+    "transfer_recipes_by_preparation_time",
+    "delete_recipes_with_ingredient",
+    "move_file_between_folders",
+    "remove_duplicate_recipes",
+    "delete_recipes_via_search",
+    "log_reimbursable_expenses",
+    "update_and_rename_markdown_file",
+    "remove_duplicate_recipes_1",
+    "search_and_delete_calendar_event",
+    "update_and_rename_markor_note",
+    "extract_receipt_data_to_csv",
+    "create_vlc_playlist_with_search",
+    "add_recipes_from_image",
+    "transfer_recipes_from_markor_to_broccoli",
+    "copy_file_via_search",
+    "forward_event_address_via_sms"
+  ],
+  "search_verification": [
+    "delete_recipes_with_ingredient"
+  ],
+  "season": [
+    "add_multiple_recipes"
+  ],
+  "seconds": [
+    "set_timer_duration"
+  ],
+  "select": [
+    "copy_text_to_clipboard"
+  ],
+  "send": [
+    "send_clipboard_message_simple_sms",
+    "forward_event_address_via_sms",
+    "send_sms_appointment_reminder",
+    "send_sms_simple_messenger"
+  ],
+  "sent": [
+    "resend_sms_message",
+    "forward_event_address_via_sms"
+  ],
+  "serve": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "services": [
+    "delete_specific_expenses_1"
+  ],
+  "services|$28.58|education|i": [
+    "add_multiple_expenses"
+  ],
+  "servings": [
+    "add_multiple_recipes",
+    "transfer_recipes_by_preparation_time",
+    "add_recipe_to_broccoli_app",
+    "remove_duplicate_recipes_1"
+  ],
+  "sessions": [
+    "create_vlc_playlists"
+  ],
+  "set": [
+    "set_brightness_to_minimum",
+    "set_brightness_to_maximum",
+    "set_brightness_to_minimum_1"
+  ],
+  "settings": [
+    "turn_off_bluetooth_1",
+    "maximize_screen_brightness",
+    "set_brightness_to_minimum",
+    "enable_bluetooth_1",
+    "set_brightness_to_minimum_1",
+    "turn_off_wifi_1",
+    "enable_bluetooth",
+    "toggle_wifi_bluetooth",
+    "enable_wifi",
+    "turn_off_wifi",
+    "enable_wifi_and_open_app",
+    "turn_off_bluetooth",
+    "enable_wifi_via_settings"
+  ],
+  "share": [
+    "create_note_and_send_sms"
+  ],
+  "shrimp": [
+    "delete_recipe_via_search"
+  ],
+  "silent": [
+    "create_and_export_playlist"
+  ],
+  "simple": [
+    "search_and_delete_calendar_event",
+    "forward_event_address_via_sms",
+    "extract_and_log_expenses_from_image",
+    "create_calendar_event_3",
+    "create_calendar_event_2",
+    "reply_to_recent_sms",
+    "save_drawing_to_specific_folder",
+    "send_clipboard_message_simple_sms",
+    "create_calendar_event",
+    "delete_events_by_date",
+    "create_note_and_send_sms",
+    "create_recurring_calendar_event",
+    "extract_receipt_data_to_csv",
+    "add_recipes_from_image",
+    "resend_sms_message",
+    "send_sms_simple_messenger",
+    "send_sms_appointment_reminder",
+    "delete_relativeday_events",
+    "create_calendar_event_1",
+    "copy_file_via_search"
+  ],
+  "sliced": [
+    "add_recipe_to_broccoli_app"
+  ],
+  "smith": [
+    "search_and_delete_calendar_event"
+  ],
+  "smooth": [
+    "add_multiple_recipes"
+  ],
+  "sms": [
+    "resend_sms_message",
+    "send_sms_simple_messenger",
+    "create_note_and_send_sms",
+    "reply_to_recent_sms",
+    "send_clipboard_message_simple_sms",
+    "send_sms_appointment_reminder",
+    "forward_event_address_via_sms"
+  ],
+  "snacks": [
+    "create_calendar_event_1"
+  ],
+  "sofia": [
+    "forward_event_address_via_sms"
+  ],
+  "songs": [
+    "create_and_populate_playlist",
+    "add_songs_to_queue",
+    "create_and_export_playlist"
+  ],
+  "sort": [
+    "sort_and_delete_newest_note"
+  ],
+  "sorting": [
+    "sort_and_delete_newest_note"
+  ],
+  "soup": [
+    "add_multiple_recipes",
+    "delete_recipes_via_search"
+  ],
+  "soy": [
+    "add_multiple_recipes"
+  ],
+  "specific": [
+    "delete_recipes_with_ingredient",
+    "delete_specific_expenses_1",
+    "delete_specific_expenses",
+    "delete_specific_expense",
+    "delete_relativeday_events",
+    "delete_specific_android_file"
+  ],
+  "specified": [
+    "create_and_populate_playlist",
+    "transfer_recipes_by_preparation_time",
+    "merge_markor_notes",
+    "create_unsaved_contact",
+    "create_markor_note",
+    "add_songs_to_queue",
+    "copy_text_to_clipboard",
+    "forward_event_address_via_sms",
+    "add_expense_entry",
+    "create_calendar_event_3",
+    "create_calendar_event_2",
+    "create_vlc_playlists",
+    "save_osmand_route_as_track",
+    "reply_to_recent_sms",
+    "save_drawing_to_specific_folder",
+    "send_clipboard_message_simple_sms",
+    "record_and_save_audio",
+    "add_recipe_to_broccoli_app",
+    "create_vlc_playlist_with_search",
+    "create_calendar_event",
+    "delete_events_by_date",
+    "set_timer_duration",
+    "create_note_and_send_sms",
+    "add_multiple_expenses",
+    "create_recurring_calendar_event",
+    "delete_recipe_broccoli",
+    "create_and_save_markor_note",
+    "create_markor_folder",
+    "send_sms_simple_messenger",
+    "create_new_contact",
+    "delete_recipes_broccoli",
+    "create_and_export_playlist",
+    "send_sms_appointment_reminder",
+    "create_calendar_event_1"
+  ],
+  "spruce": [
+    "forward_event_address_via_sms"
+  ],
+  "squash": [
+    "add_multiple_recipes",
+    "delete_recipes_via_search"
+  ],
+  "ss": [
+    "set_timer_duration"
+  ],
+  "st": [
+    "forward_event_address_via_sms"
+  ],
+  "stand": [
+    "extract_receipt_data_to_csv"
+  ],
+  "stars": [
+    "create_and_populate_playlist"
+  ],
+  "start": [
+    "set_timer_duration",
+    "update_and_rename_markor_note",
+    "update_and_rename_markdown_file",
+    "create_recurring_calendar_event"
+  ],
+  "starting": [
+    "set_timer_duration",
+    "create_recurring_calendar_event"
+  ],
+  "stew": [
+    "delete_recipes_via_search"
+  ],
+  "stir": [
+    "add_multiple_recipes"
+  ],
+  "stopwatch": [
+    "pause_stopwatch",
+    "run_stopwatch"
+  ],
+  "storage": [
+    "delete_specific_android_file",
+    "move_file_between_folders",
+    "save_drawing_to_specific_folder"
+  ],
+  "strong_vase_copy.md": [
+    "update_and_rename_markdown_file"
+  ],
+  "submit": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "substitute": [
+    "add_multiple_recipes"
+  ],
+  "summer": [
+    "add_songs_to_queue"
+  ],
+  "swipe": [
+    "record_video"
+  ],
+  "switch": [
+    "record_video"
+  ],
+  "switching": [
+    "record_video"
+  ],
+  "symbols": [
+    "add_expense_entry",
+    "add_multiple_expenses"
+  ],
+  "system": [
+    "delete_specific_expenses"
+  ],
+  "tap": [
+    "set_timer_duration"
+  ],
+  "target": [
+    "copy_file_via_search",
+    "delete_recipes_via_search",
+    "delete_recipes_with_ingredient",
+    "delete_recipe_via_search"
+  ],
+  "task": [
+    "copy_text_to_clipboard"
+  ],
+  "task.html": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "taste": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "text": [
+    "transfer_recipes_by_preparation_time",
+    "send_sms_simple_messenger",
+    "create_note_and_send_sms",
+    "log_reimbursable_expenses",
+    "reply_to_recent_sms",
+    "create_markor_note",
+    "update_and_rename_markor_note",
+    "transfer_recipes_from_markor_to_broccoli",
+    "copy_text_to_clipboard",
+    "forward_event_address_via_sms"
+  ],
+  "text_editing": [
+    "merge_markor_notes",
+    "update_and_rename_markdown_file"
+  ],
+  "text_input": [
+    "edit_markor_note"
+  ],
+  "text_processing": [
+    "transfer_recipes_by_preparation_time"
+  ],
+  "text_selection": [
+    "copy_text_to_clipboard"
+  ],
+  "thai": [
+    "delete_recipes_broccoli"
+  ],
+  "thursday": [
+    "send_sms_appointment_reminder"
+  ],
+  "time": [
+    "transfer_recipes_by_preparation_time",
+    "create_recurring_calendar_event",
+    "remove_duplicate_recipes_1",
+    "search_and_delete_calendar_event",
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app",
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "time_management": [
+    "pause_stopwatch",
+    "set_timer_duration",
+    "run_stopwatch"
+  ],
+  "timer": [
+    "set_timer_duration"
+  ],
+  "times": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "title": [
+    "create_vlc_playlists",
+    "transfer_recipes_by_preparation_time",
+    "create_recurring_calendar_event",
+    "remove_duplicate_recipes_1",
+    "search_and_delete_calendar_event",
+    "create_calendar_event_1",
+    "create_calendar_event",
+    "create_calendar_event_3",
+    "create_calendar_event_2"
+  ],
+  "titled": [
+    "create_and_populate_playlist",
+    "create_vlc_playlists",
+    "create_recurring_calendar_event",
+    "create_and_export_playlist",
+    "create_vlc_playlist_with_search"
+  ],
+  "today": [
+    "create_calendar_event_1",
+    "create_calendar_event_3",
+    "delete_relativeday_events",
+    "create_calendar_event_2"
+  ],
+  "tofu": [
+    "add_multiple_recipes"
+  ],
+  "toggle": [
+    "toggle_wifi_bluetooth"
+  ],
+  "tomorrow": [
+    "create_calendar_event_2"
+  ],
+  "toss": [
+    "add_multiple_recipes"
+  ],
+  "track": [
+    "save_osmand_route_as_track"
+  ],
+  "tracker": [
+    "add_expense_entry",
+    "add_multiple_expenses"
+  ],
+  "transaction": [
+    "extract_receipt_data_to_csv"
+  ],
+  "transactions": [
+    "log_reimbursable_expenses",
+    "extract_receipt_data_to_csv"
+  ],
+  "transfer": [
+    "transfer_recipes_from_markor_to_broccoli",
+    "transfer_recipes_by_preparation_time",
+    "add_expense_entry"
+  ],
+  "transit": [
+    "delete_specific_expense"
+  ],
+  "tuesday": [
+    "edit_markor_note",
+    "delete_relativeday_events"
+  ],
+  "turn": [
+    "turn_off_bluetooth_1",
+    "maximize_screen_brightness",
+    "set_brightness_to_minimum",
+    "enable_bluetooth_1",
+    "set_brightness_to_minimum_1",
+    "turn_off_wifi_1",
+    "enable_bluetooth",
+    "toggle_wifi_bluetooth",
+    "enable_wifi",
+    "turn_off_wifi",
+    "enable_wifi_and_open_app",
+    "turn_off_bluetooth",
+    "set_brightness_to_maximum",
+    "enable_wifi_via_settings"
+  ],
+  "tutoring": [
+    "delete_specific_expenses_1",
+    "add_multiple_expenses"
+  ],
+  "type": [
+    "delete_relativeday_events",
+    "delete_events_by_date"
+  ],
+  "ui_interaction": [
+    "delete_recipes_broccoli",
+    "copy_text_to_clipboard"
+  ],
+  "ui_navigation": [
+    "create_and_populate_playlist",
+    "delete_markor_note",
+    "create_unsaved_contact",
+    "record_video",
+    "pause_stopwatch",
+    "remove_duplicate_recipes",
+    "remove_duplicate_recipes_1",
+    "search_and_delete_calendar_event",
+    "toggle_wifi_bluetooth",
+    "add_songs_to_queue",
+    "delete_specific_expense",
+    "turn_off_wifi_1",
+    "forward_event_address_via_sms",
+    "add_expense_entry",
+    "set_brightness_to_maximum",
+    "create_calendar_event_3",
+    "extract_and_log_expenses_from_image",
+    "create_calendar_event_2",
+    "remove_duplicate_expenses",
+    "maximize_screen_brightness",
+    "reply_to_recent_sms",
+    "enable_bluetooth_1",
+    "delete_specific_expenses",
+    "save_drawing_to_specific_folder",
+    "send_clipboard_message_simple_sms",
+    "update_and_rename_markdown_file",
+    "enable_wifi",
+    "create_calendar_event",
+    "enable_wifi_via_settings",
+    "delete_events_by_date",
+    "set_brightness_to_minimum",
+    "set_timer_duration",
+    "add_multiple_expenses",
+    "create_recurring_calendar_event",
+    "enable_bluetooth",
+    "add_recipes_from_image",
+    "delete_specific_android_file",
+    "resend_sms_message",
+    "create_and_save_markor_note",
+    "move_note_between_folders",
+    "sort_and_delete_newest_note",
+    "turn_off_bluetooth_1",
+    "delete_specific_expenses_1",
+    "move_file_between_folders",
+    "send_sms_simple_messenger",
+    "set_brightness_to_minimum_1",
+    "remove_duplicate_expenses_1",
+    "delete_relativeday_events",
+    "copy_file_via_search"
+  ],
+  "unique": [
+    "remove_duplicate_recipes_1",
+    "remove_duplicate_recipes",
+    "remove_duplicate_expenses_1",
+    "remove_duplicate_expenses"
+  ],
+  "unsaved": [
+    "create_unsaved_contact"
+  ],
+  "upcoming": [
+    "create_calendar_event_3"
+  ],
+  "update": [
+    "update_and_rename_markor_note",
+    "update_and_rename_markdown_file"
+  ],
+  "use": [
+    "calculate_product_from_dynamic_html",
+    "delete_recipe_via_search",
+    "merge_markor_notes",
+    "transfer_recipes_by_preparation_time",
+    "remove_duplicate_recipes",
+    "remove_duplicate_recipes_1",
+    "forward_event_address_via_sms",
+    "create_vlc_playlists",
+    "delete_recipes_via_search",
+    "log_reimbursable_expenses",
+    "update_and_rename_markdown_file",
+    "send_clipboard_message_simple_sms",
+    "update_and_rename_markor_note",
+    "transfer_recipes_from_markor_to_broccoli",
+    "delete_recipes_with_ingredient",
+    "extract_receipt_data_to_csv",
+    "add_recipes_from_image",
+    "move_file_between_folders",
+    "copy_file_via_search"
+  ],
+  "value": [
+    "set_brightness_to_minimum",
+    "set_brightness_to_maximum",
+    "maximize_screen_brightness",
+    "set_brightness_to_minimum_1"
+  ],
+  "vegetable": [
+    "add_multiple_recipes"
+  ],
+  "vegetables": [
+    "add_multiple_recipes"
+  ],
+  "vegetarian": [
+    "delete_recipes_via_search"
+  ],
+  "vibrant": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "video": [
+    "create_vlc_playlists",
+    "record_video"
+  ],
+  "view": [
+    "extract_receipt_data_to_csv",
+    "delete_relativeday_events",
+    "delete_events_by_date"
+  ],
+  "vlc": [
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "vlcvideos": [
+    "create_vlc_playlists",
+    "create_vlc_playlist_with_search"
+  ],
+  "voices": [
+    "create_and_export_playlist"
+  ],
+  "want": [
+    "set_timer_duration"
+  ],
+  "warm_unicorn_final.txt": [
+    "move_note_between_folders"
+  ],
+  "waypoints": [
+    "save_osmand_route_as_track"
+  ],
+  "web_interaction": [
+    "calculate_product_from_dynamic_html"
+  ],
+  "webcam": [
+    "extract_receipt_data_to_csv"
+  ],
+  "wednesday": [
+    "create_markor_note",
+    "create_calendar_event_3"
+  ],
+  "weekdays": [
+    "add_multiple_recipes",
+    "add_recipe_to_broccoli_app"
+  ],
+  "weekly": [
+    "create_recurring_calendar_event"
+  ],
+  "weeks": [
+    "create_calendar_event_1"
+  ],
+  "wifi": [
+    "turn_off_wifi_1",
+    "toggle_wifi_bluetooth",
+    "enable_wifi",
+    "turn_off_wifi",
+    "enable_wifi_and_open_app",
+    "enable_wifi_via_settings"
+  ],
+  "winter": [
+    "reply_to_recent_sms"
+  ],
+  "workshop": [
+    "create_calendar_event_1"
+  ],
+  "young": [
+    "create_and_populate_playlist"
+  ],
+  "ytcu_fine_queen.mp3": [
+    "delete_specific_android_file"
+  ]
+}

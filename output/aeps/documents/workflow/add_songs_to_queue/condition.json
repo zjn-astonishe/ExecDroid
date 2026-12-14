@@ -1,0 +1,333 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "code.name.monkey.retromusic",
+    "activity_name": "Retro Music",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/mainContent",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/slidingPanel",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/viewPager",
+        "class_name": "ViewPager",
+        "content": "",
+        "bounds": "0,128,1080,1328",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,128,1080,1328",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/songCurrentProgress",
+        "class_name": "TextView",
+        "content": "00:00",
+        "bounds": "42,1366,147,1417",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/progressSlider",
+        "class_name": "SeekBar",
+        "content": "",
+        "bounds": "147,1328,933,1454",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "SeekBar",
+        "content": "Value, 0",
+        "bounds": "147,1328,252,1454",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/songTotalTime",
+        "class_name": "TextView",
+        "content": "03:25",
+        "bounds": "933,1366,1038,1417",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/title",
+        "class_name": "TextView",
+        "content": "Endless Summer",
+        "bounds": "291,1554,789,1625",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/text",
+        "class_name": "TextView",
+        "content": "Carlos",
+        "bounds": "434,1724,646,1823",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/repeatButton",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "51,1923,198,2070",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/previousButton",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "248,1912,416,2080",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/playPauseButton",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "467,1923,614,2070",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/nextButton",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "664,1912,832,2080",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/shuffleButton",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "883,1923,1030,2070",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/action_sleep_timer",
+        "class_name": "Button",
+        "content": "Sleep timer",
+        "bounds": "467,2189,594,2315",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/action_toggle_lyrics",
+        "class_name": "Button",
+        "content": "Lyrics",
+        "bounds": "594,2189,721,2315",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/action_toggle_favorite",
+        "class_name": "Button",
+        "content": "Add to favorites",
+        "bounds": "721,2189,848,2315",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/now_playing",
+        "class_name": "Button",
+        "content": "Now playing queue",
+        "bounds": "848,2189,975,2315",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,2189,1080,2315",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,138,147,285",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Playlists",
+        "bounds": "432,173,649,251",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Cast. Disconnected",
+        "bounds": "848,138,975,285",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,148,1080,274",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/recycler_view",
+        "class_name": "GridView",
+        "content": "",
+        "bounds": "0,296,1080,2358",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/emptyEmoji",
+        "class_name": "TextView",
+        "content": "😱",
+        "bounds": "461,1084,618,1253",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/emptyText",
+        "class_name": "TextView",
+        "content": "You have no playlists",
+        "bounds": "245,1295,834,1380",
+        "state": ""
+      }
+    ]
+  }
+}

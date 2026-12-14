@@ -1,0 +1,92 @@
+{
+  "name": "record_and_save_audio",
+  "description": "Record an audio clip and save it with a specified name using the Audio Recorder app",
+  "aep_level": "workflow",
+  "tags": [
+    "audio_recording",
+    "app_interaction",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.dimowner.audiorecorder"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Audio Recorder"
+    ]
+  },
+  "script_path": "record_and_save_audio/record_and_save_audio.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "file_name",
+      "description": "The name to save the recorded audio file as",
+      "param_type": "string",
+      "default_value": "conference_edited.m4a"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Use open_app to launch “Audio Recorder”.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Audio Recorder"
+      }
+    },
+    {
+      "description": "Tap the RECORD button to start recording.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.dimowner.audiorecorder:id/btn_record",
+        "class_name": "Button",
+        "content": "RECORD|Record"
+      }
+    },
+    {
+      "description": "Tap the STOP button (same control as the record button).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.dimowner.audiorecorder:id/btn_record",
+        "class_name": "Button",
+        "content": "STOP|Record"
+      }
+    },
+    {
+      "description": "Tap the FINISH button to end and prompt save.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.dimowner.audiorecorder:id/btn_record_stop",
+        "class_name": "Button",
+        "content": "FINISH|Finish"
+      }
+    },
+    {
+      "description": "Type “conference_edited.m4a” into the name field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.dimowner.audiorecorder:id/input_name",
+        "class_name": "EditText",
+        "content": "Record-3",
+        "input_text": "conference_edited.m4a",
+        "clear": true
+      }
+    },
+    {
+      "description": "Tap the Save button to confirm saving the recording.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.dimowner.audiorecorder:id/dialog_positive_btn",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Record an audio clip and save it with name \"conference_edited.m4a\" using Audio Recorder app."
+  ],
+  "plan": ""
+}

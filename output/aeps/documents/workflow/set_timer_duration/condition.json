@@ -1,0 +1,291 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "99,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.google.android.deskclock",
+    "activity_name": "Clock",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/action_bar_title",
+        "class_name": "TextView",
+        "content": "Timer",
+        "bounds": "63,175,212,248",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/overflow_action_button",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,148,1080,274",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_time",
+        "class_name": "TextView",
+        "content": "01h 73m 93s|1 hour, 73 minutes, 93 seconds",
+        "bounds": "127,296,954,670",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_1",
+        "class_name": "Button",
+        "content": "1",
+        "bounds": "132,684,398,950",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_2",
+        "class_name": "Button",
+        "content": "2",
+        "bounds": "408,685,673,950",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_3",
+        "class_name": "Button",
+        "content": "3",
+        "bounds": "683,684,949,950",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_4",
+        "class_name": "Button",
+        "content": "4",
+        "bounds": "132,960,398,1226",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_5",
+        "class_name": "Button",
+        "content": "5",
+        "bounds": "408,961,673,1226",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_6",
+        "class_name": "Button",
+        "content": "6",
+        "bounds": "683,960,949,1226",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_7",
+        "class_name": "Button",
+        "content": "7",
+        "bounds": "133,1236,398,1501",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_8",
+        "class_name": "Button",
+        "content": "8",
+        "bounds": "408,1236,673,1501",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_9",
+        "class_name": "Button",
+        "content": "9",
+        "bounds": "684,1236,949,1501",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_00",
+        "class_name": "Button",
+        "content": "00",
+        "bounds": "132,1511,398,1777",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_0",
+        "class_name": "Button",
+        "content": "0",
+        "bounds": "408,1512,673,1777",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/timer_setup_delete",
+        "class_name": "Button",
+        "content": "⌫|Backspace 3",
+        "bounds": "683,1511,949,1777",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/fab",
+        "class_name": "Button",
+        "content": "Start",
+        "bounds": "414,1833,666,2085",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,2127,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/tab_menu_alarm",
+        "class_name": "FrameLayout",
+        "content": "Alarm",
+        "bounds": "0,2127,216,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/tab_menu_clock",
+        "class_name": "FrameLayout",
+        "content": "Clock",
+        "bounds": "216,2127,432,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/tab_menu_timer",
+        "class_name": "FrameLayout",
+        "content": "Timer",
+        "bounds": "432,2127,648,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/tab_menu_stopwatch",
+        "class_name": "FrameLayout",
+        "content": "Stopwatch",
+        "bounds": "648,2127,864,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.deskclock:id/tab_menu_bedtime",
+        "class_name": "FrameLayout",
+        "content": "Bedtime",
+        "bounds": "864,2127,1080,2337",
+        "state": ""
+      }
+    ]
+  }
+}

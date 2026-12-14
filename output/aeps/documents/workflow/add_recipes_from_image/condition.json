@@ -1,0 +1,221 @@
+{
+  "precondition": {
+    "package_name": "com.google.android.apps.nexuslauncher",
+    "activity_name": "Pixel Launcher",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/date",
+        "class_name": "TextView",
+        "content": "Sun, Oct 15|Sun, Oct 15",
+        "bounds": "57,292,1023,354",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Gmail|Gmail",
+        "bounds": "309,1479,519,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Photos|Photos",
+        "bounds": "561,1479,771,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "YouTube|YouTube",
+        "bounds": "813,1479,1023,1751",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "View",
+        "content": "Home",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Phone|Phone",
+        "bounds": "76,1873,249,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Messages|Messages",
+        "bounds": "328,1873,501,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Chrome|Chrome",
+        "bounds": "580,1873,753,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
+        "bounds": "832,1873,1004,2068",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "class_name": "FrameLayout",
+        "content": "Search",
+        "bounds": "75,2125,1004,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
+        "class_name": "ImageView",
+        "content": "Google app",
+        "bounds": "86,2144,212,2270",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
+        "class_name": "ImageView",
+        "content": "Voice search",
+        "bounds": "741,2125,867,2290",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "class_name": "ImageButton",
+        "content": "Google Lens",
+        "bounds": "867,2125,993,2290",
+        "state": ""
+      }
+    ]
+  },
+  "postcondition": {
+    "package_name": "com.flauschcode.broccoli",
+    "activity_name": "Broccoli",
+    "screen_width": 1080,
+    "screen_height": 2400,
+    "ui_state": [
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "New Recipe",
+        "bounds": "189,166,475,237",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE",
+        "bounds": "838,138,1069,264",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,275,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Lemon Garlic Tilapia",
+        "bounds": "42,297,1038,444",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_categories",
+        "class_name": "EditText",
+        "content": "Categories",
+        "bounds": "42,500,1038,647",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "bounds": "42,703,1038,899",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_source",
+        "class_name": "EditText",
+        "content": "Source",
+        "bounds": "42,955,1038,1102",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "8 servings",
+        "bounds": "42,1158,1038,1305",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "2 hrs",
+        "bounds": "42,1361,1038,1508",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "flexible ingredients",
+        "bounds": "42,1564,1038,1711",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Sauté tilapia in butter, add lemon juice and garlic. Serve with steamed vegetables. Garnish with fresh herbs for a more vibrant taste.",
+        "bounds": "42,1767,1038,2061",
+        "state": ""
+      }
+    ]
+  }
+}

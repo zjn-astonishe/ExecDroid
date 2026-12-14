@@ -1,0 +1,186 @@
+{
+  "name": "create_note_and_send_sms",
+  "description": "Create a new note in Markor with specified content and share the entire content via SMS to a specified phone number using Simple SMS Messenger",
+  "aep_level": "workflow",
+  "tags": [
+    "messaging",
+    "note_taking",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor",
+      "com.simplemobiletools.smsmessenger"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor",
+      "SMS Messenger"
+    ]
+  },
+  "script_path": "create_note_and_send_sms/create_note_and_send_sms.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "note_filename",
+      "description": "The filename for the new note in Markor",
+      "param_type": "string",
+      "default_value": "fancy_fish_cx7h.txt"
+    },
+    {
+      "name": "note_content",
+      "description": "The text content to be written in the note",
+      "param_type": "string",
+      "default_value": "It's a bird, it's a plane."
+    },
+    {
+      "name": "phone_number",
+      "description": "The phone number to send the SMS to",
+      "param_type": "string",
+      "default_value": "+10257761707"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using the open_app action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click the red floating action button (plus sign) to create a new file.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+        "class_name": "ImageButton",
+        "content": "Create a new file or folder"
+      }
+    },
+    {
+      "description": "Type \"fancy_fish_cx7h\" into the Name field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__name",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "fancy_fish_cx7h",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the extension field (index 5) to change \".md\" to \".txt\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__ext",
+        "class_name": "EditText",
+        "content": ".md ...|.md"
+      }
+    },
+    {
+      "description": "Type \".txt\" into the extension field (index 5).",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__ext",
+        "class_name": "EditText",
+        "content": ".md ...|.md",
+        "input_text": ".txt",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 20) to create the file.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Click on the editor area (index 11) to focus.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+        "class_name": "EditText"
+      }
+    },
+    {
+      "description": "Type \"It's a bird, it's a plane..\" into the note.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+        "class_name": "EditText",
+        "input_text": "It's a bird, it's a plane.."
+      }
+    },
+    {
+      "description": "Click the \"Save\" button (index 6) to save the note.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_save",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    },
+    {
+      "description": "Open Simple SMS Messenger using the open_app action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple SMS Messenger"
+      }
+    },
+    {
+      "description": "Click the blue floating action button (index 12) to start a new conversation.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+        "class_name": "ImageButton"
+      }
+    },
+    {
+      "description": "Type \"+10257761707\" into the \"Add Contact or Number...\" field (index 5).",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+        "class_name": "EditText",
+        "content": "Add Contact or Number…|Add Contact or Number…",
+        "input_text": "+10257761707"
+      }
+    },
+    {
+      "description": "Click the checkmark icon (index 6) to confirm the phone number.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_confirm",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Type \"It's a bird, it's a plane.\" into the message input field (index 10).",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+        "class_name": "EditText",
+        "content": "Type a message…|Type a message…",
+        "input_text": "It's a bird, it's a plane."
+      }
+    },
+    {
+      "description": "Click the send button (index 11) to send the SMS.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+        "class_name": "Button",
+        "content": "SMS|OK"
+      }
+    }
+  ],
+  "dependencies": [],
+  "history": [
+    "Create a new note in Markor named fancy_fish_cx7h.txt with the following text: It's a bird, it's a plane.. Share the entire content of the note with the phone number +10257761707 via SMS using Simple SMS Messenger (message: It's a bird, it's a plane., phone: +10257761707)"
+  ],
+  "plan": ""
+}
