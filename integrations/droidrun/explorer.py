@@ -4,7 +4,7 @@ from execdroid.interfaces import ExplorationResult
 
 
 class DroidRunExplorer:
-    def __init__(self, config_path: str | Path = "config.yaml", device_serial: str | None = None):
+    def __init__(self, config_path: str | Path = "./config/config.yaml", device_serial: str | None = None):
         self.config_path = Path(config_path)
         self.device_serial = device_serial
 

@@ -85,59 +85,119 @@ agent:
 llm_profiles:
   # Manager: Plans and reasons about task progress
   manager:
-    provider: 
-    model: 
-    api_base: 
-    base_url: 
+    # provider: OpenAI
+    # model: gpt-5.2
+    # provider: OpenAILike
+    # model: gemini-2.5-pro
+    provider: OpenAILike
+    model: qwen3.6-plus
+    # model: gpt-4o
+    api_base: "https://your-provider.example/v1"
+    base_url: "https://your-provider.example/v1"
+
+    # provider: OpenAILike
+    # model: qwen3.6-plus
+    # api_base: "https://your-provider.example/v1"
+
+    # model: qwen-vl-max
+
+    # provider: OpenAILike
+    # model: qwen3-vl-8B-instruct
+    # api_base: "https://your-provider.example/v1"
     temperature: 0.2
     kwargs: {
       stream: true,
       stream_options: {"include_usage": True}
     }
   executor:
-    provider: 
-    model: 
-    api_base: 
-    base_url: 
+    # provider: OpenAI
+    # model: gpt-5.2
+    # provider: OpenAILike
+    # model: gemini-2.5-pro
+    provider: OpenAILike
+    model: qwen3.6-plus
+    # model: gpt-4o
+    api_base: "https://your-provider.example/v1"
+    base_url: "https://your-provider.example/v1"
+
+    # provider: OpenAILike
+    # model: qwen3.6-plus
+    # api_base: "https://your-provider.example/v1"
+
+    # model: qwen-vl-max
+
+    # provider: OpenAILike
+    # model: qwen3-vl-8B-instruct
+    # api_base: "https://your-provider.example/v1"
     temperature: 0.1
     kwargs: {
       stream: true,
       stream_options: {"include_usage": True}
     }
   # codeact:
-    # provider: 
-    # model: 
-    # api_base: 
-    # base_url: 
-    # api_base: 
+  #   provider: OpenAI
+  #   model: gpt-5.2
+    # provider: OpenAILike
+    # model: gemini-2.5-pro
+    # api_base: "https://your-provider.example/v1"
+    # base_url: "https://your-provider.example/v1"
+    # provider: OpenAILike
+    # model: qwen3-vl-8B-instruct
+    # api_base: "https://your-provider.example/v1"
     # temperature: 0.2
     # kwargs: {}
   text_manipulator:
-    # provider: 
-    # model: 
-    # api_base: 
-    # base_url: 
-    # temperature: 0.3
-    # kwargs: {}
+    # provider: OpenAI
+    # model: gpt-4o
+    # api_base: "https://your-provider.example/v1"
+    # provider: GoogleGenAI
+    # model: gemini-2.5-flash
+    base_url: "https://your-provider.example/v1"
+
+    # provider: OpenAILike
+    # model: qwen3-vl-8B-thinking
+    # api_base: "https://your-provider.example/v1"
+
+    provider: OpenAILike
+    model: qwen3.6-plus
+    # api_base: "https://your-provider.example/v1"
+
+    temperature: 0.3
+    kwargs: {}
   # app_opener:
-    # provider: 
-    # model: 
-    # api_base: 
-    # base_url: 
+    # provider: OpenAI
+    # model: gpt-4o
+    # api_base: "https://your-provider.example/v1"
+    # provider: GoogleGenAI
+    # model: gemini-2.5-flash
+    # base_url: "https://your-provider.example/v1"
+    # provider: OpenAILike
+    # model: qwen3-vl-8B-instruct
+    # api_base: "https://your-provider.example/v1"
     # temperature: 0.0
     # kwargs: {}
   # scripter:
-    # provider: 
-    # model: 
-    # api_base: 
-    # base_url: 
+    # provider: OpenAI
+    # model: gpt-4o-mini
+    # api_base: "https://your-provider.example/v1"
+    # provider: GoogleGenAI
+    # model: gemini-2.5-flash
+    # base_url: "https://your-provider.example/v1"
+    # provider: OpenAILike
+    # model: qwen3-vl-8B-instruct
+    # api_base: "https://your-provider.example/v1"
     # temperature: 0.1
     # kwargs: {}
   # structured_output:
-    # provider: 
-    # model: 
-    # api_base: 
-    # base_url:
+    # provider: OpenAI
+    # model: gpt-4o-mini
+    # api_base: "https://your-provider.example/v1"
+    # provider: GoogleGenAI
+    # model: gemini-2.5-flash
+    # base_url: "https://your-provider.example/v1"
+    # provider: OpenAILike
+    # model: qwen3-vl-8B-instruct
+    # api_base: "https://your-provider.example/v1"
     # temperature: 0.0
     # kwargs: {}
 device:
@@ -162,8 +222,8 @@ tracing:
   # Upload screenshots to Langfuse (cloud traces)
   langfuse_screenshots: false
   # Langfuse configuration (set as environment variables if not empty string)
-  langfuse_secret_key: ""  # LANGFUSE_SECRET_KEY
-  langfuse_public_key: ""  # LANGFUSE_PUBLIC_KEY
+  langfuse_secret_key: ""
+  langfuse_public_key: ""
   langfuse_host: ""        # LANGFUSE_HOST
   langfuse_user_id: "anonymous"  # User ID for tracing
   langfuse_session_id: ""  # Session ID (empty = auto-generate UUID per process)
@@ -280,8 +340,8 @@ external_agents:
     llm:
       provider: OpenAILike
       model: Tongyi-MAI/MAI-UI-8B
-      api_base: 
-      api_key: EMPTY
+      api_base: "https://your-provider.example/v1"
+      api_key: ""
       temperature: 0.0
       max_tokens: 2048
       top_p: 1.0
@@ -293,8 +353,8 @@ external_agents:
     llm:
       provider: OpenAILike
       model: autoglm-phone-9b
-      api_base: 
-      api_key: 
+      api_base: "https://your-provider.example/v1"
+      api_key: ""
       temperature: 0.0
       top_p: 0.85
       frequency_penalty: 0.2

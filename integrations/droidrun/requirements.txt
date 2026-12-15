@@ -1,3 +1,0 @@
-# Optional original Explorer dependency environment.
-# The modified research source must also be on PYTHONPATH for original trajectories.
-droidrun==0.4.26

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "execdroid"
+version = "2.0.0"
+description = "A state-aware compilation and execution framework for efficient mobile automation"
+readme = "README.md"
+# Python 3.12 is the reference research environment.
+requires-python = ">=3.11"
+dependencies = [
+    "openai",
+    "Pillow",
+    "numpy",
+    "scipy",
+    "cachetools",
+    "requests",
+    "sentence-transformers",
+    "spacy",
+    "rapidocr-onnxruntime",
+    "huggingface-hub",
+    "async-adbutils==0.1.1",
+    "httpx",
+    "tqdm", # Used by the trajectory compilation example.
+]
+
+[project.optional-dependencies]
+# Dependencies of the external, unmodified AndroidWorld checkout.
+# Clone AndroidWorld separately and generate its protobuf bindings.
+# The compatibility bounds below are proposed, not an experiment lockfile.
+androidworld = [
+    "absl-py==2.1.0",
+    "android_env==1.2.3",
+    "dm_env==1.6",
+    "thefuzz==0.19.0",
+    "google-generativeai",
+    "grpcio-tools==1.71.0",
+    "protobuf==5.29.5",
+    "immutabledict==2.0.0",
+    "IPython",
+    "jsonschema>=4.17.3",
+    "matplotlib==3.6.1; python_version < '3.12'",
+    "matplotlib>=3.8,<4; python_version >= '3.12'",
+    "numpy>=1.26.3,<2",
+    "opencv-python<4.12",
+    "pandas>=2.1.4,<3",
+    "pydub",
+    "python-Levenshtein",
+    "pytest",
+    "tenacity",
+    "termcolor",
+]
+# Install the patched local checkout together with this extra. Its own
+# pyproject.toml supplies its transitive dependencies.
+droidrun = ["droidrun==0.4.26"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["execdroid*", "benchmarks*", "integrations*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"benchmarks.androidworld" = ["assets/*.apk", "task_sets/*.json", "README.md"]
+"integrations.droidrun" = ["patches/*.patch", "README.md"]
+
+"execdroid.device.android" = ["LICENSE-DroidRun"]

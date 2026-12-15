@@ -1,34 +1,72 @@
 # ExecDroid
 
-A state-aware compilation and execution framework for efficient mobile automation.
+**ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation**
+
+AAAI-27 · Main Technical Track
+
+ExecDroid is a device–cloud collaborative framework that compiles successful mobile interaction trajectories into reusable **Agentic Execution Programs (AEPs)**. Rather than invoking a multimodal large language model at every interaction step, ExecDroid retrieves and instantiates an existing AEP and executes its state-aware control flow on the device. An optional Explorer can handle unfamiliar tasks and record corrective trajectories for subsequent refinement.
+
+## Overview
+
+- **Asynchronous Compiler:** abstracts interaction trajectories into parameterized programs with structured control flow and state constraints.
+- **Retriever:** retrieves relevant AEPs and instantiates their task-specific parameters.
+- **Reflexive Executor:** observes the current UI, executes program actions, and adapts to state-dependent branches and loops.
+- **Error-driven refinement:** supports collecting corrective trajectories with an external Explorer and provides compilation and correction interfaces. Automatic recompilation and library-update scheduling are not enabled end to end in this release.
+- **Independent runtime:** the Android device backend does not require DroidRun or AndroidWorld. Both are optional integrations.
+
+```mermaid
+flowchart TD
+    Q[User query] --> R[Retriever]
+    L[(AEP Library)] --> R
+    R -->|Match| X[Reflexive Executor]
+    X <--> D[Android device and Portal]
+    R -->|No match| E[Optional Explorer]
+    X -->|Failure| E
+    E --> T[Interaction / corrective trajectory]
+    T --> C[Compiler / Corrector]
+    C --> L
+```
+
+The diagram describes the framework lifecycle. The public runtime exposes the individual stages; recovery records a trajectory but does not automatically trigger recompilation.
 
 ## Installation
 
-Python 3.12 was used in the original research environment. The standalone
-runtime no longer requires the `droidrun` or `android_world` Python packages.
-The Android backend uses ADB and the existing customized Portal APK.
+Use Python 3.12 (the reference research environment) and run the following commands from the repository root. Android SDK Platform Tools (`adb`) are required for device interaction.
 
 ```bash
+git clone https://github.com/zjn-astonishe/ExecDroid.git
+cd ExecDroid
 conda create -n execdroid python=3.12 -y
 conda activate execdroid
-python -m pip install -r requirements.txt
-hf download cross-encoder/ms-marco-MiniLM-L-6-v2 --local-dir ./model/cross-encoder/ms-marco-MiniLM-L-6-v2
-hf download sentence-transformers/all-MiniLM-L6-v2 --local-dir ./model/sentence-transformers/all-MiniLM-L6-v2
+python -m pip install -e .
+```
+
+Dependencies are defined in `pyproject.toml`. The root `requirements.txt` is a compatibility entry point only.
+
+| Mode | Installation |
+| --- | --- |
+| Core runtime | `python -m pip install -e .` |
+| AndroidWorld benchmark | `python -m pip install -e '.[androidworld]'` |
+| DroidRun Explorer | `python -m pip install -e .deps/droidrun -e '.[droidrun]'` |
+| Full benchmark + Explorer | `python -m pip install -e .deps/droidrun -e '.[androidworld,droidrun]'` |
+
+For the optional modes, prepare the external checkouts as described below **before** running the corresponding install command. The DroidRun extra alone would install the unmodified PyPI distribution, which is not the research integration.
+
+### Model resources
+
+Download the retrieval models and the spaCy English model. The current implementation expects these relative paths.
+
+```bash
+hf download sentence-transformers/all-MiniLM-L6-v2 \
+  --local-dir model/sentence-transformers/all-MiniLM-L6-v2
+hf download cross-encoder/ms-marco-MiniLM-L-6-v2 \
+  --local-dir model/cross-encoder/ms-marco-MiniLM-L-6-v2
 python -m spacy download en_core_web_sm
 ```
 
-Run from the repository root. ADB (Android SDK Platform Tools) must be available
-and an authorized device or emulator must be connected for device execution.
-Configure the LLM API in your application or `benchmarks/androidworld/runner.py`. Do not commit
-real API credentials. The provided AEP assets remain in `output/aeps/` unchanged.
+### Device preparation
 
-## Device preparation
-
-The included `portal/portal.apk` is the original customized Portal, not an upstream
-upgrade. Explicit setup installs the local APK, enables its accessibility service
-while preserving other enabled services, and configures overlay visibility.
-Only run the setup on your own test device. If a conflicting APK signature is
-installed, resolve that manually; the setup does not uninstall another app.
+Connect an authorized Android device or start an emulator. Android is currently implemented; iOS is reserved for future support. Install the customized Portal bundled in `portal/portal.apk` rather than substituting an upstream APK.
 
 ```bash
 adb devices
@@ -36,57 +74,164 @@ python -c 'import asyncio; from execdroid.device.android.setup import setup_port
 python examples/test_get_state.py
 ```
 
-## External Explorer (optional)
+Replace `emulator-5554` with your device serial as needed. On devices that restrict accessibility settings, enable the Portal accessibility service manually. The setup preserves other enabled accessibility services and does not uninstall conflicting APKs. Use a dedicated test device; AEPs interact with real apps and can modify their data.
 
-Compilation consumes trajectory files. AEP execution uses the independent
-`execdroid.device` package. An Explorer can be injected into `AEPLibrary` when
-online exploration/recovery is needed; see [Explorer interface](docs/explorer.md)
-and [DroidRun reference integration](integrations/droidrun/README.md).
+### LLM configuration
 
-## AndroidWorld benchmark (optional)
+The benchmark CLI and compilation example use the following environment variables. Use a model identifier and OpenAI-compatible endpoint supported by your provider. `EXECDROID_API_BASE` can be omitted for the default OpenAI endpoint. `OPENAI_API_KEY` is accepted as a fallback for `EXECDROID_API_KEY`.
 
-Clone AndroidWorld yourself. Follow the upstream instructions for the selected
-revision, emulator and app installation, then install its own dependencies.
-The original paper used a locally adapted AndroidWorld; the official checkout
-has not yet been regression-tested against this refactor. Preserve the original
-research archive if exact historical reproduction is needed. Do not replace
-its controller/SQLite modifications without validation.
+```bash
+export EXECDROID_LLM_MODEL="your-model"
+export EXECDROID_API_BASE="https://your-provider.example/v1"
+export EXECDROID_API_KEY="your-api-key"
+```
+
+DroidRun has a separate configuration template at `config/config.yaml`; see its integration instructions below. Do not commit credentials or private endpoints.
+
+## Quick start: reuse an existing AEP
+
+The repository includes a library of precompiled workflow AEPs under `output/aeps/`, with the associated metadata and scripts. The target application must be installed and the required UI state available.
+
+```python
+import asyncio
+import os
+from execdroid import AEPLibrary
+
+async def main():
+    library = AEPLibrary(
+        device_serial="emulator-5554",
+        llm_model=os.environ["EXECDROID_LLM_MODEL"],
+        llm_api_key=os.environ.get("EXECDROID_API_KEY") or os.environ["OPENAI_API_KEY"],
+        llm_api_base=os.environ.get("EXECDROID_API_BASE"),
+    )
+    result, token_cost, elapsed = await library.execute(
+        query="Create a contact named Alice with phone number 5551234567",
+        enable_error_correction=False,
+    )
+    print("AEP success:", result.success)
+    print("Token cost:", token_cost, "Elapsed (s):", elapsed)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+This example uses the default library paths and requires the Contacts app. Retrieval and parameter instantiation still use a model; ordinary execution of the selected program does not require an online agent at every step. `result.success` is the AEP execution status, not independent task-level verification. The runtime updates library metadata; preserve a copy of the initial library for reproducible experiments.
+
+## Compile trajectories into AEPs
+
+Supply a compatible trajectory directory containing `trajectory.json`, `macro.json`, UI-state snapshots and screenshots as required by the loader. The DroidRun integration below provides the research trajectory format; other Explorers can implement the same contract. Use `AEPLibrary.generate_aeps(trajectory_path=..., overwrite=False)` in an async function, or configure and run `examples/execdroid_example.py` for batch compilation. The example reads `output/trajectories/` by default. See [Explorer interface](docs/explorer.md) and `execdroid/trajectory/loader.py` for format details.
+
+## Optional: AndroidWorld benchmark
+
+AndroidWorld is an external, **unmodified** checkout. ExecDroid supplies its compatible Python dependency set through the `androidworld` extra; there is no AndroidWorld source or requirements patch.
 
 ```bash
 mkdir -p .deps
 git clone https://github.com/google-research/android_world.git .deps/android_world
 export ANDROID_WORLD_PATH="$(pwd)/.deps/android_world"
-python -m pip install -r "$ANDROID_WORLD_PATH/requirements.txt"
+python -m pip install -e '.[androidworld]'
+(cd "$ANDROID_WORLD_PATH" && python setup.py generate_protos)
 ```
 
-The original environment uses Pixel 6, Android 13 (API 33), AVD
-`AndroidWorldAvd`, launched with `-no-snapshot -grpc 8554`. Install the required
-apps for the selected tasks using the AndroidWorld setup instructions. The
-bundled `benchmarks/androidworld/assets/accessibility_forwarder.apk` is preserved from the research archive.
-Configure model/API settings in `benchmarks/androidworld/runner.py` and run:
+Follow the [AndroidWorld setup instructions](https://github.com/google-research/android_world) to configure the emulator and install benchmark apps. The original research used a Pixel 6 emulator with Android 13 (API 33) and an AVD launched with `-no-snapshot -grpc 8554`. Prepare the customized Portal before running batch tests. Record the AndroidWorld revision (`git -C "$ANDROID_WORLD_PATH" rev-parse HEAD`) for your experiments; the exact tested upstream revision is not recorded in this archive. Do not install upstream `requirements.txt` on top of the extra unless you intentionally want to change the dependency resolution.
+
+### Run evaluations
 
 ```bash
-python -m benchmarks.androidworld.runner --task <task_name>
-python -m benchmarks.androidworld.runner --tasks-file benchmarks/androidworld/task_sets/supported_tasks.json
+# A single task
+python -m benchmarks.androidworld.runner --task ContactsAddContact --device emulator-5554
+
+# A selected group
+python -m benchmarks.androidworld.runner --tasks ContactsAddContact SimpleCalendarAddOneEvent
+
+# All tasks in the released subset
+python -m benchmarks.androidworld.runner \
+  --tasks-file benchmarks/androidworld/task_sets/supported_tasks.json \
+  --device emulator-5554
 ```
 
-The task list covers the released Android task subset, not the entire 116-task
-paper benchmark. Reuse-only is the default; for optional DroidRun failure
-recovery add `--explorer droidrun --explorer-config config.yaml` after installing
-that integration. The batch runner assumes Portal has already been prepared.
-Optional DroidRun baseline: `python -m benchmarks.androidworld.baselines.droidrun.cli --task ...`.
-The previous `execdroid_tester.py` and `main.py` commands remain CLI wrappers.
+The benchmark runner defaults to AEP reuse without Explorer recovery. Results are written under `output/execdroid_test_results/`. AndroidWorld evaluates actual task outcomes separately from AEP execution status.
 
-## Validation and release notes
+The included manifest covers 84 Android task templates from the released library, not the full 116-task AndroidWorld benchmark evaluated in the paper. This is not an exact snapshot of all experimental runs or a reproduction of every paper baseline.
+
+See [benchmark documentation](benchmarks/androidworld/README.md) for additional details.
+
+## Optional: DroidRun Explorer and baseline
+
+DroidRun is used for online exploration, recovery, and the optional ReAct baseline. The reference integration requires the research modifications to DroidRun 0.4.26, distributed as a Git patch. The core runtime does not import DroidRun.
 
 ```bash
+mkdir -p .deps
+git clone https://github.com/droidrun/mobilerun.git .deps/droidrun
+git -C .deps/droidrun checkout 960973124d72f99c3cacff7afe512692a1995584
+PATCH="$(pwd)/integrations/droidrun/patches/droidrun-v0.4.26.patch"
+git -C .deps/droidrun apply --check "$PATCH"
+git -C .deps/droidrun apply --whitespace=nowarn "$PATCH"
+
+# Install the patched checkout, not the stock PyPI package.
+python -m pip install -e .deps/droidrun -e '.[droidrun]'
+```
+
+For the benchmark and Explorer together, use `python -m pip install -e .deps/droidrun -e '.[androidworld,droidrun]'` after preparing AndroidWorld as above. Do not apply the patch twice. Copy the sanitized config template to `config/config.local.yaml` and configure its LLM profiles and provider credentials, then verify the loaded source. For the shipped OpenAILike profiles, also set `OPENAI_API_KEY` to the appropriate provider key (the ExecDroid-specific variable is not used by DroidRun):
+
+```bash
+cp config/config.yaml config/config.local.yaml
+export OPENAI_API_KEY="your-droidrun-api-key"
+python -c 'import droidrun; print(droidrun.__file__)'
+```
+
+Use `--explorer droidrun --explorer-config config/config.local.yaml` to enable recovery in the ExecDroid benchmark:
+
+```bash
+python -m benchmarks.androidworld.runner --task ContactsAddContact \
+  --explorer droidrun --explorer-config config/config.local.yaml
+```
+
+Run the DroidRun baseline (requires both optional integrations):
+
+```bash
+python -m benchmarks.androidworld.baselines.droidrun.cli \
+  --task ContactsAddContact --device emulator-5554 \
+  --config config/config.local.yaml
+```
+
+Recovery records a corrective trajectory when available. The returned AEP result still describes the original execution attempt; automatic recompilation is not scheduled by the runner. For the adapter API and installation details, see [DroidRun integration](integrations/droidrun/README.md).
+
+## Repository structure
+
+```text
+ExecDroid/
+├── execdroid/             # AEP representation, compilation, retrieval and execution
+│   ├── device/
+│   │   ├── android/       # Independent Android driver, GUI actions, Portal
+│   │   └── ios/           # Reserved (not implemented)
+│   ├── interfaces/        # Explorer contract
+│   └── ...
+├── benchmarks/androidworld/ # Task loading, evaluation, task manifest and baseline
+├── integrations/droidrun/  # Optional Explorer, trajectory analysis and patch
+├── config/                 # DroidRun configuration template
+├── portal/                 # Customized Portal APK
+├── output/aeps/            # Released AEP library and executable scripts
+├── examples/               # Device, compilation and retrieval examples
+├── tests/                  # Offline tests and manual device checks
+├── docs/                   # Developer documentation
+├── pyproject.toml          # Core and optional dependencies
+├── requirements.txt        # Compatibility install entry point
+└── README.md
+```
+
+## Testing
+
+```bash
+python -m pip check
+python -c 'import execdroid; print(execdroid.__version__)'
 python -m unittest discover -s tests -v
 ```
 
-See [decoupling notes](docs/droidrun_decoupling.md) for the implementation scope,
-validation limits, and outstanding hardware/benchmark regression tests.
+Offline tests cover the dependency boundary, platform paths, device injection, multi-window UI state, primitive actions, Portal setup and Explorer routing. For real-device validation, run `examples/test_get_state.py` and then a representative AndroidWorld task. The dependency compatibility ranges are not a fully locked experiment environment; record installed versions and external commits for reproducibility.
 
-## Repository layout
+## Citation and third-party components
 
-See [repository layout](docs/repository_layout.md). Android is the only implemented
-platform; `execdroid/device/ios/` is reserved for future work.
+If you use ExecDroid in research, please cite **ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation**, AAAI-27. A formal BibTeX entry can be added when the proceedings metadata is available.
+
+The project integrates [AndroidWorld](https://github.com/google-research/android_world) and [DroidRun](https://github.com/droidrun/mobilerun). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance and the included DroidRun license. The project-level license and APK redistribution rights must be finalized by the authors before public distribution.

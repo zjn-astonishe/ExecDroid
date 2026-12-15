@@ -238,8 +238,8 @@ async def main():
                        help='Timeout per task in seconds (default: 3600)')
     parser.add_argument('--device', type=str, default='emulator-5554',
                        help='Device serial/ID (default: emulator-5554)')
-    parser.add_argument('--config', type=str, default='config.yaml',
-                       help='Path to droidrun config file (default: config.yaml in project root)')
+    parser.add_argument('--config', type=str, default='./config/config.yaml',
+                       help='Path to droidrun config file (default: config/config.yaml)')
     parser.add_argument('--verbose', action='store_true', default=True,
                        help='Enable verbose output (default: True)')
     
@@ -252,7 +252,7 @@ async def main():
     config = ConfigLoader.load(args.config)
     
     # Configuration is now managed in config.yaml
-    # No need to modify settings here - edit config.yaml instead
+    # No need to modify settings here - edit config/config.yaml instead
     
     # Initialize the test runner
     runner = AndroidWorldTestRunner(

@@ -6,6 +6,7 @@ adapted from routine_tester.py to work with the refactored aep management system
 """
 
 import logging
+import os
 import sys
 import asyncio
 import json
@@ -528,7 +529,7 @@ def parse_arguments():
 
     parser.add_argument("--explorer", choices=["droidrun"], default=None,
                         help="Optional failure-recovery Explorer (default: reuse only)")
-    parser.add_argument("--explorer-config", default="config.yaml",
+    parser.add_argument("--explorer-config", default="./config/config.yaml",
                         help="DroidRun configuration when --explorer droidrun is selected")
     return parser.parse_args()
 
@@ -550,9 +551,11 @@ def main():
     # Use command line arguments or default values
     device_serial = args.device
     timeout = args.timeout
-    llm_model = "ali/qwen4-max"
-    llm_api_key = "c19HTe1Pw_62h6wyyp6gOYaNQkiEqMZ6m0xOsH9KDn4ivmhPIS0bIk53qehE0HizAjMJ5-kMk96iCt0og3aieJjWemaRIraHpGne"
-    llm_api_base = "https://router.shengsuanyun.com/api/v1"
+    llm_model = os.environ.get("EXECDROID_LLM_MODEL")
+    llm_api_key = os.environ.get("EXECDROID_API_KEY") or os.environ.get("OPENAI_API_KEY")
+    llm_api_base = os.environ.get("EXECDROID_API_BASE") or None
+    if not llm_model or not llm_api_key:
+        raise SystemExit("Set EXECDROID_LLM_MODEL and EXECDROID_API_KEY (or OPENAI_API_KEY).")
 
     explorer = None
     if args.explorer == "droidrun":
