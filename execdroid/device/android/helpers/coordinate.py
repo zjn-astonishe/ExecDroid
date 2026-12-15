@@ -1,5 +1,5 @@
 # Adapted from the DroidRun device implementation in the original ExecDroid research archive.
-# Upstream MIT license: see LICENSE-DroidRun in this directory or its parent.
+# Upstream MIT copyright and permission notice: see the project README.
 """Coordinate conversion utilities for normalized [0-1000] coordinates."""
 
 NORMALIZED_MAX = 1000

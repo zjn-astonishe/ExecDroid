@@ -41,7 +41,7 @@ conda activate execdroid
 python -m pip install -e .
 ```
 
-Dependencies are defined in `pyproject.toml`. The root `requirements.txt` is a compatibility entry point only.
+All core and optional Python dependencies are declared in `pyproject.toml`. Use an editable installation from the repository root: the APKs and precompiled AEP library are repository assets, not installed wheel resources.
 
 | Mode | Installation |
 | --- | --- |
@@ -66,19 +66,18 @@ python -m spacy download en_core_web_sm
 
 ### Device preparation
 
-Connect an authorized Android device or start an emulator. Android is currently implemented; iOS is reserved for future support. Install the customized Portal bundled in `portal/portal.apk` rather than substituting an upstream APK.
+Connect an authorized Android device or start an emulator. Android is currently implemented; iOS is reserved for future support. Install the customized Portal bundled in `app/portal.apk` rather than substituting an upstream APK.
 
 ```bash
 adb devices
 python -c 'import asyncio; from execdroid.device.android.setup import setup_portal; asyncio.run(setup_portal(device="emulator-5554"))'
-python examples/test_get_state.py
 ```
 
 Replace `emulator-5554` with your device serial as needed. On devices that restrict accessibility settings, enable the Portal accessibility service manually. The setup preserves other enabled accessibility services and does not uninstall conflicting APKs. Use a dedicated test device; AEPs interact with real apps and can modify their data.
 
 ### LLM configuration
 
-The benchmark CLI and compilation example use the following environment variables. Use a model identifier and OpenAI-compatible endpoint supported by your provider. `EXECDROID_API_BASE` can be omitted for the default OpenAI endpoint. `OPENAI_API_KEY` is accepted as a fallback for `EXECDROID_API_KEY`.
+The benchmark CLI and Python examples below use the following environment variables. Use a model identifier and OpenAI-compatible endpoint supported by your provider. `EXECDROID_API_BASE` can be omitted for the default OpenAI endpoint. `OPENAI_API_KEY` is accepted as a fallback for `EXECDROID_API_KEY`.
 
 ```bash
 export EXECDROID_LLM_MODEL="your-model"
@@ -119,7 +118,16 @@ This example uses the default library paths and requires the Contacts app. Retri
 
 ## Compile trajectories into AEPs
 
-Supply a compatible trajectory directory containing `trajectory.json`, `macro.json`, UI-state snapshots and screenshots as required by the loader. The DroidRun integration below provides the research trajectory format; other Explorers can implement the same contract. Use `AEPLibrary.generate_aeps(trajectory_path=..., overwrite=False)` in an async function, or configure and run `examples/execdroid_example.py` for batch compilation. The example reads `output/trajectories/` by default. See [Explorer interface](docs/explorer.md) and `execdroid/trajectory/loader.py` for format details.
+Supply a compatible trajectory directory containing `trajectory.json`, `macro.json`, UI-state snapshots and screenshots as required by the loader. The DroidRun integration below provides the research trajectory format; other Explorers can implement the same contract. With an initialized `AEPLibrary` instance, call the compiler in an async function:
+
+```python
+success = await library.generate_aeps(
+    trajectory_path="output/trajectories/your-trajectory",
+    overwrite=False,
+)
+```
+
+See [Explorer interface](docs/explorer.md) and `execdroid/trajectory/loader.py` for format details.
 
 ## Optional: AndroidWorld benchmark
 
@@ -133,7 +141,7 @@ python -m pip install -e '.[androidworld]'
 (cd "$ANDROID_WORLD_PATH" && python setup.py generate_protos)
 ```
 
-Follow the [AndroidWorld setup instructions](https://github.com/google-research/android_world) to configure the emulator and install benchmark apps. The original research used a Pixel 6 emulator with Android 13 (API 33) and an AVD launched with `-no-snapshot -grpc 8554`. Prepare the customized Portal before running batch tests. Record the AndroidWorld revision (`git -C "$ANDROID_WORLD_PATH" rev-parse HEAD`) for your experiments; the exact tested upstream revision is not recorded in this archive. Do not install upstream `requirements.txt` on top of the extra unless you intentionally want to change the dependency resolution.
+Follow the [AndroidWorld setup instructions](https://github.com/google-research/android_world) to configure the emulator and install benchmark apps. The original research used a Pixel 6 emulator with Android 13 (API 33) and an AVD launched with `-no-snapshot -grpc 8554`. The two APKs are in `app/`: the customized Portal and the original Accessibility Forwarder. Follow the upstream setup instructions for installing and enabling Accessibility Forwarder. Prepare the customized Portal before running batch evaluations. Record the AndroidWorld revision (`git -C "$ANDROID_WORLD_PATH" rev-parse HEAD`) for your experiments; the exact tested upstream revision is not recorded in this archive. Do not install upstream `requirements.txt` on top of the extra unless you intentionally want to change the dependency resolution.
 
 ### Run evaluations
 
@@ -208,30 +216,73 @@ ExecDroid/
 │   ├── interfaces/        # Explorer contract
 │   └── ...
 ├── benchmarks/androidworld/ # Task loading, evaluation, task manifest and baseline
-├── integrations/droidrun/  # Optional Explorer, trajectory analysis and patch
+├── integrations/droidrun/  # Optional Explorer and fixed-revision patch
 ├── config/                 # DroidRun configuration template
-├── portal/                 # Customized Portal APK
+├── app/                    # Android APKs
+│   ├── portal.apk
+│   └── accessibility_forwarder.apk
 ├── output/aeps/            # Released AEP library and executable scripts
-├── examples/               # Device, compilation and retrieval examples
-├── tests/                  # Offline tests and manual device checks
 ├── docs/                   # Developer documentation
 ├── pyproject.toml          # Core and optional dependencies
-├── requirements.txt        # Compatibility install entry point
 └── README.md
 ```
 
-## Testing
+## Installation and device checks
 
 ```bash
 python -m pip check
 python -c 'import execdroid; print(execdroid.__version__)'
-python -m unittest discover -s tests -v
 ```
 
-Offline tests cover the dependency boundary, platform paths, device injection, multi-window UI state, primitive actions, Portal setup and Explorer routing. For real-device validation, run `examples/test_get_state.py` and then a representative AndroidWorld task. The dependency compatibility ranges are not a fully locked experiment environment; record installed versions and external commits for reproducibility.
+After preparing Portal, check device connectivity and UI-state retrieval from the repository root:
+
+```bash
+python - <<'PYCODE'
+import asyncio
+from execdroid.device.android import AndroidDevice
+
+async def main():
+    device = AndroidDevice(serial="emulator-5554")
+    await device.connect()
+    _, _, tree, phone_state = await device.get_state()
+    print("UI elements:", len(tree))
+    print("Phone state:", phone_state)
+
+asyncio.run(main())
+PYCODE
+```
+
+Then run a representative AndroidWorld task if the benchmark is installed. The dependency compatibility ranges are not a fully locked experiment environment; record installed versions and external commits for reproducibility.
 
 ## Citation and third-party components
 
 If you use ExecDroid in research, please cite **ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation**, AAAI-27. A formal BibTeX entry can be added when the proceedings metadata is available.
 
-The project integrates [AndroidWorld](https://github.com/google-research/android_world) and [DroidRun](https://github.com/droidrun/mobilerun). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance and the included DroidRun license. The project-level license and APK redistribution rights must be finalized by the authors before public distribution.
+The project integrates [AndroidWorld](https://github.com/google-research/android_world) and [DroidRun](https://github.com/droidrun/mobilerun). The Android device implementation adapts portions of the customized DroidRun 0.4.26 research source; the upstream MIT copyright and permission notice is reproduced below. The supplied APKs are unchanged research assets; their full build provenance has not been audited. The project-level license and APK redistribution rights must be finalized by the authors before public distribution.
+
+<details>
+<summary>DroidRun upstream MIT notice</summary>
+
+```text
+MIT License
+
+Copyright (c) 2025 Niels Schmidt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>

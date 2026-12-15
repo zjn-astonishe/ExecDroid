@@ -22,7 +22,6 @@ dependencies = [
     "huggingface-hub",
     "async-adbutils==0.1.1",
     "httpx",
-    "tqdm", # Used by the trajectory compilation example.
 ]
 
 [project.optional-dependencies]
@@ -61,7 +60,5 @@ include = ["execdroid*", "benchmarks*", "integrations*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"benchmarks.androidworld" = ["assets/*.apk", "task_sets/*.json", "README.md"]
+"benchmarks.androidworld" = ["task_sets/*.json", "README.md"]
 "integrations.droidrun" = ["patches/*.patch", "README.md"]
-
-"execdroid.device.android" = ["LICENSE-DroidRun"]

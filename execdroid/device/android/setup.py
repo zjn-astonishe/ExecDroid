@@ -1,11 +1,11 @@
 # Adapted from the DroidRun device implementation in the original ExecDroid research archive.
-# Upstream MIT license: see LICENSE-DroidRun in this directory or its parent.
+# Upstream MIT copyright and permission notice: see the project README.
 """Install only the supplied customized Portal, never download an upstream APK."""
 import asyncio
 from pathlib import Path
 from async_adbutils import AdbDevice, adb
 
-DEFAULT_PORTAL_APK = Path(__file__).resolve().parents[3] / "portal" / "portal.apk"
+DEFAULT_PORTAL_APK = Path(__file__).resolve().parents[3] / "app" / "portal.apk"
 
 PORTAL_PACKAGE_NAME = "com.droidrun.portal"
 A11Y_SERVICE_NAME = f"{PORTAL_PACKAGE_NAME}/com.droidrun.portal.service.DroidrunAccessibilityService"
