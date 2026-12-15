@@ -59,7 +59,10 @@ class AndroidWorldEvaluator:
         
         try:
             # Setup environment similar to Android World's approach
-            console_port = int(self.device_id) if self.device_id.isdigit() else 5554
+            if self.device_id.startswith("emulator-"):
+                console_port = int(self.device_id.split("-")[-1])
+            else:
+                console_port = int(self.device_id)
             
             self.env = env_launcher.load_and_setup_env(
                 console_port=console_port,

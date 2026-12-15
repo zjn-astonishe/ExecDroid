@@ -5,6 +5,7 @@ This adapter uses the official AndroidWorld task registry, initialization and sc
 ```bash
 mkdir -p .deps
 git clone https://github.com/google-research/android_world.git .deps/android_world
+git -C .deps/android_world checkout 55ddaf5edc6f6c25673aed343907d5b9dca66f84
 export ANDROID_WORLD_PATH="$(pwd)/.deps/android_world"
 python -m pip install -e '.[androidworld]'
 (cd "$ANDROID_WORLD_PATH" && python setup.py generate_protos)
@@ -21,10 +22,12 @@ python -m benchmarks.androidworld.runner --tasks-file benchmarks/androidworld/ta
 
 The task manifest contains 84 released task templates rather than the complete 116-task paper benchmark. The runner defaults to reuse-only; the AEP status and AndroidWorld evaluation score are distinct. Batch runs assume Portal is already prepared. Results are saved in `output/execdroid_test_results/`.
 
-The optional DroidRun baseline requires the patched checkout and both extras; see [DroidRun setup](../../integrations/droidrun/README.md).
+The optional DroidRun baseline requires the patched checkout and both extras; see [DroidRun setup](../../integrations/droidrun/README.md). Configure `config/config.yaml` from `config/config.yaml.template` as described in that guide before running the baseline.
 
 ```bash
-python -m benchmarks.androidworld.baselines.droidrun.cli --task ContactsAddContact --config config/config.local.yaml
+python -m benchmarks.androidworld.baselines.droidrun.cli --task ContactsAddContact --config config/config.yaml
 ```
 
-`assets/accessibility_forwarder.apk` is the original research asset. See the third-party notices before public redistribution.
+## Accessibility Forwarder
+
+AndroidEnv downloads, installs and starts Accessibility Forwarder automatically by default. No AndroidWorld or AndroidEnv patch is required when the download succeeds. The bundled local backup is located at `app/accessibility_forwarder.apk` (relative to the repository root). Its presence does not override the default download. For offline usage, see the [Android APK guide](../../app/README.md).

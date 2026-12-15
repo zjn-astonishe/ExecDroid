@@ -27,14 +27,20 @@ python -m pip install -e .deps/droidrun -e '.[androidworld,droidrun]'
 
 ## Configuration and usage
 
-Copy `config/config.yaml` to the ignored `config/config.local.yaml`. Set the LLM profiles (provider, model and endpoint) and provider credentials for your environment. For the shipped OpenAILike profiles, set `OPENAI_API_KEY` in the environment or configure the provider credentials in the local profile. The ExecDroid-specific `EXECDROID_API_KEY` is not automatically forwarded to DroidRun. Do not commit the local configuration. Prepare Portal and retrieval models following the root README.
+From the repository root, copy the template to `config/config.yaml` if it does not already exist:
+
+```bash
+cp config/config.yaml.template config/config.yaml
+```
+
+Set the LLM profiles (provider, model and endpoint) and provider credentials for your environment. For the shipped OpenAILike profiles, set `OPENAI_API_KEY` in the environment or configure the provider credentials in the local profile. The ExecDroid-specific `EXECDROID_API_KEY` is not automatically forwarded to DroidRun. Do not commit the local configuration. Prepare Portal and retrieval models following the root README.
 
 ```python
 import os
 from execdroid import AEPLibrary
 from integrations.droidrun import DroidRunExplorer
 
-explorer = DroidRunExplorer("config/config.local.yaml", device_serial="emulator-5554")
+explorer = DroidRunExplorer("config/config.yaml", device_serial="emulator-5554")
 library = AEPLibrary(
     device_serial="emulator-5554",
     explorer=explorer,
@@ -46,11 +52,11 @@ library = AEPLibrary(
 # result, tokens, elapsed = await library.execute(query, enable_error_correction=True)
 ```
 
-Recovery continues from the current state. Successful recovery records a trajectory and `memory.json`; the returned result is still the original AEP attempt. Automatic recompilation is not scheduled in this release. For the standalone trajectory analysis utility, run `python -m integrations.droidrun.time_analysis` with the patched checkout installed.
+Recovery continues from the current state. Successful recovery records a trajectory and `memory.json`; the returned result is still the original AEP attempt. Automatic recompilation is not scheduled in this release.
 
 ## Benchmark commands
 
 ```bash
-python -m benchmarks.androidworld.runner --task ContactsAddContact --explorer droidrun --explorer-config config/config.local.yaml
-python -m benchmarks.androidworld.baselines.droidrun.cli --task ContactsAddContact --config config/config.local.yaml
+python -m benchmarks.androidworld.runner --task ContactsAddContact --explorer droidrun --explorer-config config/config.yaml
+python -m benchmarks.androidworld.baselines.droidrun.cli --task ContactsAddContact --config config/config.yaml
 ```

@@ -85,7 +85,7 @@ export EXECDROID_API_BASE="https://your-provider.example/v1"
 export EXECDROID_API_KEY="your-api-key"
 ```
 
-DroidRun has a separate configuration template at `config/config.yaml`; see its integration instructions below. Do not commit credentials or private endpoints.
+DroidRun has a separate configuration template at `config/config.yaml.template`; copy it to `config/config.yaml` before using the integration. See the DroidRun setup below. Do not commit credentials or private endpoints.
 
 ## Quick start: reuse an existing AEP
 
@@ -127,7 +127,7 @@ success = await library.generate_aeps(
 )
 ```
 
-See [Explorer interface](docs/explorer.md) and `execdroid/trajectory/loader.py` for format details.
+See the [Explorer interface](execdroid/interfaces/explorer.py) and the [trajectory loader](execdroid/trajectory/loader.py) for format details.
 
 ## Optional: AndroidWorld benchmark
 
@@ -136,12 +136,13 @@ AndroidWorld is an external, **unmodified** checkout. ExecDroid supplies its com
 ```bash
 mkdir -p .deps
 git clone https://github.com/google-research/android_world.git .deps/android_world
+git -C .deps/android_world checkout 55ddaf5edc6f6c25673aed343907d5b9dca66f84
 export ANDROID_WORLD_PATH="$(pwd)/.deps/android_world"
 python -m pip install -e '.[androidworld]'
 (cd "$ANDROID_WORLD_PATH" && python setup.py generate_protos)
 ```
 
-Follow the [AndroidWorld setup instructions](https://github.com/google-research/android_world) to configure the emulator and install benchmark apps. The original research used a Pixel 6 emulator with Android 13 (API 33) and an AVD launched with `-no-snapshot -grpc 8554`. The two APKs are in `app/`: the customized Portal and the original Accessibility Forwarder. Follow the upstream setup instructions for installing and enabling Accessibility Forwarder. Prepare the customized Portal before running batch evaluations. Record the AndroidWorld revision (`git -C "$ANDROID_WORLD_PATH" rev-parse HEAD`) for your experiments; the exact tested upstream revision is not recorded in this archive. Do not install upstream `requirements.txt` on top of the extra unless you intentionally want to change the dependency resolution.
+Follow the [AndroidWorld setup instructions](https://github.com/google-research/android_world) to configure the emulator and install benchmark apps. The original research used a Pixel 6 emulator with Android 13 (API 33) and an AVD launched with `-no-snapshot -grpc 8554`. The two APKs are in `app/`: the customized Portal and a local copy of Accessibility Forwarder. AndroidEnv downloads, installs and starts Accessibility Forwarder by default; no AndroidWorld or AndroidEnv patch is required when this succeeds. If the download is unavailable, see the [Android APK guide](app/README.md) for optional local-APK workarounds. Prepare the customized Portal before running batch evaluations. Record the AndroidWorld revision (`git -C "$ANDROID_WORLD_PATH" rev-parse HEAD`) for your experiments; the exact tested upstream revision is not recorded in this archive. Do not install upstream `requirements.txt` on top of the extra unless you intentionally want to change the dependency resolution.
 
 ### Run evaluations
 
@@ -180,19 +181,19 @@ git -C .deps/droidrun apply --whitespace=nowarn "$PATCH"
 python -m pip install -e .deps/droidrun -e '.[droidrun]'
 ```
 
-For the benchmark and Explorer together, use `python -m pip install -e .deps/droidrun -e '.[androidworld,droidrun]'` after preparing AndroidWorld as above. Do not apply the patch twice. Copy the sanitized config template to `config/config.local.yaml` and configure its LLM profiles and provider credentials, then verify the loaded source. For the shipped OpenAILike profiles, also set `OPENAI_API_KEY` to the appropriate provider key (the ExecDroid-specific variable is not used by DroidRun):
+For the benchmark and Explorer together, use `python -m pip install -e .deps/droidrun -e '.[androidworld,droidrun]'` after preparing AndroidWorld as above. Do not apply the patch twice. Copy the sanitized config template to `config/config.yaml` (if you have not configured it already) and configure its LLM profiles and provider credentials, then verify the loaded source. For the shipped OpenAILike profiles, also set `OPENAI_API_KEY` to the appropriate provider key (the ExecDroid-specific variable is not used by DroidRun):
 
 ```bash
-cp config/config.yaml config/config.local.yaml
+cp config/config.yaml.template config/config.yaml
 export OPENAI_API_KEY="your-droidrun-api-key"
 python -c 'import droidrun; print(droidrun.__file__)'
 ```
 
-Use `--explorer droidrun --explorer-config config/config.local.yaml` to enable recovery in the ExecDroid benchmark:
+Use `--explorer droidrun --explorer-config config/config.yaml` to enable recovery in the ExecDroid benchmark:
 
 ```bash
 python -m benchmarks.androidworld.runner --task ContactsAddContact \
-  --explorer droidrun --explorer-config config/config.local.yaml
+  --explorer droidrun --explorer-config config/config.yaml
 ```
 
 Run the DroidRun baseline (requires both optional integrations):
@@ -200,7 +201,7 @@ Run the DroidRun baseline (requires both optional integrations):
 ```bash
 python -m benchmarks.androidworld.baselines.droidrun.cli \
   --task ContactsAddContact --device emulator-5554 \
-  --config config/config.local.yaml
+  --config config/config.yaml
 ```
 
 Recovery records a corrective trajectory when available. The returned AEP result still describes the original execution attempt; automatic recompilation is not scheduled by the runner. For the adapter API and installation details, see [DroidRun integration](integrations/droidrun/README.md).
@@ -217,12 +218,12 @@ ExecDroid/
 │   └── ...
 ├── benchmarks/androidworld/ # Task loading, evaluation, task manifest and baseline
 ├── integrations/droidrun/  # Optional Explorer and fixed-revision patch
-├── config/                 # DroidRun configuration template
+├── config/                 # DroidRun configuration
+│   └── config.yaml.template
 ├── app/                    # Android APKs
 │   ├── portal.apk
 │   └── accessibility_forwarder.apk
 ├── output/aeps/            # Released AEP library and executable scripts
-├── docs/                   # Developer documentation
 ├── pyproject.toml          # Core and optional dependencies
 └── README.md
 ```
