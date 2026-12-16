@@ -149,9 +149,9 @@
       {
         "resource_id": "",
         "class_name": "Switch",
-        "content": "Off|Bluetooth.",
+        "content": "On|Bluetooth.",
         "bounds": "550,126,1037,284",
-        "state": "Off"
+        "state": "On, Not connected."
       },
       {
         "resource_id": "",

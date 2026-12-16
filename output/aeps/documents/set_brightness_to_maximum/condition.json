@@ -144,7 +144,7 @@
         "class_name": "SeekBar",
         "content": "Display brightness",
         "bounds": "42,357,1038,483",
-        "state": "0%"
+        "state": "100%"
       },
       {
         "resource_id": "com.android.systemui:id/qs_pager",

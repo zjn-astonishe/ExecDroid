@@ -126,101 +126,220 @@
         "state": ""
       },
       {
-        "resource_id": "com.google.android.apps.nexuslauncher:id/workspace",
-        "class_name": "ScrollView",
+        "resource_id": "com.google.android.contacts:id/drawer_layout",
+        "class_name": "DrawerLayout",
         "content": "",
         "bounds": "0,0,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.apps.nexuslauncher:id/title_text",
-        "class_name": "TextView",
-        "content": "00:44|00:44",
-        "bounds": "99,292,300,355",
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/root",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,0,1080,2127",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "TextView",
-        "content": "Gmail|Gmail",
-        "bounds": "309,1479,519,1751",
+        "class_name": "SlidingPaneLayout",
+        "content": "",
+        "bounds": "0,0,1080,2127",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Photos|Photos",
-        "bounds": "561,1479,771,1751",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "YouTube|YouTube",
-        "bounds": "813,1479,1023,1751",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "View",
-        "content": "Home",
-        "bounds": "0,128,1080,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Phone|Phone",
-        "bounds": "76,1873,249,2068",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Messages|Messages",
-        "bounds": "328,1873,501,2068",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Chrome|Chrome",
-        "bounds": "580,1873,753,2068",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Droidrun Portal|Predicted app: Droidrun Portal",
-        "bounds": "832,1873,1004,2068",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.apps.nexuslauncher:id/search_container_hotseat",
+        "resource_id": "com.google.android.contacts:id/contact_list_fragment",
         "class_name": "FrameLayout",
-        "content": "Search",
-        "bounds": "75,2125,1004,2290",
+        "content": "",
+        "bounds": "0,0,1080,2127",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.apps.nexuslauncher:id/g_icon",
-        "class_name": "ImageView",
-        "content": "Google app",
-        "bounds": "86,2144,212,2270",
+        "resource_id": "com.google.android.contacts:id/contact_list",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,0,1080,2127",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.apps.nexuslauncher:id/mic_icon",
-        "class_name": "ImageView",
-        "content": "Voice search",
-        "bounds": "741,2125,867,2290",
+        "resource_id": "com.google.android.contacts:id/open_search_bar",
+        "class_name": "EditText",
+        "content": "Search contacts",
+        "bounds": "42,149,1038,275",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.apps.nexuslauncher:id/lens_icon",
+        "resource_id": "",
         "class_name": "ImageButton",
-        "content": "Google Lens",
-        "bounds": "867,2125,993,2290",
+        "content": "Open navigation drawer",
+        "bounds": "53,149,179,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "778,149,904,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/selected_account_disc",
+        "class_name": "FrameLayout",
+        "content": "Signed in as Device\nAccount and settings.",
+        "bounds": "904,149,1038,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/chips_container",
+        "class_name": "HorizontalScrollView",
+        "content": "",
+        "bounds": "0,308,1080,434",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/chip_group",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "42,308,1080,434",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "Button",
+        "content": "Phone contacts",
+        "bounds": "42,308,440,434",
+        "state": "not checked"
+      },
+      {
+        "resource_id": "",
+        "class_name": "Button",
+        "content": "Email contacts",
+        "bounds": "461,308,841,434",
+        "state": "not checked"
+      },
+      {
+        "resource_id": "",
+        "class_name": "Button",
+        "content": "Company",
+        "bounds": "862,308,1080,434",
+        "state": "not checked"
+      },
+      {
+        "resource_id": "android:id/list",
+        "class_name": "ListView",
+        "content": "",
+        "bounds": "0,434,1080,2127",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,434,1080,574",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/attribution_header",
+        "class_name": "TextView",
+        "content": "Device • 4 contacts",
+        "bounds": "0,434,494,571",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,574,1080,721",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/cliv_name_textview",
+        "class_name": "TextView",
+        "content": "Isabella Garcia|Isabella Garcia",
+        "bounds": "333,617,996,677",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,721,1080,868",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/cliv_name_textview",
+        "class_name": "TextView",
+        "content": "James Fernandez|James Fernandez",
+        "bounds": "333,764,996,824",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,868,1080,1015",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/cliv_name_textview",
+        "class_name": "TextView",
+        "content": "Maria Hernandez|Maria Hernandez",
+        "bounds": "333,911,996,971",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,1015,1080,1162",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/cliv_name_textview",
+        "class_name": "TextView",
+        "content": "Santiago Ali|Santiago Ali",
+        "bounds": "333,1058,996,1118",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/floating_action_button",
+        "class_name": "ImageButton",
+        "content": "Create contact",
+        "bounds": "870,1938,1017,2085",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,2127,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/contacts",
+        "class_name": "FrameLayout",
+        "content": "Contacts",
+        "bounds": "0,2127,360,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/highlights",
+        "class_name": "FrameLayout",
+        "content": "Highlights",
+        "bounds": "360,2127,720,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/nav_manage",
+        "class_name": "FrameLayout",
+        "content": "Fix & manage",
+        "bounds": "720,2127,1080,2337",
         "state": ""
       }
     ]

@@ -133,146 +133,6 @@
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/slidingPanel",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "0,0,1080,2400",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "ViewGroup",
-        "content": "",
-        "bounds": "0,0,1080,2400",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/viewPager",
-        "class_name": "ViewPager",
-        "content": "",
-        "bounds": "0,128,1080,1328",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "ViewGroup",
-        "content": "",
-        "bounds": "0,128,1080,1328",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/songCurrentProgress",
-        "class_name": "TextView",
-        "content": "00:00",
-        "bounds": "42,1366,147,1417",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/progressSlider",
-        "class_name": "SeekBar",
-        "content": "",
-        "bounds": "147,1328,933,1454",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "SeekBar",
-        "content": "Value, 0",
-        "bounds": "147,1328,252,1454",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/songTotalTime",
-        "class_name": "TextView",
-        "content": "03:25",
-        "bounds": "933,1366,1038,1417",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/title",
-        "class_name": "TextView",
-        "content": "Endless Summer",
-        "bounds": "291,1554,789,1625",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/text",
-        "class_name": "TextView",
-        "content": "Carlos",
-        "bounds": "434,1724,646,1823",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/repeatButton",
-        "class_name": "ImageButton",
-        "content": "",
-        "bounds": "51,1923,198,2070",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/previousButton",
-        "class_name": "ImageButton",
-        "content": "",
-        "bounds": "248,1912,416,2080",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/playPauseButton",
-        "class_name": "ImageButton",
-        "content": "",
-        "bounds": "467,1923,614,2070",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/nextButton",
-        "class_name": "ImageButton",
-        "content": "",
-        "bounds": "664,1912,832,2080",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/shuffleButton",
-        "class_name": "ImageButton",
-        "content": "",
-        "bounds": "883,1923,1030,2070",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/action_sleep_timer",
-        "class_name": "Button",
-        "content": "Sleep timer",
-        "bounds": "467,2189,594,2315",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/action_toggle_lyrics",
-        "class_name": "Button",
-        "content": "Lyrics",
-        "bounds": "594,2189,721,2315",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/action_toggle_favorite",
-        "class_name": "Button",
-        "content": "Add to favorites",
-        "bounds": "721,2189,848,2315",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/now_playing",
-        "class_name": "Button",
-        "content": "Now playing queue",
-        "bounds": "848,2189,975,2315",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "More options",
-        "bounds": "975,2189,1080,2315",
-        "state": ""
-      },
-      {
         "resource_id": "",
         "class_name": "ScrollView",
         "content": "",
@@ -282,50 +142,92 @@
       {
         "resource_id": "",
         "class_name": "ImageButton",
-        "content": "Navigate up",
+        "content": "",
         "bounds": "0,138,147,285",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "TextView",
-        "content": "Playlists",
-        "bounds": "432,173,649,251",
+        "content": "Now playing queue",
+        "bounds": "157,148,621,219",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "View",
-        "content": "Cast. Disconnected",
-        "bounds": "848,138,975,285",
+        "class_name": "TextView",
+        "content": "Up next  •  03:14",
+        "bounds": "157,219,468,276",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "More options",
-        "bounds": "975,148,1080,274",
-        "state": ""
-      },
-      {
-        "resource_id": "code.name.monkey.retromusic:id/recycler_view",
-        "class_name": "GridView",
+        "resource_id": "code.name.monkey.retromusic:id/recyclerView",
+        "class_name": "RecyclerView",
         "content": "",
-        "bounds": "0,296,1080,2358",
+        "bounds": "0,296,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/emptyEmoji",
-        "class_name": "TextView",
-        "content": "😱",
-        "bounds": "461,1084,618,1253",
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,296,1080,467",
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/emptyText",
+        "resource_id": "code.name.monkey.retromusic:id/title",
         "class_name": "TextView",
-        "content": "You have no playlists",
-        "bounds": "245,1295,834,1380",
+        "content": "Endless Summer",
+        "bounds": "213,321,951,378",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/text",
+        "class_name": "TextView",
+        "content": "Carlos",
+        "bounds": "213,389,951,440",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/menu",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "951,317,1077,443",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,467,1080,638",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/title",
+        "class_name": "TextView",
+        "content": "Distant Memories",
+        "bounds": "213,492,951,549",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/text",
+        "class_name": "TextView",
+        "content": "Lina",
+        "bounds": "213,560,951,611",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/menu",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "951,488,1077,614",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/clearQueue",
+        "class_name": "Button",
+        "content": "Clear queue",
+        "bounds": "558,2148,1038,2295",
         "state": ""
       }
     ]

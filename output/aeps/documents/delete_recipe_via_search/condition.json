@@ -122,42 +122,105 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "28,1034,1052,1431",
+        "bounds": "0,0,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/scrollView",
+        "resource_id": "com.flauschcode.broccoli:id/drawer_layout",
+        "class_name": "DrawerLayout",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "70,1076,1010,1180",
+        "bounds": "0,128,1080,2117",
         "state": ""
       },
       {
-        "resource_id": "android:id/message",
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Open navigation drawer",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
         "class_name": "TextView",
-        "content": "Delete this recipe?",
-        "bounds": "70,1123,1010,1180",
+        "content": "Recipes",
+        "bounds": "189,166,382,237",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/buttonPanel",
+        "resource_id": "",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "70,1202,1010,1389",
+        "bounds": "0,275,1080,2117",
         "state": ""
       },
       {
-        "resource_id": "android:id/button2",
-        "class_name": "Button",
-        "content": "CANCEL",
-        "bounds": "499,1213,743,1378",
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Collapse",
+        "bounds": "0,275,147,422",
         "state": ""
       },
       {
-        "resource_id": "android:id/button1",
-        "class_name": "Button",
-        "content": "DELETE",
-        "bounds": "743,1213,978,1378",
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "LinearLayoutCompat",
+        "content": "",
+        "bounds": "147,285,1080,411",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Garlic Butter Shrimp",
+        "bounds": "168,300,954,395",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/search_close_btn",
+        "class_name": "ImageView",
+        "content": "Clear query",
+        "bounds": "954,285,1059,411",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/recycler_view",
+        "class_name": "RecyclerView",
+        "content": "Recipes",
+        "bounds": "0,422,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "No recipes found.",
+        "bounds": "131,1024,587,1144",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "create a new recipe",
+        "bounds": "131,1144,717,1222",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "import a recipe from a website",
+        "bounds": "131,1222,949,1368",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe",
+        "bounds": "891,1928,1038,2075",
         "state": ""
       }
     ]

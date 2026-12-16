@@ -122,49 +122,133 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "0,995,1080,1470",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/toolbar",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,128,1080,275",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "TextView",
-        "content": "Confirm Delete",
-        "bounds": "82,1057,998,1128",
+        "content": "Markor",
+        "bounds": "42,166,213,237",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/action_go_to",
+        "class_name": "Button",
+        "content": "Go to",
+        "bounds": "660,138,765,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/action_sort",
+        "class_name": "Button",
+        "content": "Sort by",
+        "bounds": "765,138,870,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/action_search",
+        "class_name": "Button",
+        "content": "Search",
+        "bounds": "870,138,975,264",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "ListView",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,138,1080,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/main__view_pager_container",
+        "class_name": "ViewPager",
         "content": "",
-        "bounds": "42,1138,1038,1264",
+        "bounds": "0,275,1080,2190",
         "state": ""
       },
       {
-        "resource_id": "android:id/text1",
-        "class_name": "TextView",
-        "content": "clever_rabbit_backup",
-        "bounds": "42,1138,1038,1264",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/buttonPanel",
-        "class_name": "ScrollView",
+        "resource_id": "",
+        "class_name": "FrameLayout",
         "content": "",
-        "bounds": "42,1264,1038,1428",
+        "bounds": "0,275,1080,2190",
         "state": ""
       },
       {
-        "resource_id": "android:id/button2",
-        "class_name": "Button",
-        "content": "CANCEL",
-        "bounds": "636,1275,838,1417",
+        "resource_id": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,275,1080,2190",
         "state": ""
       },
       {
-        "resource_id": "android:id/button1",
-        "class_name": "Button",
-        "content": "OK",
-        "bounds": "838,1275,1006,1417",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "Folder Documents /storage/emulated/0/Documents",
+        "bounds": "0,275,1080,416",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File art_project_sketches_copy.md 10/15/2023, 15:34",
+        "bounds": "0,419,1080,560",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File final_clever_rabbit_backup.md 10/15/2023, 15:34",
+        "bounds": "0,563,1080,704",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+        "class_name": "ImageButton",
+        "content": "Create a new file or folder",
+        "bounds": "891,2001,1038,2148",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,2190,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/nav_notebook",
+        "class_name": "FrameLayout",
+        "content": "Files",
+        "bounds": "0,2190,270,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/nav_todo",
+        "class_name": "FrameLayout",
+        "content": "To-Do",
+        "bounds": "270,2190,540,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/nav_quicknote",
+        "class_name": "FrameLayout",
+        "content": "QuickNote",
+        "bounds": "540,2190,810,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/nav_more",
+        "class_name": "FrameLayout",
+        "content": "More",
+        "bounds": "810,2190,1080,2337",
         "state": ""
       }
     ]

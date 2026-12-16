@@ -135,35 +135,21 @@
       {
         "resource_id": "",
         "class_name": "TextView",
-        "content": "AIZp_fierce_queen",
-        "bounds": "42,166,430,237",
+        "content": "Markor",
+        "bounds": "42,166,213,237",
         "state": ""
       },
       {
-        "resource_id": "net.gsantner.markor:id/action_undo",
+        "resource_id": "net.gsantner.markor:id/action_go_to",
         "class_name": "Button",
-        "content": "Undo",
-        "bounds": "450,138,555,264",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/action_redo",
-        "class_name": "Button",
-        "content": "Redo",
-        "bounds": "555,138,660,264",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/action_save",
-        "class_name": "Button",
-        "content": "Save",
+        "content": "Go to",
         "bounds": "660,138,765,264",
         "state": ""
       },
       {
-        "resource_id": "net.gsantner.markor:id/action_preview",
+        "resource_id": "net.gsantner.markor:id/action_sort",
         "class_name": "Button",
-        "content": "View Mode",
+        "content": "Sort by",
         "bounds": "765,138,870,264",
         "state": ""
       },
@@ -182,94 +168,80 @@
         "state": ""
       },
       {
-        "resource_id": "net.gsantner.markor:id/document__fragment__edit__content_editor__scrolling_parent",
-        "class_name": "ScrollView",
+        "resource_id": "net.gsantner.markor:id/main__view_pager_container",
+        "class_name": "ViewPager",
         "content": "",
-        "bounds": "0,275,1080,2185",
+        "bounds": "0,275,1080,2190",
         "state": ""
       },
       {
-        "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
-        "class_name": "EditText",
-        "content": "Parents' evening at school this Wednesday.",
-        "bounds": "0,275,1080,2185",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/document__fragment__edit__text_actions_bar__scrolling_parent",
-        "class_name": "HorizontalScrollView",
+        "resource_id": "",
+        "class_name": "FrameLayout",
         "content": "",
-        "bounds": "0,2216,1080,2337",
+        "bounds": "0,275,1080,2190",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,275,1080,2190",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "Folder Documents /storage/emulated/0/Documents",
+        "bounds": "0,275,1080,416",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File AIZp_fierce_queen.md 10/15/2023, 15:35",
+        "bounds": "0,419,1080,560",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+        "class_name": "ImageButton",
+        "content": "Create a new file or folder",
+        "bounds": "891,2001,1038,2148",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Ordered list",
-        "bounds": "0,2227,115,2332",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,2190,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Rotate",
-        "bounds": "115,2227,230,2332",
+        "resource_id": "net.gsantner.markor:id/nav_notebook",
+        "class_name": "FrameLayout",
+        "content": "Files",
+        "bounds": "0,2190,270,2337",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Date and time",
-        "bounds": "230,2227,345,2332",
+        "resource_id": "net.gsantner.markor:id/nav_todo",
+        "class_name": "FrameLayout",
+        "content": "To-Do",
+        "bounds": "270,2190,540,2337",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Special Key",
-        "bounds": "345,2227,460,2332",
+        "resource_id": "net.gsantner.markor:id/nav_quicknote",
+        "class_name": "FrameLayout",
+        "content": "QuickNote",
+        "bounds": "540,2190,810,2337",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Unordered list",
-        "bounds": "460,2227,575,2332",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Inline code",
-        "bounds": "575,2227,690,2332",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Bold",
-        "bounds": "690,2227,805,2332",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Heading 2",
-        "bounds": "805,2227,920,2332",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Heading 1",
-        "bounds": "920,2227,1035,2332",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "ImageView",
-        "content": "Horizontal line",
-        "bounds": "1035,2227,1080,2332",
+        "resource_id": "net.gsantner.markor:id/nav_more",
+        "class_name": "FrameLayout",
+        "content": "More",
+        "bounds": "810,2190,1080,2337",
         "state": ""
       }
     ]

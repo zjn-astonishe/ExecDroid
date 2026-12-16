@@ -3,8 +3,8 @@ Simplified condition system for aep pre/post UI state validation.
 
 This module provides:
 - Extraction of UI state from aep's first action (precondition)
-- Extraction of UI state from aep's last action (postcondition)
-- Serialization to documents/conditions.json
+- Extraction of the final observed UI state (postcondition)
+- Serialization to condition.json beside aep.json
 """
 
 import json
@@ -44,14 +44,35 @@ class UICondition:
     
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "UICondition":
-        """Create from dictionary."""
+        """Deserialize the canonical condition.json format."""
         return cls(
-            resource_id=data.get("resourceId"),
-            class_name=data.get("className"),
-            content=data.get("text"),
-            bounds=data.get("bounds"),
-            state=data.get("state_desc"),
+            resource_id=data["resource_id"],
+            class_name=data["class_name"],
+            content=data["content"],
+            bounds=data["bounds"],
+            state=data["state"],
         )
+
+    @classmethod
+    def from_ui_element(cls, element: Dict[str, Any]) -> "UICondition":
+        """Convert a raw accessibility element into a condition."""
+        return cls(
+            resource_id=element.get("resourceId") or "",
+            class_name=element.get("className") or "",
+            content=element.get("text") or "",
+            bounds=element.get("bounds") or "",
+            state=element.get("state_desc") or "",
+        )
+
+    def to_ui_element(self) -> Dict[str, Any]:
+        """Adapt a condition to ScreenSimilarityComputer's UI input."""
+        return {
+            "resourceId": self.resource_id or "",
+            "className": self.class_name or "",
+            "text": self.content or "",
+            "bounds": self.bounds or "",
+            "state_desc": self.state or "",
+        }
     
     def __str__(self) -> str:
         parts = []
@@ -90,18 +111,33 @@ class ScreenCondition:
             "activity_name": self.activity_name,
             "screen_width": self.screen_width,
             "screen_height": self.screen_height,
-            "ui_state": [cond.to_dict() for cond in self.ui_state] if self.ui_state else None,
+            "ui_state": [cond.to_dict() for cond in self.ui_state] if self.ui_state is not None else None,
         }
     
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "ScreenCondition":
-        """Create from dictionary."""
+        """Deserialize the canonical condition.json format."""
+        tree = data["ui_state"]
+        if tree is not None and not isinstance(tree, list):
+            raise ValueError("Condition ui_state must be a list or null")
         return cls(
-            package_name=data.get("package_name"),
-            activity_name=data.get("activity_name"),
-            screen_width=data.get("screen_width"),
-            screen_height=data.get("screen_height"),
-            ui_state=[UICondition.from_dict(cond_data) for cond_data in data.get("ui_state", [])] if data.get("ui_state") else None,
+            package_name=data["package_name"],
+            activity_name=data["activity_name"],
+            screen_width=data["screen_width"],
+            screen_height=data["screen_height"],
+            ui_state=[UICondition.from_dict(element) for element in tree] if tree is not None else None,
+        )
+
+    @classmethod
+    def from_observation(cls, observation: Dict[str, Any]) -> "ScreenCondition":
+        """Construct a condition from one raw UI observation."""
+        tree = observation.get("ui_state")
+        return cls(
+            package_name=observation.get("package_name"),
+            activity_name=observation.get("activity_name"),
+            screen_width=observation.get("screen_width"),
+            screen_height=observation.get("screen_height"),
+            ui_state=[UICondition.from_ui_element(element) for element in tree] if tree is not None else None,
         )
     
     def __str__(self) -> str:
@@ -121,10 +157,12 @@ class ScreenCondition:
             bounds_metric: str = 'manhattan',
             iou_weight: float = 0.5,
             dist_weight: float = 0.5,
-            weights_with_id: Optional[Tuple[float, float, float, float]] = None,
-            weights_without_id: Optional[Tuple[float, float, float, float]] = None,
+            weights_with_id: Optional[Tuple[float, float, float, float, float]] = None,
+            weights_without_id: Optional[Tuple[float, float, float, float, float]] = None,
             embedding_cache_size: int = 10000,
             similarity_threshold: float = 0.7,
+            *,
+            similarity_computer=None,
         ) -> bool:
         """Check if the screen condition is satisfied given the current device state."""
         if self.package_name and device_state.get("package_name") != self.package_name:
@@ -132,31 +170,41 @@ class ScreenCondition:
         if self.activity_name and device_state.get("activity_name") != self.activity_name:
             return False
         
-        # Import here to avoid circular dependency
-        from execdroid.analysis.screen_similarity import ScreenSimilarityComputer
-        
-        self.similarity_computer = ScreenSimilarityComputer(
-            match_algorithm=match_algorithm,
-            bounds_metric=bounds_metric,
-            iou_weight=iou_weight,
-            dist_weight=dist_weight,
-            weights_with_id=weights_with_id,
-            weights_without_id=weights_without_id,
-            embedding_cache_size=embedding_cache_size,
-        )
-        sim = self.similarity_computer.calculate_ui_similarity(
-            ui_state1=self.ui_state, 
-            ui_state2=device_state["ui_state"], 
-            screen_width1=self.screen_width, 
-            screen_height1=self.screen_height, 
-            screen_width2=device_state["screen_width"], 
-            screen_height2=device_state["screen_height"]
-        )
+        if not self.ui_state:
+            # A package/activity-only condition can still be checked. An empty
+            # condition object must not be mistaken for a verified UI state.
+            return bool(self.package_name or self.activity_name)
 
-        if sim < similarity_threshold:
+        tree = device_state.get("ui_state")
+        dimensions = (self.screen_width, self.screen_height,
+                      device_state.get("screen_width"), device_state.get("screen_height"))
+        if not isinstance(tree, list) or not tree or not all(
+                isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
+                for value in dimensions):
             return False
 
-        return True
+        # Reuse the executor's existing similarity model when available.
+        if similarity_computer is None:
+            from execdroid.analysis.screen_similarity import ScreenSimilarityComputer
+            similarity_computer = ScreenSimilarityComputer(
+                match_algorithm=match_algorithm,
+                bounds_metric=bounds_metric,
+                iou_weight=iou_weight,
+                dist_weight=dist_weight,
+                weights_with_id=weights_with_id,
+                weights_without_id=weights_without_id,
+                embedding_cache_size=embedding_cache_size,
+            )
+        sim = similarity_computer.calculate_ui_similarity(
+            ui_state1=[element.to_ui_element() for element in self.ui_state],
+            ui_state2=[UICondition.from_ui_element(element).to_ui_element() for element in tree],
+            screen_width1=self.screen_width,
+            screen_height1=self.screen_height,
+            screen_width2=device_state["screen_width"],
+            screen_height2=device_state["screen_height"],
+        )
+        logger.info("Condition UI similarity: %.3f (threshold %.3f)", sim, similarity_threshold)
+        return sim >= similarity_threshold
 
 
 @dataclass
@@ -180,8 +228,8 @@ class AEPCondition:
     def from_dict(cls, data: Dict[str, Any]) -> "AEPCondition":
         """Create from dictionary."""
         return cls(
-            precondition=ScreenCondition.from_dict(data["precondition"]) if data.get("precondition") else None,
-            postcondition=ScreenCondition.from_dict(data["postcondition"]) if data.get("postcondition") else None,
+            precondition=ScreenCondition.from_dict(data["precondition"]) if data["precondition"] is not None else None,
+            postcondition=ScreenCondition.from_dict(data["postcondition"]) if data["postcondition"] is not None else None,
         )
     
     def __str__(self) -> str:

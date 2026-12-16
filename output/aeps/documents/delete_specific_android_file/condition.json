@@ -122,35 +122,196 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "28,1069,1052,1395",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/coordinator_layout",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/drawer_layout",
+        "class_name": "DrawerLayout",
+        "content": "",
+        "bounds": "0,128,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,128,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,128,1080,667",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/horizontal_breadcrumb",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,257,1080,383",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,257,527,383",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/breadcrumb_text",
+        "class_name": "TextView",
+        "content": "sdk_gphone64_x86_64",
+        "bounds": "0,257,464,383",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "527,257,788,383",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/breadcrumb_text",
+        "class_name": "TextView",
+        "content": "Audiobooks",
+        "bounds": "527,257,788,383",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "HorizontalScrollView",
+        "content": "",
+        "bounds": "0,383,1080,509",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CompoundButton",
+        "content": "Images",
+        "bounds": "64,383,319,509",
+        "state": "not checked"
+      },
+      {
+        "resource_id": "",
+        "class_name": "CompoundButton",
+        "content": "Audio",
+        "bounds": "341,383,571,509",
+        "state": "not checked"
+      },
+      {
+        "resource_id": "",
+        "class_name": "CompoundButton",
+        "content": "Videos",
+        "bounds": "593,383,840,509",
+        "state": "not checked"
+      },
+      {
+        "resource_id": "",
+        "class_name": "CompoundButton",
+        "content": "Documents",
+        "bounds": "862,383,1080,509",
+        "state": "not checked"
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/header_title",
+        "class_name": "TextView",
+        "content": "Files in Audiobooks",
+        "bounds": "63,509,890,667",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/sub_menu_list",
+        "class_name": "TextView",
+        "content": "List view",
+        "bounds": "890,525,1017,651",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Show roots",
+        "bounds": "0,128,147,254",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "TextView",
-        "content": "Delete \"YTCu_fine_queen.mp3\"?",
-        "bounds": "91,1101,989,1221",
+        "content": "Audiobooks",
+        "bounds": "189,155,472,226",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.documentsui:id/buttonPanel",
-        "class_name": "ScrollView",
+        "resource_id": "com.google.android.documentsui:id/option_menu_search",
+        "class_name": "TextView",
+        "content": "Search",
+        "bounds": "827,128,954,254",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "954,128,1080,254",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/dir_list",
+        "class_name": "RecyclerView",
         "content": "",
-        "bounds": "91,1227,989,1363",
+        "bounds": "0,128,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "android:id/button2",
-        "class_name": "Button",
-        "content": "CANCEL",
-        "bounds": "577,1232,779,1358",
+        "resource_id": "com.google.android.documentsui:id/item_root",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "64,678,529,1279",
         "state": ""
       },
       {
-        "resource_id": "android:id/button1",
-        "class_name": "Button",
-        "content": "OK",
-        "bounds": "800,1232,968,1358",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "history_lecture_2023_05_25.mp3",
+        "bounds": "196,1164,497,1215",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/details",
+        "class_name": "TextView",
+        "content": "21 B",
+        "bounds": "196,1215,260,1258",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/date",
+        "class_name": "TextView",
+        "content": "15:34",
+        "bounds": "271,1215,351,1258",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/drawer_edge",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,128,32,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/container_save",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,2337,1080,2400",
         "state": ""
       }
     ]

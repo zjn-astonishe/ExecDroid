@@ -307,13 +307,8 @@ class AEPLibrary:
                 path = self.scripts_path / new_aep.script_path
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(aep_code, encoding="utf-8")
-            # Existing archived conditions are not loaded by AEP.load yet. Preserve
-            # them when refining metadata instead of writing empty conditions.
-            previous_condition = Path(old.aep_path).parent / "condition.json"
-            preserved = previous_condition.read_bytes() if previous_condition.is_file() else None
+            # Conditions are loaded, refined and saved through the AEP object.
             path = self.aep_generator.save_aep(new_aep, self.documents_path)
-            if preserved is not None and new_aep.condition.precondition is None and new_aep.condition.postcondition is None:
-                (path.parent / "condition.json").write_bytes(preserved)
             self._add_aep(new_aep, str(path), overwrite=overwrite)
             if renamed:
                 self.remove_aep(aep_name)

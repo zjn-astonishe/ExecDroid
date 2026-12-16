@@ -185,35 +185,56 @@
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time_holder",
         "class_name": "RelativeLayout",
         "content": "",
-        "bounds": "0,1722,1080,1779",
+        "bounds": "0,1516,1080,1573",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time",
         "class_name": "TextView",
         "content": "15:34",
-        "bounds": "487,1722,593,1779",
+        "bounds": "487,1516,593,1573",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
         "class_name": "ViewGroup",
         "content": "",
-        "bounds": "0,1790,1080,1970",
+        "bounds": "0,1584,1080,1764",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_sender_photo",
         "class_name": "ImageView",
         "content": "",
-        "bounds": "42,1860,147,1965",
+        "bounds": "42,1654,147,1759",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
         "class_name": "TextView",
         "content": "Book club meets next Tuesday to discuss '1984'.",
-        "bounds": "168,1795,839,1965",
+        "bounds": "168,1589,839,1759",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,1775,1080,1906",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+        "class_name": "TextView",
+        "content": "Winter is coming.",
+        "bounds": "651,1780,1038,1901",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "0,1906,1080,1970",
         "state": ""
       },
       {
@@ -226,7 +247,7 @@
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
         "class_name": "EditText",
-        "content": "Winter is coming.",
+        "content": "Type a message…",
         "bounds": "148,1991,932,2117",
         "state": ""
       },

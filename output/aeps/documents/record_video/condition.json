@@ -133,10 +133,24 @@
         "state": ""
       },
       {
-        "resource_id": "com.android.camera2:id/recording_time",
-        "class_name": "TextView",
-        "content": "00:04",
-        "bounds": "60,188,290,261",
+        "resource_id": "com.android.camera2:id/mode_options_toggle",
+        "class_name": "LinearLayout",
+        "content": "Options",
+        "bounds": "921,1925,1048,2053",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.camera2:id/three_dots",
+        "class_name": "ImageView",
+        "content": "Options",
+        "bounds": "953,1957,1016,2020",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.camera2:id/rounded_thumbnail_view",
+        "class_name": "View",
+        "content": "",
+        "bounds": "894,1741,1077,1924",
         "state": ""
       },
       {

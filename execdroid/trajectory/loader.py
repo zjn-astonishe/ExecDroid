@@ -302,7 +302,7 @@ class TrajectoryLoader:
         phone = snapshot.get("phone_state") or {}
         if not isinstance(phone, dict):
             phone = {}
-        return ScreenCondition.from_dict({
+        return ScreenCondition.from_observation({
             "package_name": snapshot.get("package_name") or phone.get("packageName"),
             "activity_name": snapshot.get("activity_name") or phone.get("currentApp"),
             "screen_width": width, "screen_height": height, "ui_state": tree,

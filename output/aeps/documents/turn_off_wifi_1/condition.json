@@ -135,7 +135,7 @@
       {
         "resource_id": "com.android.settings:id/collapsing_toolbar",
         "class_name": "FrameLayout",
-        "content": "Network & internet",
+        "content": "Internet",
         "bounds": "0,0,1080,598",
         "state": ""
       },
@@ -147,192 +147,150 @@
         "state": ""
       },
       {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Fix connectivity",
+        "bounds": "954,138,1080,264",
+        "state": ""
+      },
+      {
         "resource_id": "com.android.settings:id/recycler_view",
         "class_name": "RecyclerView",
         "content": "",
-        "bounds": "0,598,1080,2337",
+        "bounds": "0,606,1080,2059",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,598,1080,804",
+        "bounds": "0,606,1080,812",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Internet",
-        "bounds": "189,640,369,711",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/summary",
-        "class_name": "TextView",
-        "content": "Networks available",
-        "bounds": "189,711,502,762",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "LinearLayout",
-        "content": "",
-        "bounds": "0,804,1080,1010",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Calls & SMS",
-        "bounds": "189,846,473,917",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/summary",
         "class_name": "TextView",
         "content": "T-Mobile",
-        "bounds": "189,917,329,968",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "LinearLayout",
-        "content": "",
-        "bounds": "0,1010,1080,1216",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "SIMs",
-        "bounds": "189,1052,307,1123",
+        "bounds": "189,648,390,719",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": "T-Mobile",
-        "bounds": "189,1123,329,1174",
+        "content": "Mobile data won't auto‑connect",
+        "bounds": "189,719,700,770",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/settings_button",
+        "class_name": "ImageView",
+        "content": "Settings",
+        "bounds": "849,606,1038,812",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1216,1080,1371",
+        "bounds": "0,812,1080,967",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Airplane mode",
-        "bounds": "189,1258,531,1329",
+        "content": "Wi-Fi",
+        "bounds": "63,854,180,925",
         "state": ""
       },
       {
         "resource_id": "android:id/switch_widget",
         "class_name": "Switch",
         "content": "",
-        "bounds": "892,1230,1038,1356",
+        "bounds": "892,826,1038,952",
         "state": "OFF"
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1371,1080,1577",
+        "bounds": "0,967,1080,1173",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Hotspot & tethering",
-        "bounds": "189,1413,646,1484",
+        "content": "Network preferences",
+        "bounds": "63,1009,553,1080",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": "Off",
-        "bounds": "189,1484,240,1535",
+        "content": "Wi‑Fi turns back on automatically",
+        "bounds": "63,1080,605,1131",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1577,1080,1783",
+        "bounds": "0,1173,1080,1379",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Data Saver",
-        "bounds": "189,1619,444,1690",
+        "content": "Saved networks",
+        "bounds": "63,1215,436,1286",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": "Off",
-        "bounds": "189,1690,240,1741",
+        "content": "1 network",
+        "bounds": "63,1286,226,1337",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1783,1080,1989",
+        "bounds": "0,1379,1080,1585",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "VPN",
-        "bounds": "189,1825,294,1896",
+        "content": "Non-carrier data usage",
+        "bounds": "63,1421,601,1492",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": " ",
-        "bounds": "189,1896,198,1947",
+        "content": "2.38 GB used Sep 17 – Oct 15",
+        "bounds": "63,1492,554,1543",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1989,1080,2144",
+        "bounds": "0,1585,1080,2059",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Mobile plan",
-        "bounds": "63,2031,337,2102",
+        "content": "To improve device experience, apps and services can still scan for Wi‑Fi networks at any time, even when Wi‑Fi is off. This can be used, for example, to improve location-based features and services. You can change this in Wi‑Fi scanning settings.",
+        "bounds": "63,1701,1038,1987",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "LinearLayout",
-        "content": "",
-        "bounds": "0,2144,1080,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
+        "resource_id": "com.android.settings:id/settingslib_learn_more",
         "class_name": "TextView",
-        "content": "Private DNS",
-        "bounds": "63,2186,344,2257",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/summary",
-        "class_name": "TextView",
-        "content": "Automatic",
-        "bounds": "63,2257,232,2308",
+        "content": "Change",
+        "bounds": "63,1987,188,2059",
         "state": ""
       }
     ]

@@ -133,6 +133,20 @@
         "state": ""
       },
       {
+        "resource_id": "com.flauschcode.broccoli:id/toolbar_layout",
+        "class_name": "FrameLayout",
+        "content": "Mango Chicken Curry",
+        "bounds": "0,0,1080,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/backdrop",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "0,0,1080,275",
+        "state": ""
+      },
+      {
         "resource_id": "",
         "class_name": "ImageButton",
         "content": "Navigate up",
@@ -140,87 +154,108 @@
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "New Recipe",
-        "bounds": "189,166,475,237",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "resource_id": "com.flauschcode.broccoli:id/action_details_like",
         "class_name": "Button",
-        "content": "SAVE",
-        "bounds": "838,138,1069,264",
+        "content": "Mark as favorite",
+        "bounds": "848,138,975,264",
         "state": ""
       },
       {
         "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,138,1080,264",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/scroll_view",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "0,275,1080,2117",
+        "bounds": "0,275,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/new_categories",
-        "class_name": "EditText",
-        "content": "Categories",
-        "bounds": "42,275,1038,349",
+        "resource_id": "com.flauschcode.broccoli:id/details_title",
+        "class_name": "TextView",
+        "content": "Mango Chicken Curry",
+        "bounds": "42,317,1038,395",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/new_description",
-        "class_name": "EditText",
-        "content": "A delicious and healthy choice for any time of the day.",
-        "bounds": "42,405,1038,601",
+        "resource_id": "com.flauschcode.broccoli:id/details_icon_servings",
+        "class_name": "ImageView",
+        "content": "Servings",
+        "bounds": "42,437,105,494",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/new_source",
-        "class_name": "EditText",
-        "content": "Source",
-        "bounds": "42,657,1038,804",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/new_servings",
-        "class_name": "EditText",
+        "resource_id": "com.flauschcode.broccoli:id/details_servings",
+        "class_name": "TextView",
         "content": "3-4 servings",
-        "bounds": "42,860,1038,1007",
+        "bounds": "105,437,450,488",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
-        "class_name": "EditText",
+        "resource_id": "com.flauschcode.broccoli:id/details_icon_preparation_time",
+        "class_name": "ImageView",
+        "content": "Time",
+        "bounds": "450,437,513,494",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/details_preparation_time",
+        "class_name": "TextView",
         "content": "1 hrs",
-        "bounds": "42,1063,1038,1210",
+        "bounds": "526,437,608,488",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
-        "class_name": "EditText",
+        "resource_id": "com.flauschcode.broccoli:id/details_description",
+        "class_name": "TextView",
+        "content": "A delicious and healthy choice for any time of the day.",
+        "bounds": "42,536,922,587",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Ingredients",
+        "bounds": "42,642,276,705",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/ingredient_text",
+        "class_name": "TextView",
         "content": "optional ingredients",
-        "bounds": "42,1266,1038,1413",
+        "bounds": "42,718,368,769",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/new_directions",
-        "class_name": "EditText",
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Directions",
+        "bounds": "42,811,253,874",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/direction_position",
+        "class_name": "TextView",
+        "content": "1",
+        "bounds": "55,900,76,951",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/direction_text",
+        "class_name": "TextView",
         "content": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Garnish with fresh herbs for a more vibrant taste.",
-        "bounds": "42,1469,1038,1812",
+        "bounds": "102,900,1025,1080",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/new_nutritional_values",
-        "class_name": "EditText",
-        "content": "Nutrition",
-        "bounds": "42,1868,1038,2015",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/new_notes",
-        "class_name": "EditText",
-        "content": "Notes",
-        "bounds": "42,2071,1038,2117",
+        "resource_id": "com.flauschcode.broccoli:id/fab_cooking_assistant",
+        "class_name": "ImageButton",
+        "content": "Cook",
+        "bounds": "891,2148,1038,2295",
         "state": ""
       }
     ]

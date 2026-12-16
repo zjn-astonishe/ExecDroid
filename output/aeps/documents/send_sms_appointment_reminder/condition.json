@@ -185,35 +185,56 @@
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time_holder",
         "class_name": "RelativeLayout",
         "content": "",
-        "bounds": "0,1771,1080,1828",
+        "bounds": "0,1516,1080,1573",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time",
         "class_name": "TextView",
         "content": "15:34",
-        "bounds": "487,1771,593,1828",
+        "bounds": "487,1516,593,1573",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
         "class_name": "ViewGroup",
         "content": "",
-        "bounds": "0,1839,1080,1970",
+        "bounds": "0,1584,1080,1715",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_sender_photo",
         "class_name": "ImageView",
         "content": "",
-        "bounds": "42,1860,147,1965",
+        "bounds": "42,1605,147,1710",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
         "class_name": "TextView",
         "content": "Cleanliness is next to godliness.",
-        "bounds": "168,1844,828,1965",
+        "bounds": "168,1589,828,1710",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,1726,1080,1906",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+        "class_name": "TextView",
+        "content": "Your dentist appointment is scheduled for 2 PM on Thursday.",
+        "bounds": "241,1731,1038,1901",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "0,1906,1080,1970",
         "state": ""
       },
       {
@@ -226,7 +247,7 @@
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
         "class_name": "EditText",
-        "content": "Your dentist appointment is scheduled for 2 PM on Thursday.",
+        "content": "Type a message…",
         "bounds": "148,1991,932,2117",
         "state": ""
       },

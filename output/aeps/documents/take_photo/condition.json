@@ -147,6 +147,13 @@
         "state": ""
       },
       {
+        "resource_id": "com.android.camera2:id/rounded_thumbnail_view",
+        "class_name": "View",
+        "content": "",
+        "bounds": "894,1678,1077,1861",
+        "state": ""
+      },
+      {
         "resource_id": "com.android.camera2:id/shutter_button",
         "class_name": "ImageView",
         "content": "Shutter",

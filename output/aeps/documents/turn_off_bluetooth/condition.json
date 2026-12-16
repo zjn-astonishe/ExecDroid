@@ -149,9 +149,9 @@
       {
         "resource_id": "",
         "class_name": "Switch",
-        "content": "On|Bluetooth.",
+        "content": "Off|Bluetooth.",
         "bounds": "550,126,1037,284",
-        "state": "On, Not connected."
+        "state": "Off"
       },
       {
         "resource_id": "",
@@ -247,7 +247,7 @@
       {
         "resource_id": "com.android.systemui:id/clock",
         "class_name": "TextView",
-        "content": "15:34|23:34",
+        "content": "15:35|23:35",
         "bounds": "50,0,150,126",
         "state": ""
       },
@@ -289,7 +289,7 @@
       {
         "resource_id": "com.android.systemui:id/mobile_combo",
         "class_name": "FrameLayout",
-        "content": "Phone signal full.",
+        "content": "Phone three bars.",
         "bounds": "849,34,888,92",
         "state": ""
       },

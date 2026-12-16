@@ -122,35 +122,105 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "28,838,1052,1627",
+        "bounds": "0,0,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/delete_event_description",
-        "class_name": "TextView",
-        "content": "Are you sure you want to proceed with the deletion?",
-        "bounds": "154,1111,926,1217",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/buttonPanel",
-        "class_name": "ScrollView",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/main_coordinator",
+        "class_name": "ViewGroup",
         "content": "",
-        "bounds": "91,1217,989,1417",
+        "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "android:id/button2",
-        "class_name": "Button",
-        "content": "No",
-        "bounds": "569,1254,737,1380",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_holder",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "42,149,1038,275",
         "state": ""
       },
       {
-        "resource_id": "android:id/button1",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search_icon",
+        "class_name": "ImageView",
+        "content": "Search",
+        "bounds": "42,149,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Search",
+        "bounds": "147,149,626,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/go_to_today",
         "class_name": "Button",
-        "content": "Yes",
-        "bounds": "758,1254,926,1380",
+        "content": "Go to today",
+        "bounds": "668,149,795,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/change_view",
+        "class_name": "Button",
+        "content": "Change view",
+        "bounds": "795,149,922,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "922,149,1027,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/calendar_coordinator",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,296,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "i",
+        "content": "",
+        "bounds": "0,296,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_left_arrow",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "0,317,147,459",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_value",
+        "class_name": "TextView",
+        "content": "October 17 (Tue)|October 17 (Tue)",
+        "bounds": "147,317,933,459",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_right_arrow",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "933,317,1080,459",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/day_events",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,459,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.calendar.pro:id/calendar_fab",
+        "class_name": "ImageButton",
+        "content": "New Event",
+        "bounds": "891,2148,1038,2295",
         "state": ""
       }
     ]

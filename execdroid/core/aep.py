@@ -142,18 +142,27 @@ class AEP:
         )
 
     def save(self, filepath: str) -> None:
-        """Save aep to a JSON file."""
-        with open(filepath, "w", encoding="utf-8") as f:
+        """Save the AEP and its separate canonical condition file."""
+        filepath = Path(filepath)
+        with filepath.open("w", encoding="utf-8") as f:
             json.dump(self.to_dict(), f, indent=2, ensure_ascii=False)
+        self.condition.save_condition(str(filepath.parent))
         logger.info(f"💾 Saved aep '{self.name}' to {filepath}")
 
     @classmethod
     def load(cls, filepath: str) -> "AEP":
-        """Load aep from a JSON file."""
-        with open(filepath, "r", encoding="utf-8") as f:
+        """Load the AEP and its separately stored conditions."""
+        filepath = Path(filepath)
+        with filepath.open("r", encoding="utf-8") as f:
             data = json.load(f)
+        aep = cls.from_dict(data)
+        condition_path = filepath.parent / "condition.json"
+        if condition_path.exists():
+            aep.condition = AEPCondition.load_condition(str(condition_path))
+        else:
+            logger.warning("Condition file missing for AEP '%s': %s", aep.name, condition_path)
         logger.info(f"📖 Loaded aep '{data['name']}' from {filepath}")
-        return cls.from_dict(data)
+        return aep
 
     def get_summary(self) -> str:
         """Get a human-readable summary of the aep."""

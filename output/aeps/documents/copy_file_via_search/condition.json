@@ -122,84 +122,91 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "28,128,1052,2337",
+        "bounds": "0,0,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/alertTitle",
-        "class_name": "TextView",
-        "content": "Select a folder",
-        "bounds": "154,385,555,470",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/filepicker_coordinator",
-        "class_name": "ViewGroup",
-        "content": "",
-        "bounds": "91,470,989,1927",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/filepicker_breadcrumbs",
-        "class_name": "HorizontalScrollView",
-        "content": "",
-        "bounds": "91,491,989,639",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/breadcrumb_text",
-        "class_name": "TextView",
-        "content": "Internal",
-        "bounds": "138,502,320,628",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/breadcrumb_text",
-        "class_name": "TextView",
-        "content": "> Download",
-        "bounds": "320,502,562,628",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/filepicker_list",
-        "class_name": "RecyclerView",
-        "content": "",
-        "bounds": "112,639,989,1927",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/filepicker_fab_show_hidden",
-        "class_name": "ImageButton",
-        "content": "",
-        "bounds": "800,1539,947,1686",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/filepicker_fab",
-        "class_name": "ImageButton",
-        "content": "",
-        "bounds": "800,1738,947,1885",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.gallery.pro:id/buttonPanel",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/search_coordinator",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "91,1927,989,2127",
+        "bounds": "0,128,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "android:id/button2",
-        "class_name": "Button",
-        "content": "Cancel",
-        "bounds": "558,1964,737,2090",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_holder",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "42,149,1038,275",
         "state": ""
       },
       {
-        "resource_id": "android:id/button1",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "receipt_fancy_banana_copy.jpg",
+        "bounds": "147,149,858,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.gallery.pro:id/toggle_filename",
         "class_name": "Button",
-        "content": "OK",
-        "bounds": "758,1964,926,2090",
+        "content": "Toggle filename visibility",
+        "bounds": "900,149,1027,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.gallery.pro:id/search_grid",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,296,1080,860",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.gallery.pro:id/thumbnail_section",
+        "class_name": "TextView",
+        "content": "11.04.2026",
+        "bounds": "0,296,1080,437",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "0,437,360,797",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.gallery.pro:id/action_mode_close_button",
+        "class_name": "ImageView",
+        "content": "Done",
+        "bounds": "0,149,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.gallery.pro:id/actionbar_title",
+        "class_name": "TextView",
+        "content": "1 / 1",
+        "bounds": "189,128,323,296",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.gallery.pro:id/cab_delete",
+        "class_name": "Button",
+        "content": "Delete",
+        "bounds": "721,149,848,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.gallery.pro:id/cab_share",
+        "class_name": "Button",
+        "content": "Share",
+        "bounds": "848,149,975,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,149,1080,275",
         "state": ""
       }
     ]

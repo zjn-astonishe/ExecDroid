@@ -147,6 +147,13 @@
         "state": ""
       },
       {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/delete",
+        "class_name": "Button",
+        "content": "Delete",
+        "bounds": "594,148,721,274",
+        "state": ""
+      },
+      {
         "resource_id": "com.simplemobiletools.smsmessenger:id/dial_number",
         "class_name": "Button",
         "content": "Dial number",
@@ -175,6 +182,41 @@
         "state": ""
       },
       {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time_holder",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "0,1707,1080,1764",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time",
+        "class_name": "TextView",
+        "content": "15:36",
+        "bounds": "487,1707,593,1764",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,1775,1080,1906",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+        "class_name": "TextView",
+        "content": "The cake is a lie.",
+        "bounds": "668,1780,1038,1901",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "0,1906,1080,1970",
+        "state": ""
+      },
+      {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_add_attachment",
         "class_name": "ImageView",
         "content": "Attachment",
@@ -184,7 +226,7 @@
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
         "class_name": "EditText",
-        "content": "The cake is a lie.",
+        "content": "Type a message…",
         "bounds": "148,1991,932,2117",
         "state": ""
       },

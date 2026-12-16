@@ -7,6 +7,7 @@ Refines AEPs based on execution feedback and errors.
 import logging
 
 from execdroid.core.aep import AEP
+from execdroid.core.condition import AEPCondition
 from execdroid.corrector.metadata_corrector import MetadataCorrector
 from execdroid.trajectory.loader import TrajectoryLoader
 
@@ -54,6 +55,18 @@ class WorkflowCorrector:
         if query and query not in history:
             history.append(query)
         name = corrected_metadata["name"]
+        # A correction can start at the failure point, not the original start.
+        # Only replace the postcondition with a usable observation from a
+        # trajectory that explicitly reports successful completion.
+        completion = next((event for event in reversed(trajectory["events"])
+                           if event.get("type") == "ManagerPlanDetailsEvent"), {})
+        postcondition = aep.condition.postcondition
+        if completion.get("success") is True:
+            observed = loader.load_boundary_conditions()
+            if observed.postcondition is not None:
+                postcondition = observed.postcondition
+        condition = AEPCondition(precondition=aep.condition.precondition,
+                                 postcondition=postcondition)
         corrected_aep = AEP(
             name=name,
             description=corrected_metadata["description"],
@@ -62,7 +75,7 @@ class WorkflowCorrector:
             tags=set(corrected_metadata["tags"]),
             returns_value=corrected_metadata["returns_value"],
             version=str(round(float(aep.version) + 0.1, 1)),
-            condition=aep.condition, history=history,
+            condition=condition, history=history,
             plan=corrected_metadata["plan"],
             script_path=f"{name}/{name}.py",
         )

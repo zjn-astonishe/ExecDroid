@@ -122,140 +122,196 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "0,598,1080,1647",
+        "bounds": "0,0,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "net.gsantner.markor:id/new_file_dialog__root",
-        "class_name": "ScrollView",
+        "resource_id": "net.gsantner.markor:id/toolbar",
+        "class_name": "ViewGroup",
         "content": "",
-        "bounds": "42,640,1038,1441",
+        "bounds": "0,128,1080,275",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "TextView",
-        "content": "Name",
-        "bounds": "68,666,1012,709",
+        "content": "Markor",
+        "bounds": "42,166,213,237",
         "state": ""
       },
       {
-        "resource_id": "net.gsantner.markor:id/new_file_dialog__name",
-        "class_name": "EditText",
-        "content": "folder_20260408_171812",
-        "bounds": "68,696,744,804",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/new_file_dialog__ext",
-        "class_name": "EditText",
-        "content": ".md",
-        "bounds": "744,696,970,804",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Format",
-        "bounds": "68,804,1012,847",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/new_file_dialog__name_format",
-        "class_name": "EditText",
-        "content": "{{title}}",
-        "bounds": "68,834,970,942",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/new_file_dialog__name_format_spinner",
-        "class_name": "TextView",
-        "content": "Choose format",
-        "bounds": "854,856,970,919",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Type",
-        "bounds": "68,953,136,996",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/new_file_dialog__type",
-        "class_name": "Spinner",
-        "content": "",
-        "bounds": "68,996,1012,1122",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/text1",
-        "class_name": "CheckedTextView",
-        "content": "Markdown",
-        "bounds": "68,996,886,1122",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Template",
-        "bounds": "68,1133,201,1176",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/new_file_dialog__template",
-        "class_name": "Spinner",
-        "content": "",
-        "bounds": "68,1176,1012,1302",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/text1",
-        "class_name": "CheckedTextView",
-        "content": "Empty file",
-        "bounds": "68,1176,886,1302",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "- Folder is created without file extension",
-        "bounds": "68,1355,1012,1398",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "- Files and folders are not overwritten",
-        "bounds": "68,1398,1012,1441",
-        "state": ""
-      },
-      {
-        "resource_id": "net.gsantner.markor:id/buttonPanel",
-        "class_name": "ScrollView",
-        "content": "",
-        "bounds": "42,1441,1038,1605",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/button3",
+        "resource_id": "net.gsantner.markor:id/action_go_to",
         "class_name": "Button",
-        "content": "FOLDER",
-        "bounds": "74,1452,269,1594",
+        "content": "Go to",
+        "bounds": "660,138,765,264",
         "state": ""
       },
       {
-        "resource_id": "android:id/button2",
+        "resource_id": "net.gsantner.markor:id/action_sort",
         "class_name": "Button",
-        "content": "CANCEL",
-        "bounds": "636,1452,838,1594",
+        "content": "Sort by",
+        "bounds": "765,138,870,264",
         "state": ""
       },
       {
-        "resource_id": "android:id/button1",
+        "resource_id": "net.gsantner.markor:id/action_search",
         "class_name": "Button",
-        "content": "OK",
-        "bounds": "838,1452,1006,1594",
+        "content": "Search",
+        "bounds": "870,138,975,264",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageView",
+        "content": "More options",
+        "bounds": "975,138,1080,264",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/main__view_pager_container",
+        "class_name": "ViewPager",
+        "content": "",
+        "bounds": "0,275,1080,1970",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,275,1080,1970",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/ui__filesystem_dialog__list",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,275,1080,1970",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "Folder Documents /storage/emulated/0/Documents",
+        "bounds": "0,275,1080,416",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "Folder folder_20260408_171812 10/15/2023, 15:35",
+        "bounds": "0,419,1080,560",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File 2023_05_23_april_workout_routine.md 10/15/2023, 15:34",
+        "bounds": "0,563,1080,704",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File 2023_09_10_reading_list_2024.md 10/15/2023, 15:34",
+        "bounds": "0,707,1080,848",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File backup_file.md 10/15/2023, 15:34",
+        "bounds": "0,851,1080,992",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File copy_trip_reflections_recent.md 10/15/2023, 15:34",
+        "bounds": "0,995,1080,1136",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File edited_trip_reflections_recent.md 10/15/2023, 15:34",
+        "bounds": "0,1139,1080,1280",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File file_fXfg.md 10/15/2023, 15:34",
+        "bounds": "0,1283,1080,1424",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File personal_goals_2024_edited.md 10/15/2023, 15:34",
+        "bounds": "0,1427,1080,1568",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File research_paper_summary_2023_04_12.md 10/15/2023, 15:34",
+        "bounds": "0,1571,1080,1770",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File research_paper_summary_RVOK.md 10/15/2023, 15:34",
+        "bounds": "0,1773,1080,1914",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File startup_ideas_launch_2023_03_27.md 10/15/2023, 15:34",
+        "bounds": "0,1917,1080,1970",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+        "class_name": "ImageButton",
+        "content": "Create a new file or folder",
+        "bounds": "891,1781,1038,1928",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,1970,1080,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/nav_notebook",
+        "class_name": "FrameLayout",
+        "content": "Files",
+        "bounds": "0,1970,270,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/nav_todo",
+        "class_name": "FrameLayout",
+        "content": "To-Do",
+        "bounds": "270,1970,540,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/nav_quicknote",
+        "class_name": "FrameLayout",
+        "content": "QuickNote",
+        "bounds": "540,1970,810,2117",
+        "state": ""
+      },
+      {
+        "resource_id": "net.gsantner.markor:id/nav_more",
+        "class_name": "FrameLayout",
+        "content": "More",
+        "bounds": "810,1970,1080,2117",
         "state": ""
       }
     ]

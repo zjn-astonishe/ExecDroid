@@ -226,7 +226,7 @@
       {
         "resource_id": "",
         "class_name": "Spinner",
-        "content": "Mobile|Mobile Phone",
+        "content": "Callback|Callback Phone",
         "bounds": "137,1640,586,1789",
         "state": ""
       },
@@ -240,7 +240,7 @@
       {
         "resource_id": "com.google.android.contacts:id/delete_button_container",
         "class_name": "FrameLayout",
-        "content": "Delete Mobile Phone",
+        "content": "Delete Callback Phone",
         "bounds": "933,1440,1080,1587",
         "state": ""
       },

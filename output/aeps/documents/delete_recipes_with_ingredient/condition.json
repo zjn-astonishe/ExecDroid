@@ -126,135 +126,275 @@
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ScrollView",
+        "resource_id": "com.flauschcode.broccoli:id/drawer_layout",
+        "class_name": "DrawerLayout",
         "content": "",
         "bounds": "0,0,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/toolbar_layout",
-        "class_name": "FrameLayout",
-        "content": "Moroccan Chickpea Stew",
-        "bounds": "0,0,1080,275",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/backdrop",
-        "class_name": "ImageView",
-        "content": "Recipe photo",
-        "bounds": "0,0,1080,275",
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "ImageButton",
-        "content": "Navigate up",
+        "content": "Open navigation drawer",
         "bounds": "0,128,147,275",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/action_details_like",
-        "class_name": "Button",
-        "content": "Mark as favorite",
-        "bounds": "848,138,975,264",
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Recipes",
+        "bounds": "189,166,382,237",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "ImageView",
-        "content": "More options",
-        "bounds": "975,138,1080,264",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/scroll_view",
         "class_name": "ScrollView",
         "content": "",
         "bounds": "0,275,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/details_title",
-        "class_name": "TextView",
-        "content": "Moroccan Chickpea Stew",
-        "bounds": "42,317,1038,395",
+        "resource_id": "com.flauschcode.broccoli:id/spinner",
+        "class_name": "Spinner",
+        "content": "Categories",
+        "bounds": "42,285,953,411",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/details_icon_servings",
+        "resource_id": "android:id/text1",
+        "class_name": "TextView",
+        "content": "All recipes",
+        "bounds": "42,312,827,383",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "Button",
+        "content": "Search",
+        "bounds": "953,285,1080,411",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/recycler_view",
+        "class_name": "RecyclerView",
+        "content": "Recipes",
+        "bounds": "0,422,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,443,1059,758",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
         "class_name": "ImageView",
-        "content": "Servings",
-        "bounds": "42,437,105,494",
+        "content": "Recipe photo",
+        "bounds": "21,443,336,758",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/details_servings",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
         "class_name": "TextView",
-        "content": "2 servings",
-        "bounds": "105,437,419,488",
+        "content": "Avocado Toast with Egg",
+        "bounds": "336,494,1059,562",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/details_icon_preparation_time",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "bounds": "336,562,1059,656",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,656,1059,707",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,779,1059,1094",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
         "class_name": "ImageView",
-        "content": "Time",
-        "bounds": "419,437,482,494",
+        "content": "Recipe photo",
+        "bounds": "21,779,336,1094",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/details_preparation_time",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
         "class_name": "TextView",
-        "content": "2 hrs",
-        "bounds": "495,437,577,488",
+        "content": "Chicken Alfredo Pasta",
+        "bounds": "336,830,1059,898",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/details_description",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
         "class_name": "TextView",
         "content": "A delicious and healthy choice for any time of the day.",
-        "bounds": "42,536,922,587",
+        "bounds": "336,898,1059,992",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,992,1059,1043",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "TextView",
-        "content": "Ingredients",
-        "bounds": "42,642,276,705",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,1115,1059,1430",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/ingredient_text",
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,1115,336,1430",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
         "class_name": "TextView",
-        "content": "see directions",
-        "bounds": "42,718,273,769",
+        "content": "Eggplant Parmesan",
+        "bounds": "336,1166,1059,1234",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "A delicious and healthy choice for any time of the day.",
+        "bounds": "336,1234,1059,1328",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,1328,1059,1379",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "TextView",
-        "content": "Directions",
-        "bounds": "42,811,253,874",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,1451,1059,1766",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/direction_position",
-        "class_name": "TextView",
-        "content": "1",
-        "bounds": "55,900,76,951",
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,1451,336,1766",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/direction_text",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
         "class_name": "TextView",
-        "content": "Sauté onions, garlic, carrots, and spices. Add canned chickpeas, diced tomatoes, and vegetable broth. Simmer until flavors meld. Garnish with fresh herbs for a more vibrant taste.",
-        "bounds": "102,900,1025,1080",
+        "content": "Kale and Quinoa Salad",
+        "bounds": "336,1502,1059,1570",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/fab_cooking_assistant",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "bounds": "336,1570,1059,1664",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,1664,1059,1715",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,1787,1059,2102",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,1787,336,2102",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Kale and Quinoa Salad",
+        "bounds": "336,1838,1059,1906",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "A quick and easy meal, perfect for busy weekdays.",
+        "bounds": "336,1906,1059,2000",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,2000,1059,2051",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,2123,1059,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,2123,336,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Moroccan Chickpea Stew",
+        "bounds": "336,2174,1059,2242",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "A delicious and healthy choice for any time of the day.",
+        "bounds": "336,2242,1059,2336",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
         "class_name": "ImageButton",
-        "content": "Cook",
+        "content": "New Recipe",
         "bounds": "891,2148,1038,2295",
         "state": ""
       }

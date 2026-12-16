@@ -76,15 +76,15 @@ class AEPExecutorAblation:
         parameters = parameters or {}
         
         # Get and format device state
-        _, _, a11y_tree, _ = await self.tools_instance.get_state()
+        device_state = await self._get_condition_state()
         context = ExecutionContext(
-            device_state=a11y_tree,
+            device_state=device_state["ui_state"],
             executed_aep=aep.name,
         )
         
         # Step 1: Resolve conditions (preconditions and postconditions)
         precondition_result = self._resolve_condition(
-            aep.condition.precondition, context.device_state
+            aep.condition.precondition, device_state
         )
         if not precondition_result["success"]:
             self.execution_history.append(ExecutionResult(
@@ -132,10 +132,17 @@ class AEPExecutorAblation:
             resolved_actions, context, aep.name
         )
         
+        # Preserve action/script failures; verify the final state only after
+        # successful execution. An unspecified postcondition needs no check.
+        if not self.execution_history or not self.execution_history[-1].success:
+            return self.execution_history
+        if aep.condition.postcondition is None:
+            return self.execution_history
+
         # Step 5: Check postconditions
-        _, _, a11y_tree, _ = await self.tools_instance.get_state()
+        device_state = await self._get_condition_state()
         post_condition_result = self._resolve_condition(
-            aep.condition.postcondition, a11y_tree
+            aep.condition.postcondition, device_state
         )
         if not post_condition_result["success"]:
             execution_result = ExecutionResult(
@@ -144,7 +151,7 @@ class AEPExecutorAblation:
                 successful_actions=self.execution_history[-1].successful_actions,
                 failed_action=self.execution_history[-1].failed_action,
                 error=f"Postcondition check failed: {post_condition_result['error']}",
-                context=ExecutionContext(device_state=a11y_tree, executed_aep=aep.name),
+                context=ExecutionContext(device_state=device_state["ui_state"], executed_aep=aep.name),
                 return_values=self.execution_history[-1].return_values if self.execution_history else None,
                 execution_time=time.time() - start_time,
             )
@@ -152,6 +159,19 @@ class AEPExecutorAblation:
         
         return self.execution_history
     
+    async def _get_condition_state(self) -> Dict[str, Any]:
+        """Capture the raw UI tree and its corresponding device metadata."""
+        _, _, tree, phone = await self.tools_instance.get_state()
+        phone = phone if isinstance(phone, dict) else {}
+        return {
+            "package_name": phone.get("packageName"),
+            # Historical conditions store the display name, not Activity class.
+            "activity_name": phone.get("currentApp"),
+            "screen_width": self.tools_instance.screen_width,
+            "screen_height": self.tools_instance.screen_height,
+            "ui_state": tree,
+        }
+
     def _resolve_condition(
         self,
         condition: ScreenCondition,
@@ -160,11 +180,15 @@ class AEPExecutorAblation:
         """Check if a condition is satisfied."""
         if condition is None:
             return {"success": True}
-        if not condition.check(device_state):
-            return {
-                "success": False,
-                "error": f"Condition '{condition}' not satisfied",
-            }
+        try:
+            satisfied = condition.check(
+                device_state, similarity_computer=self.action_executor.similarity_computer
+            )
+        except Exception as exc:
+            logger.warning("Condition verification failed: %s", exc)
+            return {"success": False, "error": f"Condition verification error: {exc}"}
+        if not satisfied:
+            return {"success": False, "error": "Screen condition not satisfied"}
         return {"success": True}
 
     def _call_aep_script(

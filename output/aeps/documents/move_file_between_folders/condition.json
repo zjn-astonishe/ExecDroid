@@ -164,14 +164,28 @@
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,257,485,383",
+        "bounds": "0,257,527,383",
         "state": ""
       },
       {
         "resource_id": "com.google.android.documentsui:id/breadcrumb_text",
         "class_name": "TextView",
         "content": "sdk_gphone64_x86_64",
-        "bounds": "0,257,485,383",
+        "bounds": "0,257,464,383",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "527,257,680,383",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.documentsui:id/breadcrumb_text",
+        "class_name": "TextView",
+        "content": "DCIM",
+        "bounds": "527,257,680,383",
         "state": ""
       },
       {
@@ -212,7 +226,7 @@
       {
         "resource_id": "com.google.android.documentsui:id/header_title",
         "class_name": "TextView",
-        "content": "Files on sdk_gphone64_x86_64",
+        "content": "Files in DCIM",
         "bounds": "63,509,890,667",
         "state": ""
       },
@@ -233,8 +247,8 @@
       {
         "resource_id": "",
         "class_name": "TextView",
-        "content": "sdk_gphone64_x86_64",
-        "bounds": "189,155,730,226",
+        "content": "DCIM",
+        "bounds": "189,155,320,226",
         "state": ""
       },
       {
@@ -262,182 +276,28 @@
         "resource_id": "com.google.android.documentsui:id/item_root",
         "class_name": "CardView",
         "content": "",
-        "bounds": "64,678,529,805",
+        "bounds": "64,678,529,1279",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Alarms",
-        "bounds": "188,716,305,767",
+        "content": "nature_pics.jpg",
+        "bounds": "196,1164,447,1215",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "551,678,1016,805",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
+        "resource_id": "com.google.android.documentsui:id/details",
         "class_name": "TextView",
-        "content": "Android",
-        "bounds": "675,716,804,767",
+        "content": "21 B",
+        "bounds": "196,1215,260,1258",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "64,827,529,954",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
+        "resource_id": "com.google.android.documentsui:id/date",
         "class_name": "TextView",
-        "content": "Audiobooks",
-        "bounds": "188,865,384,916",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "551,827,1016,954",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "DCIM",
-        "bounds": "675,865,765,916",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "64,976,529,1103",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Documents",
-        "bounds": "188,1014,375,1065",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "551,976,1016,1103",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Download",
-        "bounds": "675,1014,839,1065",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "64,1125,529,1252",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Movies",
-        "bounds": "188,1163,307,1214",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "551,1125,1016,1252",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Music",
-        "bounds": "675,1163,774,1214",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "64,1274,529,1401",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Notifications",
-        "bounds": "188,1312,397,1363",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "551,1274,1016,1401",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Pictures",
-        "bounds": "675,1312,810,1363",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "64,1423,529,1550",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Podcasts",
-        "bounds": "188,1461,342,1512",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "551,1423,1016,1550",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Recordings",
-        "bounds": "675,1461,861,1512",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.documentsui:id/item_root",
-        "class_name": "CardView",
-        "content": "",
-        "bounds": "64,1572,529,1699",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "Ringtones",
-        "bounds": "188,1610,353,1661",
+        "content": "15:34",
+        "bounds": "271,1215,351,1258",
         "state": ""
       },
       {

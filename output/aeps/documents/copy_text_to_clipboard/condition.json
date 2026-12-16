@@ -292,48 +292,6 @@
         "content": "Clear search box",
         "bounds": "886,160,1023,297",
         "state": ""
-      },
-      {
-        "resource_id": "android:id/floating_popup_container",
-        "class_name": "RelativeLayout",
-        "content": "",
-        "bounds": "141,317,837,443",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "LinearLayout",
-        "content": "Cut",
-        "bounds": "141,317,269,443",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "LinearLayout",
-        "content": "Copy",
-        "bounds": "269,317,411,443",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "LinearLayout",
-        "content": "Paste",
-        "bounds": "411,317,563,443",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "LinearLayout",
-        "content": "Share",
-        "bounds": "563,317,716,443",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/overflow",
-        "class_name": "ImageButton",
-        "content": "More options",
-        "bounds": "716,317,837,443",
-        "state": ""
       }
     ]
   }

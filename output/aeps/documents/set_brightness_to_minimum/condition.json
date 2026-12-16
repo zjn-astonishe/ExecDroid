@@ -144,7 +144,7 @@
         "class_name": "SeekBar",
         "content": "Display brightness",
         "bounds": "42,357,1038,483",
-        "state": "100%"
+        "state": "0%"
       },
       {
         "resource_id": "com.android.systemui:id/qs_pager",
@@ -310,7 +310,7 @@
       {
         "resource_id": "com.android.systemui:id/clock",
         "class_name": "TextView",
-        "content": "15:34|23:34",
+        "content": "15:35|23:35",
         "bounds": "42,27,299,315",
         "state": ""
       },
@@ -331,7 +331,7 @@
       {
         "resource_id": "com.android.systemui:id/mobile_combo",
         "class_name": "FrameLayout",
-        "content": "Phone signal full.",
+        "content": "Phone two bars.",
         "bounds": "860,254,899,312",
         "state": ""
       },

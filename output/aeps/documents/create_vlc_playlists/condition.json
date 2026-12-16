@@ -129,147 +129,140 @@
         "resource_id": "org.videolan.vlc:id/coordinator",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "0,128,1080,2400",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/header_list_title",
+        "class_name": "TextView",
+        "content": "Documentary Insights Essentials|Album: Documentary Insights Essentials",
+        "bounds": "420,296,1038,429",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/duration",
+        "class_name": "TextView",
+        "content": "3min 23s |Duration: 3 minutes 23 seconds",
+        "bounds": "420,440,581,491",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/play_btn",
+        "class_name": "Button",
+        "content": "PLAY",
+        "bounds": "42,643,273,769",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/btn_shuffle",
+        "class_name": "ImageView",
+        "content": "Shuffle all",
+        "bounds": "315,653,421,759",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/btn_add_playlist",
+        "class_name": "ImageView",
+        "content": "Add to playlist",
+        "bounds": "442,653,548,759",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/btn_favorite",
+        "class_name": "ImageView",
+        "content": "Add to favorites",
+        "bounds": "569,653,675,759",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,128,147,275",
         "state": ""
       },
       {
         "resource_id": "org.videolan.vlc:id/ml_menu_filter",
         "class_name": "Button",
         "content": "Search…",
-        "bounds": "721,138,848,264",
+        "bounds": "953,138,1080,264",
         "state": ""
       },
       {
-        "resource_id": "org.videolan.vlc:id/ml_menu_display_options",
-        "class_name": "Button",
-        "content": "Display settings",
-        "bounds": "848,138,975,264",
+        "resource_id": "org.videolan.vlc:id/songs",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,811,1080,2337",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "ImageView",
-        "content": "More options",
-        "bounds": "975,138,1080,264",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/audio_list",
-        "class_name": "GridView",
-        "content": "",
-        "bounds": "0,275,1080,2322",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/container",
         "class_name": "ViewGroup",
-        "content": "Playlist: Documentary Insights Essentials, 2 tracks",
-        "bounds": "42,390,535,1025",
+        "content": "Video: footage_7__copy, Duration: 2 minutes 17 seconds",
+        "bounds": "0,811,1080,979",
         "state": ""
       },
       {
-        "resource_id": "org.videolan.vlc:id/mainActionButton",
+        "resource_id": "org.videolan.vlc:id/item_move",
         "class_name": "ImageView",
-        "content": "Play all",
-        "bounds": "400,746,526,872",
+        "content": "More Actions",
+        "bounds": "42,845,142,945",
         "state": ""
       },
       {
         "resource_id": "org.videolan.vlc:id/title",
         "class_name": "TextView",
-        "content": "Documentary Insights Essentials",
-        "bounds": "53,904,409,961",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/subtitle",
-        "class_name": "TextView",
-        "content": "2 tracks · 3:23",
-        "bounds": "53,961,409,1004",
+        "content": "footage_7__copy",
+        "bounds": "352,845,912,902",
         "state": ""
       },
       {
         "resource_id": "org.videolan.vlc:id/item_more",
         "class_name": "ImageView",
         "content": "More Actions",
-        "bounds": "430,920,514,1004",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/container",
-        "class_name": "ViewGroup",
-        "content": "Playlist: Gaming Sessions Essentials, 2 tracks",
-        "bounds": "42,1145,535,1780",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/mainActionButton",
-        "class_name": "ImageView",
-        "content": "Play all",
-        "bounds": "400,1501,526,1627",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/title",
-        "class_name": "TextView",
-        "content": "Gaming Sessions Essentials",
-        "bounds": "53,1659,409,1716",
+        "bounds": "954,811,1080,979",
         "state": ""
       },
       {
         "resource_id": "org.videolan.vlc:id/subtitle",
         "class_name": "TextView",
-        "content": "2 tracks · 2:51",
-        "bounds": "53,1716,409,1759",
+        "content": "2:17",
+        "bounds": "352,902,912,945",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ViewGroup",
+        "content": "Video: backup_moment_69_, Duration: 1 minutes 6 seconds",
+        "bounds": "0,979,1080,1147",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/item_move",
+        "class_name": "ImageView",
+        "content": "More Actions",
+        "bounds": "42,1013,142,1113",
+        "state": ""
+      },
+      {
+        "resource_id": "org.videolan.vlc:id/title",
+        "class_name": "TextView",
+        "content": "backup_moment_69_",
+        "bounds": "352,1013,912,1070",
         "state": ""
       },
       {
         "resource_id": "org.videolan.vlc:id/item_more",
         "class_name": "ImageView",
         "content": "More Actions",
-        "bounds": "430,1675,514,1759",
+        "bounds": "954,979,1080,1147",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ViewGroup",
-        "content": "",
-        "bounds": "0,2190,1080,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/nav_video",
-        "class_name": "FrameLayout",
-        "content": "Video",
-        "bounds": "0,2190,216,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/nav_audio",
-        "class_name": "FrameLayout",
-        "content": "Audio",
-        "bounds": "216,2190,432,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/nav_directories",
-        "class_name": "FrameLayout",
-        "content": "Browse",
-        "bounds": "432,2190,648,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/nav_playlists",
-        "class_name": "FrameLayout",
-        "content": "Playlists",
-        "bounds": "648,2190,864,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "org.videolan.vlc:id/nav_more",
-        "class_name": "FrameLayout",
-        "content": "More",
-        "bounds": "864,2190,1080,2337",
+        "resource_id": "org.videolan.vlc:id/subtitle",
+        "class_name": "TextView",
+        "content": "1:06",
+        "bounds": "352,1070,912,1113",
         "state": ""
       }
     ]

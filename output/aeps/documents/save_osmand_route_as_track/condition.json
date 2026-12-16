@@ -126,157 +126,339 @@
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/touch_outside",
-        "class_name": "View",
-        "content": "Close the dialog",
-        "bounds": "0,128,1080,1350",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/content_container",
-        "class_name": "FrameLayout",
+        "resource_id": "net.osmand.plus:id/drawer_layout",
+        "class_name": "DrawerLayout",
         "content": "",
-        "bounds": "0,1350,1080,2337",
+        "bounds": "0,0,1080,2337",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1350,1080,2337",
+        "bounds": "0,0,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/scroll_view",
+        "resource_id": "net.osmand.plus:id/MapLayersView",
+        "class_name": "View",
+        "content": "Map",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/pager",
+        "class_name": "ViewPager",
+        "content": "",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/main_view",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,233,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/route_menu_bottom_scroll",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "0,1390,1080,2179",
+        "bounds": "0,275,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/title",
+        "resource_id": "net.osmand.plus:id/distance",
         "class_name": "TextView",
-        "content": "Save as new track",
-        "bounds": "0,1390,1080,1527",
+        "content": "17.1 km",
+        "bounds": "165,296,366,353",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/name_edit_text",
-        "class_name": "EditText",
-        "content": "Sun 15 Oct 2023",
-        "bounds": "42,1527,1038,1673",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/title",
+        "resource_id": "net.osmand.plus:id/distance_desc",
         "class_name": "TextView",
-        "content": "Select folder",
-        "bounds": "0,1727,899,1778",
+        "content": "Total distance",
+        "bounds": "165,353,366,396",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/select_folder_button",
+        "resource_id": "net.osmand.plus:id/time",
         "class_name": "TextView",
-        "content": "List",
-        "bounds": "899,1705,1080,1800",
+        "content": "20 min",
+        "bounds": "692,296,899,353",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/recycler_view",
-        "class_name": "RecyclerView",
+        "resource_id": "net.osmand.plus:id/time_desc",
+        "class_name": "TextView",
+        "content": "Arrive at 15:57",
+        "bounds": "692,353,899,396",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/chart",
+        "class_name": "ViewGroup",
         "content": "",
-        "bounds": "0,1800,1080,1958",
+        "bounds": "13,417,1067,732",
         "state": ""
       },
       {
-        "resource_id": "",
+        "resource_id": "net.osmand.plus:id/details_button",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "42,1800,305,1958",
+        "bounds": "55,764,519,859",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/outlineRect",
-        "class_name": "ImageView",
-        "content": "Add to group",
-        "bounds": "42,1800,305,1958",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/groupName",
+        "resource_id": "net.osmand.plus:id/details_button_descr",
         "class_name": "TextView",
-        "content": "Tracks",
-        "bounds": "42,1800,305,1935",
+        "content": "Details",
+        "bounds": "55,764,519,859",
         "state": ""
       },
       {
-        "resource_id": "",
+        "resource_id": "net.osmand.plus:id/start_button",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "326,1800,589,1958",
+        "bounds": "561,764,1025,859",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/outlineRect",
-        "class_name": "ImageView",
-        "content": "Add to group",
-        "bounds": "326,1800,589,1958",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/groupName",
+        "resource_id": "net.osmand.plus:id/start_button_descr",
         "class_name": "TextView",
-        "content": "Add new folder",
-        "bounds": "326,1800,589,1935",
+        "content": "Start",
+        "bounds": "561,764,1025,859",
         "state": ""
       },
       {
-        "resource_id": "",
+        "resource_id": "net.osmand.plus:id/average_text",
+        "class_name": "TextView",
+        "content": "911 m",
+        "bounds": "165,901,395,952",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/average_desc",
+        "class_name": "TextView",
+        "content": "Average altitude",
+        "bounds": "165,952,395,995",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/range_text",
+        "class_name": "TextView",
+        "content": "466 m - 1603 m",
+        "bounds": "692,901,952,952",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/range_desc",
+        "class_name": "TextView",
+        "content": "Altitude range",
+        "bounds": "692,952,952,995",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/ascent_text",
+        "class_name": "TextView",
+        "content": "15 m",
+        "bounds": "165,1052,248,1103",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/ascent_desc",
+        "class_name": "TextView",
+        "content": "Uphill",
+        "bounds": "165,1103,248,1146",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/descent_text",
+        "class_name": "TextView",
+        "content": "1146 m",
+        "bounds": "692,1052,817,1103",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/descent_desc",
+        "class_name": "TextView",
+        "content": "Downhill",
+        "bounds": "692,1103,817,1146",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/analyse_button",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "55,1199,1025,1294",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/analyse_button_descr",
+        "class_name": "TextView",
+        "content": "Analyze on map",
+        "bounds": "55,1199,1025,1294",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_title",
+        "class_name": "TextView",
+        "content": "Road type",
+        "bounds": "13,1375,290,1432",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_details_button",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "42,2021,1038,2147",
+        "bounds": "783,1352,1067,1455",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_details",
+        "class_name": "TextView",
+        "content": "Details",
+        "bounds": "804,1352,962,1455",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/chart",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "13,1479,1067,1665",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_title",
+        "class_name": "TextView",
+        "content": "Surface",
+        "bounds": "13,1756,247,1813",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_details_button",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "783,1733,1067,1836",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_details",
+        "class_name": "TextView",
+        "content": "Details",
+        "bounds": "804,1733,962,1836",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/chart",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "13,1860,1067,2046",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_title",
+        "class_name": "TextView",
+        "content": "Smoothness",
+        "bounds": "13,2137,339,2194",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_details_button",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "783,2114,1067,2217",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/info_type_details",
+        "class_name": "TextView",
+        "content": "Details",
+        "bounds": "804,2114,962,2217",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/chart",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "13,2241,1067,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/back_button",
+        "class_name": "ImageView",
+        "content": "Close",
+        "bounds": "21,149,126,254",
         "state": ""
       },
       {
         "resource_id": "net.osmand.plus:id/title",
         "class_name": "TextView",
-        "content": "Show on map",
-        "bounds": "74,2053,848,2110",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/compound_button",
-        "class_name": "Switch",
         "content": "",
-        "bounds": "880,2021,1006,2147",
-        "state": "ON"
-      },
-      {
-        "resource_id": "net.osmand.plus:id/button_wrapper",
-        "class_name": "LinearLayout",
-        "content": "",
-        "bounds": "42,2195,519,2321",
+        "bounds": "147,168,702,235",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/button_text",
-        "class_name": "TextView",
-        "content": "Cancel",
-        "bounds": "192,2210,369,2305",
+        "resource_id": "net.osmand.plus:id/print_route",
+        "class_name": "ImageView",
+        "content": "Print route",
+        "bounds": "734,149,839,254",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/button_wrapper",
-        "class_name": "LinearLayout",
-        "content": "",
-        "bounds": "561,2195,1038,2321",
+        "resource_id": "net.osmand.plus:id/save_as_gpx",
+        "class_name": "ImageView",
+        "content": "Save as new track file",
+        "bounds": "839,149,944,254",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/button_text",
-        "class_name": "TextView",
-        "content": "Save",
-        "bounds": "727,2210,871,2305",
+        "resource_id": "net.osmand.plus:id/share_as_gpx",
+        "class_name": "ImageView",
+        "content": "Share route as GPX file",
+        "bounds": "944,149,1049,254",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/back_button_flow",
+        "class_name": "ImageButton",
+        "content": "Back",
+        "bounds": "21,149,126,254",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/print_route_flow",
+        "class_name": "ImageButton",
+        "content": "Print route",
+        "bounds": "734,149,839,254",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/save_as_gpx_flow",
+        "class_name": "ImageButton",
+        "content": "Save as new track file",
+        "bounds": "839,149,944,254",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/share_as_gpx_flow",
+        "class_name": "ImageButton",
+        "content": "Share route as GPX file",
+        "bounds": "944,149,1049,254",
         "state": ""
       }
     ]

@@ -142,14 +142,14 @@
       {
         "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search_icon",
         "class_name": "ImageView",
-        "content": "Back",
+        "content": "Search",
         "bounds": "42,149,147,275",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search",
         "class_name": "EditText",
-        "content": "Call with Dr. Smith",
+        "content": "Search",
         "bounds": "147,149,626,275",
         "state": ""
       },
@@ -508,62 +508,6 @@
         "class_name": "ImageButton",
         "content": "New Event",
         "bounds": "891,2148,1038,2295",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/search_holder",
-        "class_name": "RelativeLayout",
-        "content": "",
-        "bounds": "0,296,1080,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/search_results_list",
-        "class_name": "RecyclerView",
-        "content": "",
-        "bounds": "0,296,1080,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/event_section_title",
-        "class_name": "TextView",
-        "content": "OCTOBER",
-        "bounds": "0,296,1080,417",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/event_section_title",
-        "class_name": "TextView",
-        "content": "22 Sunday",
-        "bounds": "42,417,1080,479",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_holder",
-        "class_name": "ViewGroup",
-        "content": "",
-        "bounds": "42,479,1038,656",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_title",
-        "class_name": "TextView",
-        "content": "Call with Dr. Smith",
-        "bounds": "105,479,1038,548",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_time",
-        "class_name": "TextView",
-        "content": "16:00 - 17:00",
-        "bounds": "105,548,318,602",
-        "state": ""
-      },
-      {
-        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_description",
-        "class_name": "TextView",
-        "content": "We will understand product launch. Please bring relevant documents.",
-        "bounds": "105,602,1038,656",
         "state": ""
       }
     ]

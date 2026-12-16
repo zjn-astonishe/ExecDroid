@@ -149,7 +149,7 @@
       {
         "resource_id": "com.google.android.deskclock:id/timer_setup_time",
         "class_name": "TextView",
-        "content": "01h 73m 93s|1 hour, 73 minutes, 93 seconds",
+        "content": "17h 39m 37s|17 hours, 39 minutes, 37 seconds",
         "bounds": "127,296,954,670",
         "state": ""
       },
@@ -233,7 +233,7 @@
       {
         "resource_id": "com.google.android.deskclock:id/timer_setup_delete",
         "class_name": "Button",
-        "content": "⌫|Backspace 3",
+        "content": "⌫|Backspace 7",
         "bounds": "683,1511,949,1777",
         "state": ""
       },

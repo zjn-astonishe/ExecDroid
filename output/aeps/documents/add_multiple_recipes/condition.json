@@ -126,135 +126,177 @@
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ScrollView",
+        "resource_id": "com.flauschcode.broccoli:id/drawer_layout",
+        "class_name": "DrawerLayout",
         "content": "",
         "bounds": "0,0,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/toolbar_layout",
-        "class_name": "FrameLayout",
-        "content": "Quick Fried Rice",
-        "bounds": "0,0,1080,275",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/backdrop",
-        "class_name": "ImageView",
-        "content": "Recipe photo",
-        "bounds": "0,0,1080,275",
+        "resource_id": "",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "ImageButton",
-        "content": "Navigate up",
+        "content": "Open navigation drawer",
         "bounds": "0,128,147,275",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/action_details_like",
-        "class_name": "Button",
-        "content": "Mark as favorite",
-        "bounds": "848,138,975,264",
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Recipes",
+        "bounds": "189,166,382,237",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "ImageView",
-        "content": "More options",
-        "bounds": "975,138,1080,264",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/scroll_view",
         "class_name": "ScrollView",
         "content": "",
         "bounds": "0,275,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/details_title",
+        "resource_id": "com.flauschcode.broccoli:id/spinner",
+        "class_name": "Spinner",
+        "content": "Categories",
+        "bounds": "42,285,953,411",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/text1",
+        "class_name": "TextView",
+        "content": "All recipes",
+        "bounds": "42,312,827,383",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "Button",
+        "content": "Search",
+        "bounds": "953,285,1080,411",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/recycler_view",
+        "class_name": "RecyclerView",
+        "content": "Recipes",
+        "bounds": "0,422,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,443,1059,758",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,443,336,758",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Butternut Squash Soup",
+        "bounds": "336,494,1059,562",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
+        "class_name": "TextView",
+        "content": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "bounds": "336,562,1059,656",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,656,1059,707",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,779,1059,1094",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,779,336,1094",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
         "class_name": "TextView",
         "content": "Quick Fried Rice",
-        "bounds": "42,317,1038,395",
+        "bounds": "336,830,1059,898",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/details_icon_servings",
-        "class_name": "ImageView",
-        "content": "Servings",
-        "bounds": "42,437,105,494",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/details_servings",
-        "class_name": "TextView",
-        "content": "6 servings",
-        "bounds": "105,437,419,488",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/details_icon_preparation_time",
-        "class_name": "ImageView",
-        "content": "Time",
-        "bounds": "419,437,482,494",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/details_preparation_time",
-        "class_name": "TextView",
-        "content": "2 hrs",
-        "bounds": "495,437,577,488",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/details_description",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
         "class_name": "TextView",
         "content": "A quick and easy meal, perfect for busy weekdays.",
-        "bounds": "42,536,870,587",
+        "bounds": "336,898,1059,992",
+        "state": ""
+      },
+      {
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
+        "class_name": "TextView",
+        "content": "",
+        "bounds": "336,992,1059,1043",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "TextView",
-        "content": "Ingredients",
-        "bounds": "42,642,276,705",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,1115,1059,1430",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/ingredient_text",
-        "class_name": "TextView",
-        "content": "see directions",
-        "bounds": "42,718,273,769",
+        "resource_id": "com.flauschcode.broccoli:id/card_image",
+        "class_name": "ImageView",
+        "content": "Recipe photo",
+        "bounds": "21,1115,336,1430",
         "state": ""
       },
       {
-        "resource_id": "",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
         "class_name": "TextView",
-        "content": "Directions",
-        "bounds": "42,811,253,874",
+        "content": "Vegetable Stir Fry with Tofu",
+        "bounds": "336,1132,1059,1268",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/direction_position",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_description",
         "class_name": "TextView",
-        "content": "1",
-        "bounds": "55,900,76,951",
+        "content": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "bounds": "336,1268,1059,1362",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/direction_text",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_source",
         "class_name": "TextView",
-        "content": "Sauté cooked rice with vegetables, add soy sauce and scrambled eggs. Toss until hot. Feel free to substitute with ingredients you have on hand.",
-        "bounds": "102,900,1025,1037",
+        "content": "",
+        "bounds": "336,1362,1059,1413",
         "state": ""
       },
       {
-        "resource_id": "com.flauschcode.broccoli:id/fab_cooking_assistant",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
         "class_name": "ImageButton",
-        "content": "Cook",
+        "content": "New Recipe",
         "bounds": "891,2148,1038,2295",
         "state": ""
       }

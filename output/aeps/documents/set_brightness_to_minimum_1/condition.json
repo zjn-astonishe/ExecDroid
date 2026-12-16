@@ -126,234 +126,220 @@
         "state": ""
       },
       {
-        "resource_id": "com.android.settings:id/settings_homepage_container",
+        "resource_id": "com.android.settings:id/content_parent",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "0,128,1080,2337",
+        "bounds": "0,0,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.android.settings:id/search_action_bar",
-        "class_name": "ViewGroup",
-        "content": "",
-        "bounds": "42,170,1038,307",
+        "resource_id": "com.android.settings:id/collapsing_toolbar",
+        "class_name": "FrameLayout",
+        "content": "Display",
+        "bounds": "0,0,1080,598",
         "state": ""
       },
       {
-        "resource_id": "com.android.settings:id/search_action_bar_title",
-        "class_name": "TextView",
-        "content": "Search settings",
-        "bounds": "200,203,553,274",
-        "state": ""
-      },
-      {
-        "resource_id": "com.android.settings:id/main_content_scrollable_container",
-        "class_name": "ScrollView",
-        "content": "",
-        "bounds": "0,349,1080,2337",
-        "state": ""
-      },
-      {
-        "resource_id": "com.android.settings:id/homepage_container",
-        "class_name": "LinearLayout",
-        "content": "",
-        "bounds": "0,349,1080,2337",
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,128,147,275",
         "state": ""
       },
       {
         "resource_id": "com.android.settings:id/recycler_view",
         "class_name": "RecyclerView",
         "content": "",
-        "bounds": "0,349,1080,2337",
+        "bounds": "0,598,1080,2337",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,349,1080,507",
+        "bounds": "0,640,1080,733",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Network & internet",
-        "bounds": "189,349,625,401",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/summary",
-        "class_name": "TextView",
-        "content": "Mobile, Wi‑Fi, hotspot",
-        "bounds": "189,401,540,452",
+        "content": "Brightness",
+        "bounds": "63,661,1038,712",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,507,1080,738",
+        "bounds": "0,733,1080,939",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Connected devices",
-        "bounds": "189,561,636,632",
+        "content": "Brightness level",
+        "bounds": "63,775,435,846",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": "Bluetooth, pairing",
-        "bounds": "189,632,476,683",
+        "content": "0%",
+        "bounds": "63,846,111,897",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,738,1080,969",
+        "bounds": "0,981,1080,1074",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Apps",
-        "bounds": "189,792,311,863",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/summary",
-        "class_name": "TextView",
-        "content": "Assistant, recent apps, default apps",
-        "bounds": "189,863,774,914",
+        "content": "Lock display",
+        "bounds": "63,1002,1038,1053",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,969,1080,1200",
+        "bounds": "0,1074,1080,1280",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Notifications",
-        "bounds": "189,1023,489,1094",
+        "content": "Lock screen",
+        "bounds": "63,1116,348,1187",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": "Notification history, conversations",
-        "bounds": "189,1094,745,1145",
+        "content": "Show all notification content",
+        "bounds": "63,1187,527,1238",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1200,1080,1431",
+        "bounds": "0,1280,1080,1486",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Battery",
-        "bounds": "189,1254,357,1325",
+        "content": "Screen timeout",
+        "bounds": "63,1322,418,1393",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": "100%",
-        "bounds": "189,1325,279,1376",
+        "content": "After null of inactivity",
+        "bounds": "63,1393,410,1444",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1431,1080,1662",
+        "bounds": "0,1528,1080,1621",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Storage",
-        "bounds": "189,1485,371,1556",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/summary",
-        "class_name": "TextView",
-        "content": "75% used - 8.06 GB free",
-        "bounds": "189,1556,580,1607",
+        "content": "Appearance",
+        "bounds": "63,1549,1038,1600",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1662,1080,1893",
+        "bounds": "0,1621,1080,1827",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Sound & vibration",
-        "bounds": "189,1716,601,1787",
+        "content": "Dark theme",
+        "bounds": "63,1663,333,1734",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": "Volume, haptics, Do Not Disturb",
-        "bounds": "189,1787,707,1838",
+        "content": "Will never turn on automatically",
+        "bounds": "63,1734,577,1785",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/switchWidget",
+        "class_name": "Switch",
+        "content": "Dark theme",
+        "bounds": "849,1621,1038,1827",
+        "state": "OFF"
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1827,1080,2033",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Screen saver",
+        "bounds": "63,1869,365,1940",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "On / Clock",
+        "bounds": "63,1940,233,1991",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1893,1080,2124",
+        "bounds": "0,2033,1080,2188",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Display",
-        "bounds": "189,1947,361,2018",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/summary",
-        "class_name": "TextView",
-        "content": "Dark theme, font size, brightness",
-        "bounds": "189,2018,725,2069",
+        "content": "Display size and text",
+        "bounds": "63,2075,544,2146",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,2124,1080,2337",
+        "bounds": "0,2230,1080,2323",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Wallpaper & style",
-        "bounds": "189,2178,595,2249",
+        "content": "Color",
+        "bounds": "63,2251,1038,2302",
         "state": ""
       },
       {
-        "resource_id": "android:id/summary",
-        "class_name": "TextView",
-        "content": "Colors, themed icons, app grid",
-        "bounds": "189,2249,685,2300",
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,2323,1080,2337",
         "state": ""
       }
     ]

@@ -122,56 +122,693 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/dl_main",
+        "class_name": "DrawerLayout",
+        "content": "",
         "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/coordinator",
+        "resource_id": "com.arduia.expense:id/cl_main",
         "class_name": "ViewGroup",
         "content": "",
         "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/design_bottom_sheet",
+        "resource_id": "com.arduia.expense:id/ml_expense",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,128,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "0,128,147,275",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Expense Logs",
+        "bounds": "189,138,526,209",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "2023 Oct 2 - 15 . DESC",
+        "bounds": "189,209,594,275",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/filter",
+        "class_name": "TextView",
+        "content": "Filter",
+        "bounds": "953,138,1080,264",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/rv_expense",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,275,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "0,1747,1080,2337",
+        "bounds": "0,278,1080,463",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/tv_delete_item",
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,278,1080,462",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
         "class_name": "TextView",
-        "content": "Delete Items",
-        "bounds": "42,1789,348,1860",
+        "content": "Gift for Friend",
+        "bounds": "226,305,863,362",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/imv_drop_close",
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 12",
+        "bounds": "226,362,411,405",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "43.98",
+        "bounds": "884,335,1007,406",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,335,1038,406",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
         "class_name": "ImageView",
         "content": "",
-        "bounds": "946,1789,1038,1881",
+        "bounds": "925,299,1017,391",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/tv_items",
+        "resource_id": "com.arduia.expense:id/tv_undo",
         "class_name": "TextView",
-        "content": "item ",
-        "bounds": "340,1986,441,2043",
+        "content": "Delete",
+        "bounds": "918,391,1023,442",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/tv_delete_description",
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,464,1080,649",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,464,1080,648",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
         "class_name": "TextView",
-        "content": "will be deleted!",
-        "bounds": "441,1986,739,2043",
+        "content": "Tailoring Services",
+        "bounds": "226,491,838,548",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/btn_confirm",
-        "class_name": "Button",
-        "content": "CONFIRM",
-        "bounds": "42,2148,1038,2295",
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 11",
+        "bounds": "226,548,411,591",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "432.98",
+        "bounds": "859,521,1007,592",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,521,1038,592",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,485,1017,577",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,577,1023,628",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,650,1080,835",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,650,1080,834",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Ride-Sharing",
+        "bounds": "226,677,849,734",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 11",
+        "bounds": "226,734,411,777",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "135.03",
+        "bounds": "870,707,1007,778",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,707,1038,778",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,671,1017,763",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,763,1023,814",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,836,1080,1021",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,836,1080,1020",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Legal Fees",
+        "bounds": "226,863,838,920",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 10",
+        "bounds": "226,920,411,963",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "382.45",
+        "bounds": "859,893,1007,964",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,893,1038,964",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,857,1017,949",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,949,1023,1000",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,1022,1080,1207",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1022,1080,1206",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Crowdfunding",
+        "bounds": "226,1049,860,1106",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 10",
+        "bounds": "226,1106,411,1149",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "159.17",
+        "bounds": "881,1079,1007,1150",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,1079,1038,1150",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,1043,1017,1135",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,1135,1023,1186",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,1208,1080,1393",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1208,1080,1392",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Snacks",
+        "bounds": "226,1235,845,1292",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 9",
+        "bounds": "226,1292,392,1335",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "419.95",
+        "bounds": "866,1265,1007,1336",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,1265,1038,1336",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,1229,1017,1321",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,1321,1023,1372",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,1394,1080,1579",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1394,1080,1578",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Dining Out",
+        "bounds": "226,1421,861,1478",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 9",
+        "bounds": "226,1478,392,1521",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "84.88",
+        "bounds": "882,1451,1007,1522",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,1451,1038,1522",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,1415,1017,1507",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,1507,1023,1558",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,1580,1080,1765",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1580,1080,1764",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Seminars",
+        "bounds": "226,1607,916,1664",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 9",
+        "bounds": "226,1664,392,1707",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "21.1",
+        "bounds": "937,1637,1007,1708",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,1637,1038,1708",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,1601,1017,1693",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,1693,1023,1744",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,1766,1080,1951",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1766,1080,1950",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Theater Show",
+        "bounds": "226,1793,837,1850",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 8",
+        "bounds": "226,1850,392,1893",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "336.59",
+        "bounds": "858,1823,1007,1894",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,1823,1038,1894",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,1787,1017,1879",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,1879,1023,1930",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,1952,1080,2137",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,1952,1080,2136",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Furnishing",
+        "bounds": "226,1979,870,2036",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 8",
+        "bounds": "226,2036,392,2079",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "27.29",
+        "bounds": "891,2009,1007,2080",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,2009,1038,2080",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,1973,1017,2065",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,2065,1023,2116",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,2138,1080,2323",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,2138,1080,2322",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Restaurant Meal",
+        "bounds": "226,2165,861,2222",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date",
+        "class_name": "TextView",
+        "content": "2023 Oct 7",
+        "bounds": "226,2222,392,2265",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_amount",
+        "class_name": "TextView",
+        "content": "64.64",
+        "bounds": "882,2195,1007,2266",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_currency_symbol",
+        "class_name": "TextView",
+        "content": "$",
+        "bounds": "1018,2195,1038,2266",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "925,2159,1017,2251",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_undo",
+        "class_name": "TextView",
+        "content": "Delete",
+        "bounds": "918,2251,1023,2302",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,2324,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/view_bg",
+        "class_name": "View",
+        "content": "",
+        "bounds": "0,2324,1080,2337",
         "state": ""
       }
     ]

@@ -38,7 +38,6 @@ class AEPGenerator:
         directory.mkdir(parents=True, exist_ok=True)
         path = directory / "aep.json"
         aep.save(str(path))
-        aep.condition.save_condition(str(directory))
         return path
 
     async def save_aeps(self, trajectory_path: str, output_dir: str,

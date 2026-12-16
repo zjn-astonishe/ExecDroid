@@ -129,14 +129,14 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "0,128,1080,2117",
+        "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "WebView",
         "content": "Memory Task",
-        "bounds": "-286,275,1609,2119",
+        "bounds": "-286,275,1609,2340",
         "state": ""
       },
       {
@@ -158,6 +158,20 @@
         "class_name": "Button",
         "content": "Submit",
         "bounds": "839,369,998,441",
+        "state": ""
+      },
+      {
+        "resource_id": "result",
+        "class_name": "View",
+        "content": "",
+        "bounds": "-270,476,1593,532",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "TextView",
+        "content": "Success!",
+        "bounds": "-270,476,1593,532",
         "state": ""
       },
       {

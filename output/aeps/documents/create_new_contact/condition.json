@@ -126,7 +126,21 @@
         "state": ""
       },
       {
-        "resource_id": "com.google.android.contacts:id/contact_editor_fragment",
+        "resource_id": "com.google.android.contacts:id/drawer_layout",
+        "class_name": "DrawerLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/root",
         "class_name": "ViewGroup",
         "content": "",
         "bounds": "0,0,1080,2400",
@@ -134,23 +148,51 @@
       },
       {
         "resource_id": "",
-        "class_name": "ImageButton",
-        "content": "Cancel",
-        "bounds": "0,138,147,285",
+        "class_name": "SlidingPaneLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/contact_list_fragment",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "TextView",
-        "content": "Create contact",
-        "bounds": "157,175,551,248",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "0,0,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.contacts:id/toolbar_button",
+        "resource_id": "com.google.android.contacts:id/root",
+        "class_name": "ScrollView",
+        "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "ImageButton",
+        "content": "Navigate up",
+        "bounds": "0,138,147,285",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/menu_insert_or_edit",
         "class_name": "Button",
-        "content": "Save",
-        "bounds": "723,148,954,274",
+        "content": "Edit contact",
+        "bounds": "702,148,828,274",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/menu_star",
+        "class_name": "Button",
+        "content": "Add to favorites",
+        "bounds": "828,148,954,274",
         "state": ""
       },
       {
@@ -161,115 +203,129 @@
         "state": ""
       },
       {
-        "resource_id": "com.google.android.contacts:id/contact_editor_scroller",
+        "resource_id": "com.google.android.contacts:id/monogram_photo",
+        "class_name": "ImageView",
+        "content": "Contact photo",
+        "bounds": "409,335,670,596",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/name_container",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,688,1080,888",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/large_title_container",
+        "class_name": "FrameLayout",
+        "content": "",
+        "bounds": "53,741,1027,835",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/large_title",
+        "class_name": "TextView",
+        "content": "Sarah Liu",
+        "bounds": "53,741,1027,835",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/verbs_container",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "31,891,1050,1104",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/verb_call",
+        "class_name": "TextView",
+        "content": "Call|Call",
+        "bounds": "68,891,383,1104",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/verb_text",
+        "class_name": "TextView",
+        "content": "Text|Text",
+        "bounds": "383,891,698,1104",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/verb_video",
+        "class_name": "TextView",
+        "content": "Set up|Set up Duo video calling",
+        "bounds": "698,891,1013,1104",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/content_scroll_view",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "0,296,1080,2139",
+        "bounds": "0,1107,1080,2400",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.contacts:id/photo_update_clickable",
-        "class_name": "FrameLayout",
-        "content": "Add contact photo",
-        "bounds": "382,349,697,664",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.contacts:id/button_change_photo",
-        "class_name": "Button",
-        "content": "Add picture",
-        "bounds": "406,664,673,790",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "EditText",
-        "content": "Sarah",
-        "bounds": "137,858,933,1007",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "EditText",
-        "content": "Liu",
-        "bounds": "137,1043,933,1192",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.contacts:id/expansion_view_container",
-        "class_name": "FrameLayout",
+        "resource_id": "com.google.android.contacts:id/cards",
+        "class_name": "RecyclerView",
         "content": "",
-        "bounds": "933,843,1080,990",
+        "bounds": "0,1107,1080,1803",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.contacts:id/expansion_view",
-        "class_name": "ImageView",
-        "content": "Show more name fields",
-        "bounds": "933,843,1080,990",
+        "resource_id": "com.google.android.contacts:id/contact_card",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "42,1170,1038,1505",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/title",
+        "class_name": "TextView",
+        "content": "Contact info",
+        "bounds": "84,1212,328,1272",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "EditText",
-        "content": "Company",
-        "bounds": "137,1249,933,1398",
+        "class_name": "RelativeLayout",
+        "content": "Call Mobile +1 234-581-7039",
+        "bounds": "42,1314,1038,1500",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "EditText",
+        "resource_id": "com.google.android.contacts:id/header",
+        "class_name": "TextView",
         "content": "+1 234-581-7039",
-        "bounds": "137,1455,933,1604",
+        "bounds": "189,1351,505,1411",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/sub_header",
+        "class_name": "TextView",
+        "content": "Mobile",
+        "bounds": "189,1411,302,1463",
+        "state": ""
+      },
+      {
+        "resource_id": "com.google.android.contacts:id/icon_alternate",
+        "class_name": "Button",
+        "content": "Text Mobile +1 234-581-7039",
+        "bounds": "901,1344,1027,1470",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "Spinner",
-        "content": "Mobile|Mobile Phone",
-        "bounds": "137,1640,586,1789",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "42,1547,1038,1593",
         "state": ""
       },
       {
-        "resource_id": "com.google.android.contacts:id/text_input_end_icon",
-        "class_name": "ImageButton",
-        "content": "Show dropdown menu",
-        "bounds": "460,1651,586,1777",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.contacts:id/delete_button_container",
-        "class_name": "FrameLayout",
-        "content": "Delete Mobile Phone",
-        "bounds": "933,1440,1080,1587",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.contacts:id/delete_button",
-        "class_name": "ImageView",
-        "content": "delete",
-        "bounds": "933,1440,1080,1587",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "EditText",
-        "content": "Phone",
-        "bounds": "137,1851,933,2000",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "Spinner",
-        "content": "Home|Home Phone",
-        "bounds": "137,2036,586,2139",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.contacts:id/text_input_end_icon",
-        "class_name": "ImageButton",
-        "content": "Show dropdown menu",
-        "bounds": "460,2047,586,2139",
+        "resource_id": "com.google.android.contacts:id/contact_create_date_text",
+        "class_name": "TextView",
+        "content": "Added Oct 15, 2023",
+        "bounds": "42,1547,1038,1593",
         "state": ""
       }
     ]

@@ -154,10 +154,17 @@
         "state": ""
       },
       {
+        "resource_id": "com.android.settings:id/progress_bar_animation",
+        "class_name": "ProgressBar",
+        "content": "",
+        "bounds": "0,598,1080,606",
+        "state": "in progress"
+      },
+      {
         "resource_id": "com.android.settings:id/recycler_view",
         "class_name": "RecyclerView",
         "content": "",
-        "bounds": "0,606,1080,2059",
+        "bounds": "0,606,1080,2094",
         "state": ""
       },
       {
@@ -207,90 +214,132 @@
         "class_name": "Switch",
         "content": "",
         "bounds": "892,826,1038,952",
-        "state": "OFF"
+        "state": "ON"
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
-        "content": "",
+        "content": "AndroidWifi,Connected / No internet access,Wifi signal full.,Open network",
         "bounds": "0,967,1080,1173",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
+        "content": "AndroidWifi",
+        "bounds": "189,1009,463,1080",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Connected / No internet access",
+        "bounds": "189,1080,706,1131",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/settings_button_no_background",
+        "class_name": "ImageView",
+        "content": "Settings",
+        "bounds": "849,967,1038,1173",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1173,1080,1308",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/summary",
+        "class_name": "TextView",
+        "content": "Searching for networks…",
+        "bounds": "63,1215,469,1266",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1308,1080,1476",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Add network",
+        "bounds": "189,1356,486,1427",
+        "state": ""
+      },
+      {
+        "resource_id": "com.android.settings:id/button_icon",
+        "class_name": "ImageButton",
+        "content": "Scan QR code",
+        "bounds": "849,1329,1038,1455",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1476,1080,1682",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
         "content": "Network preferences",
-        "bounds": "63,1009,553,1080",
+        "bounds": "63,1518,553,1589",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
         "content": "Wi‑Fi turns back on automatically",
-        "bounds": "63,1080,605,1131",
+        "bounds": "63,1589,605,1640",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1173,1080,1379",
+        "bounds": "0,1682,1080,1888",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
         "content": "Saved networks",
-        "bounds": "63,1215,436,1286",
+        "bounds": "63,1724,436,1795",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
         "content": "1 network",
-        "bounds": "63,1286,226,1337",
+        "bounds": "63,1795,226,1846",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1379,1080,1585",
+        "bounds": "0,1888,1080,2094",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
         "content": "Non-carrier data usage",
-        "bounds": "63,1421,601,1492",
+        "bounds": "63,1930,601,2001",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
         "content": "107 MB used Sep 17 – Oct 15",
-        "bounds": "63,1492,551,1543",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "LinearLayout",
-        "content": "",
-        "bounds": "0,1585,1080,2059",
-        "state": ""
-      },
-      {
-        "resource_id": "android:id/title",
-        "class_name": "TextView",
-        "content": "To improve device experience, apps and services can still scan for Wi‑Fi networks at any time, even when Wi‑Fi is off. This can be used, for example, to improve location-based features and services. You can change this in Wi‑Fi scanning settings.",
-        "bounds": "63,1701,1038,1987",
-        "state": ""
-      },
-      {
-        "resource_id": "com.android.settings:id/settingslib_learn_more",
-        "class_name": "TextView",
-        "content": "Change",
-        "bounds": "63,1987,188,2059",
+        "bounds": "63,2001,551,2052",
         "state": ""
       }
     ]

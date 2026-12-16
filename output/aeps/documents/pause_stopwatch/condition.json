@@ -156,7 +156,7 @@
       {
         "resource_id": "com.google.android.deskclock:id/stopwatch_time_text",
         "class_name": "TextView",
-        "content": "04",
+        "content": "15",
         "bounds": "417,871,663,1119",
         "state": ""
       },
@@ -164,21 +164,14 @@
         "resource_id": "com.google.android.deskclock:id/left_button",
         "class_name": "ImageButton",
         "content": "Reset",
-        "bounds": "116,1886,263,2033",
+        "bounds": "160,1886,307,2033",
         "state": ""
       },
       {
         "resource_id": "com.google.android.deskclock:id/fab",
         "class_name": "Button",
-        "content": "Pause",
-        "bounds": "341,1833,740,2085",
-        "state": ""
-      },
-      {
-        "resource_id": "com.google.android.deskclock:id/right_button",
-        "class_name": "ImageButton",
-        "content": "Lap",
-        "bounds": "817,1886,964,2033",
+        "content": "Start",
+        "bounds": "414,1833,666,2085",
         "state": ""
       },
       {

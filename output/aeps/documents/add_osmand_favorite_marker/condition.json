@@ -140,325 +140,143 @@
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/point_edit_layout",
+        "resource_id": "net.osmand.plus:id/context_menu_layout",
         "class_name": "FrameLayout",
         "content": "",
-        "bounds": "0,0,1080,2117",
+        "bounds": "0,0,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ImageButton",
-        "content": "Navigate up",
-        "bounds": "0,128,147,275",
+        "resource_id": "net.osmand.plus:id/map_zoom_in_button",
+        "class_name": "FrameLayout",
+        "content": "Zoom in",
+        "bounds": "918,1424,1064,1570",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Add Favorite",
-        "bounds": "189,166,489,237",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/toolbar_action",
-        "class_name": "ImageButton",
-        "content": "Replace another point with this.",
-        "bounds": "943,138,1069,264",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/editor_scroll_view",
-        "class_name": "ScrollView",
-        "content": "",
-        "bounds": "0,275,1080,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/name_icon",
+        "resource_id": "net.osmand.plus:id/map_zoom_in_button",
         "class_name": "ImageView",
-        "content": "icon",
-        "bounds": "492,322,587,417",
+        "content": "Zoom in",
+        "bounds": "928,1434,1054,1560",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/name_edit",
-        "class_name": "EditText",
-        "content": "Akmein, Oberplanken",
-        "bounds": "42,496,1038,654",
+        "resource_id": "net.osmand.plus:id/map_zoom_out_button",
+        "class_name": "FrameLayout",
+        "content": "Zoom out",
+        "bounds": "918,1602,1064,1748",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/text_input_end_icon",
-        "class_name": "ImageButton",
-        "content": "Clear text",
-        "bounds": "912,512,1038,638",
+        "resource_id": "net.osmand.plus:id/map_zoom_out_button",
+        "class_name": "ImageView",
+        "content": "Zoom out",
+        "bounds": "928,1612,1054,1738",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/address_button",
+        "resource_id": "net.osmand.plus:id/context_menu_main",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1732,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/context_menu_line1",
         "class_name": "TextView",
         "content": "Akmein, Oberplanken",
-        "bounds": "21,654,906,764",
+        "bounds": "42,1809,514,1876",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/delete_address_icon",
-        "class_name": "ImageButton",
-        "content": "Delete address",
-        "bounds": "959,654,1069,764",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/description_button",
+        "resource_id": "net.osmand.plus:id/context_menu_line2",
         "class_name": "TextView",
-        "content": "Add description",
-        "bounds": "21,767,387,877",
+        "content": "Favorites",
+        "bounds": "42,1884,248,1935",
         "state": ""
       },
       {
-        "resource_id": "",
+        "resource_id": "net.osmand.plus:id/context_menu_line3",
         "class_name": "TextView",
-        "content": "Select group",
-        "bounds": "0,880,877,1005",
+        "content": "Akmein, Oberplanken",
+        "bounds": "42,1959,390,2010",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/group_list_button",
+        "resource_id": "net.osmand.plus:id/distance",
+        "class_name": "TextView",
+        "content": "5888 mi",
+        "bounds": "453,1959,587,2010",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/item",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "877,880,1080,1005",
+        "bounds": "5,2052,273,2208",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/group_list_button_title",
+        "resource_id": "net.osmand.plus:id/text",
         "class_name": "TextView",
-        "content": "List",
-        "bounds": "877,880,943,1005",
+        "content": "Edit Favorite",
+        "bounds": "37,2141,241,2192",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/group_list_button_icon",
-        "class_name": "ImageView",
-        "content": "List",
-        "bounds": "975,911,1038,974",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/group_recycler_view",
-        "class_name": "RecyclerView",
-        "content": "",
-        "bounds": "0,1021,1080,1221",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "42,1021,415,1221",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/outlineRect",
-        "class_name": "ImageView",
-        "content": "Add to group",
-        "bounds": "42,1021,415,1221",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/groupName",
-        "class_name": "TextView",
-        "content": "",
-        "bounds": "42,1021,415,1156",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/counter",
-        "class_name": "TextView",
-        "content": "0",
-        "bounds": "137,1027,158,1094",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "436,1021,809,1221",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/outlineRect",
-        "class_name": "ImageView",
-        "content": "Add to group",
-        "bounds": "436,1021,809,1221",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/groupName",
-        "class_name": "TextView",
-        "content": "Add a group",
-        "bounds": "436,1021,809,1156",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/card_title",
-        "class_name": "TextView",
-        "content": "Select icon",
-        "bounds": "42,1314,700,1365",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/card_selector",
+        "resource_id": "net.osmand.plus:id/item",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "742,1276,1069,1402",
+        "bounds": "273,2052,541,2208",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/title",
+        "resource_id": "net.osmand.plus:id/text",
         "class_name": "TextView",
-        "content": "Last used",
-        "bounds": "774,1313,942,1364",
+        "content": "Marker",
+        "bounds": "348,2141,465,2192",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ImageButton",
-        "content": "",
-        "bounds": "974,1307,1037,1370",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/icons_list",
-        "class_name": "RecyclerView",
-        "content": "",
-        "bounds": "0,1413,1080,1539",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "42,1413,168,1539",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/button_all_icons",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "0,1584,1080,1710",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "All icons",
-        "bounds": "42,1618,208,1675",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "TextView",
-        "content": "Select color",
-        "bounds": "0,1713,862,1838",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/color_name",
-        "class_name": "TextView",
-        "content": "Custom",
-        "bounds": "862,1713,1080,1838",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/colors_list",
-        "class_name": "RecyclerView",
-        "content": "",
-        "bounds": "0,1838,870,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "42,1838,168,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "184,1838,310,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "326,1838,452,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "468,1838,594,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "610,1838,736,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "752,1838,870,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/add_button_container",
-        "class_name": "FrameLayout",
-        "content": "",
-        "bounds": "912,1838,1038,1956",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/buttons_container",
+        "resource_id": "net.osmand.plus:id/item",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1956,1080,2117",
+        "bounds": "541,2052,808,2208",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/button_wrapper",
+        "resource_id": "net.osmand.plus:id/text",
+        "class_name": "TextView",
+        "content": "Share",
+        "bounds": "627,2141,722,2192",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/item",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "42,1975,519,2101",
+        "bounds": "808,2052,1075,2208",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/button_text",
+        "resource_id": "net.osmand.plus:id/text",
         "class_name": "TextView",
-        "content": "Cancel",
-        "bounds": "192,1990,369,2085",
+        "content": "Actions",
+        "bounds": "879,2141,1003,2192",
         "state": ""
       },
       {
-        "resource_id": "net.osmand.plus:id/button_wrapper",
-        "class_name": "LinearLayout",
-        "content": "",
-        "bounds": "561,1975,1038,2101",
-        "state": ""
-      },
-      {
-        "resource_id": "net.osmand.plus:id/button_text",
+        "resource_id": "net.osmand.plus:id/context_menu_details_button",
         "class_name": "TextView",
-        "content": "Save",
-        "bounds": "727,1990,871,2085",
+        "content": "DETAILS",
+        "bounds": "0,2211,696,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "net.osmand.plus:id/context_menu_directions_button",
+        "class_name": "TextView",
+        "content": "NAVIGATION",
+        "bounds": "696,2211,1080,2337",
         "state": ""
       },
       {

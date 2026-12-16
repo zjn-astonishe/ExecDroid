@@ -122,56 +122,140 @@
         "resource_id": "",
         "class_name": "FrameLayout",
         "content": "",
+        "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/dl_main",
+        "class_name": "DrawerLayout",
+        "content": "",
         "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/coordinator",
+        "resource_id": "com.arduia.expense:id/cl_main",
         "class_name": "ViewGroup",
         "content": "",
         "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/design_bottom_sheet",
-        "class_name": "FrameLayout",
+        "resource_id": "com.arduia.expense:id/ml_home",
+        "class_name": "ViewGroup",
         "content": "",
-        "bounds": "0,1747,1080,2337",
+        "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/tv_delete_item",
-        "class_name": "TextView",
-        "content": "Delete Items",
-        "bounds": "42,1789,348,1860",
-        "state": ""
-      },
-      {
-        "resource_id": "com.arduia.expense:id/imv_drop_close",
-        "class_name": "ImageView",
+        "resource_id": "",
+        "class_name": "ImageButton",
         "content": "",
-        "bounds": "946,1789,1038,1881",
+        "bounds": "0,128,147,275",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/tv_items",
+        "resource_id": "",
         "class_name": "TextView",
-        "content": "item ",
-        "bounds": "340,1986,441,2043",
+        "content": "Home",
+        "bounds": "189,166,334,237",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/tv_delete_description",
+        "resource_id": "com.arduia.expense:id/rv_home",
+        "class_name": "RecyclerView",
+        "content": "",
+        "bounds": "0,275,1080,2337",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,296,1059,903",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_expense_in_out_title",
         "class_name": "TextView",
-        "content": "will be deleted!",
-        "bounds": "441,1986,739,2043",
+        "content": "Totals",
+        "bounds": "63,338,193,401",
         "state": ""
       },
       {
-        "resource_id": "com.arduia.expense:id/btn_confirm",
-        "class_name": "Button",
-        "content": "CONFIRM",
-        "bounds": "42,2148,1038,2295",
+        "resource_id": "com.arduia.expense:id/tv_date_range",
+        "class_name": "TextView",
+        "content": "OCT 15 - 22",
+        "bounds": "63,412,275,485",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_income",
+        "class_name": "TextView",
+        "content": "INCOME",
+        "bounds": "105,527,230,563",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_income_value",
+        "class_name": "TextView",
+        "content": "0",
+        "bounds": "105,563,140,652",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_income_symobol",
+        "class_name": "TextView",
+        "content": "USD",
+        "bounds": "140,581,210,632",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_outcome",
+        "class_name": "TextView",
+        "content": "OUTCOME",
+        "bounds": "105,694,259,730",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_outcome_value",
+        "class_name": "TextView",
+        "content": "0",
+        "bounds": "105,730,140,819",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_outcome_symbol",
+        "class_name": "TextView",
+        "content": "USD",
+        "bounds": "140,748,210,799",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "CardView",
+        "content": "",
+        "bounds": "21,924,1059,1575",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_title",
+        "class_name": "TextView",
+        "content": "Expenses in this Week",
+        "bounds": "63,966,532,1029",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/tv_date_range",
+        "class_name": "TextView",
+        "content": "OCT 15 - 22",
+        "bounds": "63,1040,275,1113",
+        "state": ""
+      },
+      {
+        "resource_id": "com.arduia.expense:id/fb_main_add",
+        "class_name": "ImageButton",
+        "content": "",
+        "bounds": "891,2106,1038,2253",
         "state": ""
       }
     ]

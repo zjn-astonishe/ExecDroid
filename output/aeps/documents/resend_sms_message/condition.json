@@ -185,49 +185,70 @@
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time_holder",
         "class_name": "RelativeLayout",
         "content": "",
-        "bounds": "0,1751,1080,1808",
+        "bounds": "0,1545,1080,1602",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_date_time",
         "class_name": "TextView",
         "content": "15:35",
-        "bounds": "487,1751,593,1808",
+        "bounds": "487,1545,593,1602",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
         "class_name": "ViewGroup",
         "content": "",
-        "bounds": "0,1819,1080,1950",
+        "bounds": "0,1613,1080,1744",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
         "class_name": "TextView",
         "content": "When in Rome, do as the Romans do.",
-        "bounds": "283,1824,1038,1945",
+        "bounds": "283,1618,1038,1739",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
         "class_name": "ViewGroup",
         "content": "",
-        "bounds": "0,1961,1080,2190",
+        "bounds": "0,1755,1080,1984",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_sender_photo",
         "class_name": "ImageView",
         "content": "",
-        "bounds": "42,2080,147,2185",
+        "bounds": "42,1874,147,1979",
         "state": ""
       },
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
         "class_name": "TextView",
         "content": "Sorry, there was a glitch, what was the last message you sent me?",
-        "bounds": "168,1966,839,2185",
+        "bounds": "168,1760,839,1979",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_holder",
+        "class_name": "ViewGroup",
+        "content": "",
+        "bounds": "0,1995,1080,2126",
+        "state": ""
+      },
+      {
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_message_body",
+        "class_name": "TextView",
+        "content": "When in Rome, do as the Romans do.",
+        "bounds": "283,2000,1038,2121",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "RelativeLayout",
+        "content": "",
+        "bounds": "0,2126,1080,2190",
         "state": ""
       },
       {
@@ -240,7 +261,7 @@
       {
         "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
         "class_name": "EditText",
-        "content": "When in Rome, do as the Romans do.",
+        "content": "Type a message…",
         "bounds": "148,2211,932,2337",
         "state": ""
       },

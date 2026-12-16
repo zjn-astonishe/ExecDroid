@@ -133,10 +133,52 @@
         "state": ""
       },
       {
-        "resource_id": "",
+        "resource_id": "code.name.monkey.retromusic:id/container",
         "class_name": "ScrollView",
         "content": "",
         "bounds": "0,0,1080,2400",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/collapsingAppBarLayout",
+        "class_name": "FrameLayout",
+        "content": "Rock Anthems 77",
+        "bounds": "0,0,1080,994",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/title",
+        "class_name": "TextView",
+        "content": "Rock Anthems 77",
+        "bounds": "466,296,1038,539",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/subtitle",
+        "class_name": "TextView",
+        "content": "3 Songs  •  12:21",
+        "bounds": "466,581,740,632",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/play_button",
+        "class_name": "Button",
+        "content": "",
+        "bounds": "466,674,839,831",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/shuffle_button",
+        "class_name": "Button",
+        "content": "",
+        "bounds": "839,674,996,831",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/playlistSearchView",
+        "class_name": "EditText",
+        "content": "Search",
+        "bounds": "42,831,1038,952",
         "state": ""
       },
       {
@@ -148,100 +190,100 @@
       },
       {
         "resource_id": "",
-        "class_name": "TextView",
-        "content": "Playlists",
-        "bounds": "432,173,649,251",
-        "state": ""
-      },
-      {
-        "resource_id": "",
-        "class_name": "View",
-        "content": "Cast. Disconnected",
-        "bounds": "848,138,975,285",
-        "state": ""
-      },
-      {
-        "resource_id": "",
         "class_name": "ImageView",
         "content": "More options",
         "bounds": "975,148,1080,274",
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/recycler_view",
-        "class_name": "GridView",
+        "resource_id": "code.name.monkey.retromusic:id/recyclerView",
+        "class_name": "RecyclerView",
         "content": "",
-        "bounds": "0,296,1080,2358",
+        "bounds": "0,994,1080,2400",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "ViewGroup",
+        "class_name": "FrameLayout",
         "content": "",
-        "bounds": "5,301,535,1014",
+        "bounds": "0,994,1080,1165",
         "state": ""
       },
       {
         "resource_id": "code.name.monkey.retromusic:id/title",
         "class_name": "TextView",
-        "content": "Rock Anthems 77",
-        "bounds": "48,852,366,909",
+        "content": "Orbiting Stars",
+        "bounds": "213,1019,951,1076",
         "state": ""
       },
       {
         "resource_id": "code.name.monkey.retromusic:id/text",
         "class_name": "TextView",
-        "content": "3 Songs  •  12:21",
-        "bounds": "48,909,322,971",
+        "content": "Mateo",
+        "bounds": "213,1087,951,1138",
         "state": ""
       },
       {
         "resource_id": "code.name.monkey.retromusic:id/menu",
         "class_name": "ImageView",
         "content": "",
-        "bounds": "398,849,524,975",
+        "bounds": "951,1015,1077,1141",
         "state": ""
       },
       {
         "resource_id": "",
-        "class_name": "ViewGroup",
+        "class_name": "FrameLayout",
         "content": "",
-        "bounds": "0,2127,1080,2337",
+        "bounds": "0,1165,1080,1336",
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/action_home",
-        "class_name": "FrameLayout",
-        "content": "For you",
-        "bounds": "0,2127,216,2337",
+        "resource_id": "code.name.monkey.retromusic:id/title",
+        "class_name": "TextView",
+        "content": "Forever Young",
+        "bounds": "213,1190,951,1247",
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/action_song",
-        "class_name": "FrameLayout",
-        "content": "Songs",
-        "bounds": "216,2127,432,2337",
+        "resource_id": "code.name.monkey.retromusic:id/text",
+        "class_name": "TextView",
+        "content": "Willow",
+        "bounds": "213,1258,951,1309",
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/action_album",
-        "class_name": "FrameLayout",
-        "content": "Albums",
-        "bounds": "432,2127,648,2337",
+        "resource_id": "code.name.monkey.retromusic:id/menu",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "951,1186,1077,1312",
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/action_artist",
+        "resource_id": "",
         "class_name": "FrameLayout",
-        "content": "Artists",
-        "bounds": "648,2127,864,2337",
+        "content": "",
+        "bounds": "0,1336,1080,1507",
         "state": ""
       },
       {
-        "resource_id": "code.name.monkey.retromusic:id/action_playlist",
-        "class_name": "FrameLayout",
-        "content": "Playlists",
-        "bounds": "864,2127,1080,2337",
+        "resource_id": "code.name.monkey.retromusic:id/title",
+        "class_name": "TextView",
+        "content": "Mystic Journey",
+        "bounds": "213,1361,951,1418",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/text",
+        "class_name": "TextView",
+        "content": "Adam",
+        "bounds": "213,1429,951,1480",
+        "state": ""
+      },
+      {
+        "resource_id": "code.name.monkey.retromusic:id/menu",
+        "class_name": "ImageView",
+        "content": "",
+        "bounds": "951,1357,1077,1483",
         "state": ""
       }
     ]

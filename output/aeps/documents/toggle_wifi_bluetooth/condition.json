@@ -165,13 +165,13 @@
         "class_name": "Switch",
         "content": "",
         "bounds": "839,675,985,801",
-        "state": "OFF"
+        "state": "ON"
       },
       {
         "resource_id": "com.android.settings:id/recycler_view",
         "class_name": "RecyclerView",
         "content": "",
-        "bounds": "0,879,1080,1358",
+        "bounds": "0,879,1080,1516",
         "state": ""
       },
       {
@@ -184,29 +184,43 @@
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
-        "content": "Pair new device",
-        "bounds": "189,921,558,992",
+        "content": "Device name",
+        "bounds": "63,921,366,992",
         "state": ""
       },
       {
         "resource_id": "android:id/summary",
         "class_name": "TextView",
-        "content": "Bluetooth will turn on to pair",
-        "bounds": "189,992,649,1043",
+        "content": "sdk_gphone64_x86_64",
+        "bounds": "63,992,440,1043",
         "state": ""
       },
       {
         "resource_id": "",
         "class_name": "LinearLayout",
         "content": "",
-        "bounds": "0,1085,1080,1358",
+        "bounds": "0,1088,1080,1243",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Pair new device",
+        "bounds": "189,1130,558,1201",
+        "state": ""
+      },
+      {
+        "resource_id": "",
+        "class_name": "LinearLayout",
+        "content": "",
+        "bounds": "0,1243,1080,1516",
         "state": ""
       },
       {
         "resource_id": "android:id/title",
         "class_name": "TextView",
         "content": "When Bluetooth is turned on, your device can communicate with other nearby Bluetooth devices.",
-        "bounds": "63,1201,1038,1358",
+        "bounds": "63,1359,1038,1516",
         "state": ""
       }
     ]

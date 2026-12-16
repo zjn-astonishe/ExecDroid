@@ -416,11 +416,14 @@
       -0.09566282480955124,
       0.03756316006183624
     ],
-    "estimated_duration": 39.02069529891014,
-    "success_counter": 4,
-    "failure_counter": 0,
-    "reliability_score": 1.0,
-    "trajectory_path": []
+    "estimated_duration": 39.17373363673687,
+    "success_counter": 5,
+    "failure_counter": 2,
+    "reliability_score": 0.7142857142857143,
+    "trajectory_path": [
+      "",
+      ""
+    ]
   },
   "take_photo": {
     "name": "take_photo",

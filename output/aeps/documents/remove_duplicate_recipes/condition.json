@@ -136,7 +136,7 @@
         "resource_id": "",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "0,128,1080,2117",
+        "bounds": "0,128,1080,2337",
         "state": ""
       },
       {
@@ -157,35 +157,35 @@
         "resource_id": "",
         "class_name": "ScrollView",
         "content": "",
-        "bounds": "0,275,1080,2117",
+        "bounds": "0,275,1080,2337",
         "state": ""
       },
       {
-        "resource_id": "",
-        "class_name": "ImageButton",
-        "content": "Collapse",
-        "bounds": "0,275,147,422",
+        "resource_id": "com.flauschcode.broccoli:id/spinner",
+        "class_name": "Spinner",
+        "content": "Categories",
+        "bounds": "42,285,953,411",
+        "state": ""
+      },
+      {
+        "resource_id": "android:id/text1",
+        "class_name": "TextView",
+        "content": "All recipes",
+        "bounds": "42,312,827,383",
         "state": ""
       },
       {
         "resource_id": "com.flauschcode.broccoli:id/action_search",
-        "class_name": "LinearLayoutCompat",
-        "content": "",
-        "bounds": "147,285,1080,411",
-        "state": ""
-      },
-      {
-        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
-        "class_name": "AutoCompleteTextView",
-        "content": "Search in ALL RECIPES",
-        "bounds": "168,300,1059,395",
+        "class_name": "Button",
+        "content": "Search",
+        "bounds": "953,285,1080,411",
         "state": ""
       },
       {
         "resource_id": "com.flauschcode.broccoli:id/recycler_view",
         "class_name": "RecyclerView",
         "content": "Recipes",
-        "bounds": "0,422,1080,2117",
+        "bounds": "0,422,1080,2337",
         "state": ""
       },
       {
@@ -367,7 +367,7 @@
         "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
         "class_name": "ImageButton",
         "content": "New Recipe",
-        "bounds": "891,1928,1038,2075",
+        "bounds": "891,2148,1038,2295",
         "state": ""
       }
     ]
