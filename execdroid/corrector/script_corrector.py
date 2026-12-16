@@ -12,7 +12,7 @@ from pathlib import Path
 from openai import AsyncOpenAI
 from typing import List, Optional, Dict, Any
 
-from execdroid.core.aep import AEP, AEPLevel
+from execdroid.core.aep import AEP
 from execdroid.trajectory.loader import TrajectoryLoader
 
 logger = logging.getLogger("ExecDroid.corrector.script_corrector")
@@ -136,7 +136,7 @@ YOUR JOB: Generate a CORRECTED version of the script that fixes the identified i
 1. **Preserve Working Code**: Only fix the problematic parts
 2. **Add Error Handling**: Check success before proceeding
 3. **Use Read Results**: If you read, you must use the data
-4. **Validate Parameters**: Ensure all action fields are correct
+4. **Validate Parameters**: Match the supplied function name and parameter signature exactly, and ensure all action fields are correct
 5. **Handle Edge Cases**: Check for None, empty lists, etc.
 6. **Keep Structure**: Maintain the generator pattern with yield
 7. **Return Properly**: Always end with `return {"return_values": {...}}`
@@ -151,6 +151,7 @@ Return ONLY the corrected Python code - no markdown fences, no explanations, jus
 
 **Name:** {aep.name}
 **Description:** {aep.description}
+**High-level Plan:** {aep.plan}
 
 **Parameters:**
 {params_str if params_str else "  (No parameters)"}

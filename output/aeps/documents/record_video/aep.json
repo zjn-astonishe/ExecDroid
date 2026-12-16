@@ -1,0 +1,78 @@
+{
+  "name": "record_video",
+  "description": "Take a video recording after switching to video mode",
+  "tags": [
+    "ui_navigation",
+    "camera",
+    "media_capture"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.android.camera2"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Camera"
+    ]
+  },
+  "script_path": "record_video/record_video.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Camera app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Camera"
+      }
+    },
+    {
+      "description": "Swipe from left to right to switch to video mode.",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          200,
+          1200
+        ],
+        "coordinate2": [
+          880,
+          1200
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Tap on \"Video\" to switch to video mode.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.android.camera2:id/selector_text",
+        "class_name": "TextView",
+        "content": "Video"
+      }
+    },
+    {
+      "description": "Tap the record button to start recording.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.android.camera2:id/shutter_button",
+        "class_name": "ImageView",
+        "content": "Shutter"
+      }
+    },
+    {
+      "description": "Tap the stop button to stop recording.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.android.camera2:id/shutter_button",
+        "class_name": "ImageView",
+        "content": "Shutter"
+      }
+    }
+  ],
+  "history": [
+    "Take one video. Swipe left to right to switch to video mode."
+  ],
+  "plan": "1. Open the Camera app.\n2. Swipe left to right to switch to video mode.\n3. Tap the record button to start recording.\n4. Tap the stop button to stop recording."
+}

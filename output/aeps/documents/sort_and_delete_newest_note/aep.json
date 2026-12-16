@@ -1,0 +1,90 @@
+{
+  "name": "sort_and_delete_newest_note",
+  "description": "Sort notes by date and delete the newest note in the Markor app",
+  "tags": [
+    "ui_navigation",
+    "sorting",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor"
+    ]
+  },
+  "script_path": "sort_and_delete_newest_note/sort_and_delete_newest_note.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using the open_app action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click the \"Sort by\" button (resourceId: net.gsantner.markor:id/action_sort) to open sorting options.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_sort",
+        "class_name": "Button",
+        "content": "Sort by"
+      }
+    },
+    {
+      "description": "Click the \"Date\" radio button in the \"Sort by\" dialog to select sorting by date.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/text1",
+        "class_name": "CheckedTextView",
+        "content": "Date"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button to confirm sorting by Date.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Long-press the file entry for `proud_fish_2023_03_04.txt` to open the context menu.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File proud_fish_2023_03_04.txt 10/16/2023, 00:22"
+      }
+    },
+    {
+      "description": "Click the \"Delete\" button (trash icon, index 8 in UI list) to delete the selected newest note.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button in the Confirm Delete dialog to finalize deletion.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    }
+  ],
+  "history": [
+    "Change Sort by 'Date'. Delete the newest note in Markor."
+  ],
+  "plan": "1. Open the Markor app.\n2. Click the 'Sort by' button to open sorting options.\n3. Select 'Date' and confirm with 'OK'.\n4. Long-press the newest note file to open the context menu.\n5. Click the 'Delete' button and confirm deletion."
+}

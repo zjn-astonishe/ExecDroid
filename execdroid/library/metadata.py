@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Any, Union
 from pathlib import Path
 
-from execdroid.core.aep import AEP, AEPLevel
+from execdroid.core.aep import AEP
 from execdroid.utils.keywords import KeywordExtractor
 
 logger = logging.getLogger(__name__)
@@ -22,13 +22,11 @@ class AEPMetadata:
     
     Attributes:
         name: Unique identifier for the aep
-        level: Hierarchy level (COMPOSITE, WORKFLOW, or REASONING)
         tags: Set of searchable keywords
         description: Human-readable description
         app: Application context (package/activity names)
         aep_path: Path to aep JSON file
         script_path: Path to executable script
-        relationships: Dependency information
         embedding: Vector representation for semantic search
         success_counter: Number of successful executions
         failure_counter: Number of failed executions
@@ -36,13 +34,11 @@ class AEPMetadata:
         trajectory_path: Path to the trajectory used for aep updates
     """
     name: str
-    level: AEPLevel
     tags: Set[str]
     description: str
     app: Union[Dict[str, List[str]], Dict[str, str]]
     aep_path: str
     script_path: str
-    relationships: Dict[str, List[str]] = field(default_factory=lambda: {"depends_on": [], "depended_by": []})
     embedding: Optional[List[float]] = None
     estimated_duration: Optional[float] = None
     success_counter: int = 0
@@ -63,12 +59,6 @@ class AEPMetadata:
         Returns:
             AEPMetadata instance
         """
-        # Extract relationships
-        relationships = {
-            "depends_on": list(aep.dependencies),
-            "depended_by": []
-        }
-        
         # Compute embedding
         embedding = cls._compute_embedding(aep, embedding_model)
         
@@ -77,13 +67,11 @@ class AEPMetadata:
         
         return cls(
             name=aep.name,
-            level=aep.aep_level,
             app=aep.app,
             tags=tags,
             description=aep.description,
             aep_path=str(aep_path),
             script_path=aep.script_path,
-            relationships=relationships,
             embedding=embedding,
         )
     
@@ -94,8 +82,8 @@ class AEPMetadata:
             return None
             
         try:
-            # Use workflow history or composite description
-            text = aep.history[-1] if aep.aep_level != AEPLevel.COMPOSITE and aep.history else aep.description
+            # Use task history or description
+            text = aep.history[-1] if aep.history else aep.description
             embedding_array = embedding_model.encode([text])
             return embedding_array[0].tolist() if len(embedding_array) > 0 else None
         except Exception:
@@ -133,13 +121,11 @@ class AEPMetadata:
         """
         return cls(
             name=name,
-            level=AEPLevel(entry["level"]),
             tags=set(entry.get("tags", [])),
             app=entry.get("app", {}),
             description=entry.get("description", ""),
             aep_path=entry.get("aep_path", ""),
             script_path=entry.get("script_path", ""),
-            relationships=entry.get("relationships", {"depends_on": [], "depended_by": []}),
             embedding=entry.get("embedding"),
             estimated_duration=entry.get("estimated_duration", 0),
             success_counter=entry.get("success_counter", 0),
@@ -170,13 +156,11 @@ class AEPMetadata:
         """
         return {
             "name": self.name,
-            "level": self.level.value,
             "tags": sorted(list(self.tags)),  # Sort for consistent output
             "description": self.description,
             "app": self.app,
             "aep_path": self.aep_path,
             "script_path": self.script_path,
-            "relationships": self.relationships,
             "embedding": self.embedding,
             "estimated_duration": self.estimated_duration,
             "success_counter": self.success_counter,

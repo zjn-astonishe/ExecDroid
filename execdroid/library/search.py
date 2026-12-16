@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from sentence_transformers import CrossEncoder
 
-from execdroid.core.aep import AEP, AEPLevel
+from execdroid.core.aep import AEP
 from execdroid.library.metadata import AEPMetadata
 from execdroid.utils.embedding import OllamaEmbedding, LocalHuggingFaceEmbedding
 from execdroid.utils.keywords import KeywordExtractor
@@ -82,41 +82,19 @@ class AEPSearchEngine:
             similarity = self.model.similarity(query_embedding, aep_embedding)
             
             if similarity >= similarity_threshold:
-                aep = aep_loader(aep_name, metadata.level)
+                aep = aep_loader(aep_name)
                 if aep:
                     coarse_results.append((aep, similarity))
         
-        reranked_results = self._rerank_candidates(query, coarse_results[:cos_top_k], top_k=rerank_top_k)
+        coarse_results.sort(key=lambda item: (-float(item[1]), item[0].name))
+        return self._rerank_candidates(query, coarse_results[:cos_top_k], top_k=rerank_top_k)
 
-        level_priority = {
-            AEPLevel.WORKFLOW: 3,
-            AEPLevel.REASONING: 2,
-            AEPLevel.COMPOSITE: 1,
-        }
-        
-        reranked_results_with_levels = []
-        for aep, score in reranked_results:
-            # Use aep.aep_level directly instead of metadata.level for consistency
-            if aep.aep_level == AEPLevel.WORKFLOW:
-                reranked_results_with_levels.append((aep, score, aep.aep_level))
-            else:
-                logger.debug(f"Filtering out non-WORKFLOW aep: {aep.name} (level: {aep.aep_level.value})")
-        
-        if not reranked_results_with_levels:
-            logger.warning("No WORKFLOW aeps found in reranked results, returning empty list")
-            return []
-             
-        reranked_results_with_levels.sort(key=lambda x: (level_priority[x[2]], x[1]), reverse=True)
-        
-        logger.info(f"Final filtered results (WORKFLOW only): {[(s.name, sc) for s, sc, _ in reranked_results_with_levels]}")
-        return [(aep, score) for aep, score, _ in reranked_results_with_levels]
-    
     def _rerank_candidates(self, query: str, candidates: List[Tuple[AEP, float]], top_k=5) -> List[Tuple[AEP, float]]:
         """Use Cross-Encoder to rerank candidates."""
         if not candidates:
             return []
 
-        pairs = [(query, cand[0].history[-1] if cand[0].aep_level == AEPLevel.WORKFLOW else cand[0].description) for cand in candidates]
+        pairs = [(query, cand[0].history[-1] if cand[0].history else cand[0].description) for cand in candidates]
         scores = self._cross_encoder.predict(pairs, show_progress_bar=False)
 
         scored = [(candidates[i][0], float(scores[i])) for i in range(len(candidates))]
@@ -124,33 +102,13 @@ class AEPSearchEngine:
         return scored[:top_k]
     
     def build_aep_selector_context(self, candidates: List[Tuple[AEP, float]]) -> str:
-        """Build hierarchical context for LLM aep selection."""
-        groups = {
-            AEPLevel.WORKFLOW: [],
-            AEPLevel.REASONING: [],
-            AEPLevel.COMPOSITE: [],
-        }
-        for aep, score in candidates:
-            logger.info(f"{aep.name}: {score:.3f}")
-            groups[aep.aep_level].append((aep, score))
-
+        """Build context for selection from executable AEPs."""
         parts = []
-        level_order = [AEPLevel.WORKFLOW, AEPLevel.REASONING, AEPLevel.COMPOSITE]
-        for level in level_order:
-            items = groups[level]
-            if not items:
-                continue
-            parts.append(f"\n## {level.value.upper()} AEPs ##")
-            for i, (aep, score) in enumerate(items, 1):
-                param = ", ".join([f"{p.name}: {p.param_type} default: {p.default_value}" for p in aep.parameters])
-                parts.append(
-                    f"  [{i}] Name: {aep.name}\n"
-                    f"      Description: {aep.description}\n"
-                    f"      Parameters: {param}\n"
-                    # f"      Score: {score:.3f}"
-                )
+        for i, (aep, score) in enumerate(candidates, 1):
+            param = ", ".join(f"{p.name}: {p.param_type} default: {p.default_value}" for p in aep.parameters)
+            parts.append(f"[{i}] Name: {aep.name}\nDescription: {aep.description}\nParameters: {param}\n")
         return "\n".join(parts)
-    
+
     async def llm_select_aep_and_params(
         self,
         context: str,
@@ -253,8 +211,8 @@ CANDIDATE AEPS:
                 if aep.name == selected_name:
                     return aep, parameters, token_usage
 
-            logger.warning(f"LLM selected unknown aep '{selected_name}', falling back to top-1")
-            return candidates[0], parameters, token_usage
+            logger.warning(f"LLM selected unknown aep '{selected_name}'")
+            return None, {}, token_usage
 
         except Exception as e:
             logger.error(f"LLM aep selection failed: {e}")

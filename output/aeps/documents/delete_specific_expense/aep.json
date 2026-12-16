@@ -1,0 +1,69 @@
+{
+  "name": "delete_specific_expense",
+  "description": "Delete specific expenses from the Pro Expense application",
+  "tags": [
+    "data_deletion",
+    "ui_navigation",
+    "expense_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.arduia.expense"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Pro Expense"
+    ]
+  },
+  "script_path": "delete_specific_expense/delete_specific_expense.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "expense_name",
+      "description": "The name of the expense to delete",
+      "param_type": "string",
+      "default_value": "Public Transit"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "open_app(\"pro expense\")",
+      "action": {
+        "action_type": "open_app",
+        "package": "pro expense"
+      }
+    },
+    {
+      "description": "Click on the \"Public Transit\" expense entry in the \"Recent\" section.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Public Transit"
+      }
+    },
+    {
+      "description": "Click on the delete button (trash icon) next to the \"Public Transit\" expense in the detail view.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_delete",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Click the \"CONFIRM\" button in the delete confirmation dialog.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_confirm",
+        "class_name": "Button",
+        "content": "CONFIRM"
+      }
+    }
+  ],
+  "history": [
+    "Delete the following expenses from pro expense: Public Transit"
+  ],
+  "plan": "1. Open the Pro Expense app.\n2. Select the target expense entry from the recent list.\n3. Click the delete button in the expense detail view.\n4. Confirm the deletion in the dialog."
+}

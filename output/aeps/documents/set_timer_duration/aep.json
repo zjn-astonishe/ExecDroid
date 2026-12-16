@@ -1,0 +1,117 @@
+{
+  "name": "set_timer_duration",
+  "description": "Create a timer with specified duration without starting it",
+  "tags": [
+    "ui_navigation",
+    "time_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.google.android.deskclock"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Clock"
+    ]
+  },
+  "script_path": "set_timer_duration/set_timer_duration.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "hours",
+      "description": "Number of hours for the timer duration",
+      "param_type": "integer",
+      "default_value": 17
+    },
+    {
+      "name": "minutes",
+      "description": "Number of minutes for the timer duration",
+      "param_type": "integer",
+      "default_value": 39
+    },
+    {
+      "name": "seconds",
+      "description": "Number of seconds for the timer duration",
+      "param_type": "integer",
+      "default_value": 37
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the \"Clock\" app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Clock"
+      }
+    },
+    {
+      "description": "Click on the \"Timer\" tab.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/tab_menu_timer",
+        "class_name": "FrameLayout",
+        "content": "Timer"
+      }
+    },
+    {
+      "description": "Tap on the number '1'.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_1",
+        "class_name": "Button",
+        "content": "1"
+      }
+    },
+    {
+      "description": "Tap on the number '7'.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_7",
+        "class_name": "Button",
+        "content": "7"
+      }
+    },
+    {
+      "description": "Tap on the number '3'.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_3",
+        "class_name": "Button",
+        "content": "3"
+      }
+    },
+    {
+      "description": "Tap on the number '9'.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_9",
+        "class_name": "Button",
+        "content": "9"
+      }
+    },
+    {
+      "description": "Tap on the number '3'.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_3",
+        "class_name": "Button",
+        "content": "3"
+      }
+    },
+    {
+      "description": "Tap on the number '7'.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/timer_setup_digit_7",
+        "class_name": "Button",
+        "content": "7"
+      }
+    }
+  ],
+  "history": [
+    "Tap the keyboard to enter the number. Create a timer with 17 hours, 39 minutes, and 37 seconds. Do not start the timer. For example, if you want to create a timer of HH hour, MM minutes, and SS seconds. Click on the numbers 'H-H-M-M-S-S' in order"
+  ],
+  "plan": "1. Open the Clock app.\n2. Navigate to the Timer tab.\n3. Enter the digits for hours, minutes, and seconds sequentially.\n4. Ensure the timer is not started."
+}

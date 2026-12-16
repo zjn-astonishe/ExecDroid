@@ -1,0 +1,110 @@
+{
+  "name": "search_and_delete_calendar_event",
+  "description": "Search and delete a calendar event in Simple Calendar Pro based on date, time, and title",
+  "tags": [
+    "data_deletion",
+    "ui_navigation",
+    "calendar_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.calendar.pro"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Calendar"
+    ]
+  },
+  "script_path": "search_and_delete_calendar_event/search_and_delete_calendar_event.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "date",
+      "description": "The date of the calendar event to search and delete",
+      "param_type": "string",
+      "default_value": "2023-10-22"
+    },
+    {
+      "name": "time",
+      "description": "The time of the calendar event to search and delete",
+      "param_type": "string",
+      "default_value": "16h"
+    },
+    {
+      "name": "title",
+      "description": "The title of the calendar event to search and delete",
+      "param_type": "string",
+      "default_value": "Call with Dr. Smith"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "open_app(\"Simple Calendar Pro\")",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple Calendar Pro"
+      }
+    },
+    {
+      "description": "Click on the search icon (or focus the search field) to activate search.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search_icon",
+        "class_name": "ImageView",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Call with Dr. Smith\" into the search field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Search|Search",
+        "input_text": "Call with Dr. Smith",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the event item (index 61) for \"Call with Dr. Smith\" to open its details.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_item_holder",
+        "class_name": "ViewGroup"
+      }
+    },
+    {
+      "description": "Click the Delete button (index 6, trash icon) to delete the event.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/delete",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"Yes\" button (index 5) to confirm deletion.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "Yes"
+      }
+    },
+    {
+      "description": "Click the back arrow (index 4, labeled \"Back\") to exit search and return to calendar month view.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/top_toolbar_search_icon",
+        "class_name": "ImageView",
+        "content": "Back"
+      }
+    }
+  ],
+  "history": [
+    "In Simple Calendar Pro, search and delete the calendar event on 2023-10-22 at 16h with the title 'Call with Dr. Smith'"
+  ],
+  "plan": "1. Open Simple Calendar Pro\n2. Activate search and enter the event title\n3. Select the target event from search results\n4. Click the delete button and confirm deletion\n5. Navigate back to the main calendar view"
+}

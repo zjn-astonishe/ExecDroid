@@ -1,0 +1,63 @@
+{
+  "name": "enable_bluetooth_1",
+  "description": "Turn bluetooth on",
+  "tags": [
+    "settings",
+    "ui_navigation",
+    "connectivity"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.android.settings"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Settings"
+    ]
+  },
+  "script_path": "enable_bluetooth_1/enable_bluetooth_1.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Settings app using `open_app`.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Settings"
+      }
+    },
+    {
+      "description": "Click on \"Connected devices\" to access Bluetooth settings.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Connected devices"
+      }
+    },
+    {
+      "description": "Click on \"Connection preferences\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Connection preferences"
+      }
+    },
+    {
+      "description": "Click on \"Bluetooth\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Bluetooth"
+      }
+    }
+  ],
+  "history": [
+    "Turn bluetooth on."
+  ],
+  "plan": "1. Open the Settings app.\n2. Click on \"Connected devices\".\n3. Click on \"Connection preferences\".\n4. Click on \"Bluetooth\"."
+}

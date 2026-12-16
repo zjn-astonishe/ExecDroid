@@ -1,19 +1,10 @@
-"""
-AEP corrector for refining composite and workflow aeps based on execution feedback.
-
-This module coordinates the correction of aeps at different levels:
-1. Composite aeps from execution errors
-2. Workflow aeps from runtime feedback
-3. Reasoning aeps from execution patterns
-4. Script corrections from error analysis
-"""
-
+"""Refine executable AEP metadata and regenerate its program."""
 import json
 import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from execdroid.core.aep import AEP, AEPLevel
+from execdroid.core.aep import AEP
 from execdroid.corrector.workflow_corrector import WorkflowCorrector
 from execdroid.corrector.script_corrector import ScriptCorrector
 
@@ -21,16 +12,8 @@ logger = logging.getLogger("ExecDroid.corrector.aep_corrector")
 
 
 class AEPCorrector:
-    """
-    Main aep corrector coordinating all aep correction processes.
-    
-    Orchestrates:
-    - Composite aep correction (SubaepCorrector)
-    - Workflow aep correction (WorkflowCorrector)
-    - Reasoning aep correction (WorkflowCorrector)
-    - Script correction (ScriptCorrector)
-    """
-    
+    """Coordinate metadata and script correction."""
+
     def __init__(
         self,
         llm_api_key: str,
@@ -71,16 +54,21 @@ class AEPCorrector:
             Dictionary containing corrected aeps, scripts, and error information
         """
         
+        if not trajectory_paths:
+            raise ValueError("No corrective trajectories supplied")
         for trajectory_path in trajectory_paths:
             corrected_aep = await self.workflow_corrector.correct_workflow_aep(
                 aep=aep,
                 trajectory_path=trajectory_path
             )
+            if corrected_aep is None:
+                raise ValueError("No usable corrective trajectory")
             corrected_script = await self.script_corrector.correct_script(
-                aep=aep,
+                aep=corrected_aep,
                 trajectory_path=trajectory_path
             )
-            
+            aep = corrected_aep
+
         return {
             "aep": corrected_aep,
             "script": corrected_script,

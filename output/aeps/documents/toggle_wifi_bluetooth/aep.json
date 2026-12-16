@@ -1,0 +1,115 @@
+{
+  "name": "toggle_wifi_bluetooth",
+  "description": "Turn off/on WiFi, then enable/disable Bluetooth",
+  "tags": [
+    "settings",
+    "ui_navigation",
+    "connectivity"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.android.settings"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Settings"
+    ]
+  },
+  "script_path": "toggle_wifi_bluetooth/toggle_wifi_bluetooth.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Settings app using `open_app`.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Settings"
+      }
+    },
+    {
+      "description": "Click on \"Network & internet\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Network & internet"
+      }
+    },
+    {
+      "description": "Click on \"Internet\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Internet"
+      }
+    },
+    {
+      "description": "Click the Wi-Fi toggle (index 14) to turn it off.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/switch_widget",
+        "class_name": "Switch",
+        "state": "ON"
+      }
+    },
+    {
+      "description": "Click the back arrow (index 4) to return to the main Settings menu.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click the back arrow (index 4) to return to the main Settings menu.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click on \"Connected devices\" (index 14).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Connected devices"
+      }
+    },
+    {
+      "description": "Click on \"Connection preferences\" (index 15).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Connection preferences"
+      }
+    },
+    {
+      "description": "Click on \"Bluetooth\" (index 7).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Bluetooth"
+      }
+    },
+    {
+      "description": "Click the \"Use Bluetooth\" toggle (index 7) to turn it on.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/switch_widget",
+        "class_name": "Switch",
+        "state": "OFF"
+      }
+    }
+  ],
+  "history": [
+    "Turn off WiFi, then enable bluetooth"
+  ],
+  "plan": "1. Open the Settings app.\n2. Navigate to Network & internet > Internet.\n3. Turn off the Wi-Fi toggle.\n4. Return to the main Settings menu.\n5. Navigate to Connected devices > Connection preferences > Bluetooth.\n6. Turn on the Bluetooth toggle."
+}

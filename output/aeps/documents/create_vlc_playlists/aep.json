@@ -1,0 +1,266 @@
+{
+  "name": "create_vlc_playlists",
+  "description": "Create playlists in VLC with specified title and video files from a designated folder, using search functionality to locate the files",
+  "tags": [
+    "media_management",
+    "playlist_creation",
+    "vlc"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "org.videolan.vlc"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "VLC"
+    ]
+  },
+  "script_path": "create_vlc_playlists/create_vlc_playlists.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "playlist_titles",
+      "description": "The titles of the playlist to be created",
+      "param_type": "list",
+      "default_value": [
+        "Gaming Sessions Essentials",
+        "Documentary Insights Essentials"
+      ]
+    },
+    {
+      "name": "video_files",
+      "description": "List of video file names to include in the playlist",
+      "param_type": "list[list[string]]",
+      "default_value": [
+        [
+          "clip_62_export_1yuD.mp4",
+          "highlight_22__backup.mp4"
+        ],
+        [
+          "footage_7__copy.mp4",
+          "backup_moment_69_.mp4"
+        ]
+      ]
+    },
+    {
+      "name": "folder_path",
+      "description": "Path to the folder containing the video files",
+      "param_type": "string",
+      "default_value": "Internal Memory/VLCVideos"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open VLC app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "VLC"
+      }
+    },
+    {
+      "description": "Click on the \"More Actions\" (three dots) button next to clip_62_export_1yuD video",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/item_more",
+        "class_name": "ImageView",
+        "content": "More Actions"
+      }
+    },
+    {
+      "description": "Click on \"Add to playlist\" option (index 23)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/context_option_title",
+        "class_name": "TextView",
+        "content": "Add to playlist"
+      }
+    },
+    {
+      "description": "Type \"Gaming Sessions Essentials\" in the playlist name text field",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "Playlist name|Playlist name",
+        "input_text": "Gaming Sessions Essentials",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"CREATE\" button (index 7) to create the playlist",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/dialog_playlist_create",
+        "class_name": "Button",
+        "content": "CREATE"
+      }
+    },
+    {
+      "description": "Click the \"SAVE\" button to confirm adding clip_62_export_1yuD.mp4 to \"Gaming Sessions Essentials\" playlist",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/dialog_playlist_save",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click on the \"More Actions\" button next to highlight_22__backup video (index 40)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/item_more",
+        "class_name": "ImageView",
+        "content": "More Actions"
+      }
+    },
+    {
+      "description": "Click on \"Add to playlist\" option (index 23)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/context_option_title",
+        "class_name": "TextView",
+        "content": "Add to playlist"
+      }
+    },
+    {
+      "description": "Click on \"Gaming Sessions Essentials\" playlist (index 13) to select it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/textView16",
+        "class_name": "TextView",
+        "content": "Gaming Sessions Essentials"
+      }
+    },
+    {
+      "description": "Click the \"SAVE\" button (index 15) to add highlight_22__backup.mp4 to \"Gaming Sessions Essentials\" playlist",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/dialog_playlist_save",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click on the \"More Actions\" button next to footage_7__copy video (index 35)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/item_more",
+        "class_name": "ImageView",
+        "content": "More Actions"
+      }
+    },
+    {
+      "description": "Click on \"Add to playlist\" option (index 23)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/context_option_title",
+        "class_name": "TextView",
+        "content": "Add to playlist"
+      }
+    },
+    {
+      "description": "Type \"Documentary Insights Essentials\" in the playlist name text field",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "Playlist name",
+        "input_text": "Documentary Insights Essentials",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"CREATE\" button (index 7) to create the playlist",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/dialog_playlist_create",
+        "class_name": "Button",
+        "content": "CREATE"
+      }
+    },
+    {
+      "description": "Click the \"SAVE\" button (index 18) to add footage_7__copy.mp4 to \"Documentary Insights Essentials\" playlist",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/dialog_playlist_save",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click on the \"More Actions\" button next to backup_moment_69_ video (index 25)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/item_more",
+        "class_name": "ImageView",
+        "content": "More Actions"
+      }
+    },
+    {
+      "description": "Click on \"Add to playlist\" option (index 23)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/context_option_title",
+        "class_name": "TextView",
+        "content": "Add to playlist"
+      }
+    },
+    {
+      "description": "Click on \"Documentary Insights Essentials\" playlist (index 13) to select it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/textView16",
+        "class_name": "TextView",
+        "content": "Documentary Insights Essentials"
+      }
+    },
+    {
+      "description": "Click the \"SAVE\" button (index 18) to add backup_moment_69_.mp4 to \"Documentary Insights Essentials\" playlist",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/dialog_playlist_save",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click on the \"Playlists\" tab at the bottom navigation bar (index 53) to verify both playlists",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/nav_playlists",
+        "class_name": "FrameLayout",
+        "content": "Playlists"
+      }
+    },
+    {
+      "description": "Click on \"Gaming Sessions Essentials\" playlist to verify it contains clip_62_export_1yuD.mp4 and highlight_22__backup.mp4 in order",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/container",
+        "class_name": "ViewGroup",
+        "content": "Playlist: Gaming Sessions Essentials, 2 tracks"
+      }
+    },
+    {
+      "description": "Click the back button (index 9) to return to Playlists tab",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click on \"Documentary Insights Essentials\" playlist (index 7) to verify its contents",
+      "action": {
+        "action_type": "click",
+        "resource_id": "org.videolan.vlc:id/container",
+        "class_name": "ViewGroup",
+        "content": "Playlist: Documentary Insights Essentials, 2 tracks"
+      }
+    }
+  ],
+  "history": [
+    "Create a playlist titled \"Gaming Sessions Essentials\" with the following files in VLC (located in Internal Memory/VLCVideos), in order: clip_62_export_1yuD.mp4, highlight_22__backup.mp4. Use search to find the files.. And then, create a playlist titled \"Documentary Insights Essentials\" with the following files in VLC, in order: footage_7__copy.mp4, backup_moment_69_.mp4."
+  ],
+  "plan": "1. Open the VLC application.\n2. Locate the first video file and use 'More Actions' to add it to a new playlist named 'Gaming Sessions Essentials'.\n3. Locate the second video file and add it to the existing 'Gaming Sessions Essentials' playlist.\n4. Locate the third video file and use 'More Actions' to add it to a new playlist named 'Documentary Insights Essentials'.\n5. Locate the fourth video file and add it to the existing 'Documentary Insights Essentials' playlist.\n6. Navigate to the Playlists tab to verify the contents and order of both created playlists."
+}

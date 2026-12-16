@@ -1,0 +1,94 @@
+{
+  "name": "create_new_contact",
+  "description": "Create a new contact in the Contacts app with specified name and phone number",
+  "tags": [
+    "app_interaction",
+    "contacts",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.google.android.contacts"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Contacts"
+    ]
+  },
+  "script_path": "create_new_contact/create_new_contact.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "contact_name",
+      "description": "The name of the contact to create",
+      "param_type": "string",
+      "default_value": "Sarah Liu"
+    },
+    {
+      "name": "phone_number",
+      "description": "The phone number of the contact to create",
+      "param_type": "string",
+      "default_value": "+12345817039"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Contacts app using the open_app action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Contacts"
+      }
+    },
+    {
+      "description": "Tap the \"Create contact\" (+) floating action button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.contacts:id/floating_action_button",
+        "class_name": "ImageButton",
+        "content": "Create contact"
+      }
+    },
+    {
+      "description": "Tap the \"First name\" field (index 10) and type: Sarah",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "First name|First name",
+        "input_text": "Sarah"
+      }
+    },
+    {
+      "description": "Type \"Liu\" into the Last name field (index 11).",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "Last name|Last name",
+        "input_text": "Liu"
+      }
+    },
+    {
+      "description": "Type \"+12345817039\" into the Phone field (index 15).",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "Phone|Phone",
+        "input_text": "+12345817039"
+      }
+    },
+    {
+      "description": "Tap the Save button (index 5).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.contacts:id/toolbar_button",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    }
+  ],
+  "history": [
+    "Open 'Contacts' App. Create a new contact for Sarah Liu. Their number is +12345817039. (name: Sarah Liu, phone: +12345817039)"
+  ],
+  "plan": "1. Open the Contacts app.\n2. Tap the create new contact button.\n3. Enter the first name, last name, and phone number.\n4. Save the new contact."
+}

@@ -1,0 +1,372 @@
+{
+  "name": "log_reimbursable_expenses",
+  "description": "Log reimbursable transactions from a text file by extracting and processing expense data",
+  "tags": [
+    "app_navigation",
+    "data_extraction",
+    "expense_tracking"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor",
+      "com.arduia.expense"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor",
+      "Pro Expense"
+    ]
+  },
+  "script_path": "log_reimbursable_expenses/log_reimbursable_expenses.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "source_file_path",
+      "description": "Path to the source text file containing transactions",
+      "param_type": "string",
+      "default_value": "my_expenses.txt"
+    },
+    {
+      "name": "target_app",
+      "description": "Application where reimbursable expenses should be logged",
+      "param_type": "string",
+      "default_value": "pro expense"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open Markor app to access my_expenses.txt file",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Open my_expenses.txt file by clicking on it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File my_expenses.txt 4/11/2026, 07:03"
+      }
+    },
+    {
+      "description": "Click the search button to search for \"Reimbursable\" transactions",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_search",
+        "class_name": "Button",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Reimbursable\" in the search bar to find all reimbursable transactions",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/searchEditText",
+        "class_name": "EditText",
+        "content": "Search|Search",
+        "input_text": "Reimbursable",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click \"Next Match\" button to navigate to the second reimbursable transaction",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/nextImageButton",
+        "class_name": "ImageButton",
+        "content": "Next Match"
+      }
+    },
+    {
+      "description": "Close the search interface in Markor",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/closeImageButton",
+        "class_name": "ImageButton",
+        "content": "Close"
+      }
+    },
+    {
+      "description": "Open pro expense app",
+      "action": {
+        "action_type": "open_app",
+        "package": "pro expense"
+      }
+    },
+    {
+      "description": "Click the add button (FAB) to start adding a new expense",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/fb_main_add",
+        "class_name": "ImageButton"
+      }
+    },
+    {
+      "description": "Type \"Bakery Items\" in the Name field",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_name",
+        "class_name": "EditText",
+        "content": "Name|Name",
+        "input_text": "Bakery Items",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Amount field and enter \"130.1\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_amount",
+        "class_name": "EditText",
+        "content": "Amount|Amount",
+        "input_text": "130.1",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Note field and enter \"Monthly recurring. Reimbursable.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_note",
+        "class_name": "EditText",
+        "content": "Note|Note",
+        "input_text": "Monthly recurring. Reimbursable.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click SAVE button to save the first transaction",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_save",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click the add button (FAB) to start adding the second expense",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/fb_main_add",
+        "class_name": "ImageButton"
+      }
+    },
+    {
+      "description": "Type \"Shirt Purchase\" in the Name field",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_name",
+        "class_name": "EditText",
+        "content": "Name|Name",
+        "input_text": "Shirt Purchase",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on the Amount field and enter \"286.53\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_amount",
+        "class_name": "EditText",
+        "content": "Amount|Amount",
+        "input_text": "286.53",
+        "clear": true
+      }
+    },
+    {
+      "description": "Swipe horizontally on the category list to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          800,
+          340
+        ],
+        "coordinate2": [
+          200,
+          340
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Swipe horizontally again on the category list to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          800,
+          340
+        ],
+        "coordinate2": [
+          200,
+          340
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Swipe horizontally again on the category list to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          800,
+          340
+        ],
+        "coordinate2": [
+          200,
+          340
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Swipe horizontally again on the category list to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          800,
+          340
+        ],
+        "coordinate2": [
+          200,
+          340
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Swipe horizontally again on the category list to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          800,
+          340
+        ],
+        "coordinate2": [
+          200,
+          340
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Swipe horizontally again on the category list to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          800,
+          340
+        ],
+        "coordinate2": [
+          200,
+          340
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Swipe horizontally again on the category list to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          800,
+          340
+        ],
+        "coordinate2": [
+          200,
+          340
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Try swiping horizontally with different coordinates or direction to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          200,
+          340
+        ],
+        "coordinate2": [
+          800,
+          340
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Try a more aggressive horizontal swipe on the category list with longer duration to find \"Clothes\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          900,
+          820
+        ],
+        "coordinate2": [
+          100,
+          820
+        ],
+        "duration": 2.0
+      }
+    },
+    {
+      "description": "Click on the \"Clothes\" category to select it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/cd_category",
+        "class_name": "CardView"
+      }
+    },
+    {
+      "description": "Click on the Note field and enter \"Urgent. Reimbursable.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_note",
+        "class_name": "EditText",
+        "content": "Note|Note",
+        "input_text": "Urgent. Reimbursable.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click SAVE button to save the second transaction",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_save",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Swipe up on the Recent section to scroll down and verify both reimbursable transactions are logged",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          2100
+        ],
+        "coordinate2": [
+          540,
+          1700
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click the \"MORE\" button to view additional transactions",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_more_logs",
+        "class_name": "Button",
+        "content": "MORE"
+      }
+    }
+  ],
+  "history": [
+    "Go through the transactions in my_expenses.txt in Markor. Log the reimbursable transactions in the pro expense.You can obtain the text from \"Edittext\" first, then use search to find the reimbursable transactions."
+  ],
+  "plan": "1. Open Markor and access the my_expenses.txt file.\n2. Search for 'Reimbursable' to identify relevant transactions.\n3. Switch to the Pro Expense app.\n4. Add each identified transaction with correct name, amount, category, and notes.\n5. Verify that all transactions are successfully logged."
+}

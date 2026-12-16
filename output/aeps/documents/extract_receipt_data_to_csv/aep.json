@@ -1,0 +1,150 @@
+{
+  "name": "extract_receipt_data_to_csv",
+  "description": "Extract transaction data from a receipt image and create a CSV file with date, item, and amount information",
+  "tags": [
+    "file_management",
+    "image_viewing",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.gallery.pro",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Gallery",
+      "Markor"
+    ]
+  },
+  "script_path": "extract_receipt_data_to_csv/extract_receipt_data_to_csv.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "receipt_image_name",
+      "description": "Name of the receipt image file to process",
+      "param_type": "string",
+      "default_value": "receipt.png"
+    },
+    {
+      "name": "output_file_name",
+      "description": "Name of the output markdown file to create",
+      "param_type": "string",
+      "default_value": "receipt.md"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open Simple Gallery Pro app to view receipt.png",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple Gallery Pro"
+      }
+    },
+    {
+      "description": "Click on the search bar in Simple Gallery Pro to search for \"receipt.png\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Search folders|Search folders"
+      }
+    },
+    {
+      "description": "Type \"receipt.png\" in the search field",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/top_toolbar_search",
+        "class_name": "EditText",
+        "content": "Search folders|Search folders",
+        "input_text": "receipt.png",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click on \"Switch to file search across all visible folders\" link",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/directories_switch_searching",
+        "class_name": "TextView",
+        "content": "Switch to file search across all visible folders"
+      }
+    },
+    {
+      "description": "Click on receipt.png to open and view it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.gallery.pro:id/media_item_holder",
+        "class_name": "RelativeLayout"
+      }
+    },
+    {
+      "description": "Open Markor app",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click on the red plus button (fab_add_new_item) to create a new file",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+        "class_name": "ImageButton",
+        "content": "Create a new file or folder"
+      }
+    },
+    {
+      "description": "Type \"receipt\" in the Title field",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__name",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "receipt",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click OK button to create the receipt.md file",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Click on the editor area to focus it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+        "class_name": "EditText"
+      }
+    },
+    {
+      "description": "Type the CSV data: \"Date, Item, Amount\\n2023-05-22, Monitor Stand, $57.19\\n2023-04-21, Webcam, $42.50\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+        "class_name": "EditText",
+        "input_text": "Date, Item, Amount\n2023-05-22, Monitor Stand, $57.19\n2023-04-21, Webcam, $42.50"
+      }
+    },
+    {
+      "description": "Click the Save button to save receipt.md",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_save",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    }
+  ],
+  "history": [
+    "Create a file in Markor, called receipt.md with the transactions from the receipt.png. Use Simple Gallery Pro to view the receipt. Please enter transactions in csv format including the header \"Date, Item, Amount\".Use search to find the \"receipt.png\". (message: Date, Item, Amount\n2023-05-22, Monitor Stand, $57.19\n2023-04-21, Webcam, $42.50)"
+  ],
+  "plan": "1. Open Simple Gallery Pro and search for 'receipt.png' to view the image.\n2. Open Markor and create a new file named 'receipt.md'.\n3. Enter the CSV header and transaction data extracted from the receipt into the file.\n4. Save the file."
+}

@@ -1,0 +1,125 @@
+{
+  "name": "delete_specific_expenses",
+  "description": "Delete specific expense categories from the pro expense system",
+  "tags": [
+    "data_deletion",
+    "ui_navigation",
+    "expense_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.arduia.expense"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Pro Expense"
+    ]
+  },
+  "script_path": "delete_specific_expenses/delete_specific_expenses.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "expense_categories",
+      "description": "List of expense categories to delete",
+      "param_type": "list[string]",
+      "default_value": [
+        "Gas",
+        "Parking Fees",
+        "Fundraising Events"
+      ]
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "open_app(\"pro expense\")",
+      "action": {
+        "action_type": "open_app",
+        "package": "pro expense"
+      }
+    },
+    {
+      "description": "Click on the \"Fundraising Events\" expense entry in the Recent list.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Fundraising Events"
+      }
+    },
+    {
+      "description": "Click the delete (trash bin) icon in the \"Fundraising Events\" expense detail view.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_delete",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Click the \"CONFIRM\" button in the Delete Items confirmation dialog.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_confirm",
+        "class_name": "Button",
+        "content": "CONFIRM"
+      }
+    },
+    {
+      "description": "Click on the \"Gas\" expense entry in the Recent list (element index 24).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Gas"
+      }
+    },
+    {
+      "description": "Click the delete (trash bin) icon in the \"Gas\" expense detail view (element index 7).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_delete",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Click the \"CONFIRM\" button (element index 8) in the Delete Items dialog.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_confirm",
+        "class_name": "Button",
+        "content": "CONFIRM"
+      }
+    },
+    {
+      "description": "Click on the \"Parking Fees\" expense entry in the Recent list (element index 24).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Parking Fees"
+      }
+    },
+    {
+      "description": "Click the delete (trash bin) icon in the \"Parking Fees\" expense detail view (element index 7).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_delete",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Click the \"CONFIRM\" button (element index 8) in the Delete Items dialog.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_confirm",
+        "class_name": "Button",
+        "content": "CONFIRM"
+      }
+    }
+  ],
+  "history": [
+    "Delete the following expenses from pro expense: Gas, Parking Fees, Fundraising Events"
+  ],
+  "plan": "1. Open the Pro Expense application.\n2. Select the target expense entry from the Recent list.\n3. Click the delete (trash bin) icon in the expense detail view.\n4. Confirm the deletion in the dialog box.\n5. Repeat steps 2-4 for each remaining expense to be deleted."
+}

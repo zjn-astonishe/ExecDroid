@@ -1,0 +1,397 @@
+{
+  "name": "transfer_recipes_from_markor_to_broccoli",
+  "description": "Transfer recipes from a text file in Markor to the Broccoli recipe app",
+  "tags": [
+    "app_navigation",
+    "file_management",
+    "data_entry"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor",
+      "com.flauschcode.broccoli"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor",
+      "Broccoli"
+    ]
+  },
+  "script_path": "transfer_recipes_from_markor_to_broccoli/transfer_recipes_from_markor_to_broccoli.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "source_file_name",
+      "description": "Name of the source file containing recipes in Markor",
+      "param_type": "string",
+      "default_value": "recipes.txt"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open Markor app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click the search button in Markor to search for \"recipes.txt\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_search",
+        "class_name": "Button",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"recipes.txt\" in the search field",
+      "action": {
+        "action_type": "type",
+        "class_name": "EditText",
+        "content": "Search|Search",
+        "input_text": "recipes.txt",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click OK button to execute the search for \"recipes.txt\"",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Click on \"recipes.txt\" in the search results to open the file",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/text1",
+        "class_name": "TextView",
+        "content": "recipes.txt"
+      }
+    },
+    {
+      "description": "Open Broccoli app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Click the \"New Recipe\" FAB button to start adding Recipe 1 (Grilled Cheese with Tomato and Basil)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Click Title field and type \"Grilled Cheese with Tomato and Basil\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Grilled Cheese with Tomato and Basil",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click Description field and type \"A quick and easy meal, perfect for busy weekdays.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "A quick and easy meal, perfect for busy weekdays."
+      }
+    },
+    {
+      "description": "Click Servings field and type \"8 servings\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "8 servings",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click Time field and type \"20 mins\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "20 mins",
+        "clear": true
+      }
+    },
+    {
+      "description": "Scroll down to reveal Ingredients and Directions fields",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          772
+        ],
+        "coordinate2": [
+          540,
+          386
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click Ingredients field and type \"optional ingredients\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "optional ingredients"
+      }
+    },
+    {
+      "description": "Click Directions field and type the directions for Recipe 1: \"Butter bread slices, layer with cheese, tomato slices, and basil. Grill until bread is toasted and cheese is melted. Try adding a pinch of your favorite spices for extra flavor.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Butter bread slices, layer with cheese, tomato slices, and basil. Grill until bread is toasted and cheese is melted. Try adding a pinch of your favorite spices for extra flavor."
+      }
+    },
+    {
+      "description": "Click SAVE button to save Recipe 1",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click the back arrow button to return to the main recipe list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click \"New Recipe\" FAB button to add Recipe 2 (Eggplant Parmesan)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Click Title field and type \"Eggplant Parmesan\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Eggplant Parmesan",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click Description field and type \"A delicious and healthy choice for any time of the day.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "A delicious and healthy choice for any time of the day."
+      }
+    },
+    {
+      "description": "Click Servings field and type \"6 servings\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "6 servings",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click Time field and type \"2 hrs\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "2 hrs",
+        "clear": true
+      }
+    },
+    {
+      "description": "Scroll down to reveal Ingredients and Directions fields",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          700
+        ],
+        "coordinate2": [
+          540,
+          300
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click Ingredients field and type \"as per recipe\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "as per recipe"
+      }
+    },
+    {
+      "description": "Click Directions field and type the directions for Recipe 2: \"Slice eggplant, bread, and fry. Layer in a baking dish with marinara sauce and mozzarella cheese. Bake until bubbly. Garnish with fresh herbs for a more vibrant taste.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Slice eggplant, bread, and fry. Layer in a baking dish with marinara sauce and mozzarella cheese. Bake until bubbly. Garnish with fresh herbs for a more vibrant taste.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click SAVE button to save Recipe 2 (Eggplant Parmesan)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    },
+    {
+      "description": "Click the back arrow button to return to the main recipe list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click \"New Recipe\" FAB button to add Recipe 3 (Stuffed Bell Peppers)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/fab_recipes",
+        "class_name": "ImageButton",
+        "content": "New Recipe"
+      }
+    },
+    {
+      "description": "Click Title field and type \"Stuffed Bell Peppers\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Stuffed Bell Peppers",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click Description field and type \"An ideal recipe for experimenting with different flavors and ingredients.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "An ideal recipe for experimenting with different flavors and ingredients.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click Servings field and type \"3-4 servings\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_servings",
+        "class_name": "EditText",
+        "content": "Servings|Servings",
+        "input_text": "3-4 servings",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click Time field and type \"2 hrs\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_preparation_time",
+        "class_name": "EditText",
+        "content": "Time|Time",
+        "input_text": "2 hrs",
+        "clear": true
+      }
+    },
+    {
+      "description": "Scroll down to reveal Ingredients and Directions fields",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          540,
+          700
+        ],
+        "coordinate2": [
+          540,
+          300
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click Ingredients field and type \"as needed\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_ingredients",
+        "class_name": "EditText",
+        "content": "Ingredients|Ingredients",
+        "input_text": "as needed",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click Directions field and type the directions for Recipe 3: \"Mix cooked quinoa, black beans, corn, tomato sauce, and spices. Stuff into bell peppers and bake until tender. Feel free to substitute with ingredients you have on hand.\"",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/new_directions",
+        "class_name": "EditText",
+        "content": "Directions|Directions",
+        "input_text": "Mix cooked quinoa, black beans, corn, tomato sauce, and spices. Stuff into bell peppers and bake until tender. Feel free to substitute with ingredients you have on hand.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click SAVE button to save Recipe 3 (Stuffed Bell Peppers)",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/button_save_recipe",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    }
+  ],
+  "history": [
+    "Add the recipes from recipes.txt in Markor to the Broccoli recipe app. Use search to find \"recipes.txt\" in Markor."
+  ],
+  "plan": "1. Open Markor and search for 'recipes.txt'.\n2. Open 'recipes.txt' to view and extract recipe details.\n3. Open the Broccoli app.\n4. Create a new recipe entry in Broccoli.\n5. Input the title, description, servings, time, ingredients, and directions for the first recipe.\n6. Save the first recipe and return to the main list.\n7. Repeat the creation and input process for each remaining recipe found in the text file."
+}

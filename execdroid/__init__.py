@@ -7,7 +7,6 @@ Core Components:
 - AEP: Parameterized, reusable action sequences
 - AEPParameter: Parameter definitions with type validation
 - AEPCondition: UI state validation (pre/post conditions)
-- AEPLevel: Three-tier hierarchy (COMPOSITE, WORKFLOW, REASONING)
 
 Management:
 - AEPLibrary: Organize and search AEPs
@@ -29,7 +28,7 @@ Utilities:
 from execdroid.interfaces import Explorer, ExplorationResult
 
 # Core classes
-from execdroid.core.aep import AEP, AEPLevel
+from execdroid.core.aep import AEP
 from execdroid.core.parameter import AEPParameter, ParameterType
 from execdroid.core.condition import UICondition, ScreenCondition, AEPCondition
 
@@ -39,7 +38,6 @@ from execdroid.execution import AEPExecutor, ExecutionContext, ExecutionResult
 from execdroid.generator import (
     AEPGenerator,
     generate_aeps_from_trajectory,
-    batch_generate_reasoning_aeps,
     ScriptGenerator,
     generate_scripts_from_aeps,
     generate_script_from_aep,
@@ -71,7 +69,6 @@ __all__ = [
     "ExplorationResult",
     # Core
     "AEP",
-    "AEPLevel",
     "AEPParameter",
     "AEPCondition",
     "AEPLibrary",
@@ -109,7 +106,6 @@ __all__ = [
     
     # Convenience functions
     "generate_aeps_from_trajectory",
-    "batch_generate_reasoning_aeps",
     "generate_scripts_from_aeps",
     "generate_script_from_aep",
 ]

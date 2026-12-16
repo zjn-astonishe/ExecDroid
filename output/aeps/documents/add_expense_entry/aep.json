@@ -1,0 +1,167 @@
+{
+  "name": "add_expense_entry",
+  "description": "Add an expense entry to the pro expense tracker with specified details",
+  "tags": [
+    "ui_navigation",
+    "data_entry",
+    "finance"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.arduia.expense"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Pro Expense"
+    ]
+  },
+  "script_path": "add_expense_entry/add_expense_entry.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "expense_type",
+      "description": "The type or name of the expense",
+      "param_type": "string",
+      "default_value": "Charity"
+    },
+    {
+      "name": "amount_dollars",
+      "description": "The dollar amount of the expense without currency symbol",
+      "param_type": "float",
+      "default_value": 407.41
+    },
+    {
+      "name": "category_name",
+      "description": "The category for the expense",
+      "param_type": "string",
+      "default_value": "Donation"
+    },
+    {
+      "name": "note",
+      "description": "Additional notes about the expense",
+      "param_type": "string",
+      "default_value": "Remember to transfer funds"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the \"pro expense\" app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "pro expense"
+      }
+    },
+    {
+      "description": "Click the \"+\" floating action button at the bottom right to add a new expense",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/fb_main_add",
+        "class_name": "ImageButton"
+      }
+    },
+    {
+      "description": "Type \"Charity\" in the Name field (currently focused)",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_name",
+        "class_name": "EditText",
+        "content": "Name|Name",
+        "input_text": "Charity"
+      }
+    },
+    {
+      "description": "Click on the Amount field (index 12) to focus it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/edt_amount",
+        "class_name": "EditText",
+        "content": "Amount|Amount"
+      }
+    },
+    {
+      "description": "Type \"407.41\" in the Amount field (index 13)",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_amount",
+        "class_name": "EditText",
+        "content": "Amount|Amount",
+        "input_text": "407.41",
+        "clear": true
+      }
+    },
+    {
+      "description": "Swipe left on the category list (RecyclerView at index 14) to find the \"Donation\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          900,
+          825
+        ],
+        "coordinate2": [
+          200,
+          825
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Swipe left again on the category list to find the \"Donation\" category",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          900,
+          825
+        ],
+        "coordinate2": [
+          200,
+          825
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click on the \"Donation\" category (index 22) to select it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/tv_name",
+        "class_name": "TextView",
+        "content": "Donation"
+      }
+    },
+    {
+      "description": "Click on the Note field (index 25) to focus it",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/edt_note",
+        "class_name": "EditText",
+        "content": "Note|Note"
+      }
+    },
+    {
+      "description": "Type \"Remember to transfer funds\" in the Note field (index 26)",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.arduia.expense:id/edt_note",
+        "class_name": "EditText",
+        "content": "Note|Note",
+        "input_text": "Remember to transfer funds",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the SAVE button (index 26) to save the expense entry",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_save",
+        "class_name": "Button",
+        "content": "SAVE"
+      }
+    }
+  ],
+  "history": [
+    "Add the following expenses into the pro expense:\nExpense: Charity\n amount_dollars: $407.41\n category_name: Donation\n note: Remember to transfer funds\n. \n\nDon't include money symbols when input amounts."
+  ],
+  "plan": "1. Open the pro expense app\n2. Click the add new expense button\n3. Enter the expense name and amount\n4. Select the appropriate category by swiping and clicking\n5. Enter the note details\n6. Save the expense entry"
+}

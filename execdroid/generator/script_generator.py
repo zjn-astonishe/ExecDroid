@@ -12,7 +12,7 @@ from pathlib import Path
 from openai import AsyncOpenAI
 from typing import List, Optional, Dict, Any
 
-from execdroid.core.aep import AEP, AEPLevel
+from execdroid.core.aep import AEP
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +65,6 @@ class ScriptGenerator:
         self.llm_api_base = llm_api_base
         self.llm_model = llm_model
         self._all_aeps: Optional[Dict[str, AEP]] = None
-        self.workflow_script = ""
 
         try:
             self.client = AsyncOpenAI(api_key=llm_api_key, base_url=llm_api_base)
@@ -153,15 +152,15 @@ class ScriptGenerator:
         plan: str = "",
     ) -> Path:
         """Generate a Python generator function for a single aep."""
-        if aep.aep_level == AEPLevel.COMPOSITE:
-            output_path = Path(output_dir) / f"composite"
-        elif aep.aep_level == AEPLevel.WORKFLOW:
-            output_path = Path(output_dir)
+        output_path = Path(output_dir)
         output_path.mkdir(parents=True, exist_ok=True)
 
         code = await self._generate_script_with_llm(aep, task_description, plan)
-        if aep.aep_level == AEPLevel.WORKFLOW:
-            self.workflow_script = code
+        import ast
+        tree = ast.parse(code)
+        if not any(isinstance(node, ast.FunctionDef) and node.name == aep.name for node in tree.body):
+            raise ValueError("Generated function does not match AEP name")
+        compile(tree, f"{aep.name}.py", "exec")
 
         file_path = output_path / f"{aep.name}.py"
         with open(file_path, "w", encoding="utf-8") as f:
@@ -223,10 +222,7 @@ class ScriptGenerator:
                     returns_list.append(f"  - {ret_val['name']}: {ret_val['description']}")
                 returns_str = "\n".join(returns_list)
             
-            if aep.aep_level == AEPLevel.COMPOSITE:
-                workflow_template = f"\nFull workflow script: \n```python\n{self.workflow_script}\n```\n"
-            else:
-                workflow_template = f"\nPlan: \n{plan}\n"
+            workflow_template = f"\nPlan: \n{plan or aep.plan}\n"
 
             system_prompt = """
 You are an expert Python developer generating mobile automation scripts as generator functions.

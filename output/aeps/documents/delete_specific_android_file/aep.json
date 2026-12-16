@@ -1,0 +1,108 @@
+{
+  "name": "delete_specific_android_file",
+  "description": "Delete a specific file from the Android filesystem located in folder within the device storage area",
+  "tags": [
+    "android",
+    "file_management",
+    "ui_navigation"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.google.android.documentsui"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Files"
+    ]
+  },
+  "script_path": "delete_specific_android_file/delete_specific_android_file.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "file_name",
+      "description": "The name of the audio file to delete",
+      "param_type": "string",
+      "default_value": "YTCu_fine_queen.mp3"
+    },
+    {
+      "name": "folder_name",
+      "description": "The folder where the file is located",
+      "param_type": "string",
+      "default_value": "Audiobooks"
+    },
+    {
+      "name": "storage_area",
+      "description": "The storage area where the folder is located",
+      "param_type": "string",
+      "default_value": "sdk_gphone_x86_64"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the \"Files\" app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Files"
+      }
+    },
+    {
+      "description": "Click the \"Show roots\" button to see the available storage areas.",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Show roots"
+      }
+    },
+    {
+      "description": "Click on \"sdk_gphone64_x86_64\" to navigate to that storage area.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "sdk_gphone64_x86_64"
+      }
+    },
+    {
+      "description": "Click on the \"Audiobooks\" folder.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "Audiobooks"
+      }
+    },
+    {
+      "description": "Long press on the file \"YTCu_fine_queen.mp3\" to select it.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "android:id/title",
+        "class_name": "TextView",
+        "content": "YTCu_fine_queen.mp3"
+      }
+    },
+    {
+      "description": "Click the \"Delete\" button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.documentsui:id/action_menu_delete",
+        "class_name": "TextView",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button to confirm the deletion.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    }
+  ],
+  "history": [
+    "Delete the file YTCu_fine_queen.mp3 from the Android filesystem located in the Audiobooks folder within the sdk_gphone_x86_64 storage area."
+  ],
+  "plan": "1. Open the Files app and navigate to the target storage area.\n2. Enter the specified folder containing the file.\n3. Long press the target file to select it.\n4. Tap Delete and confirm the action."
+}

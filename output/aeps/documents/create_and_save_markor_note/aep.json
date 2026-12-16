@@ -1,0 +1,97 @@
+{
+  "name": "create_and_save_markor_note",
+  "description": "Create and save a note in Markor with a specified filename and content",
+  "tags": [
+    "ui_navigation",
+    "note_taking",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor"
+    ]
+  },
+  "script_path": "create_and_save_markor_note/create_and_save_markor_note.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "filename",
+      "description": "The name of the file to create and save",
+      "param_type": "string",
+      "default_value": "proud_ant_final.md"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using open_app(\"Markor\").",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Click the red \"+\" floating action button to create a new file.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/fab_add_new_item",
+        "class_name": "ImageButton",
+        "content": "Create a new file or folder"
+      }
+    },
+    {
+      "description": "Type `proud_ant_final` into the focused Name field (replacing \"Title\").",
+      "action": {
+        "action_type": "type",
+        "resource_id": "net.gsantner.markor:id/new_file_dialog__name",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "proud_ant_final",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 20) to create and open the note `proud_ant_final.md`.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Long press on the editor area (index 11) to bring up the paste context menu.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/document__fragment__edit__highlighting_editor",
+        "class_name": "EditText"
+      }
+    },
+    {
+      "description": "Click the \"Paste\" option (index 24) in the context menu.",
+      "action": {
+        "action_type": "click",
+        "class_name": "LinearLayout",
+        "content": "Paste"
+      }
+    },
+    {
+      "description": "Click the Save button (index 6) in the toolbar to save the note.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_save",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    }
+  ],
+  "history": [
+    "Create a note in Markor named proud_ant_final.md. Perform a paste operation in the note and save the note."
+  ],
+  "plan": "1. Open the Markor app.\n2. Click the floating action button to create a new file.\n3. Enter the filename and confirm creation.\n4. Long press in the editor to open the context menu.\n5. Select the Paste option.\n6. Click the Save button."
+}

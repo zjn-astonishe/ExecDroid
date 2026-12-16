@@ -1,0 +1,93 @@
+{
+  "name": "remove_duplicate_expenses_1",
+  "description": "Delete duplicate expenses in pro expense while keeping at least one instance of each unique expense",
+  "tags": [
+    "ui_navigation",
+    "expense_management",
+    "data_cleanup"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.arduia.expense"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Pro Expense"
+    ]
+  },
+  "script_path": "remove_duplicate_expenses_1/remove_duplicate_expenses_1.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the \"pro expense\" app using the open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "pro expense"
+      }
+    },
+    {
+      "description": "Click on the hamburger menu icon (top left) to access navigation options",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton"
+      }
+    },
+    {
+      "description": "Click on \"Expense Logs\" to view the complete list of all expenses",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/design_menu_item_text",
+        "class_name": "CheckedTextView",
+        "content": "Expense Logs",
+        "state": "Unchecked"
+      }
+    },
+    {
+      "description": "Scroll down to view all expenses and identify any other duplicates",
+      "action": {
+        "action_type": "swipe",
+        "coordinate1": [
+          517,
+          832
+        ],
+        "coordinate2": [
+          517,
+          275
+        ],
+        "duration": 1.0
+      }
+    },
+    {
+      "description": "Click the delete icon for the second \"Undergarments\" entry (index 40) to remove the duplicate",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/imv_delete_icon",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Click the delete/trash icon (index 7) in the expense detail view to delete this duplicate Undergarments entry",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_delete",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Click the CONFIRM button to delete the duplicate Undergarments entry",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.arduia.expense:id/btn_confirm",
+        "class_name": "Button",
+        "content": "CONFIRM"
+      }
+    }
+  ],
+  "history": [
+    "Delete all but one of any expenses in pro expense that are exact duplicates, ensuring at least one instance of each unique expense remains."
+  ],
+  "plan": "1. Open the pro expense app and navigate to Expense Logs.\n2. Scroll through the list to identify exact duplicate expenses.\n3. Select the duplicate entry and click the delete icon.\n4. Confirm the deletion to remove the duplicate while keeping the original."
+}

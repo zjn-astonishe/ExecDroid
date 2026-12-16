@@ -1,0 +1,253 @@
+{
+  "name": "create_recurring_calendar_event",
+  "description": "Create a recurring calendar event with specified title, start date, time, recurrence pattern, duration, and description",
+  "tags": [
+    "event_creation",
+    "ui_navigation",
+    "calendar_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.calendar.pro"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Calendar"
+    ]
+  },
+  "script_path": "create_recurring_calendar_event/create_recurring_calendar_event.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "event_title",
+      "description": "Title of the calendar event",
+      "param_type": "string",
+      "default_value": "Catch up on Budget Planning"
+    },
+    {
+      "name": "start_date",
+      "description": "Start date of the event in YYYY-MM-DD format",
+      "param_type": "string",
+      "default_value": "2023-10-18"
+    },
+    {
+      "name": "start_time_hour",
+      "description": "Start hour of the event in 24-hour format",
+      "param_type": "integer",
+      "default_value": 21
+    },
+    {
+      "name": "recurrence_pattern",
+      "description": "How often the event recurs",
+      "param_type": "string",
+      "default_value": "Weekly"
+    },
+    {
+      "name": "duration_minutes",
+      "description": "Duration of each event occurrence in minutes",
+      "param_type": "integer",
+      "default_value": 15
+    },
+    {
+      "name": "event_description",
+      "description": "Description of the calendar event",
+      "param_type": "string",
+      "default_value": "We will plan business objectives."
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "open_app(\"Simple Calendar Pro\")",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple Calendar Pro"
+      }
+    },
+    {
+      "description": "Click the floating action button (FAB) with the \"+\" icon to create a new event.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/calendar_fab",
+        "class_name": "ImageButton",
+        "content": "New Event"
+      }
+    },
+    {
+      "description": "Click the \"Event\" button (blue calendar icon) in the extended FAB menu to open the event creation form.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/calendar_fab",
+        "class_name": "ImageButton",
+        "content": "New Event"
+      }
+    },
+    {
+      "description": "Type \"Catch up on Budget Planning\" into the title field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_title",
+        "class_name": "EditText",
+        "content": "Title|Title",
+        "input_text": "Catch up on Budget Planning",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the start date field (\"October 15 (Sun)\") to open the date picker.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_start_date",
+        "class_name": "TextView",
+        "content": "October 15 (Sun)"
+      }
+    },
+    {
+      "description": "Click the date cell for October 18, 2023 (element index 24) in the date picker.",
+      "action": {
+        "action_type": "click",
+        "class_name": "View",
+        "content": "18|18 October 2023"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 42) to confirm the selected start date (October 18, 2023).",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Click the start time field (\"16:00\") to open the time picker.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_start_time",
+        "class_name": "TextView",
+        "content": "16:00"
+      }
+    },
+    {
+      "description": "Click the \"21\" hour on the time picker clock face (element index 15) to set the start time hour to 21.",
+      "action": {
+        "action_type": "click",
+        "class_name": "TextView",
+        "content": "21|21 hours"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 20) to confirm the start time of 21:00.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/material_timepicker_ok_button",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Click the end time field (\"21:00\") to open the time picker.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_end_time",
+        "class_name": "TextView",
+        "content": "21:00"
+      }
+    },
+    {
+      "description": "Click the \"15\" minute option in the time picker (element index 20) to set end time to 21:15.",
+      "action": {
+        "action_type": "click",
+        "class_name": "TextView",
+        "content": "15|15 hours"
+      }
+    },
+    {
+      "description": "Click the hour display field (\"15\") at index 3 to re-enter hour selection mode.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/material_hour_tv",
+        "class_name": "View",
+        "content": "15|15 hours",
+        "state": "not checked"
+      }
+    },
+    {
+      "description": "Click the \"21\" hour option (element index 15) to set the hour to 21.",
+      "action": {
+        "action_type": "click",
+        "class_name": "TextView",
+        "content": "21|21 hours"
+      }
+    },
+    {
+      "description": "Click the \"15\" minute option (element index 12) to set end time to 21:15.",
+      "action": {
+        "action_type": "click",
+        "class_name": "TextView",
+        "content": "15|15 minutes"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button (index 20) to confirm the end time of 21:15.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/material_timepicker_ok_button",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    },
+    {
+      "description": "Click the \"No repetition\" field (index 19) to open the recurrence options.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_repetition",
+        "class_name": "TextView",
+        "content": "No repetition"
+      }
+    },
+    {
+      "description": "Click the \"Weekly\" radio button (index 6) in the recurrence dialog.",
+      "action": {
+        "action_type": "click",
+        "class_name": "RadioButton",
+        "content": "Weekly",
+        "state": "not selected"
+      }
+    },
+    {
+      "description": "Click the description field (index 10) to focus it.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_description",
+        "class_name": "EditText",
+        "content": "Description|Description"
+      }
+    },
+    {
+      "description": "Type \"We will plan business objectives.\" into the description field.",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/event_description",
+        "class_name": "EditText",
+        "content": "Description|Description",
+        "input_text": "We will plan business objectives.",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the \"Save\" button (index 5) to create the event.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.calendar.pro:id/save",
+        "class_name": "Button",
+        "content": "Save"
+      }
+    }
+  ],
+  "history": [
+    "In Simple Calendar Pro, create a recurring calendar event titled 'Catch up on Budget Planning' starting on 2023-10-18 at 21h. The event recurs weekly, forever, and lasts for 15 minutes each occurrence. The event description should be 'We will plan business objectives.'."
+  ],
+  "plan": "1. Open Simple Calendar Pro.\n2. Initiate new event creation via the floating action button.\n3. Enter the event title 'Catch up on Budget Planning'.\n4. Set the start date to October 18, 2023.\n5. Set the start time to 21:00.\n6. Set the end time to 21:15 to ensure a 15-minute duration.\n7. Configure recurrence to 'Weekly' with no end date.\n8. Enter the description 'We will plan business objectives.'.\n9. Save the event."
+}

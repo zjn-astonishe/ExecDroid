@@ -1,19 +1,11 @@
-"""
-AEP library for managing and organizing hierarchical aeps.
-
-Supports three-tier aep hierarchy:
-1. COMPOSITE: Multi-step operations on single UI screen
-2. WORKFLOW: Complete task sequences across multiple screens
-3. REASONING: Task execution text summaries for guiding LLM reasoning
-"""
-
+"""Library of executable AEPs."""
 import os
 import time
 import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from execdroid.core.aep import AEP, AEPLevel
+from execdroid.core.aep import AEP
 from execdroid.trajectory.loader import TrajectoryLoader
 from execdroid.generator.aep_generator import AEPGenerator
 from execdroid.generator.script_generator import ScriptGenerator
@@ -38,7 +30,6 @@ class AEPLibrary:
     - Search for aeps by name or tags
     - List available aeps
     - Import/export aeps
-    - Track aep relationships
     - Build and maintain lightweight aep index for fast retrieval
     """
 
@@ -56,7 +47,7 @@ class AEPLibrary:
         explorer: Optional[Explorer] = None,
         device=None,
     ) -> None:
-        """Initialize the aep library with hierarchical organization."""
+        """Initialize the aep library with executable programs."""
         self.output_path = Path(output_path)
         self.library_path = Path(library_path)
         self.library_path.mkdir(parents=True, exist_ok=True)
@@ -109,11 +100,7 @@ class AEPLibrary:
         """Load all aeps' metadata from index file."""
         self.indexer.load_index()
         all_metadata = self.indexer.get_all_aep_metadata()
-        logger.info(
-            f"📚 Loaded metadata for {len(all_metadata)} aeps "
-            f"(Composite: {len(self.indexer.get_aeps_by_level(AEPLevel.COMPOSITE))}, "
-            f"Workflow: {len(self.indexer.get_aeps_by_level(AEPLevel.WORKFLOW))})"
-        )
+        logger.info(f"Loaded metadata for {len(all_metadata)} AEPs")
 
     def export_library(self) -> None:
         """Export the entire library to index files."""
@@ -121,339 +108,95 @@ class AEPLibrary:
         all_metadata = self.indexer.get_all_aep_metadata()
         logger.info(f"📦 Exported {len(all_metadata)} aeps")
 
-    def get_aep(self, name: str, level: AEPLevel) -> Optional[AEP]:
-        """Get a aep by name (loads on demand)."""
-        metadata_list = self.indexer.get_aep_metadata(name)
-        for m in metadata_list:
-            if m.level == level:
-                return self.cache.load_aep(name, m)
+    def get_aep(self, name: str) -> Optional[AEP]:
+        metadata = self.indexer.get_aep_metadata(name)
+        return self.cache.load_aep(name, metadata) if metadata else None
 
     async def generate_aeps(self, trajectory_path: str, overwrite: bool = False) -> bool:
-        """Generate aeps from a trajectory and add them to the library."""
+        """Compile the specification and program, then register the executable AEP."""
         try:
-            loader = TrajectoryLoader(trajectory_dir=trajectory_path, use_ocr=False)
-            trajectory = loader.load_trajectory()
-            goal = loader.get_goal(trajectory)
-
-            result = await self.aep_generator.save_aeps(
-                trajectory_path,
-                self.output_path,
-                goal
-            )
+            aep = await self.aep_generator.generate_aep(trajectory_path)
+            if self.indexer.get_aep_metadata(aep.name) and not overwrite:
+                raise ValueError(f"AEP '{aep.name}' already exists; use overwrite=True")
+            goal = aep.history[-1] if aep.history else ""
+            await self.script_generator.generate_script(aep, goal, self.scripts_path / aep.name, aep.plan)
+            path = self.aep_generator.save_aep(aep, self.documents_path)
+            self._add_aep(aep, str(path), overwrite)
+            self.export_library()
+            return True
         except Exception as e:
-            logger.error(f"Failed to generate aeps from trajectory {trajectory_path}: {e}")
+            logger.error(f"Failed to compile AEP from {trajectory_path}: {e}", exc_info=True)
             return False
 
-        aeps_for_adding = []
-        for aep in result["aeps_set"]:
-            aeps_for_adding.append(aep)
-        if result["workflow_aep"]:
-            aeps_for_adding.append(result["workflow_aep"])
-        if result.get("reasoning_aep"):
-            aeps_for_adding.append(result["reasoning_aep"])
-
-        script_path = os.path.join(self.scripts_path, f"{result['workflow_aep'].name}")
-        all_success = True
-        
-        for aep, aep_path in zip(aeps_for_adding, result["saved_files"]):
-            try:
-                self._add_aep(aep, aep_path, overwrite)
-                logger.info(f"Added aep '{aep.name}' to library")                
-            except ValueError as e:
-                logger.warning(f"Failed to add aep '{aep.name}': {e}")
-                all_success = False
-            except Exception as e:
-                logger.error(f"Unexpected error processing aep '{aep.name}': {e}")
-                all_success = False
-        
-        script_aeps = [result["workflow_aep"]] + result["aeps_set"]
-        await self.script_generator.generate_all(script_aeps, script_path, goal, result["reasoning_aep"].plan)
-        logger.info(f"Generated scripts for workflow '{result['workflow_aep'].description}' at {script_path}")
-
-        return all_success
-
-    # TODO: rename for same name aeps with same level.
     def _add_aep(self, aep: AEP, aep_path: str, overwrite: bool = False) -> None:
-        """Add a aep to the library and update the index.
-        
-        Allows different aep levels to have the same name by storing them
-        in level-specific metadata dictionaries.
-        """
-        aep_name = aep.name
-        aep_level = aep.aep_level
-        existing_metadata = None
-        
-        # Check if aep with same name and level already exists
-        existing_metadata_list = self.indexer.get_aep_metadata(aep_name)
-        for m in existing_metadata_list:
-            if m.level == aep_level:
-                existing_metadata = m
-                break
-
-        if existing_metadata and existing_metadata.level == aep_level and not overwrite:
-            raise ValueError(
-                f"AEP '{aep_name}' at level '{aep_level.value}' already exists. "
-                f"Use overwrite=True to replace it."
-            )
-        
-        # If overwriting, remove the existing aep at this level
-        if existing_metadata and existing_metadata.level == aep_level and overwrite:
-            self.indexer.unindex_aep(aep_name, aep_level)
-        
-        # Create and store metadata (will be stored in level-specific dictionary)
+        existing = self.indexer.get_aep_metadata(aep.name)
+        if existing and not overwrite:
+            raise ValueError(f"AEP '{aep.name}' already exists")
         metadata = AEPMetadata.from_aep(aep, Path(aep_path), embedding_model=self.embedding_model)
-        
-        # set_aep_metadata will automatically store in the correct level-specific dict
-        self.indexer.set_aep_metadata(aep_name, metadata)
-        
-        # # Add to cache and index
-        if aep.aep_level != AEPLevel.REASONING:
-            self.cache.add_aep(aep)
-        self.indexer.index_aep(aep)
-        
-        logger.info(f"✅ Added {aep_level.value} aep '{aep_name}' to library")
-        
+        self.indexer.set_aep_metadata(aep.name, metadata)
+        self.cache.add_aep(aep)
+
     async def correct_aep(self, aepmeta: AEPMetadata):
-        aep = self.get_aep(aepmeta.name, aepmeta.level)
+        aep = self.get_aep(aepmeta.name)
+        if aep is None:
+            raise ValueError(f"Unknown AEP: {aepmeta.name}")
         result = await self.aep_corrector.correct_aep(aep, aepmeta.trajectory_path)
-        logger.info(f"Corrected aep '{aep.name}'")
-        self.update_aep(aep_name=aepmeta.name, new_aep=result["aep"], aep_code=result["script"])
-        
+        return self.update_aep(aepmeta.name, result["aep"], aep_code=result["script"])
 
-    # TODO: remove aep
-    def remove_aep(self, aep_name: str, aep_level: AEPLevel) -> bool:
-        """Remove a aep from the library."""
-        metadata_list = self.indexer.get_aep_metadata(aep_name)
-        metadata = None
-        for m in metadata_list:
-            if m.level == aep_level:
-                metadata = m
-                break
-        if not metadata:
-            logger.warning(f"AEP '{aep_name}' not found in library")
+    def remove_aep(self, aep_name: str) -> bool:
+        metadata = self.indexer.get_aep_metadata(aep_name)
+        if metadata is None:
             return False
-        self.indexer.unindex_aep(aep_name, metadata.level)
-
-        # Remove aep file from disk
-        try:
-            aep_file = Path(metadata.aep_path)
-            if aep_file.exists():
-                aep_file.unlink()
-                logger.debug(f"Removed aep file: {aep_file}")
-        except Exception as e:
-            logger.warning(f"Failed to delete aep file for '{aep_name}': {e}")
-        
-        if metadata.level != AEPLevel.REASONING:
-            try:
-                condition_file = Path(metadata.aep_path).parent / "condition.json"
-                if condition_file.exists():
-                    condition_file.unlink()
-                    logger.debug(f"Removed condition file: {condition_file}")
-            except Exception as e:
-                logger.warning(f"Failed to delete condition file for '{aep_name}': {e}")
-            
-            try:
-                if metadata.script_path:
-                    script_file = self.scripts_path / metadata.script_path
-                    if script_file.exists():
-                        script_file.unlink()
-                        logger.debug(f"Removed script file: {script_file}")
-            except Exception as e:
-                logger.warning(f"Failed to delete script file for '{aep_name}': {e}")
-
-        # Remove the aep directory if it becomes empty
-        try:
-            aep_dir = Path(metadata.aep_path).parent
-            if aep_dir.exists() and aep_dir.is_dir() and aep_dir != self.documents_path:
-                # Try to remove empty directory
-                aep_dir.rmdir()  # Only succeeds if directory is empty
-                logger.debug(f"Removed empty aep directory: {aep_dir}")
-        except OSError:
-            # Directory not empty, which is fine
-            pass
-        except Exception as e:
-            logger.warning(f"Unexpected error while removing aep directory for '{aep_name}': {e}")
-            
-        try:
-            app_dir = Path(metadata.aep_path).parent.parent
-            if app_dir.exists() and app_dir.is_dir() and app_dir != self.documents_path:
-                app_dir.rmdir()
-                logger.debug(f"Removed empty app directory: {app_dir}")
-        except OSError:
-            # Directory not empty, which is fine
-            pass
-        except Exception as e:
-            logger.warning(f"Unexpected error while removing app directory for '{aep_name}': {e}")
-        
-        try:
-            if metadata.script_path:
-                script_dir = (self.scripts_path / metadata.script_path).parent
-                if script_dir.exists() and script_dir.is_dir() and script_dir != self.scripts_path:
-                    script_dir.rmdir()
-                    logger.debug(f"Removed empty script directory: {script_dir}")
-        except OSError:
-            # Directory not empty, which is fine
-            pass
-        except Exception as e:
-            logger.warning(f"Unexpected error while removing script directory for '{aep_name}': {e}")
-
-        # Remove from metadata and cache
+        path = Path(metadata.aep_path)
+        path.unlink(missing_ok=True)
+        (path.parent / "condition.json").unlink(missing_ok=True)
+        if metadata.script_path:
+            (self.scripts_path / metadata.script_path).unlink(missing_ok=True)
+        self.indexer.unindex_aep(aep_name)
         self.cache.remove_aep(aep_name)
-
-        logger.info(f"🗑️  Removed aep '{aep_name}' from library")
         self.export_library()
         return True
 
     def list_aeps(self) -> List[str]:
-        """List all aep names in the library."""
-        all_metadata = self.indexer.get_all_aep_metadata()
-        return list(all_metadata.keys())
+        return list(self.indexer.get_all_aep_metadata())
 
-    def get_composite_aeps(self) -> List[AEP]:
-        """Get all composite aeps."""
-        return self._get_aeps_by_level(AEPLevel.COMPOSITE)
+    def _load_aeps(self, names) -> List[AEP]:
+        return [aep for name in sorted(names) if (aep := self.get_aep(name)) is not None]
 
-    def get_workflow_aeps(self) -> List[AEP]:
-        """Get all workflow aeps."""
-        return self._get_aeps_by_level(AEPLevel.WORKFLOW)
-        
-    def get_reasoning_aeps(self) -> List[AEP]:
-        """Get all reasoning aeps."""
-        return self._get_aeps_by_level(AEPLevel.REASONING)
+    def get_all_aeps(self) -> List[AEP]:
+        return self._load_aeps(self.list_aeps())
 
-    def _get_aeps_by_level(self, level: AEPLevel) -> List[AEP]:
-        """Get all aeps at a specific hierarchy level."""
-        aep_names = self.indexer.get_aeps_by_level(level)
-        aeps = []
-        for name in aep_names:
-            aep = self.get_aep(name, level)
-            if aep:
-                aeps.append(aep)
-        return aeps
+    def get_aeps_by_tag(self, tag: str) -> List[AEP]:
+        return self._load_aeps(self.indexer.get_aeps_by_tag(tag))
 
-    def get_aeps_by_tag(self, tag: str, level: Optional[AEPLevel] = None) -> List[AEP]:
-        """Get all aeps with a specific tag.
-        
-        Args:
-            tag: The tag to search for
-            level: Optional aep level filter. If None, returns aeps from all levels.
-        """
-        aep_names = self.indexer.get_aeps_by_tag(tag)
-        aeps = []
-        for name in aep_names:
-            if level:
-                aep = self.get_aep(name, level)
-                if aep:
-                    aeps.append(aep)
-            else:
-                # Get aeps from all levels
-                for lvl in [AEPLevel.COMPOSITE, AEPLevel.WORKFLOW, AEPLevel.REASONING]:
-                    aep = self.get_aep(name, lvl)
-                    if aep:
-                        aeps.append(aep)
-        return aeps
-    
-    def get_aeps_by_app(self, app_name: str, category: str = None, level: Optional[AEPLevel] = None) -> List[AEP]:
-        """Get all aeps associated with a specific app.
-        
-        Args:
-            app_name: The app name to search for
-            category: Optional category filter (e.g., 'package_name', 'activity_name')
-            level: Optional aep level filter. If None, returns aeps from all levels.
-        """
-        aep_names = self.indexer.get_aeps_by_app(app_name, category)
-        aeps = []
-        for name in aep_names:
-            if level:
-                aep = self.get_aep(name, level)
-                if aep:
-                    aeps.append(aep)
-            else:
-                # Get aeps from all levels
-                for lvl in [AEPLevel.COMPOSITE, AEPLevel.WORKFLOW, AEPLevel.REASONING]:
-                    aep = self.get_aep(name, lvl)
-                    if aep:
-                        aeps.append(aep)
-        return aeps
+    def get_aeps_by_app(self, app_name: str, category: str = None) -> List[AEP]:
+        return self._load_aeps(self.indexer.get_aeps_by_app(app_name, category))
 
-    def get_aep_relationships(self, aep_name: str) -> Dict[str, List[str]]:
-        """Get relationship information for a aep."""
-        return self.indexer.get_aep_relationships(aep_name)
+    def search_aeps(self, query: str, cos_top_k: int = 20, rerank_top_k: int = 5,
+                    similarity_threshold: float = 0.3) -> List[Tuple[AEP, float]]:
+        return self.search_engine.search_aeps(query, self.indexer.get_all_aep_metadata(),
+                                              self.get_aep, cos_top_k, rerank_top_k, similarity_threshold)
 
-    def get_aep_dependencies(self, aep_name: str) -> Set[str]:
-        """Get all dependencies for a aep."""
-        return self.indexer.get_aep_dependencies(aep_name)
-
-    def search_aeps(
-        self, 
-        query: str, 
-        cos_top_k: int = 20,
-        rerank_top_k: int = 5,
-        similarity_threshold: float = 0.3,
-        level: AEPLevel = AEPLevel.WORKFLOW
-    ) -> List[Tuple[AEP, float]]:
-        """Search for aeps using semantic search.
-        
-        Args:
-            query: The search query
-            cos_top_k: Number of top results from cosine similarity
-            rerank_top_k: Number of top results after reranking
-            similarity_threshold: Minimum similarity threshold
-            level: AEP level to search (default: WORKFLOW)
-        """
-        if level == AEPLevel.COMPOSITE:
-            aep_metadata = self.indexer.get_composite_aep_metadata()
-        elif level == AEPLevel.WORKFLOW:
-            aep_metadata = self.indexer.get_workflow_aep_metadata()
-        elif level == AEPLevel.REASONING:
-            aep_metadata = self.indexer.get_reasoning_aep_metadata()
-
-        # Create a wrapper function that provides level to get_aep
-        def get_aep_with_level(name: str, level: AEPLevel) -> Optional[AEP]:
-            return self.get_aep(name, level)
-
-        return self.search_engine.search_aeps(
-            query,
-            aep_metadata,
-            get_aep_with_level,
-            cos_top_k,
-            rerank_top_k,
-            similarity_threshold
-        )
-
-    async def execute_aep(self, aep_name: str, parameters: Dict[str, Any], level: AEPLevel = AEPLevel.WORKFLOW) -> List[ExecutionResult]:
-        """Execute a aep with given parameters.
-        
-        Args:
-            aep_name: Name of the aep to execute
-            parameters: Parameters for the aep execution
-            level: AEP level (default: WORKFLOW)
-        """
-        self.aep_executor.clear_history()  # Clear history before execution
-        aep = self.get_aep(aep_name, level)
+    async def execute_aep(self, aep_name: str, parameters: Dict[str, Any]) -> List[ExecutionResult]:
+        self.aep_executor.clear_history()
+        aep = self.get_aep(aep_name)
         if not aep:
-            raise ValueError(f"AEP '{aep_name}' at level {level.value} not found")
-        results = await self.aep_executor.execute(aep, parameters)
-
-        return results
+            raise ValueError(f"AEP '{aep_name}' not found")
+        return await self.aep_executor.execute(aep, parameters)
 
     async def execute(
         self, 
         query: str,
-        enable_error_correction: bool = True,
-        level: AEPLevel = AEPLevel.WORKFLOW
+        enable_error_correction: bool = True
     ) -> Tuple[ExecutionResult, Dict[str, Any], float]:
         """Search for a aep and execute it.
         
         Args:
             query: The task query
             enable_error_correction: Whether to enable error correction
-            level: AEP level to search and execute (default: WORKFLOW)
         """
         start_time = time.time()
-        search_results = self.search_aeps(query, level=level, rerank_top_k=3)
-        # all_aeps = self.get_workflow_aeps()
-        # search_results = [(aep, 1.0) for aep in all_aeps]
+        search_results = self.search_aeps(query, rerank_top_k=3)
         aep_selector_context = self.build_aep_selector_context(search_results)
         selected_aep, execution_params, token_cost = await self.llm_select_aep_and_params(
             context=aep_selector_context,
@@ -479,8 +222,7 @@ class AEPLibrary:
             # Execute the aep with given parameters
             results = await self.execute_aep(
                 aep_name=selected_aep.name,
-                parameters=execution_params,
-                level=level
+                parameters=execution_params
             )
             result = results[-1]
          
@@ -520,12 +262,7 @@ class AEPLibrary:
         end_time = time.time() - start_time
 
         if selected_aep:
-            metadata = None
-            metadata_list = self.indexer.get_aep_metadata(selected_aep.name)
-            for m in metadata_list:
-                if m.level == selected_aep.aep_level:
-                    metadata = m
-                    break
+            metadata = self.indexer.get_aep_metadata(selected_aep.name)
             if metadata:
                 # Update estimated duration
                 if result.success:
@@ -540,7 +277,7 @@ class AEPLibrary:
         return result, token_cost, end_time
 
     def build_aep_selector_context(self, candidates: List[Tuple[AEP, float]]) -> str:
-        """Build hierarchical context for LLM aep selection."""
+        """Build candidate context for LLM aep selection."""
         return self.search_engine.build_aep_selector_context(candidates)
 
     async def llm_select_aep_and_params(
@@ -553,94 +290,46 @@ class AEPLibrary:
         return await self.search_engine.llm_select_aep_and_params(context, candidates, query)
         
     def update_aep(self, aep_name: str, new_aep: AEP, overwrite: bool = True, aep_code: str = None) -> bool:
-        """Update an existing aep with new information."""
-        metadata_list = self.indexer.get_aep_metadata(aep_name)
-        if not metadata_list:
-            logger.warning(f"AEP '{aep_name}' not found for update")
+        """Replace an AEP; a renamed specification must have a matching new program."""
+        old = self.indexer.get_aep_metadata(aep_name)
+        if old is None or not overwrite:
             return False
-        
-        # Find metadata matching the aep level
-        metadata = None
-        for m in metadata_list:
-            if m.level == new_aep.aep_level:
-                metadata = m
-                break
-        
-        if not metadata:
-            logger.warning(f"AEP '{aep_name}' at level {new_aep.aep_level.value} not found for update")
+        renamed = aep_name != new_aep.name
+        if renamed and (self.indexer.get_aep_metadata(new_aep.name) or not aep_code):
             return False
-        
         try:
-            # First save the new aep to disk
-            new_aep.save(metadata.aep_path)
             if aep_code:
-                print(f"scripts_path: {new_aep.script_path}")
-                output_path = self.scripts_path / new_aep.script_path
-                with open(output_path, "w", encoding="utf-8") as f:
-                    f.write(aep_code)
-
-                logger.debug(f"✅ Generated script: {output_path}")
-            # Then update the index and cache using _add_aep
-            self._add_aep(new_aep, metadata.aep_path, overwrite=overwrite)
-            logger.info(f"Updated aep '{aep_name}' successfully")
+                import ast
+                tree = ast.parse(aep_code)
+                if not any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == new_aep.name for node in tree.body):
+                    raise ValueError("Generated function does not match AEP name")
+                new_aep.script_path = f"{new_aep.name}/{new_aep.name}.py"
+                path = self.scripts_path / new_aep.script_path
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(aep_code, encoding="utf-8")
+            # Existing archived conditions are not loaded by AEP.load yet. Preserve
+            # them when refining metadata instead of writing empty conditions.
+            previous_condition = Path(old.aep_path).parent / "condition.json"
+            preserved = previous_condition.read_bytes() if previous_condition.is_file() else None
+            path = self.aep_generator.save_aep(new_aep, self.documents_path)
+            if preserved is not None and new_aep.condition.precondition is None and new_aep.condition.postcondition is None:
+                (path.parent / "condition.json").write_bytes(preserved)
+            self._add_aep(new_aep, str(path), overwrite=overwrite)
+            if renamed:
+                self.remove_aep(aep_name)
+            self.export_library()
             return True
         except Exception as e:
-            logger.error(f"Failed to update aep '{aep_name}': {e}")
+            logger.error(f"Failed to update AEP '{aep_name}': {e}")
             return False
 
     def get_summary(self) -> str:
-        """Get a hierarchical summary of the library."""
-        all_metadata = self.indexer.get_all_aep_metadata()
-        summary = [
-            f"AEP Library: {self.library_path}",
-            f"Total aeps: {len(all_metadata)}",
-            "",
-            "📊 Hierarchy Breakdown:",
-            f"  🔸 Composite (Level 1): {len(self.indexer.get_aeps_by_level(AEPLevel.COMPOSITE))} aeps",
-            f"  🔶 Workflow (Level 2): {len(self.indexer.get_aeps_by_level(AEPLevel.WORKFLOW))} aeps",
-            f"  🧠 Reasoning (Level 3): {len(self.indexer.get_aeps_by_level(AEPLevel.REASONING))} aeps",
-            "",
-        ]
-        
-        # Group aeps by level for organized display
-        level_emoji = {
-            AEPLevel.COMPOSITE: "🔸",
-            AEPLevel.WORKFLOW: "🔶",
-            AEPLevel.REASONING: "🧠",
-        }
-        
-        for level in [AEPLevel.COMPOSITE, AEPLevel.WORKFLOW, AEPLevel.REASONING]:
-            aeps = self._get_aeps_by_level(level)
-            if aeps:
-                summary.append(f"{level_emoji[level]} {level.value.upper()} AEPs:")
-                for aep in sorted(aeps, key=lambda s: s.name):
-                    tags = list(aep.tags)
-                    tag_str = f" [{', '.join(tags)}]" if tags else ""
-                    summary.append(
-                        f"  - {aep.name}{tag_str}: "
-                        f"{aep.description[:50]}..."
-                    )
-                summary.append("")
-        
-        # Show tag distribution
-        if self.indexer._aeps_by_tag:
-            summary.append("🏷️  Tags:")
-            for tag, aep_names in sorted(self.indexer._aeps_by_tag.items()):
-                summary.append(f"  - {tag}: {len(aep_names)} aeps")
-        
-        if self.indexer._aeps_by_app:
-            summary.append("📦 Applications:")
-            for category, app_dict in sorted(self.indexer._aeps_by_app.items()):
-                if app_dict:
-                    summary.append(f"  {category}:")
-                    for app_name, aep_names in sorted(app_dict.items()):
-                        summary.append(f"    - {app_name}: {len(aep_names)} aeps")
-        
-        return "\n".join(summary)
+        metadata = self.indexer.get_all_aep_metadata()
+        return "\n".join([f"AEP Library: {self.library_path}", f"Total AEPs: {len(metadata)}"] +
+                         [f"- {name}: {entry.description}" for name, entry in sorted(metadata.items())])
 
-    def get_hierarchy_stats(self) -> Dict[str, Any]:
-        """Get detailed statistics about the aep hierarchy."""
-        return self.indexer.get_hierarchy_stats()
+    def get_stats(self) -> Dict[str, Any]:
+        return self.indexer.get_stats()
 
     def __str__(self) -> str:
         return self.get_summary()

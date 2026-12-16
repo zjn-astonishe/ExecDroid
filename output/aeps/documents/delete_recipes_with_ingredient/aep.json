@@ -1,0 +1,190 @@
+{
+  "name": "delete_recipes_with_ingredient",
+  "description": "Delete recipes from an app that contain a specific ingredient in the directions",
+  "tags": [
+    "app_navigation",
+    "data_management",
+    "search_verification"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.flauschcode.broccoli"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Broccoli"
+    ]
+  },
+  "script_path": "delete_recipes_with_ingredient/delete_recipes_with_ingredient.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "app_name",
+      "description": "The name of the recipe app to search in",
+      "param_type": "string",
+      "default_value": "Broccoli"
+    },
+    {
+      "name": "ingredient",
+      "description": "The ingredient to search for in recipe directions",
+      "param_type": "string",
+      "default_value": "Caesar dressing"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Broccoli app using the open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Broccoli"
+      }
+    },
+    {
+      "description": "Click on the search button (magnifying glass icon) at the top right of the screen",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/action_search",
+        "class_name": "Button",
+        "content": "Search"
+      }
+    },
+    {
+      "description": "Type \"Caesar dressing\" in the search field to find recipes containing this ingredient",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Search in ALL RECIPES",
+        "input_text": "Caesar dressing",
+        "clear": true
+      }
+    },
+    {
+      "description": "Clear the current search and try searching for just \"Caesar\" to see if any recipes appear",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.flauschcode.broccoli:id/search_src_text",
+        "class_name": "AutoCompleteTextView",
+        "content": "Search in ALL RECIPES|Caesar dressing",
+        "input_text": "Caesar",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the back arrow to exit search mode and return to the main recipes list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Collapse"
+      }
+    },
+    {
+      "description": "Click on \"Avocado Toast with Egg\" recipe to open it and check its directions for Caesar dressing",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Avocado Toast with Egg"
+      }
+    },
+    {
+      "description": "Click the back button to return to the main recipes list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click on \"Chicken Alfredo Pasta\" recipe to open it and check its directions for Caesar dressing",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Chicken Alfredo Pasta"
+      }
+    },
+    {
+      "description": "Click the back button to return to the main recipes list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click on \"Eggplant Parmesan\" recipe to open it and check its directions for Caesar dressing",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Eggplant Parmesan"
+      }
+    },
+    {
+      "description": "Click the back button to return to the main recipes list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click on the first \"Kale and Quinoa Salad\" recipe to open it and check its directions for Caesar dressing",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Kale and Quinoa Salad"
+      }
+    },
+    {
+      "description": "Click the back button to return to the main recipes list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click on the second \"Kale and Quinoa Salad\" recipe to open it and check its directions for Caesar dressing",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Kale and Quinoa Salad"
+      }
+    },
+    {
+      "description": "Click the back button to return to the main recipes list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    },
+    {
+      "description": "Click on \"Moroccan Chickpea Stew\" recipe to open it and check its directions for Caesar dressing",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.flauschcode.broccoli:id/card_text_view_title",
+        "class_name": "TextView",
+        "content": "Moroccan Chickpea Stew"
+      }
+    },
+    {
+      "description": "Click the back button to return to the main recipes list",
+      "action": {
+        "action_type": "click",
+        "class_name": "ImageButton",
+        "content": "Navigate up"
+      }
+    }
+  ],
+  "history": [
+    "Delete the recipes from Broccoli app that use Caesar dressing in the directions.Use search to find target recipes, and ensure not to delete recipes that do not use the ingredient."
+  ],
+  "plan": "1. Open the Broccoli app and access the search function.\n2. Search for the target ingredient (e.g., \"Caesar dressing\").\n3. Iterate through each recipe in the search results.\n4. Open each recipe to verify if the ingredient appears in the directions.\n5. Delete the recipe if the ingredient is confirmed in the directions.\n6. Return to the search results list to check the next recipe."
+}

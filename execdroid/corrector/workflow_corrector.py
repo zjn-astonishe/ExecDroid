@@ -1,12 +1,12 @@
 """
-Workflow and reasoning aep correction.
+Executable AEP correction.
 
-Refines workflow and reasoning aeps based on execution feedback and errors.
+Refines AEPs based on execution feedback and errors.
 """
 
 import logging
 
-from execdroid.core.aep import AEP, AEPLevel
+from execdroid.core.aep import AEP
 from execdroid.corrector.metadata_corrector import MetadataCorrector
 from execdroid.trajectory.loader import TrajectoryLoader
 
@@ -14,7 +14,7 @@ logger = logging.getLogger("ExecDroid.corrector.workflow_corrector")
 
 
 class WorkflowCorrector:
-    """Correct workflow and reasoning aeps based on execution feedback."""
+    """Correct AEPs based on execution feedback."""
     
     def __init__(
         self,
@@ -34,9 +34,6 @@ class WorkflowCorrector:
         trajectory_path: str,
     ) -> AEP:
         """Correct a workflow aep based on execution errors."""
-        if aep.aep_level != AEPLevel.WORKFLOW:
-            raise ValueError(f"Expected WORKFLOW aep, got {aep.aep_level}")
-
         logger.debug(f"Correcting workflow aep: {aep.name}")
 
         loader = TrajectoryLoader(trajectory_path)
@@ -59,34 +56,26 @@ class WorkflowCorrector:
             }
             workflow.append(tmp)
         
-        # Extract current metadata
-        current_metadata = {
-            "name": aep.name,
-            "description": aep.description,
-            "parameters": aep.parameters,
-            "tags": aep.tags,
-            "returns_value": aep.returns_value,
-        }
-        corrected_metadata = await self.metadata_corrector.correct_workflow_metadata(current_metadata, memory.get("query", ""))
+        original = aep.to_dict()
+        current_metadata = {key: original[key] for key in
+                            ("name", "description", "tags", "parameters", "returns_value", "plan")}
         query = memory.get("query", "")
-        if query not in aep.history:
-            aep.history.append(query)
-        print(f"aep name: {aep.name}, aep script: {aep.script_path}")
+        corrected_metadata = await self.metadata_corrector.refine_metadata(current_metadata, query, workflow)
+        history = list(aep.history)
+        if query and query not in history:
+            history.append(query)
+        name = corrected_metadata["name"]
         corrected_aep = AEP(
-            name=aep.name,  # Use original aep name instead of corrected metadata
+            name=name,
             description=corrected_metadata["description"],
-            aep_level=AEPLevel.WORKFLOW,
-            app=aep.app,
-            action_examples=workflow,  # Keep original workflow steps
+            app=aep.app, action_examples=workflow,
             parameters=corrected_metadata["parameters"],
-            tags=aep.tags,
-            returns_value=corrected_metadata.get("returns_value", []),
-            version=str(float(aep.version) + 0.1),
-            dependencies=aep.dependencies,
-            condition=aep.condition,  # Keep original condition
-            history=aep.history,
-            plan=aep.plan,
-            script_path=aep.script_path,
+            tags=set(corrected_metadata["tags"]),
+            returns_value=corrected_metadata["returns_value"],
+            version=str(round(float(aep.version) + 0.1, 1)),
+            condition=aep.condition, history=history,
+            plan=corrected_metadata["plan"],
+            script_path=f"{name}/{name}.py",
         )
 
         logger.debug(

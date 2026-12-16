@@ -1,0 +1,70 @@
+{
+  "name": "delete_markor_note",
+  "description": "Delete a note in the Markor app by name",
+  "tags": [
+    "markor",
+    "ui_navigation",
+    "file_management"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "net.gsantner.markor"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Markor"
+    ]
+  },
+  "script_path": "delete_markor_note/delete_markor_note.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "note_name",
+      "description": "The name of the note to delete in Markor",
+      "param_type": "string",
+      "default_value": "clever_rabbit_backup"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Markor app using the `open_app` action.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Markor"
+      }
+    },
+    {
+      "description": "Long press on the \"clever_rabbit_backup\" file to open the context menu.",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "net.gsantner.markor:id/opoc_filesystem_item__root",
+        "class_name": "LinearLayout",
+        "content": "File clever_rabbit_backup 10/15/2023, 15:34"
+      }
+    },
+    {
+      "description": "Click the \"Delete\" button (trash can icon) in the toolbar to delete the selected note \"clever_rabbit_backup\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "net.gsantner.markor:id/action_delete_selected_items",
+        "class_name": "Button",
+        "content": "Delete"
+      }
+    },
+    {
+      "description": "Click the \"OK\" button in the confirmation dialog to confirm deletion of \"clever_rabbit_backup\".",
+      "action": {
+        "action_type": "click",
+        "resource_id": "android:id/button1",
+        "class_name": "Button",
+        "content": "OK"
+      }
+    }
+  ],
+  "history": [
+    "Delete the note in Markor named clever_rabbit_backup."
+  ],
+  "plan": "1. Open the Markor app.\n2. Long press the target note to select it.\n3. Click the Delete button in the toolbar.\n4. Confirm the deletion in the dialog."
+}

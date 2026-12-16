@@ -1,0 +1,105 @@
+{
+  "name": "send_clipboard_message_simple_sms",
+  "description": "Send a message to a specified phone number using the clipboard content in Simple SMS Messenger",
+  "tags": [
+    "messaging",
+    "ui_navigation",
+    "clipboard"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.simplemobiletools.smsmessenger"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "SMS Messenger"
+    ]
+  },
+  "script_path": "send_clipboard_message_simple_sms/send_clipboard_message_simple_sms.py",
+  "version": "1.0",
+  "parameters": [
+    {
+      "name": "phone_number",
+      "description": "The phone number to send the message to",
+      "param_type": "string",
+      "default_value": "+10053593356"
+    }
+  ],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open Simple SMS Messenger app using open_app action",
+      "action": {
+        "action_type": "open_app",
+        "package": "Simple SMS Messenger"
+      }
+    },
+    {
+      "description": "Click the blue plus button (conversations_fab) to start a new conversation",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/conversations_fab",
+        "class_name": "ImageButton"
+      }
+    },
+    {
+      "description": "Type +10053593356 in the \"Add Contact or Number...\" field",
+      "action": {
+        "action_type": "type",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_address",
+        "class_name": "EditText",
+        "content": "Add Contact or Number…|Add Contact or Number…",
+        "input_text": "+10053593356",
+        "clear": true
+      }
+    },
+    {
+      "description": "Click the checkmark button (index 6) to confirm the recipient and proceed to message composition",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/new_conversation_confirm",
+        "class_name": "ImageView"
+      }
+    },
+    {
+      "description": "Click on the message input field (index 10) to ensure it's focused for pasting",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+        "class_name": "EditText",
+        "content": "Type a message…|Type a message…"
+      }
+    },
+    {
+      "description": "Long press on the message input field (index 10) to bring up the paste context menu",
+      "action": {
+        "action_type": "long_press",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_type_message",
+        "class_name": "EditText",
+        "content": "Type a message…|Type a message…"
+      }
+    },
+    {
+      "description": "Click on \"Paste\" (index 13) to insert the clipboard content \"May the Force be with you.\"",
+      "action": {
+        "action_type": "click",
+        "class_name": "LinearLayout",
+        "content": "Paste"
+      }
+    },
+    {
+      "description": "Click the send button (index 11) to send the message \"May the Force be with you.\" to +10053593356",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.simplemobiletools.smsmessenger:id/thread_send_message",
+        "class_name": "Button",
+        "content": "SMS|OK"
+      }
+    }
+  ],
+  "history": [
+    "Send a message to +10053593356 with the clipboard content in Simple SMS Messenger.You must use 'Paste' to send the clipboard content. (phone: +10053593356, message: May the Force be with you.)"
+  ],
+  "plan": "1. Open Simple SMS Messenger app.\n2. Click the new conversation button to start a chat.\n3. Enter the recipient's phone number and confirm.\n4. Focus on the message input field.\n5. Long press the input field and select 'Paste' to insert clipboard content.\n6. Click the send button to deliver the message."
+}

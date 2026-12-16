@@ -2,7 +2,6 @@
 AEP class for representing parameterized, reusable action sequences.
 
 Enhanced with Claude-like agent aep patterns:
-- AEP dependencies and composition
 - Context awareness and state management
 - Enhanced error handling and recovery
 """
@@ -10,7 +9,6 @@ Enhanced with Claude-like agent aep patterns:
 import json
 import logging
 from dataclasses import dataclass, field
-from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
@@ -20,42 +18,18 @@ from execdroid.core.condition import AEPCondition
 logger = logging.getLogger("execdroid")
 
 
-class AEPLevel(str, Enum):
-    """
-    Three-tier aep hierarchy definition.
-
-    1. Composite (复合技能): Multi-step operations on single interface
-       - Operations clustered from the same or similar interfaces
-       - Examples: fill_contact_form, search_contact, click_save
-       - Features: Parameterizable, refined from "merged" groups
-    
-    2. Workflow (工作流技能): Complete task sequences across interfaces
-       - Cross-interface complete processes combining COMPOSITE aeps
-       - Examples: create_contact, send_email, set_alarm
-       - Features: End-to-end encapsulation, parameters are union of sub-aeps
-
-    3. Reasoning (推理技能): Task execution text summary for guiding LLM reasoning
-    """
-    COMPOSITE = "composite"    # Interface aeps: single-interface multi-step operations
-    WORKFLOW = "workflow"      # Workflow aeps: cross-interface complete tasks
-    REASONING = "reasoning"    # Reasoning aeps: experience-based knowledge
-    
-
 @dataclass
 class AEP:
     """
     Enhanced aep representing a reusable sequence of actions.
     
     Features:
-    - Dependencies on other aeps
     - Context-aware execution
-    - Composition support
     - Enhanced error recovery
     """
 
     name: str
     description: str
-    aep_level: AEPLevel  # Three-tier hierarchy level
     app: Dict[str, List[str]] | Dict[str, str]
     action_examples: List[Dict[str, Any]]
     tags: Set[str] = field(default_factory=set)
@@ -64,9 +38,7 @@ class AEP:
     returns_value: List[Dict[str, Any]] = field(default_factory=list)
     script_path: str = ""
 
-    # Dependency management for workflow aeps
     condition: AEPCondition = field(default_factory=AEPCondition)
-    dependencies: List[str] = field(default_factory=list)
     
     
     # Task history tracking
@@ -97,7 +69,6 @@ class AEP:
         return {
             "name": self.name,
             "description": self.description,
-            "aep_level": self.aep_level.value,
             "tags": list(self.tags),
             "app": self.app,
             "script_path": self.script_path,
@@ -119,7 +90,6 @@ class AEP:
                 for r in self.returns_value
             ],
             "action_examples": self.action_examples,
-            "dependencies": self.dependencies,
             "history": self.history,
             "plan": self.plan,
         }
@@ -156,9 +126,6 @@ class AEP:
                 }
             )
 
-        dependencies = data.get("dependencies", [])
-        aep_level_value = data.get("aep_level", "composite")
-        aep_level = AEPLevel(aep_level_value) if isinstance(aep_level_value, str) else aep_level_value
 
         return cls(
             name=data["name"],
@@ -168,8 +135,6 @@ class AEP:
             returns_value=returns_value,
             script_path=data["script_path"],
             version=data.get("version", "1.0"),
-            dependencies=dependencies,
-            aep_level=aep_level,
             tags=set(data.get("tags", [])),
             app=data.get("app", {}),
             history=data.get("history", []),
@@ -211,11 +176,6 @@ class AEP:
             for ret in self.returns_value:
                 summary.append(f"  - {ret['name']}: {ret['description']}")
 
-        if self.dependencies:
-            summary.append(f"\nDependencies:")
-            for dep in self.dependencies:
-                summary.append(f"  - {dep}")
-        
         return "\n".join(summary)
 
     def __str__(self) -> str:

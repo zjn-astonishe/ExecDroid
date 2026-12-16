@@ -1,0 +1,63 @@
+{
+  "name": "pause_stopwatch",
+  "description": "Pause a running stopwatch",
+  "tags": [
+    "clock_app",
+    "time_management",
+    "ui_navigation"
+  ],
+  "app": {
+    "package_name": [
+      "com.google.android.apps.nexuslauncher",
+      "com.google.android.deskclock"
+    ],
+    "activity_name": [
+      "Pixel Launcher",
+      "Clock"
+    ]
+  },
+  "script_path": "pause_stopwatch/pause_stopwatch.py",
+  "version": "1.0",
+  "parameters": [],
+  "returns_value": [],
+  "action_examples": [
+    {
+      "description": "Open the Clock app.",
+      "action": {
+        "action_type": "open_app",
+        "package": "Clock"
+      }
+    },
+    {
+      "description": "Navigate to the stopwatch tab.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/tab_menu_stopwatch",
+        "class_name": "FrameLayout",
+        "content": "Stopwatch"
+      }
+    },
+    {
+      "description": "Tap the start button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/fab",
+        "class_name": "Button",
+        "content": "Start"
+      }
+    },
+    {
+      "description": "Tap the pause button.",
+      "action": {
+        "action_type": "click",
+        "resource_id": "com.google.android.deskclock:id/fab",
+        "class_name": "Button",
+        "content": "Pause"
+      }
+    }
+  ],
+  "history": [
+    "Pause the stopwatch."
+  ],
+  "plan": "1. Open the Clock app.\n2. Navigate to the Stopwatch tab.\n3. Tap the pause button."
+}
