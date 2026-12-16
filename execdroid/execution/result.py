@@ -15,8 +15,8 @@ class ExecutionResult:
         self,
         success: bool,
         aep_name: str,
-        successful_actions: List[Dict[str, Any]] = None,
-        failed_action: List[Dict[str, Any]] = [],
+        successful_actions: Optional[List[Dict[str, Any]]] = None,
+        failed_action: Optional[List[Dict[str, Any]]] = None,
         error: Optional[str] = None,
         context: Optional[ExecutionContext] = None,
         return_values: Optional[Dict[str, Any]] = None,
@@ -24,8 +24,8 @@ class ExecutionResult:
     ):
         self.success = success
         self.aep_name = aep_name
-        self.successful_actions = successful_actions
-        self.failed_action = failed_action
+        self.successful_actions = list(successful_actions) if successful_actions is not None else []
+        self.failed_action = list(failed_action) if failed_action is not None else []
         self.execution_time = execution_time
         self.error = error
         self.context = context

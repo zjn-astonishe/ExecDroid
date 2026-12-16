@@ -215,11 +215,21 @@ class AEPLibrary:
             logger.info(f"✅ LLM selected aep '{selected_aep.name}' with parameters: {execution_params}")
             
             # Execute the aep with given parameters
-            results = await self.execute_aep(
-                aep_name=selected_aep.name,
-                parameters=execution_params
-            )
-            result = results[-1]
+            try:
+                results = await self.execute_aep(
+                    aep_name=selected_aep.name,
+                    parameters=execution_params
+                )
+                if not results:
+                    raise RuntimeError("AEP executor returned no results")
+                result = results[-1]
+            except Exception as exc:
+                logger.exception("AEP execution failed")
+                result = ExecutionResult(
+                    success=False, aep_name=selected_aep.name,
+                    error=f"AEP execution failed: {exc}",
+                )
+                results = [result]
          
         logger.info("\n📋 Analyzing execution results...")
         logger.info(f"   Success: {result.success}")
@@ -229,31 +239,42 @@ class AEPLibrary:
         logger.info(f"   Failed actions: {result.failed_action}")
         
         trajectory_path = ""
-        if result.error:
-            logger.error(f"   Error: {result.error}")
+        if not result.success:
+            logger.error("Execution failed: %s", result.error or "No error details")
             
             # Attempt error correction if enabled
             if enable_error_correction and self.explorer is None:
                 logger.info("Recovery skipped: no Explorer configured")
             if enable_error_correction and self.explorer is not None:
-                if selected_aep:
-                    aep_code = Path(self.scripts_path / selected_aep.script_path).read_text()
-                else:
-                    aep_code = "No matching aeps found"
-                
-                error_corrector = RetryUntilSuccessAgent(query, aep_code, execution_params, result, explorer=self.explorer)
-                
-                logger.info("\n🔧 Attempting error correction...")
-                
-                recovery_result = await error_corrector.run()
-                
-                # Preserve the original AEP-only result; record successful corrective trajectory.
-                if recovery_result.success and recovery_result.trajectory_path:
-                    logger.info("✅ Error correction successful")
-                    trajectory_path = str(recovery_result.trajectory_path)
-                    error_corrector.save_memory(trajectory_path)
-                elif recovery_result.success:
-                    logger.warning("Explorer reported success without a trajectory; no correction record saved")
+                try:
+                    if selected_aep:
+                        try:
+                            aep_code = Path(self.scripts_path / selected_aep.script_path).read_text(encoding="utf-8")
+                        except (OSError, UnicodeError) as exc:
+                            logger.warning("Cannot read script for recovery: %s", exc)
+                            aep_code = "AEP script unavailable"
+                    else:
+                        aep_code = "No matching aeps found"
+
+                    error_corrector = RetryUntilSuccessAgent(
+                        query, aep_code, execution_params, result, explorer=self.explorer
+                    )
+                    logger.info("Attempting error correction")
+                    recovery_result = await error_corrector.run()
+
+                    # Keep the original AEP-only result; recovery is a separate
+                    # outcome, and only a saved trajectory is eligible for refinement.
+                    if recovery_result.success and recovery_result.trajectory_path:
+                        candidate_path = str(recovery_result.trajectory_path)
+                        error_corrector.save_memory(candidate_path)
+                        trajectory_path = candidate_path
+                        logger.info("Error correction successful")
+                    elif recovery_result.success:
+                        logger.warning("Explorer reported success without a trajectory; no correction record saved")
+                    else:
+                        logger.warning("Explorer recovery failed: %s", recovery_result.error)
+                except Exception:
+                    logger.exception("Error recovery failed")
         end_time = time.time() - start_time
 
         if selected_aep:

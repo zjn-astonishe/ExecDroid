@@ -47,97 +47,84 @@ class AEPExecutor:
         aep: AEP,
         parameters: Optional[Dict[str, Any]] = None,
     ) -> List[ExecutionResult]:
-        """
-        Execute a aep with enhanced error handling and context awareness.
+        """Execute an AEP and return action records followed by its final result."""
+        start_time = time.monotonic()
+        self.execution_history = []
+        parameters = {} if parameters is None else parameters
+        context = ExecutionContext(executed_aep=aep.name)
 
-        Args:
-            aep: AEP to execute
-            parameters: Dictionary of parameter values to use
+        def finish_failure(error: str) -> List[ExecutionResult]:
+            last = self.execution_history[-1] if self.execution_history else None
+            self.execution_history.append(ExecutionResult(
+                success=False,
+                aep_name=aep.name,
+                successful_actions=last.successful_actions if last else [],
+                failed_action=last.failed_action if last else [],
+                error=error,
+                context=context,
+                return_values=last.return_values if last else None,
+                execution_time=max(0.0, time.monotonic() - start_time -
+                                   sum(r.execution_time for r in self.execution_history)),
+            ))
+            return self.execution_history
 
-        Returns:
-            execution_history with detailed status and telemetry
-        """
-        start_time = time.time()
-        parameters = parameters or {}
+        validation_result = aep.validate_parameters(parameters)
+        if not validation_result["valid"]:
+            return finish_failure(
+                f"Parameter validation failed: {validation_result.get('errors', [])}"
+            )
 
-        # Get and format device state
-        device_state = await self._get_condition_state()
-        context = ExecutionContext(
-            device_state=device_state["ui_state"],
-            executed_aep=aep.name,
-        )
+        try:
+            device_state = await self._get_condition_state()
+        except Exception as exc:
+            logger.exception("Failed to capture initial device state")
+            return finish_failure(f"Initial state capture failed: {exc}")
 
-        # Step 1: Resolve preconditions
+        context.device_state = device_state["ui_state"]
         precondition_result = self._resolve_condition(
             aep.condition.precondition, device_state
         )
         if not precondition_result["success"]:
-            self.execution_history.append(ExecutionResult(
-                success=False,
-                aep_name=aep.name,
-                error=f"Precondition check failed: {precondition_result['error']}",
-                context=context,
-                execution_time=time.time() - start_time,
-            ))
-            return self.execution_history
+            return finish_failure(
+                f"Precondition check failed: {precondition_result['error']}"
+            )
 
-        # Step 2: Validate parameters
-        validation_result = aep.validate_parameters(parameters)
-        if not validation_result["valid"]:
-            self.execution_history.append(ExecutionResult(
-                success=False,
-                aep_name=aep.name,
-                error=f"Parameter validation failed: {validation_result.get('errors', [])}",
-                context=context,
-                execution_time=time.time() - start_time,
-            ))
-            return self.execution_history
-
-        # Step 3: Load and instantiate the AEP generator
         try:
             generator = self._call_aep_script(aep, parameters)
-        except Exception as e:
-            self.execution_history.append(ExecutionResult(
-                success=False,
-                aep_name=aep.name,
-                error=f"Script execution failed: {str(e)}",
-                context=context,
-                execution_time=time.time() - start_time,
-            )) 
-            return self.execution_history
+        except Exception as exc:
+            logger.exception("Failed to load AEP script")
+            return finish_failure(f"Script execution failed: {exc}")
 
-        # Step 4: Drive the generator with action results
-        logger.info(f"🚀 Executing aep '{aep.name}' as dynamic generator")
         self.execution_history = await self._execute_generator(
             generator, context, aep.name
         )
 
-        # Preserve action/script failures; verify the final state only after
-        # successful execution. An unspecified postcondition needs no check.
-        if not self.execution_history or not self.execution_history[-1].success:
-            return self.execution_history
-        if aep.condition.postcondition is None:
-            return self.execution_history
+        # Never mask a generator failure with a postcondition result.
+        if self.execution_history[-1].success and aep.condition.postcondition is not None:
+            try:
+                device_state = await self._get_condition_state()
+            except Exception as exc:
+                logger.exception("Failed to capture final device state")
+                return finish_failure(f"Final state capture failed: {exc}")
 
-        # Step 5: Check postconditions
-        device_state = await self._get_condition_state()
-        post_condition_result = self._resolve_condition(
-            aep.condition.postcondition, device_state
-        )
-        if not post_condition_result["success"]:
-            
-            execution_result = ExecutionResult(
-                success=False,
-                aep_name=aep.name,
-                successful_actions=self.execution_history[-1].successful_actions,
-                failed_action=self.execution_history[-1].failed_action,
-                error=f"Postcondition check failed: {post_condition_result['error']}",
-                context=ExecutionContext(device_state=device_state["ui_state"], executed_aep=aep.name),
-                return_values=self.execution_history[-1].return_values if self.execution_history else None,
-                execution_time=time.time() - start_time,
+            context.device_state = device_state["ui_state"]
+            postcondition_result = self._resolve_condition(
+                aep.condition.postcondition, device_state
             )
-            self.execution_history.append(execution_result)
+            if not postcondition_result["success"]:
+                return finish_failure(
+                    f"Postcondition check failed: {postcondition_result['error']}"
+                )
+            self.execution_history[-1].context = ExecutionContext(
+                device_state=context.device_state, executed_aep=aep.name
+            )
 
+        # The sum of record durations includes pre/post-verification and script
+        # loading without counting action time twice.
+        self.execution_history[-1].execution_time += max(
+            0.0, time.monotonic() - start_time -
+            sum(r.execution_time for r in self.execution_history)
+        )
         return self.execution_history
 
     async def _get_condition_state(self) -> Dict[str, Any]:
@@ -219,160 +206,112 @@ class AEPExecutor:
         context: ExecutionContext,
         aep_name: str,
     ) -> List[ExecutionResult]:
-        """
-        Drive a generator: send back the result of each action and collect return values.
+        """Drive the generator with bounded retries for each yielded action.
+
+        Exhausted action failures are sent back to the generator, allowing its
+        own search, scroll and recovery logic to continue. The final record
+        describes the outcome of the complete generator, not a single action.
         """
         execution_results = []
-        actions = []
-        return_values = None
-        failed = False
-        error_msg = None
-        consecutive_errors = 0
-        MAX_CONSECUTIVE_ERRORS = 2
-
+        successful_actions = []
+        failed_actions = []
         result_to_send = None
         cached_a11y_tree = context.device_state
+        max_attempts = 2
 
-        while True:
-            start_time = time.time()
-            if consecutive_errors > MAX_CONSECUTIVE_ERRORS:
-                logger.error(f"❌ The maximum consecutive error count ({MAX_CONSECUTIVE_ERRORS}) has been reached twice in a row. Stopping execution.")
-                break
-            try:
-                action = gen.send(result_to_send)
-                logger.info(f"🚀 Executing action: {action}")
-            except StopIteration as e:
-                return_values = e.value.get("return_values", {}) if isinstance(e.value, dict) else {}
-                error_msg = return_values.get("error") if isinstance(return_values, dict) else None
-                if error_msg or not execution_results[-1].success:
-                    failed = True
-                    execution_results.append(ExecutionResult(
-                        success=not failed,
-                        aep_name=aep_name,
-                        successful_actions=execution_results[-1].successful_actions,
-                        failed_action=[action],
-                        error=error_msg if failed else None,
-                        context=context,
-                        return_values=return_values,
-                        execution_time=time.time() - start_time,
-                    ))
+        def record(success, error, value, started):
+            execution_results.append(ExecutionResult(
+                success=success,
+                aep_name=aep_name,
+                successful_actions=successful_actions,
+                failed_action=failed_actions,
+                error=error,
+                context=ExecutionContext(
+                    device_state=context.device_state, executed_aep=aep_name
+                ),
+                return_values=value,
+                execution_time=time.monotonic() - started,
+            ))
+
+        try:
+            while True:
+                started = time.monotonic()
+                try:
+                    action = gen.send(result_to_send)
+                except StopIteration as exc:
+                    returned = exc.value
+                    if returned is None:
+                        return_values = {}
+                    elif isinstance(returned, dict):
+                        return_values = returned.get("return_values", {})
+                    else:
+                        record(False, "Generator returned an invalid result", None, started)
+                        break
+                    if not isinstance(return_values, dict):
+                        record(False, "Generator return_values must be a dictionary", None, started)
+                        break
+                    error = return_values.get("error")
+                    # Preserve the existing contract: an unhandled final action
+                    # failure is a task failure even if the generator returns {}.
+                    if not error and result_to_send is not None and not result_to_send["success"]:
+                        error = result_to_send["error"] or "Final action failed"
+                    record(not bool(error), str(error) if error else None,
+                           return_values, started)
+                    break
+                except Exception as exc:
+                    logger.exception("Generator raised an exception")
+                    record(False, f"Generator raised exception: {exc}", None, started)
+                    break
+
+                if not isinstance(action, dict):
+                    record(False, f"Generator yielded non-dict object: {type(action).__name__}",
+                           None, started)
+                    break
+
+                logger.info("Executing action: %s", action)
+                for attempt in range(1, max_attempts + 1):
+                    try:
+                        success, error, summary, value, refreshed_tree = (
+                            await self.action_executor.execute_action(action, cached_a11y_tree)
+                        )
+                    except Exception as exc:
+                        # An unexpected exception may have occurred after a side
+                        # effect; do not blindly retry an unknown outcome.
+                        logger.exception("Action executor raised an exception")
+                        success, error, summary, value, refreshed_tree = (
+                            False, f"Action execution exception: {exc}", "", None, None
+                        )
+                        break
+
+                    # A failed observation can also refresh the UI tree.
+                    if refreshed_tree is not None:
+                        cached_a11y_tree = refreshed_tree
+                        context.device_state = refreshed_tree
+                    if success:
+                        break
+                    logger.warning("Action failed (attempt %d/%d): %s",
+                                   attempt, max_attempts, error)
+
+                if success:
+                    successful_actions.append(action)
                 else:
-                    failed = False
-                    actions.append(action)
-                    execution_results.append(ExecutionResult(
-                        success=not failed,
-                        aep_name=aep_name,
-                        successful_actions=actions,
-                        failed_action=[],
-                        error=None,
-                        context=context,
-                        return_values=return_values,
-                        execution_time=time.time() - start_time,
-                    ))
-                break
-            except Exception as e:
-                error_msg = f"Generator raised exception: {str(e)}"
-                logger.error(error_msg)
-                failed = True
-                execution_results.append(ExecutionResult(
-                    success=not failed,
-                    aep_name=aep_name,
-                    successful_actions=actions,
-                    failed_action=[action],
-                    error=error_msg,
-                    return_values=return_values,
-                    context=context,
-                    execution_time=time.time() - start_time,
-                ))
-                break
+                    failed_actions.append(action)
+                    error = error or "Action failed"
 
-            if not isinstance(action, dict):
-                error_msg = f"Generator yielded non-dict object: {type(action).__name__}"
-                logger.error(error_msg)
-                failed = True
-                execution_results.append(ExecutionResult(
-                    success=not failed,
-                    aep_name=aep_name,
-                    successful_actions=actions,
-                    failed_action=[action],
-                    error=error_msg,
-                    return_values=return_values,
-                    context=context,
-                    execution_time=time.time() - start_time,
-                ))
-                break
-
-            actions.append(action)
-            logger.debug(f"Executing dynamic action: {action}")
-
-            success = False
-
-            while not success:
-                success, error, summary, value, refreshed_tree = await self.action_executor.execute_action(
-                    action, cached_a11y_tree
-                )
-
-                result = {
+                result_to_send = {
                     "success": success,
                     "error": error,
                     "summary": summary,
-                    "value": value
+                    "value": value,
                 }
-
-                if success:
-                    consecutive_errors = 0
-                    if refreshed_tree is not None:
-                        cached_a11y_tree = refreshed_tree
-                        context.device_state = cached_a11y_tree
-                    if execution_results != []:
-                        if execution_results[-1].successful_actions is not None:
-                            successful_actions = execution_results[-1].successful_actions.copy()
-                            successful_actions.append(action)
-                        else:
-                            successful_actions = [action]
-                    else:
-                        successful_actions = [action]
-                    execution_results.append(ExecutionResult(
-                        success=success,
-                        aep_name=aep_name,
-                        successful_actions=successful_actions,
-                        failed_action=[],
-                        error=error,
-                        context=context,
-                        return_values=value,
-                        execution_time=time.time() - start_time,
-                    ))
-                    # logger.info(f"execution_results: {execution_results[-1].successful_actions} {execution_results[-1].failed_action}")
-                else:
-                    consecutive_errors += 1
-                    logger.warning(f"Dynamic action {action} failed: {error} (consecutive errors: {consecutive_errors}/{MAX_CONSECUTIVE_ERRORS * 2})")
-
-                    if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
-                        error_msg = f"Execution stopped after {MAX_CONSECUTIVE_ERRORS} consecutive errors. Last error: {error}"
-                        logger.error(error_msg)
-                        failed = True
-                        if refreshed_tree is not None:
-                            cached_a11y_tree = refreshed_tree
-                            context.device_state = cached_a11y_tree
-
-                        # logger.info(f"execution_results: {execution_results[-1].successful_actions} {execution_results[-1].failed_action}")
-                        failed_actions = execution_results[-1].failed_action + [action] if execution_results[-1].failed_action is not None else [action]
-                        logger.info(f"Failed action: {failed_actions}")
-                        execution_results.append(ExecutionResult(
-                            success=not failed,
-                            aep_name=aep_name,
-                            successful_actions=execution_results[-1].successful_actions,
-                            failed_action=failed_actions,
-                            error=error_msg,
-                            context=context,
-                            return_values=value,
-                            execution_time=time.time() - start_time,
-                        ))
-                        # logger.info(f"Successful actions: {execution_results[-1].successful_actions}")
-                        # logger.info(f"Failed actions: {execution_results[-1].failed_action}")
-                        break
-                
-            result_to_send = result
+                record(success, error, value, started)
+        finally:
+            # Also release a suspended generator if execution is cancelled or
+            # it yields an invalid action. Cleanup must not mask the outcome.
+            try:
+                gen.close()
+            except Exception:
+                logger.exception("Failed to close AEP generator")
 
         return execution_results
 
@@ -414,5 +353,5 @@ class AEPExecutor:
 
     def clear_history(self) -> None:
         """Clear execution history."""
-        self.execution_history.clear()
+        self.execution_history = []
         logger.info("Execution history cleared")

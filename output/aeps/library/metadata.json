@@ -416,10 +416,10 @@
       -0.09566282480955124,
       0.03756316006183624
     ],
-    "estimated_duration": 39.17373363673687,
-    "success_counter": 5,
+    "estimated_duration": 42.858071230369205,
+    "success_counter": 6,
     "failure_counter": 2,
-    "reliability_score": 0.7142857142857143,
+    "reliability_score": 0.75,
     "trajectory_path": [
       "",
       ""
@@ -35100,11 +35100,13 @@
       -0.019477415829896927,
       -0.041047386825084686
     ],
-    "estimated_duration": 53.33718919754028,
-    "success_counter": 2,
-    "failure_counter": 0,
-    "reliability_score": 1.0,
-    "trajectory_path": []
+    "estimated_duration": 68.37031929526984,
+    "success_counter": 3,
+    "failure_counter": 1,
+    "reliability_score": 0.75,
+    "trajectory_path": [
+      ""
+    ]
   },
   "enable_wifi_and_open_app": {
     "name": "enable_wifi_and_open_app",
