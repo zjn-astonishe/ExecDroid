@@ -2,7 +2,6 @@
 Enhanced aep executor with generator-based action execution.
 
 Supports:
-- Static action lists (backward compatibility)
 - Generator functions that yield actions step-by-step and receive results
 - Dynamic workflows that depend on runtime data
 """
@@ -26,7 +25,7 @@ logger = logging.getLogger("ExecDroid.execution.executor")
 
 class AEPExecutor:
     """
-    Enhanced executor for aeps with context awareness and generator support.
+    Executor for generator-based AEPs with context awareness.
     """
 
     def __init__(
@@ -94,9 +93,9 @@ class AEPExecutor:
             ))
             return self.execution_history
 
-        # Step 3: Call the generated script to get the action generator (or list)
+        # Step 3: Load and instantiate the AEP generator
         try:
-            actions_or_generator = self._call_aep_script(aep, parameters)
+            generator = self._call_aep_script(aep, parameters)
         except Exception as e:
             self.execution_history.append(ExecutionResult(
                 success=False,
@@ -107,21 +106,11 @@ class AEPExecutor:
             )) 
             return self.execution_history
 
-        # Step 4: Execute actions (generator or list)
-        if inspect.isgenerator(actions_or_generator):
-            logger.info(f"🚀 Executing aep '{aep.name}' as dynamic generator")
-            self.execution_history = await self._execute_generator(
-                actions_or_generator, context, aep.name
-            )
-        else:
-            self.execution_history.append(ExecutionResult(
-                success=False,
-                aep_name=aep.name,
-                error=f"Script execution failed: Expected a generator but got {type(actions_or_generator).__name__}",
-                context=context,
-                execution_time=time.time() - start_time,
-            )) 
-            return self.execution_history
+        # Step 4: Drive the generator with action results
+        logger.info(f"🚀 Executing aep '{aep.name}' as dynamic generator")
+        self.execution_history = await self._execute_generator(
+            generator, context, aep.name
+        )
 
         # Preserve action/script failures; verify the final state only after
         # successful execution. An unspecified postcondition needs no check.
@@ -189,7 +178,7 @@ class AEPExecutor:
         parameters: Dict[str, Any],
     ):
         """
-        Call the generated script function and return a generator, list of actions, or dict wrapper.
+        Load the script and return its instantiated generator.
         """
         func_name = aep.name.replace('-', '_')
         script_path = self.script_path / aep.script_path
@@ -217,23 +206,12 @@ class AEPExecutor:
         logger.info(f"Calling script function: {func_name} with parameters: {parameters}")
         result = aep_function(**parameters)
 
-        # Handle different return types
-        if inspect.isgenerator(result):
-            # Modern generator-based script
-            return result
-        elif isinstance(result, dict):
-            # Legacy script returning {"actions": [...], "return_values": {...}}
-            actions = result.get("actions", [])
-            if not isinstance(actions, list):
-                raise TypeError("Expected 'actions' to be a list")
-            return actions
-        elif isinstance(result, list):
-            # Legacy direct action list
-            return result
-        else:
+        if not inspect.isgenerator(result):
             raise TypeError(
-                f"Unexpected return type from script function '{func_name}': {type(result).__name__}"
+                f"AEP function '{func_name}' must return a generator; "
+                f"got {type(result).__name__}"
             )
+        return result
 
     async def _execute_generator(
         self,

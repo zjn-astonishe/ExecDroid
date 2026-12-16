@@ -1,18 +1,16 @@
 """Library of executable AEPs."""
-import os
 import time
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from execdroid.core.aep import AEP
-from execdroid.trajectory.loader import TrajectoryLoader
 from execdroid.generator.aep_generator import AEPGenerator
 from execdroid.generator.script_generator import ScriptGenerator
 from execdroid.execution.executor import AEPExecutor
 from execdroid.execution.result import ExecutionResult
 from execdroid.corrector.aep_corrector import AEPCorrector
-from execdroid.utils.embedding import OllamaEmbedding, LocalHuggingFaceEmbedding
+from execdroid.utils.embedding import LocalHuggingFaceEmbedding
 from execdroid.library.metadata import AEPMetadata
 from execdroid.library.indexing import AEPIndexManager
 from execdroid.library.search import AEPSearchEngine
@@ -53,7 +51,6 @@ class AEPLibrary:
         self.library_path.mkdir(parents=True, exist_ok=True)
         self.documents_path = Path(documents_path)
         self.scripts_path = Path(scripts_path)
-        # self.embedding_model = OllamaEmbedding()
         self.embedding_model = LocalHuggingFaceEmbedding(model_path="./model/sentence-transformers/all-MiniLM-L6-v2")
 
         self.llm_api_key = llm_api_key
@@ -84,8 +81,6 @@ class AEPLibrary:
         )
         self.explorer = explorer
         self.aep_executor = AEPExecutor(device_serial=device_serial, script_path=self.scripts_path, device=device)
-        # from execdroid.execution.execute_ablation import AEPExecutorAblation
-        # self.aep_executor = AEPExecutorAblation(device_serial=device_serial, script_path=scripts_path)
         
         self.aep_corrector = AEPCorrector(
             llm_api_key=llm_api_key,

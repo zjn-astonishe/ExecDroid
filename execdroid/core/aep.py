@@ -47,22 +47,26 @@ class AEP:
 
     def validate_parameters(self, param_values: Dict[str, Any]) -> Dict[str, Any]:
         """Validate parameter values against parameter definitions."""
+        if not isinstance(param_values, dict):
+            return {"valid": False, "errors": ["Parameters must be a dictionary"]}
+
         errors = []
-        
+        definitions = {param.name: param for param in self.parameters}
+        for name in definitions:
+            if name not in param_values:
+                errors.append(f"Missing required parameter '{name}'")
+
         for param_name, param_value in param_values.items():
-            param = next((p for p in self.parameters if p.name == param_name), None)
+            param = definitions.get(param_name)
             if param is None:
                 errors.append(f"Unknown parameter '{param_name}'")
                 continue
-            
+
             is_valid, error_msg = param.validate(param_value)
             if not is_valid:
                 errors.append(f"Parameter '{param_name}': {error_msg}")
-        
-        return {
-            "valid": len(errors) == 0,
-            "errors": errors,
-        }
+
+        return {"valid": not errors, "errors": errors}
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert aep to dictionary format for serialization."""

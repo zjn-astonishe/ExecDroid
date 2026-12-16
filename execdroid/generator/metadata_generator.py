@@ -108,9 +108,10 @@ Return ONLY a JSON object with these fields:
 - description: generic, reusable sentence describing the task goal.
 - tags: list of relevant searchable keywords, without task-specific values.
 - parameters: list of objects with name, description, param_type, default_value.
-  Parameter types: string, integer, boolean, float, list (optionally list[string] etc.),
-  dict (optionally dict[string,integer] etc.). Extract parameters EXCLUSIVELY from
-  the task description. Defaults are concrete JSON values explicitly mentioned in
+  Parameter types: string, integer, boolean, float, coordinate, list, dict.
+  list[T] means a homogeneous list of any length; list[T1,T2,...] with two or more types means a fixed-length list matching types by position. Nested types are allowed.
+  dict[K,V] constrains keys and values. Use bare list or dict for untyped containers.
+  Extract parameters EXCLUSIVELY from the task description. Defaults are concrete JSON values explicitly mentioned in
   that description, matching the declared types. Do not invent parameters.
   Return an empty list if no customizable input exists.
 - returns_value: list of objects with name and description for required task outputs.

@@ -20,6 +20,8 @@ Return ONLY JSON with name, description, tags, parameters, returns_value, plan.
 Name must be a reusable snake_case Python identifier. Change it only when necessary.
 Parameters must have name, description, param_type, default_value. Preserve valid
 existing inputs; add inputs only when implied by the user task, not trace literals.
+list[T] means a homogeneous list of any length; list[T1,T2,...] with two or more types means a fixed-length list matching types by position. Nested types are allowed.
+Bare list and dict are untyped; dict[K,V] constrains keys and values.
 Return values must have name and description. Tags are searchable keywords.
 Plan is a high-level string, updated using the corrective actions where needed.
 No code or markdown."""
