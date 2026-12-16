@@ -5,7 +5,7 @@ The core implements Agentic Execution Programs (AEPs): parameterized executable 
 | Module | Responsibility |
 | --- | --- |
 | `core/` | AEP representation, parameters and conditions |
-| `trajectory/` | Load and merge interaction trajectories |
+| `trajectory/` | Load recorded action examples and boundary observations |
 | `generator/` | Generate unified AEP metadata and executable scripts |
 | `corrector/` | Refine AEP metadata and scripts |
 | `library/` | Index, retrieve, instantiate and manage AEPs |
@@ -18,3 +18,7 @@ The core implements Agentic Execution Programs (AEPs): parameterized executable 
 | `utils/` | Embeddings, keyword extraction and OCR |
 
 Core code does not import DroidRun or AndroidWorld. External integrations and benchmark-specific evaluation live outside the core. Public entry points include `AEPLibrary`, `AEPExecutor`, `AEPGenerator` and the `Explorer` protocol. The release contains one type of executable AEP. Metadata generation produces the function specification, tags and high-level plan in one call. Plans are compilation hints, not separately indexed objects. Documents reside in `output/aeps/documents/<name>/`, scripts in `output/aeps/scripts/<name>/`, and the index in `output/aeps/library/metadata.json`. Use `get_aep(name)` and `get_all_aeps()` without a level argument.
+
+### Compilation inputs
+
+The loader reads recorded actions directly in chronological order. The explorer's recorded context text is only a description; it is not a separate execution unit. No LLM-based trajectory grouping is performed. Application information and boundary conditions are extracted separately from recorded observations. When no confirmed final observation is available, the postcondition is left unspecified. Metadata generation uses one LLM request for the specification, tags and high-level plan; program synthesis uses a separate request. These counts describe the normal successful compilation path, excluding exploration, retries and later correction.

@@ -13,7 +13,8 @@ from pathlib import Path
 from typing import List, Dict, Any, Tuple
 from PIL import Image
 
-from execdroid.trajectory.actions import Action, SubGoal
+from execdroid.trajectory.actions import Action
+from execdroid.core.condition import AEPCondition, ScreenCondition
 from execdroid.utils.ocr import OCRTextExtractor
 
 # Configure logging
@@ -233,95 +234,108 @@ class TrajectoryLoader:
         
         return action.to_dict()
     
-    def load_subgoals(self, events: List[Dict[str, Any]], ui_states: List[Dict[str, Any]]) -> List[SubGoal]:
-        """
-        Combine subgoal in trajectory and action in macro.
-        
-        Args:
-            events: events in trajectory. 
-            ui_states: ui_states in trajectory.
-            
-        Returns:
-            subgoals: subgoal list with descriptions and corresponding actions.
-        """
-        subgoals = []
-        
-        # Build mapping from executor actions to macro actions (skipping input_text)
-        macro_to_executor_map = []
-        if self.macro_actions:
-            for i, macro_action in enumerate(self.macro_actions):
-                action_type = macro_action.get('action_type', '')
-                if action_type != 'input_text':
-                    macro_to_executor_map.append(i)
-        
-        executor_action_index = 0
-        subgoal_thought = ""
+    def load_action_examples(self, events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Extract one example per recorded action, in execution order.
 
-        for step in events:
-            if isinstance(step, dict):
-                if step.get('type') == 'ManagerPlanDetailsEvent':
-                    subgoal_thought = step.get('thought', '')
-                if step.get('type') == 'ExecutorContextEvent':
-                    subgoal_description = step.get('subgoal', '')
-                    if subgoal_description:
-                        if self.macro_actions and executor_action_index < len(macro_to_executor_map):
-                            macro_idx = macro_to_executor_map[executor_action_index]
-                            ui_index = self.macro_actions[macro_idx].get('ui_state_index', len(subgoals))
-                        else:
-                            ui_index = len(subgoals)
-                        
-                        current_ui_state = ui_states[ui_index].get("a11y_tree", []) if ui_index < len(ui_states) else []
-                        
-                        app_state = {
-                            'screen_width': ui_states[ui_index].get("width", 0) if ui_index < len(ui_states) else 0,
-                            'screen_height': ui_states[ui_index].get("height", 0) if ui_index < len(ui_states) else 0,
-                            'package_name': '',
-                            'activity_name': '',
-                            'ui_state': current_ui_state
-                        }
-                        
-                        subgoals.append(SubGoal(
-                            thought=subgoal_thought,
-                            description=subgoal_description, 
-                            action=None, 
-                            app_state=app_state
-                        ))
-                        
-                elif step.get('type') == 'ExecutorActionResultEvent':
-                    action = step.get('action', '')
-                    if action and subgoals:
-                        if isinstance(action, dict):
-                            if self.macro_actions and executor_action_index < len(macro_to_executor_map):
-                                macro_idx = macro_to_executor_map[executor_action_index]
-                                ui_index = self.macro_actions[macro_idx].get('ui_state_index', len(subgoals) - 1)
-                                logger.debug(f"Executor action {executor_action_index} -> Macro action {macro_idx} -> ui_state[{ui_index}]")
-                            else:
-                                ui_index = len(subgoals) - 1
-                                logger.debug(f"Using fallback ui_state_index={ui_index} for executor action {executor_action_index}")
-                            
-                            action = self.map_action_to_ui_element(action, ui_states[ui_index].get("a11y_tree", []))
-                        
-                        executor_action_index += 1
-                        
-                        latest_subgoal = subgoals[-1]
-                        
-                        package_name = step.get('package_name', '')
-                        activity_name = step.get('activity_name', '')
-                        latest_subgoal.app_state['package_name'] = package_name
-                        latest_subgoal.app_state['activity_name'] = activity_name
-                        
-                        if latest_subgoal.action is not None:
-                            existing_action = latest_subgoal.action
-                            
-                            if isinstance(existing_action, list):
-                                latest_subgoal.action = existing_action + [action]
-                            else:
-                                latest_subgoal.action = [existing_action, action]
-                        else:
-                            latest_subgoal.action = action
-        
-        return subgoals
+        The explorer's context text is descriptive evidence, not an execution
+        unit. No semantic grouping, task decomposition or model call is made.
+        Preserve the existing macro-to-action alignment convention (typing's
+        auxiliary input_text macro entries are skipped).
+        """
+        examples = []
+        macro_actions = [action for action in self.macro_actions
+                         if action.get("action_type") != "input_text"]
+        action_index = 0
+        description = ""
+        snapshots = {}
+        for event in events:
+            if not isinstance(event, dict):
+                continue
+            if event.get("type") == "ExecutorContextEvent":
+                # Legacy DroidRun field, retained for trajectory compatibility.
+                description = event.get("subgoal") or ""
+            elif event.get("type") == "ExecutorActionResultEvent":
+                action = event.get("action")
+                if not isinstance(action, dict) or not action.get("action"):
+                    continue
+                # Invalid JSON is not a recorded device action and has no macro.
+                if action["action"] == "invalid":
+                    continue
+                if action_index < len(macro_actions):
+                    ui_index = macro_actions[action_index].get("ui_state_index", action_index)
+                else:
+                    ui_index = action_index
+                action_index += 1
+                if isinstance(ui_index, int) and not isinstance(ui_index, bool) and ui_index >= 0:
+                    if ui_index not in snapshots:
+                        snapshots[ui_index] = self.load_ui_state(ui_index)
+                    tree = snapshots[ui_index].get("a11y_tree") or []
+                else:
+                    tree = []
+                examples.append({
+                    "description": description or event.get("summary") or "",
+                    "action": self.map_action_to_ui_element(action, tree),
+                })
+        return examples
 
+    @staticmethod
+    def load_application_info(events: List[Dict[str, Any]]) -> Dict[str, List[str]]:
+        """Collect observed application identifiers independently of examples."""
+        app = {"package_name": [], "activity_name": []}
+        for event in events:
+            if not isinstance(event, dict) or event.get("type") != "ExecutorActionResultEvent":
+                continue
+            for key, values in app.items():
+                value = event.get(key)
+                if isinstance(value, str) and value and value not in values:
+                    values.append(value)
+        return app
+
+    @staticmethod
+    def _condition_from_snapshot(snapshot: Dict[str, Any]):
+        """Construct a condition using only fields of a single observation."""
+        tree = snapshot.get("a11y_tree")
+        width, height = snapshot.get("width"), snapshot.get("height")
+        if not isinstance(tree, list) or not tree or not all(
+                isinstance(value, (int, float)) and value > 0 for value in (width, height)):
+            return None
+        phone = snapshot.get("phone_state") or {}
+        if not isinstance(phone, dict):
+            phone = {}
+        return ScreenCondition.from_dict({
+            "package_name": snapshot.get("package_name") or phone.get("packageName"),
+            "activity_name": snapshot.get("activity_name") or phone.get("currentApp"),
+            "screen_width": width, "screen_height": height, "ui_state": tree,
+        })
+
+    def load_boundary_conditions(self) -> AEPCondition:
+        """Extract initial and confirmed post-action snapshots without an LLM.
+
+        Legacy snapshots may omit app metadata. Do not copy app identifiers
+        from other observations, or substitute an action's initial state for
+        the final observation. Without a later snapshot, leave postcondition
+        unspecified.
+        """
+        indices = sorted(int(path.stem) for path in self.ui_states_dir.glob("*.json")
+                         if path.stem.isdigit())
+        if not indices:
+            logger.warning("No UI snapshots available for conditions")
+            return AEPCondition()
+        action_indices = [action.get("ui_state_index") for action in self.macro_actions]
+        known_indices = bool(action_indices) and all(
+            isinstance(index, int) and not isinstance(index, bool) and index in indices
+            for index in action_indices
+        )
+        initial_index = min(action_indices) if known_indices else indices[0]
+        precondition = self._condition_from_snapshot(self.load_ui_state(initial_index, use_ocr=False))
+        postcondition = None
+        if known_indices and indices[-1] > max(action_indices):
+            postcondition = self._condition_from_snapshot(self.load_ui_state(indices[-1], use_ocr=False))
+        if precondition is None:
+            logger.warning("No usable initial observation for precondition")
+        if postcondition is None:
+            logger.warning("No confirmed post-action observation; postcondition left unspecified")
+        return AEPCondition(precondition=precondition, postcondition=postcondition)
 
     def load_memory(self) -> Dict[str, Any]:
         """Load memory.json containing execution context and results.

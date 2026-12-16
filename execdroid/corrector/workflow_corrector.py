@@ -39,23 +39,12 @@ class WorkflowCorrector:
         loader = TrajectoryLoader(trajectory_path)
         trajectory = loader.load_trajectory()
         memory = loader.load_memory()
-        ui_states, final_ui_state = loader.load_all_ui_states()
-        subgoals = loader.load_subgoals(trajectory['events'], ui_states)
-        logger.debug(f"Loaded {len(subgoals)} subgoals")
-
-        if not subgoals:
-            logger.warning(f"No subgoals found in trajectory: {trajectory_path}")
+        workflow = loader.load_action_examples(trajectory["events"])
+        logger.debug(f"Loaded {len(workflow)} action examples")
+        if not workflow:
+            logger.warning(f"No actions found in trajectory: {trajectory_path}")
             return None
 
-        workflow = []
-        
-        for subgoal in subgoals:
-            tmp = {
-                "description": subgoal.description,
-                "action": subgoal.action,
-            }
-            workflow.append(tmp)
-        
         original = aep.to_dict()
         current_metadata = {key: original[key] for key in
                             ("name", "description", "tags", "parameters", "returns_value", "plan")}

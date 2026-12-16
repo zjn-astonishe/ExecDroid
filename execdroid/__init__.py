@@ -16,7 +16,6 @@ Management:
 
 Trajectory Analysis:
 - TrajectoryLoader: Load and parse trajectory data
-- TrajectoryMerger: Merge similar actions into higher-level workflows
 - ScreenSimilarityComputer: Compute UI similarity metrics
 
 Utilities:
@@ -46,9 +45,7 @@ from execdroid.generator import (
 # Trajectory processing
 from execdroid.trajectory import (
     TrajectoryLoader,
-    TrajectoryMerger,
     Action,
-    SubGoal,
 )
 
 from execdroid.analysis import ScreenSimilarityComputer
@@ -92,10 +89,8 @@ __all__ = [
     
     # Trajectory
     "TrajectoryLoader",
-    "TrajectoryMerger",
     "ScreenSimilarityComputer",
     "Action",
-    "SubGoal",
     
     # Utilities
     "OllamaEmbedding",

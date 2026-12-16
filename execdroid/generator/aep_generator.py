@@ -3,7 +3,6 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from execdroid.core.aep import AEP
-from execdroid.core.condition import AEPCondition, ScreenCondition
 from execdroid.generator.metadata_generator import MetadataGenerator
 from execdroid.trajectory.loader import TrajectoryLoader
 
@@ -18,20 +17,15 @@ class AEPGenerator:
         loader = TrajectoryLoader(Path(trajectory_path), use_ocr=False)
         trajectory = loader.load_trajectory()
         goal = task_description or loader.get_goal(trajectory)
-        ui_states, _ = loader.load_all_ui_states()
-        subgoals = loader.load_subgoals(trajectory["events"], ui_states)
-        if not subgoals:
+        events = trajectory["events"]
+        examples = loader.load_action_examples(events)
+        if not examples:
             raise ValueError(f"No actions in trajectory: {trajectory_path}")
-        examples = [{"description": step.description, "action": step.action} for step in subgoals]
+        app = loader.load_application_info(events)
+        condition = loader.load_boundary_conditions()
+        # The entire reusable specification and high-level plan come from one call.
         metadata = await self.metadata_generator.generate_metadata(goal, examples)
         name = metadata["name"]
-        app = {key: list(dict.fromkeys(step.app_state[key] for step in subgoals))
-               for key in ("package_name", "activity_name")}
-        # Preserve the existing condition extraction policy; verification is a separate change.
-        condition = AEPCondition(
-            precondition=ScreenCondition.from_dict(subgoals[0].app_state),
-            postcondition=ScreenCondition.from_dict(subgoals[-1].app_state),
-        )
         return AEP(name=name, description=metadata["description"],
                    app=app, action_examples=examples, tags=set(metadata["tags"]),
                    parameters=metadata["parameters"], returns_value=metadata["returns_value"],

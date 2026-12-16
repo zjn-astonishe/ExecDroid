@@ -1,8 +1,5 @@
 """
-Action and SubGoal dataclasses for trajectory representation.
-
-This module defines the core data structures for representing actions and sub-goals
-in mobile automation trajectories.
+Action dataclass for recorded mobile automation trajectories.
 """
 
 from dataclasses import dataclass, field
@@ -91,76 +88,5 @@ class Action:
             result['duration'] = self.duration
         if self.button:
             result['button'] = self.button
-
-        return result
-
-
-@dataclass
-class SubGoal:
-    """Represents a single subgoal in the trajectory.
-    
-    Attributes:
-        thought: A thought or description of the subgoal.
-        description: Human-readable subgoal description.
-        action: Actions taken to achieve sub goal (can be a single action or list of actions).
-        app_state: App state at the time of this subgoal.
-    """
-    thought: str
-    description: str
-    action: Action | List[Action]
-    app_state: Dict[str, Any] = field(default_factory=dict)  # App state: {ui_state: [...], package_name: str, activity_name: str}
-
-    @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> 'SubGoal':
-        """Create SubGoal from dictionary"""
-        action_data = data.get('action', {})
-        action = None
-        
-        if isinstance(action_data, list):
-            # If action_data is a list, convert each item to an Action
-            action = [Action.from_dict(item) for item in action_data]
-        elif isinstance(action_data, dict):
-            # If action_data is a single dict, convert to single Action
-            action = Action.from_dict(action_data)
-        else:
-            # Handle other cases as needed
-            action = action_data
-
-        return cls(
-            thought=data.get('thought', ''),
-            description=data.get('description', ''),
-            action=action,
-            app_state=data.get('app_state', {})
-        )
-
-    def to_dict(self) -> Dict[str, Any]:
-        """Convert SubGoal to dictionary"""
-        # Clean ui_state in app_state by removing 'children' and 'bounds' fields
-        ui_state = self.app_state.get('ui_state', [])
-        cleaned_ui_state = [
-            {k: v for k, v in element.items() if k not in ('children')}
-            for element in ui_state
-        ]
-        
-        # Build cleaned app_state
-        cleaned_app_state = {
-            'package_name': self.app_state.get('package_name', ''),
-            'activity_name': self.app_state.get('activity_name', ''),
-            'ui_state': cleaned_ui_state,
-        }
-        
-        result = {
-            'thought': self.thought,
-            'description': self.description,
-            'action': self.action,
-            'app_state': cleaned_app_state
-        }
-
-        # If action is a list of Action objects, convert each to dict
-        if isinstance(self.action, list):
-            result['action'] = [action.to_dict() if isinstance(action, Action) else action for action in self.action]
-        # If action is a single Action object, convert to dict
-        elif isinstance(self.action, Action):
-            result['action'] = self.action.to_dict()
 
         return result
