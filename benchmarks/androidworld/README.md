@@ -31,3 +31,25 @@ python -m benchmarks.androidworld.baselines.droidrun.cli --task ContactsAddConta
 ## Accessibility Forwarder
 
 AndroidEnv downloads, installs and starts Accessibility Forwarder automatically by default. No AndroidWorld or AndroidEnv patch is required when the download succeeds. The bundled local backup is located at `app/accessibility_forwarder.apk` (relative to the repository root). Its presence does not override the default download. For offline usage, see the [Android APK guide](../../app/README.md).
+
+
+### Opt-in Runtime Reflector
+
+To use AndroidWorld goal checks during the full Runtime lifecycle, bind the
+existing evaluator to the initialized task (rather than creating/resetting the
+environment in the Reflector):
+
+```python
+from execdroid import ExecDroidRuntime
+from benchmarks.androidworld.reflector import AndroidWorldReflector
+
+# After loading the task and initializing evaluator.env, as in runner.py:
+reflector = AndroidWorldReflector(evaluator, task_instance, metadata)
+result = await ExecDroidRuntime(library, reflector=reflector).run(task_goal)
+print(result.success, result.verified)
+```
+
+This is an opt-in SDK path. The existing benchmark CLI and DroidRun baseline
+keep their original evaluation flow and reporting semantics. Do not evaluate or
+reset the same device concurrently. The adapter uses the existing synchronous
+AndroidWorld evaluator (including its settling delay); it is not a new LLM call.

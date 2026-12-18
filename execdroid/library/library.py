@@ -1,5 +1,5 @@
 """Library of executable AEPs."""
-import time
+import asyncio
 import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -16,7 +16,6 @@ from execdroid.library.indexing import AEPIndexManager
 from execdroid.library.search import AEPSearchEngine
 from execdroid.library.cache import AEPCache
 
-from execdroid.agent.retry_agent import RetryUntilSuccessAgent
 from execdroid.interfaces import Explorer
 
 logger = logging.getLogger("ExecDroid.library")
@@ -80,6 +79,7 @@ class AEPLibrary:
             llm_model=self.llm_model
         )
         self.explorer = explorer
+        self._execution_lock = asyncio.Lock()
         self.aep_executor = AEPExecutor(device_serial=device_serial, script_path=self.scripts_path, device=device)
         
         self.aep_corrector = AEPCorrector(
@@ -180,117 +180,23 @@ class AEPLibrary:
         return await self.aep_executor.execute(aep, parameters)
 
     async def execute(
-        self, 
+        self,
         query: str,
-        enable_error_correction: bool = True
+        enable_error_correction: bool = True,
     ) -> Tuple[ExecutionResult, Dict[str, Any], float]:
-        """Search for a aep and execute it.
-        
-        Args:
-            query: The task query
-            enable_error_correction: Whether to enable error correction
-        """
-        start_time = time.time()
-        search_results = self.search_aeps(query, rerank_top_k=3)
-        aep_selector_context = self.build_aep_selector_context(search_results)
-        selected_aep, execution_params, token_cost = await self.llm_select_aep_and_params(
-            context=aep_selector_context,
-            candidates=[s for s, _ in search_results],
-            query=query
+        """Legacy AEP-only tuple; use ExecDroidRuntime.run for task outcomes."""
+        from execdroid.runtime import ExecDroidRuntime
+
+        task = await ExecDroidRuntime(self).run(
+            query, enable_exploration=enable_error_correction,
         )
-
-        if not selected_aep:
-            logger.error(f"  ❌  No matching aeps found for query: '{query}'")
-            
-            # Create a failed result for aep selection failure
+        result = task.aep_result
+        if result is None:
             result = ExecutionResult(
-                success=False,
-                aep_name="aep_selection",
-                error=f"No matching aeps found for query: '{query}'",
+                success=False, aep_name="aep_selection",
+                error=task.error or f"No matching AEP found for query: '{query}'",
             )
-        else:
-            logger.info(f"✅ Found {len(search_results)} matching aeps:")
-            for i, (s, score) in enumerate(search_results, 1):
-                logger.info(f"   {i}. {s.name} (similarity: {score:.3f})")
-            logger.info(f"✅ LLM selected aep '{selected_aep.name}' with parameters: {execution_params}")
-            
-            # Execute the aep with given parameters
-            try:
-                results = await self.execute_aep(
-                    aep_name=selected_aep.name,
-                    parameters=execution_params
-                )
-                if not results:
-                    raise RuntimeError("AEP executor returned no results")
-                result = results[-1]
-            except Exception as exc:
-                logger.exception("AEP execution failed")
-                result = ExecutionResult(
-                    success=False, aep_name=selected_aep.name,
-                    error=f"AEP execution failed: {exc}",
-                )
-                results = [result]
-         
-        logger.info("\n📋 Analyzing execution results...")
-        logger.info(f"   Success: {result.success}")
-        logger.info(f"   AEP name: {result.aep_name}")
-        logger.info(f"   Error: {result.error}")
-        logger.info(f"   Successful actions: {result.successful_actions}")
-        logger.info(f"   Failed actions: {result.failed_action}")
-        
-        trajectory_path = ""
-        if not result.success:
-            logger.error("Execution failed: %s", result.error or "No error details")
-            
-            # Attempt error correction if enabled
-            if enable_error_correction and self.explorer is None:
-                logger.info("Recovery skipped: no Explorer configured")
-            if enable_error_correction and self.explorer is not None:
-                try:
-                    if selected_aep:
-                        try:
-                            aep_code = Path(self.scripts_path / selected_aep.script_path).read_text(encoding="utf-8")
-                        except (OSError, UnicodeError) as exc:
-                            logger.warning("Cannot read script for recovery: %s", exc)
-                            aep_code = "AEP script unavailable"
-                    else:
-                        aep_code = "No matching aeps found"
-
-                    error_corrector = RetryUntilSuccessAgent(
-                        query, aep_code, execution_params, result, explorer=self.explorer
-                    )
-                    logger.info("Attempting error correction")
-                    recovery_result = await error_corrector.run()
-
-                    # Keep the original AEP-only result; recovery is a separate
-                    # outcome, and only a saved trajectory is eligible for refinement.
-                    if recovery_result.success and recovery_result.trajectory_path:
-                        candidate_path = str(recovery_result.trajectory_path)
-                        error_corrector.save_memory(candidate_path)
-                        trajectory_path = candidate_path
-                        logger.info("Error correction successful")
-                    elif recovery_result.success:
-                        logger.warning("Explorer reported success without a trajectory; no correction record saved")
-                    else:
-                        logger.warning("Explorer recovery failed: %s", recovery_result.error)
-                except Exception:
-                    logger.exception("Error recovery failed")
-        end_time = time.time() - start_time
-
-        if selected_aep:
-            metadata = self.indexer.get_aep_metadata(selected_aep.name)
-            if metadata:
-                # Update estimated duration
-                if result.success:
-                    t = 0
-                    for r in results:
-                        t += r.execution_time
-                    metadata.update_estimated_duration(t)
-                # Update reliability only if a aep was selected
-                metadata.update_reliability(result.success, trajectory_path if not result.success else "")
-                self.indexer.set_aep_metadata(selected_aep.name, metadata)
-        
-        return result, token_cost, end_time
+        return result, task.retrieval_token_usage, task.execution_time
 
     def build_aep_selector_context(self, candidates: List[Tuple[AEP, float]]) -> str:
         """Build candidate context for LLM aep selection."""

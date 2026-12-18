@@ -22,8 +22,14 @@ class DroidRunExplorer:
         if context is not None:
             agent.shared_state.knowledge = context
         result = await agent.run()
+        structured = getattr(result, "structured_output", None)
+        values = structured.model_dump(mode="json") if hasattr(structured, "model_dump") else (
+            structured if isinstance(structured, dict) else None
+        )
         return ExplorationResult(
             success=bool(result.success),
             trajectory_path=getattr(result, "trajectory_path", None),
             error=None if result.success else getattr(result, "reason", None),
+            return_values=values if result.success else None,
+            message=getattr(result, "reason", None) if result.success else None,
         )

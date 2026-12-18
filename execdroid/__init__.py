@@ -24,7 +24,7 @@ Utilities:
 - OCRTextExtractor: Extract text from UI elements using OCR
 """
 
-from execdroid.interfaces import Explorer, ExplorationResult
+from execdroid.interfaces import Explorer, ExplorationResult, Reflector, VerificationResult
 
 # Core classes
 from execdroid.core.aep import AEP
@@ -59,11 +59,18 @@ from execdroid.utils import (
     ocr_extract,
 )
 
+from execdroid.runtime import ExecDroidRuntime, TaskResult, RuntimeEvent
+
 __version__ = "2.0.0"
 
 __all__ = [
+    "ExecDroidRuntime",
+    "TaskResult",
+    "RuntimeEvent",
     "Explorer",
     "ExplorationResult",
+    "Reflector",
+    "VerificationResult",
     # Core
     "AEP",
     "AEPParameter",

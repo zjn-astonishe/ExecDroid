@@ -54,7 +54,7 @@ class RetryUntilSuccessAgent:
             str: The constructed memory string to be used by the agent
         """
         memory = f"""
-The task objective is '{self.query}'. However, the automated script execution has failed. Now, you need to analyze the progress of the task and proceed to complete the entire task based on the following information:
+The task objective is '{self.query}'. However, the automated script did not complete the task successfully. Now, you need to analyze the progress of the task and proceed to complete the entire task based on the following information:
 
 SCRIPT INFORMATION:
 Function name: {self.results.aep_name}
@@ -62,7 +62,7 @@ Function code: {self.aep_code}
 Function parameters: {self.execution_params}
 
 Previous successful actions: {self.results.successful_actions}
-Current state: The last action failed causing the execution to halt at this point
+Current state: Inspect the current device state and verify which parts of the task remain incomplete before taking further actions.
 Failure details: {self.results.error}
 Failed action: {self.results.failed_action}
 """

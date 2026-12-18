@@ -1,3 +1,5 @@
 from .explorer import Explorer, ExplorationResult
 
-__all__ = ["Explorer", "ExplorationResult"]
+from .reflector import Reflector, VerificationResult
+
+__all__ = ["Explorer", "ExplorationResult", "Reflector", "VerificationResult"]

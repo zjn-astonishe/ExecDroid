@@ -181,8 +181,9 @@ class AEPMetadata:
             self.success_counter += 1
         else:
             self.failure_counter += 1
-            self.trajectory_path.append(trajectory_path)
-            logger.info(f"Added trajectory to aep '{self.name}': {trajectory_path}")
+            if trajectory_path:
+                self.trajectory_path.append(trajectory_path)
+                logger.info(f"Added trajectory to aep '{self.name}': {trajectory_path}")
         
         total = self.success_counter + self.failure_counter
         self.reliability_score = self.success_counter / total if total > 0 else 1.0
