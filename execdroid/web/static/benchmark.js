@@ -1,0 +1,234 @@
+// AndroidWorld is optional. No simulated evaluations are shown in Demo.
+(() => {
+  "use strict";
+  const fields = {
+    queued: "等待执行", running: "执行中", cancelling: "正在停止", completed: "已完成",
+    failed: "运行异常", cancelled: "已停止", passed: "通过", unavailable: "评估不可用", error: "异常"
+  };
+  const phases = {
+    queued: "等待执行", waiting_for_compiler: "等待已有编译任务完成",
+    setup: "准备 AndroidWorld 环境", initialize: "初始化任务", execute: "执行任务",
+    evaluate: "评估目标状态", teardown: "清理任务", cleanup: "关闭评估环境", finished: "结束"
+  };
+  const caseLabels = {...fields, failed: "未通过"};
+  const benchmarkActive = new Set(["queued", "running", "cancelling"]);
+  let catalog = null, latestState = null, online = false, loading = false, posting = false;
+  let selected = new Set(), runId = null, run = null, requestVersion = 0;
+  let previousSignature = "", historyKey = "", polling = false;
+
+  function visibleTasks() {
+    const family = catalog?.families[$("benchmarkFamily").value] || [];
+    const query = $("benchmarkSearch").value.trim().toLowerCase();
+    return family.filter(task => (!$("benchmarkSupported").checked || task.supported)
+      && task.name.toLowerCase().includes(query));
+  }
+
+  function updateButtons() {
+    const busy = !!latestState?.active_task_id || !!latestState?.benchmark?.active_run_id;
+    const repeats = Number($("benchmarkRepetitions").value);
+    const seed = Number($("benchmarkSeed").value);
+    const count = selected.size * repeats;
+    const valid = Number.isInteger(repeats) && repeats >= 1 && repeats <= 5
+      && Number.isInteger(seed) && seed >= 0 && seed <= 4294967295;
+    const hidden = selected.size - visibleTasks().filter(task => selected.has(task.name)).length;
+    setText("benchmarkSelected", "已选 " + selected.size + " 项 · " + (valid ? count : "—") + " 次测试"
+      + (hidden > 0 ? " · " + hidden + " 项不在当前筛选" : ""));
+    $("benchmarkStart").disabled = !online || !catalog?.available || busy || posting
+      || !valid || !selected.size || count > catalog?.max_cases || !$("benchmarkConfirm").checked;
+    $("benchmarkStart").textContent = posting ? "正在提交…" : busy ? "设备使用中" : "开始测试";
+    $("benchmarkExplore").disabled = !latestState?.explorer_enabled || posting;
+    $("benchmarkCancel").hidden = !run || latestState?.benchmark?.active_run_id !== run.run_id;
+    $("benchmarkCancel").disabled = !online || run?.status === "cancelling" || !benchmarkActive.has(run?.status);
+  }
+
+  function renderTasks() {
+    const root = $("benchmarkTasks");
+    root.replaceChildren();
+    const tasks = visibleTasks();
+    if (!tasks.length) root.append(node("p", "empty", "没有匹配的任务"));
+    for (const task of tasks) {
+      const label = node("label");
+      const checkbox = node("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = selected.has(task.name);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) selected.add(task.name); else selected.delete(task.name);
+        updateButtons();
+      });
+      label.append(checkbox, node("span", "", task.name));
+      root.append(label);
+    }
+    updateButtons();
+  }
+
+  window.loadBenchmarkCatalog = async () => {
+    if (!online || loading || catalog?.available) return;
+    loading = true;
+    try {
+      catalog = await api("/api/benchmark/catalog");
+      $("benchmarkForm").hidden = !catalog.available;
+      $("benchmarkNotice").hidden = catalog.available;
+      if (!catalog.available) {
+        setText("benchmarkNotice", (catalog.reason || "AndroidWorld 未启用")
+          + " 安装可选依赖 .[web,androidworld] 后使用 --androidworld，在真实测试模拟器上运行。");
+        return;
+      }
+      const select = $("benchmarkFamily");
+      select.replaceChildren();
+      for (const [family, items] of Object.entries(catalog.families)) {
+        const option = node("option", "", family + " (" + items.length + ")");
+        option.value = family;
+        select.append(option);
+      }
+      if (catalog.families.android_world) select.value = "android_world";
+      selected.clear();
+      renderTasks();
+    } catch (error) {
+      setText("benchmarkNotice", error.message);
+      $("benchmarkNotice").hidden = false;
+    } finally {
+      loading = false;
+      updateButtons();
+    }
+  };
+
+  $("benchmarkFamily").addEventListener("change", () => { selected.clear(); renderTasks(); });
+  $("benchmarkSupported").addEventListener("change", renderTasks);
+  $("benchmarkSearch").addEventListener("input", renderTasks);
+  $("benchmarkSelectAll").addEventListener("click", () => {
+    for (const task of visibleTasks()) selected.add(task.name);
+    renderTasks();
+  });
+  $("benchmarkClear").addEventListener("click", () => { selected.clear(); renderTasks(); });
+  for (const id of ["benchmarkRepetitions", "benchmarkSeed", "benchmarkConfirm"]) {
+    $(id).addEventListener("input", updateButtons);
+    $(id).addEventListener("change", updateButtons);
+  }
+
+  $("benchmarkForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if ($("benchmarkStart").disabled) return;
+    posting = true; updateButtons(); showAlert("");
+    try {
+      const response = await api("/api/benchmark/runs", "POST", {
+        family: $("benchmarkFamily").value,
+        tasks: [...selected],
+        repetitions: Number($("benchmarkRepetitions").value),
+        seed: Number($("benchmarkSeed").value),
+        enable_exploration: !!latestState?.explorer_enabled && $("benchmarkExplore").checked,
+        confirm_reset: $("benchmarkConfirm").checked
+      });
+      latestState.benchmark.active_run_id = response.run_id;
+      updateControls();
+      await selectRun(response.run_id);
+    } catch (error) { showAlert(error.message); }
+    finally { posting = false; updateButtons(); }
+  });
+
+  $("benchmarkCancel").addEventListener("click", async () => {
+    if (!runId) return;
+    try {
+      $("benchmarkCancel").disabled = true;
+      await api("/api/benchmark/runs/" + encodeURIComponent(runId) + "/cancel", "POST", {});
+      await fetchRun(runId);
+    } catch (error) { showAlert(error.message); updateButtons(); }
+  });
+
+  async function selectRun(id) {
+    runId = id; run = null; previousSignature = "";
+    await fetchRun(id);
+  }
+
+  async function fetchRun(id) {
+    const version = ++requestVersion;
+    const data = await api("/api/benchmark/runs/" + encodeURIComponent(id));
+    if (id !== runId || version !== requestVersion) return;
+    run = data;
+    const signature = JSON.stringify(run);
+    if (signature !== previousSignature) {
+      previousSignature = signature;
+      renderRun();
+    }
+    updateButtons();
+  }
+
+  function renderRun() {
+    $("benchmarkRunCard").hidden = false;
+    setText("benchmarkStatus", fields[run.status] || run.status);
+    $("benchmarkStatus").className = "badge " + (run.status === "completed" ? "good" : run.status === "failed" ? "bad" : benchmarkActive.has(run.status) ? "work" : "");
+    setText("benchmarkProgress", run.finished + " / " + run.planned + " 已结束 · " + (phases[run.phase] || run.phase)
+      + " · seed " + run.seed);
+    $("benchmarkProgressBar").max = Math.max(1, run.planned);
+    $("benchmarkProgressBar").value = run.finished;
+    setText("benchmarkCurrent", run.current
+      ? run.current.task_name + " · " + run.current.event + " · " + run.current.goal : "");
+    setText("benchmarkPassed", run.passed + "/" + run.evaluated);
+    setText("benchmarkRate", run.success_rate == null ? "—" : (run.success_rate * 100).toFixed(1) + "%");
+    setText("benchmarkErrors", run.errors + run.unavailable);
+    setText("benchmarkError", [run.error, run.report_error,
+      run.finished_at ? "未通过 " + run.failed + " · 未执行 " + run.not_run + " · 已取消 " + run.cancelled : ""].filter(Boolean).join(" · "));
+    $("benchmarkReport").hidden = !run.finished_at;
+    $("benchmarkReport").href = "/api/benchmark/runs/" + encodeURIComponent(run.run_id) + "/report";
+    const root = $("benchmarkCases");
+    root.replaceChildren();
+    for (const item of run.cases || []) {
+      const row = node("div", "item benchmark-case");
+      const info = node("div", "item-info");
+      const details = node("details");
+      const seconds = typeof item.runtime_seconds === "number" ? item.runtime_seconds.toFixed(1) + " s" : "—";
+      const score = item.evaluation?.details?.evaluation_score;
+      info.append(node("strong", "", item.task_name + " #" + (item.combination_id + 1)),
+        node("small", "", (routeLabels[item.route] || "—") + " · " + seconds
+          + (typeof score === "number" ? " · score " + score : "")));
+      if (item.error) info.append(node("small", "", item.error));
+      details.append(node("summary", "muted", "任务与评估详情"),
+        node("pre", "", JSON.stringify(item, null, 2)));
+      info.append(details);
+      row.append(info, badge(caseLabels[item.status] || item.status,
+        item.status === "passed" ? "good" : item.status === "cancelled" ? "" : "bad"));
+      root.append(row);
+    }
+  }
+
+  function renderHistory(runs) {
+    const signature = JSON.stringify(runs);
+    if (signature === historyKey) return;
+    historyKey = signature;
+    const root = $("benchmarkHistory");
+    root.replaceChildren();
+    if (!runs.length) root.append(node("p", "empty", "暂无测试记录"));
+    for (const item of runs) {
+      const row = node("div", "item"), info = node("div", "item-info");
+      info.append(node("strong", "", item.family + " · " + item.planned + " 次测试"),
+        node("small", "", timestamp(item.created_at) + " · " + item.passed + "/" + item.evaluated + " 通过"));
+      const button = node("button", "secondary", "查看");
+      button.addEventListener("click", () => selectRun(item.run_id).catch(error => showAlert(error.message)));
+      row.append(info, badge(fields[item.status] || item.status), button);
+      root.append(row);
+    }
+  }
+
+  window.updateBenchmark = (state, connected, page) => {
+    latestState = state;
+    online = connected;
+    if (!state?.benchmark) { updateButtons(); return; }
+    if (!connected) { updateButtons(); return; }
+    if (page !== "benchmark") { updateButtons(); return; }
+    if (!catalog || catalog.available !== state.benchmark.available) {
+      catalog = null;
+      window.loadBenchmarkCatalog();
+    }
+    renderHistory(state.benchmark.runs);
+    if (!runId || !state.benchmark.runs.some(r => r.run_id === runId)) {
+      runId = state.benchmark.active_run_id || state.benchmark.runs[0]?.run_id || null;
+    }
+    if (runId && !polling) {
+      polling = true;
+      fetchRun(runId).catch(error => showAlert(error.message)).finally(() => { polling = false; });
+    } else if (!runId) {
+      run = null;
+      $("benchmarkRunCard").hidden = true;
+    }
+    updateButtons();
+  };
+})();

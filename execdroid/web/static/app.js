@@ -1,0 +1,361 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const pages = {home: "任务", history: "历史", library: "AEP 库", benchmark: "Benchmark", device: "设备与设置"};
+const taskLabels = {queued: "等待执行", running: "执行中", cancelling: "正在取消", succeeded: "任务成功", failed: "任务失败", cancelled: "已取消"};
+const jobLabels = {queued: "排队中", running: "编译中", succeeded: "已发布", failed: "编译失败", skipped: "已跳过", cancelled: "已取消"};
+const routeLabels = {aep: "AEP 复用", exploration: "探索新任务", recovery: "失败恢复", none: "未进入执行"};
+const active = new Set(["queued", "running", "cancelling"]);
+const working = new Set(["queued", "running", "cancelling"]);
+let page = "home", state = null, selectedTask = null, detail = null, library = null;
+let connected = false, submitting = false, cancelling = false, libraryLoading = false;
+let lastLibraryLoad = 0, latestPublication = "", lastEventKey = "", detailRequest = 0;
+let historySignature = null, jobSignature = null, selectedAep = null;
+
+function node(tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value !== undefined && value !== null) element.textContent = String(value);
+  return element;
+}
+function setText(id, value) { $(id).textContent = value; }
+function tone(status) {
+  return status === "succeeded" ? "good" : status === "failed" ? "bad" : working.has(status) ? "work" : "";
+}
+function badge(label, type = "") { return node("span", "badge " + type, label); }
+function timestamp(value) {
+  return value == null ? "—" : new Date(value * 1000).toLocaleString("zh-CN", {hour12:false});
+}
+function showAlert(message) {
+  setText("alert", message); $("alert").hidden = !message;
+}
+async function api(path, method = "GET", data) {
+  const options = {method, cache: "no-store"};
+  if (method !== "GET") {
+    options.headers = {"Content-Type": "application/json"};
+    options.body = JSON.stringify(data ?? {});
+  }
+  const response = await fetch(path, options);
+  if (!response.ok) {
+    const payload = await response.json().catch(() => ({}));
+    const message = typeof payload.detail === "string" ? payload.detail : "请求失败 (" + response.status + ")";
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
+  }
+  return response.json();
+}
+function navigate(name) {
+  page = name;
+  document.querySelectorAll(".page").forEach(section => section.hidden = section.id !== name);
+  document.querySelectorAll("[data-page]").forEach(button => {
+    const chosen = button.dataset.page === name;
+    button.classList.toggle("selected", chosen);
+    if (chosen) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  setText("pageTitle", pages[name]);
+  window.scrollTo(0, 0);
+  if (name === "library") refreshLibrary();
+  if (name === "benchmark") window.loadBenchmarkCatalog?.();
+}
+document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.page)));
+document.querySelectorAll("[data-query]").forEach(button => button.addEventListener("click", () => {
+  $("query").value = button.dataset.query;
+  $("query").focus();
+}));
+
+function updateControls() {
+  const benchmarkBusy = !!state?.benchmark?.active_run_id;
+  const busy = !!state?.active_task_id || benchmarkBusy;
+  $("run").disabled = !connected || busy || submitting;
+  $("run").textContent = submitting ? "正在提交…" : benchmarkBusy ? "Benchmark 执行中" : busy ? "任务执行中" : "执行任务 ↗";
+  $("allowExplore").disabled = !state?.explorer_enabled || submitting;
+  const canCancel = connected && selectedTask && selectedTask === state?.active_task_id && detail && active.has(detail.status);
+  $("cancel").hidden = !canCancel;
+  $("cancel").disabled = cancelling || detail?.status === "cancelling";
+  $("cancel").textContent = $("cancel").disabled ? "正在取消…" : "取消任务";
+}
+
+function modeLabel() {
+  if (!state) return "未连接";
+  return (state.mode === "demo" ? "Demo · 模拟数据" : "本地运行");
+}
+function renderEnvironment() {
+  $("connection").className = "badge " + (connected ? state.mode === "demo" ? "demo" : "good" : "bad");
+  setText("connection", connected ? modeLabel() + " · Runtime 已连接" : "Runtime 未连接");
+  $("sideIndicator").classList.toggle("online", connected);
+  setText("sideDevice", state?.device_serial ?? "等待后端");
+  setText("sideMode", connected ? modeLabel() : "连接断开");
+  setText("deviceSerial", state?.device_serial ?? "—");
+  setText("mode", modeLabel());
+  setText("runtimeStatus", connected ? "服务可访问" : "不可访问");
+  setText("explorerStatus", state ? state.explorer_enabled ? "已配置" : "未配置（仅 AEP）" : "—");
+  setText("reflectorStatus", state ? state.reflector_enabled ? state.mode === "demo" ? "模拟验证" : "已配置" : "未配置" : "—");
+  setText("compilerStatus", state ? state.auto_compile ? "已启用" : "已关闭" : "—");
+  setText("modeNotice", state?.mode === "demo"
+    ? "Demo 模式：所有设备操作、验证与 AEP 内容均为模拟；实际执行 Runtime 和编译队列，不调用模型、不修改真实 AEP 库。"
+    : "本地单设备模式。任务会实际操作已配置的 Android 设备，请确认任务目标。");
+}
+
+function phasesFor(events) {
+  const items = new Map();
+  function stage(key, title, status, description) {
+    items.set(key, {title, status, description});
+  }
+  for (const e of events || []) {
+    const d = e.data || {};
+    switch (e.event) {
+      case "retrieval_started": stage("retrieve", "检索 AEP", "running", "正在匹配已有程序"); break;
+      case "retrieval_completed": stage("retrieve", "检索 AEP", "succeeded", d.matched ? "已匹配 " + d.aep_name : "没有匹配的 AEP"); break;
+      case "retrieval_failed": stage("retrieve", "检索 AEP", "failed", "检索失败"); break;
+      case "execution_started": stage("execute", "执行 AEP", "running", d.aep_name); break;
+      case "execution_completed": stage("execute", "执行 AEP", d.success ? "succeeded" : "failed", d.success ? "程序报告执行成功" : "程序执行失败"); break;
+      case "exploration_started": stage("explore", d.recovery ? "恢复任务" : "探索任务", "running", "Explorer 正在运行"); break;
+      case "exploration_completed": stage("explore", d.recovery ? "恢复任务" : "探索任务", d.success ? "succeeded" : "failed", d.success ? "Explorer 报告成功" : "Explorer 报告失败"); break;
+      case "verification_started": stage("verify-" + d.route, "目标验证 · " + (routeLabels[d.route] || d.route), "running", "Reflector 正在检查"); break;
+      case "verification_completed": stage("verify-" + d.route, "目标验证 · " + (routeLabels[d.route] || d.route), d.success === true ? "succeeded" : "failed", d.success === true ? "验证通过" : d.success === false ? "验证未通过" : "验证不可用"); break;
+    }
+  }
+  return [...items.values()];
+}
+
+function renderTask() {
+  updateControls();
+  const root = $("phases");
+  root.replaceChildren();
+  $("result").hidden = true;
+  if (!detail) {
+    setText("taskQuery", "提交任务后，在此查看执行路径。");
+    setText("taskState", "等待任务");
+    $("taskState").className = "badge";
+    $("showEvents").hidden = true;
+    $("eventPanel").hidden = true;
+    return;
+  }
+  setText("taskQuery", detail.query);
+  setText("taskState", taskLabels[detail.status] || detail.status);
+  $("taskState").className = "badge " + tone(detail.status);
+  for (const stage of phasesFor(detail.events)) {
+    const item = node("div", "phase");
+    const icon = node("div", "phase-icon " + stage.status, stage.status === "succeeded" ? "✓" : stage.status === "failed" ? "!" : "…");
+    const body = node("div", "phase-body");
+    body.append(node("strong", "", stage.title), node("span", "", stage.description));
+    item.append(icon, body); root.append(item);
+  }
+  if (detail.result || detail.error || detail.status === "cancelled" || detail.warning) {
+    const result = $("result");
+    const value = detail.result;
+    result.hidden = false;
+    result.className = "result" + (detail.status === "failed" ? " failed" : "");
+    result.replaceChildren(node("strong", "", value?.success
+      ? value.verified === true ? "任务验证成功" : "任务报告成功"
+      : taskLabels[detail.status] || detail.status));
+    if (value) {
+      const seconds = typeof value.execution_time === "number" ? value.execution_time.toFixed(1) + " s" : "—";
+      result.append(node("p", "", (routeLabels[value.route] || value.route) + " · " + seconds + (value.verified == null ? " · 未独立验证" : "")));
+      if (value.message) result.append(node("p", "", value.message));
+      if (value.return_values != null) result.append(node("pre", "", JSON.stringify(value.return_values, null, 2)));
+      if (Object.keys(value.retrieval_token_usage || {}).length) {
+        const tokens = value.retrieval_token_usage.total_tokens;
+        result.append(node("p", "", "检索 Token：" + (tokens ?? JSON.stringify(value.retrieval_token_usage))));
+      }
+    }
+    if (detail.error) result.append(node("p", "", detail.error));
+    if (detail.warning) result.append(node("p", "", detail.warning));
+    if (detail.status === "cancelled") result.append(node("p", "", "已执行的设备操作不会自动撤销。"));
+  }
+  $("showEvents").hidden = !detail.events?.length;
+  const eventKey = detail.task_id + ":" + (detail.events?.at(-1)?.sequence || 0);
+  if (eventKey !== lastEventKey) {
+    lastEventKey = eventKey;
+    const log = $("events"); log.replaceChildren();
+    for (const event of detail.events || []) {
+      const item = node("li");
+      item.append(node("time", "", timestamp(event.timestamp)), node("strong", "", event.component + " / " + event.event));
+      if (Object.keys(event.data || {}).length) {
+        const info = node("details");
+        info.append(node("summary", "", "事件数据"), node("pre", "", JSON.stringify(event.data, null, 2)));
+        item.append(info);
+      }
+      log.append(item);
+    }
+  }
+}
+
+$("showEvents").addEventListener("click", () => {
+  $("eventPanel").hidden = !$("eventPanel").hidden;
+  setText("showEvents", $("eventPanel").hidden ? "查看运行事件" : "收起运行事件");
+});
+
+async function selectTask(id, goHome = false) {
+  selectedTask = id;
+  detail = null;
+  $("eventPanel").hidden = true;
+  setText("showEvents", "查看运行事件");
+  if (goHome) navigate("home");
+  await fetchTask(id);
+}
+async function fetchTask(id) {
+  if (!id) return;
+  const sequence = ++detailRequest;
+  try {
+    const response = await api("/api/tasks/" + encodeURIComponent(id));
+    if (selectedTask !== id || sequence !== detailRequest) return;
+    if (JSON.stringify(detail) !== JSON.stringify(response)) {
+      detail = response;
+      renderTask();
+    }
+  } catch (error) {
+    if (selectedTask !== id || sequence !== detailRequest) return;
+    if (error.status === 404) { selectedTask = null; detail = null; renderTask(); }
+    else throw error;
+  }
+}
+
+$("taskForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const query = $("query").value.trim();
+  if (!query || !connected || state?.active_task_id || state?.benchmark?.active_run_id || submitting) return;
+  submitting = true; updateControls(); showAlert("");
+  try {
+    const task = await api("/api/tasks", "POST", {
+      query, enable_exploration: !!state.explorer_enabled && $("allowExplore").checked
+    });
+    state.active_task_id = task.task_id;
+    await selectTask(task.task_id, true);
+  } catch (error) { showAlert(error.message); }
+  finally { submitting = false; updateControls(); }
+});
+$("cancel").addEventListener("click", async () => {
+  if (!selectedTask || cancelling) return;
+  cancelling = true; updateControls(); showAlert("");
+  try {
+    await api("/api/tasks/" + encodeURIComponent(selectedTask) + "/cancel", "POST", {});
+    await fetchTask(selectedTask);
+  } catch (error) { showAlert(error.message); }
+  finally { cancelling = false; updateControls(); }
+});
+
+function renderHistory() {
+  const signature = JSON.stringify(state?.tasks || []);
+  if (signature === historySignature) return;
+  historySignature = signature;
+  const root = $("historyList"); root.replaceChildren();
+  if (!state?.tasks.length) { root.append(node("p", "empty", "暂无任务记录")); return; }
+  for (const task of state.tasks) {
+    const item = node("div", "item"); const info = node("div", "item-info");
+    info.append(node("strong", "", task.query), node("small", "", timestamp(task.created_at) + " · " + (routeLabels[task.route] || "待执行")));
+    const button = node("button", "secondary", "查看");
+    button.addEventListener("click", () => selectTask(task.task_id, true).catch(error => showAlert(error.message)));
+    item.append(info, badge(taskLabels[task.status] || task.status, tone(task.status)), button);
+    root.append(item);
+  }
+}
+
+function renderJobs() {
+  const signature = JSON.stringify([state?.auto_compile, state?.jobs]);
+  if (signature === jobSignature) return;
+  jobSignature = signature;
+  const root = $("jobs"); root.replaceChildren();
+  const jobs = state?.jobs || [];
+  const pending = jobs.filter(job => job.status === "queued" || job.status === "running");
+  setText("jobCount", pending.length + " 项进行中");
+  if (!jobs.length) {
+    root.append(node("p", "empty", state?.auto_compile ? "暂无编译任务" : "自动编译未启用"));
+    return;
+  }
+  // Active jobs always remain visible; show recent terminal jobs below them.
+  for (const job of [...pending, ...jobs.filter(j => !pending.includes(j)).slice(0, 6)]) {
+    const item = node("div", "item");
+    const info = node("div", "item-info");
+    const task = state.tasks.find(t => t.task_id === job.task_id);
+    const name = job.kind === "correct" ? "修正 " + (job.aep_name || "AEP") : "生成新 AEP";
+    info.append(node("strong", "", name), node("small", "", task?.query || "任务 " + job.task_id.slice(0, 8)));
+    if (job.error) info.append(node("small", "", job.error));
+    item.append(node("span", "item-icon", job.kind === "correct" ? "↻" : "+"), info,
+      badge(jobLabels[job.status] || job.status, tone(job.status)));
+    root.append(item);
+  }
+}
+
+async function refreshLibrary() {
+  if (!connected || libraryLoading) return;
+  libraryLoading = true;
+  try {
+    const updated = await api("/api/library");
+    const changed = JSON.stringify(library) !== JSON.stringify(updated);
+    library = updated;
+    lastLibraryLoad = Date.now();
+    if (changed) renderLibrary();
+    if (selectedAep && !library.items.some(item => item.name === selectedAep)) {
+      selectedAep = null; skillRequest++; $("skillDetail").hidden = true;
+    } else if (selectedAep && !$("skillDetail").hidden) {
+      await showAep(selectedAep, false);
+    }
+  } catch (error) { showAlert(error.message); }
+  finally { libraryLoading = false; }
+}
+function renderLibrary() {
+  if (!library) return;
+  setText("aepCount", library.total);
+  setText("successCount", library.successful_attempts);
+  setText("failureCount", library.failed_attempts);
+  const root = $("skills"); root.replaceChildren();
+  const query = $("search").value.toLowerCase().trim();
+  const items = library.items.filter(item => [item.name, item.description, ...(item.tags || [])].join(" ").toLowerCase().includes(query));
+  if (!items.length) { root.append(node("p", "empty", query ? "没有匹配的 AEP" : "AEP 库为空")); return; }
+  for (const aep of items) {
+    const item = node("div", "item"), info = node("div", "item-info");
+    info.append(node("strong", "", aep.name), node("small", "", aep.description),
+      node("small", "", (aep.tags || []).slice(0, 5).join(" · ")));
+    const button = node("button", "secondary", "查看");
+    button.addEventListener("click", () => showAep(aep.name));
+    item.append(node("span", "item-icon", "▤"), info, button); root.append(item);
+  }
+}
+
+let skillRequest = 0;
+async function showAep(name, scroll = true) {
+  const requested = ++skillRequest;
+  try {
+    const aep = await api("/api/library/" + encodeURIComponent(name));
+    if (requested !== skillRequest) return;
+    setText("skillName", aep.name);
+    setText("skillSummary", "v" + aep.version + " · 成功 " + aep.success_counter + " 次 · 失败 " + aep.failure_counter + " 次");
+    const root = $("detailContent"); root.replaceChildren(node("p", "", aep.description));
+    for (const [label, value] of [["应用", aep.app], ["参数", aep.parameters], ["返回值", aep.returns_value], ["任务计划", aep.plan], ["状态约束", aep.condition], ["程序路径", aep.script_path]]) {
+      root.append(node("h3", "", label), node("pre", "", typeof value === "string" ? value || "无" : JSON.stringify(value, null, 2)));
+    }
+    selectedAep = name;
+    $("skillDetail").hidden = false;
+    if (scroll) $("skillDetail").scrollIntoView({block: "nearest", behavior: "smooth"});
+  } catch (error) { if (requested === skillRequest) showAlert(error.message); }
+}
+$("refreshLibrary").addEventListener("click", refreshLibrary);
+$("search").addEventListener("input", renderLibrary);
+$("closeDetail").addEventListener("click", () => { skillRequest++; selectedAep = null; $("skillDetail").hidden = true; });
+
+async function poll() {
+  try {
+    const next = await api("/api/state");
+    state = next;
+    if (!connected) showAlert("");
+    connected = true;
+    renderEnvironment();
+    if (!selectedTask && !submitting) selectedTask = state.active_task_id || state.tasks[0]?.task_id || null;
+    if (selectedTask) await fetchTask(selectedTask);
+    renderHistory(); renderJobs(); updateControls();
+    window.updateBenchmark?.(state, connected, page);
+    const publication = state.jobs.filter(job => job.status === "succeeded").map(job => job.job_id).join(",");
+    if (publication !== latestPublication) {
+      latestPublication = publication;
+      if (page === "library") refreshLibrary();
+    }
+    if (page === "library" && Date.now() - lastLibraryLoad > 4000) refreshLibrary();
+  } catch (error) {
+    connected = false; renderEnvironment(); updateControls();
+    window.updateBenchmark?.(state, connected, page);
+    showAlert("无法获取 Runtime 状态：" + error.message + "。正在尝试重新连接。");
+  } finally { window.setTimeout(poll, 800); }
+}
+poll();

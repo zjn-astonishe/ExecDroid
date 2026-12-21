@@ -12,6 +12,7 @@ from uuid import uuid4
 
 from execdroid.agent.retry_agent import RetryUntilSuccessAgent
 from execdroid.execution.result import ExecutionResult
+from execdroid.generator.compilation_manager import CompilationJob, CompilationManager
 from execdroid.interfaces import Explorer, ExplorationResult, Reflector, VerificationResult
 
 if TYPE_CHECKING:
@@ -62,12 +63,13 @@ class TaskResult:
     compilation_job_id: str | None = None
     aep_verification: VerificationResult | None = None
     exploration_verification: VerificationResult | None = None
+    aep_version: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "task_id": self.task_id, "query": self.query,
             "success": self.success, "route": self.route,
-            "aep_name": self.aep_name,
+            "aep_name": self.aep_name, "aep_version": self.aep_version,
             "aep_result": self.aep_result.to_dict() if self.aep_result is not None else None,
             "exploration_result": (
                 self.exploration_result.to_dict()
@@ -98,12 +100,52 @@ class ExecDroidRuntime:
     def __init__(
         self, library: AEPLibrary, *, explorer: Explorer | None = None,
         on_event: EventHandler | None = None,
-        reflector: Reflector | None = None,
+        reflector: Reflector | None = None, auto_compile: bool = False,
     ) -> None:
         self.library = library
         self.explorer = explorer if explorer is not None else library.explorer
         self.on_event = on_event
         self.reflector = reflector
+        # Opt in for a long-lived application runtime. Legacy library.execute()
+        # continues to execute only, without spawning background jobs.
+        self.compiler = CompilationManager(library) if auto_compile else None
+
+    async def __aenter__(self) -> ExecDroidRuntime:
+        return self
+
+    async def __aexit__(self, exc_type, exc, traceback) -> None:
+        await self.close(drain=exc_type is None)
+
+    async def close(self, *, drain: bool = True) -> None:
+        """Finish or cancel queued compilation; the library remains caller-owned."""
+        if self.compiler is not None:
+            await self.compiler.close(drain=drain)
+
+    async def wait_for_compilation(self, job_id: str) -> CompilationJob:
+        """Wait for a previously submitted job without changing its task result."""
+        if self.compiler is None:
+            raise RuntimeError("Automatic compilation is disabled")
+        return await self.compiler.wait(job_id)
+
+    def _schedule_compilation(self, result: TaskResult, emit) -> None:
+        if (self.compiler is None or not result.success or not result.trajectory_path
+                or result.route not in ("exploration", "recovery")
+                or (self.reflector is not None and result.verified is not True)):
+            return
+        if result.route == "recovery" and not result.aep_version:
+            emit("compiler", "compilation_skipped", reason="AEP execution version is unavailable")
+            return
+
+        def on_change(job: CompilationJob) -> None:
+            emit("compiler", f"compilation_{job.status}", **job.to_dict())
+
+        try:
+            result.compilation_job_id = self.compiler.submit(result, on_change=on_change)
+        except Exception as exc:
+            # A completed device task must not become a failure just because the
+            # application could not enqueue its background compilation.
+            logger.exception("Unable to enqueue compilation")
+            emit("compiler", "compilation_enqueue_failed", error=str(exc))
 
     async def run(
         self, query: str, *, enable_exploration: bool = True,
@@ -148,8 +190,10 @@ class ExecDroidRuntime:
                 result.success = False
             finally:
                 result.execution_time = time.monotonic() - started
+            self._schedule_compilation(result, emit)
             emit("runtime", "task_completed", success=result.success, route=result.route,
-                 verified=result.verified, trajectory_available=result.trajectory_path is not None)
+                 verified=result.verified, trajectory_available=result.trajectory_path is not None,
+                 compilation_job_id=result.compilation_job_id)
         return result
 
     async def _run_task(self, result: TaskResult, enable_exploration: bool, emit) -> None:
@@ -183,6 +227,10 @@ class ExecDroidRuntime:
         else:
             result.route = "aep"
             result.aep_name = selected.name
+            try:
+                result.aep_version = library.get_aep_version(selected.name)
+            except Exception:
+                logger.warning("AEP version unavailable; recovery cannot be automatically compiled")
             emit("executor", "execution_started", aep_name=selected.name)
             try:
                 history = await library.execute_aep(selected.name, parameters)
@@ -277,6 +325,7 @@ class ExecDroidRuntime:
                     metadata.update_reliability(
                         aep_success,
                         result.trajectory_path or "",
+                        base_version=result.aep_version,
                     )
                     library.indexer.set_aep_metadata(selected.name, metadata)
             except Exception:

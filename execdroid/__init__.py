@@ -60,6 +60,7 @@ from execdroid.utils import (
 )
 
 from execdroid.runtime import ExecDroidRuntime, TaskResult, RuntimeEvent
+from execdroid.generator.compilation_manager import CompilationJob, CompilationManager
 
 __version__ = "2.0.0"
 
@@ -67,6 +68,8 @@ __all__ = [
     "ExecDroidRuntime",
     "TaskResult",
     "RuntimeEvent",
+    "CompilationJob",
+    "CompilationManager",
     "Explorer",
     "ExplorationResult",
     "Reflector",

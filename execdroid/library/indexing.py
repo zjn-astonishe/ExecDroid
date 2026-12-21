@@ -6,6 +6,7 @@ from typing import Dict, Optional, Set, Any
 
 from execdroid.core.aep import AEP
 from execdroid.library.metadata import AEPMetadata
+from execdroid.library.publication import replace_bytes
 
 
 class AEPIndexManager:
@@ -60,10 +61,7 @@ class AEPIndexManager:
 
     @staticmethod
     def _save_json(path: Path, data: Any) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(".tmp")
-        temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-        temporary.replace(path)
+        replace_bytes(path, json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8"))
 
     def export_indexes(self) -> None:
         self._save_json(self.tag_index_file, {tag: sorted(names) for tag, names in sorted(self._aeps_by_tag.items())})

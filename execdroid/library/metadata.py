@@ -45,6 +45,7 @@ class AEPMetadata:
     failure_counter: int = 0
     reliability_score: float = 1.0
     trajectory_path: List[str] = field(default_factory=list)
+    trajectory_versions: Dict[str, str] = field(default_factory=dict)
     
     @classmethod
     def from_aep(cls, aep: AEP, aep_path: Union[str, Path], embedding_model=None) -> "AEPMetadata":
@@ -132,6 +133,7 @@ class AEPMetadata:
             failure_counter=entry.get("failure_counter", 0),
             reliability_score=entry.get("reliability_score", 1.0),
             trajectory_path=entry.get("trajectory_path", []),
+            trajectory_versions=entry.get("trajectory_versions", {}),
         )
     
     @classmethod
@@ -167,9 +169,11 @@ class AEPMetadata:
             "failure_counter": self.failure_counter,
             "reliability_score": self.reliability_score,
             "trajectory_path": self.trajectory_path,
+            "trajectory_versions": self.trajectory_versions,
         }
     
-    def update_reliability(self, success: bool, trajectory_path: str) -> None:
+    def update_reliability(self, success: bool, trajectory_path: str,
+                           base_version: Optional[str] = None) -> None:
         """
         Update reliability metrics based on execution result.
         
@@ -182,7 +186,12 @@ class AEPMetadata:
         else:
             self.failure_counter += 1
             if trajectory_path:
-                self.trajectory_path.append(trajectory_path)
+                if trajectory_path not in self.trajectory_path:
+                    self.trajectory_path.append(trajectory_path)
+                if base_version is not None:
+                    self.trajectory_versions[trajectory_path] = base_version
+                else:
+                    self.trajectory_versions.pop(trajectory_path, None)
                 logger.info(f"Added trajectory to aep '{self.name}': {trajectory_path}")
         
         total = self.success_counter + self.failure_counter

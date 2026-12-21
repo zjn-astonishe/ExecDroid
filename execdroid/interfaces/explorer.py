@@ -24,5 +24,10 @@ class ExplorationResult:
 
 class Explorer(Protocol):
     async def explore(self, query: str, context: str | None = None) -> ExplorationResult:
-        """Explore the current device and return the recorded trajectory path."""
+        """Explore the current device and return the recorded trajectory path.
+
+        For background compilation, the returned directory must be unique to
+        this execution, finalized before return, and retained unchanged until
+        compilation completes (Runtime may add recovery memory.json).
+        """
         ...

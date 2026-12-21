@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExecDroid</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/benchmark.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">Ex</span><div><strong>ExecDroid</strong><small>Mobile automation</small></div></div>
+    <nav aria-label="应用导航">
+      <button data-page="home" class="selected" aria-current="page"><span class="nav-icon">⌂</span>任务</button>
+      <button data-page="history"><span class="nav-icon">◷</span>历史</button>
+      <button data-page="library"><span class="nav-icon">▤</span>AEP 库</button>
+      <button data-page="benchmark"><span class="nav-icon">◉</span>Benchmark</button>
+      <button data-page="device"><span class="nav-icon">⚙</span>设备与设置</button>
+    </nav>
+    <div class="sidebar-footer"><span class="indicator" id="sideIndicator"></span><strong id="sideDevice">等待后端</strong><small id="sideMode">正在连接</small></div>
+  </aside>
+  <main>
+    <header class="top">
+      <strong id="pageTitle">任务</strong>
+      <span class="badge" id="connection" role="status">正在连接 Runtime</span>
+    </header>
+    <div id="alert" class="alert" role="alert" hidden></div>
+    <section id="home" class="page">
+      <h1>今天需要完成什么？</h1>
+      <p class="intro">描述手机任务，复用已有 AEP，或探索新的操作路径。</p>
+      <form id="taskForm" class="card composer">
+        <label for="query" class="muted">任务描述</label>
+        <textarea id="query" maxlength="8000" required placeholder="例如：在日历中添加明天下午 3 点的组会提醒"></textarea>
+        <div class="composer-footer">
+          <label class="checkbox"><input id="allowExplore" type="checkbox" checked> 允许探索与恢复</label>
+          <button id="run" class="primary" type="submit" disabled>执行任务 <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+      <div class="examples" aria-label="示例任务">
+        <button data-query="在日历中添加明天下午 3 点的组会提醒">添加日历事件</button>
+        <button data-query="整理手机里的待办清单并导出">探索新任务</button>
+        <button data-query="创建联系人 Alice，电话号码 12345678">创建联系人</button>
+      </div>
+      <div class="card task-card">
+        <div class="row"><h2>执行进度</h2><span id="taskState" class="badge">等待任务</span></div>
+        <div id="taskQuery" class="muted empty-task">提交任务后，在此查看执行路径。</div>
+        <div id="phases" class="phases" aria-live="polite"></div>
+        <div id="result" class="result" hidden></div>
+        <div class="row task-actions"><button class="danger-button" id="cancel" hidden>取消任务</button><button class="secondary" id="showEvents" hidden>查看运行事件</button></div>
+        <div id="eventPanel" hidden><h3>运行事件</h3><ol class="event-list" id="events"></ol></div>
+      </div>
+      <div class="card">
+        <div class="row"><h2>后台编译</h2><span id="jobCount" class="badge">0 项进行中</span></div>
+        <div id="jobs" class="items"><p class="empty">暂无编译任务</p></div>
+      </div>
+      <p class="footnote" id="modeNotice"></p>
+    </section>
+    <section id="history" class="page" hidden>
+      <h1>任务历史</h1><p class="intro">查看本次应用会话中的任务状态与执行路径。</p>
+      <div class="card items" id="historyList"><p class="empty">暂无任务记录</p></div>
+    </section>
+    <section id="library" class="page" hidden>
+      <h1>AEP 库</h1><p class="intro">查看可复用的 Workflow AEP、参数和状态约束。</p>
+      <div class="stats">
+        <div class="stat"><span>AEP 数量</span><strong id="aepCount">—</strong></div>
+        <div class="stat"><span>AEP 成功次数</span><strong id="successCount">—</strong></div>
+        <div class="stat"><span>AEP 失败次数</span><strong id="failureCount">—</strong></div>
+      </div>
+      <div class="card">
+        <div class="row library-tools"><label class="search"><span class="sr-only">搜索 AEP</span><input id="search" type="search" placeholder="搜索名称、描述或标签"></label><button id="refreshLibrary" class="secondary">刷新</button></div>
+        <div id="skills" class="items"><p class="empty">正在读取 AEP 库</p></div>
+      </div>
+      <div class="card" id="skillDetail" hidden>
+        <div class="row"><h2 id="skillName"></h2><button class="secondary" id="closeDetail">关闭</button></div>
+        <p id="skillSummary" class="muted"></p><div id="detailContent"></div>
+      </div>
+    </section>
+    <section id="benchmark" class="page" hidden>
+      <h1>AndroidWorld Benchmark</h1>
+      <p class="intro">使用 AndroidWorld 官方任务与评估接口测试 ExecDroid。</p>
+      <div id="benchmarkNotice" class="card muted">正在检查 Benchmark 配置。</div>
+      <form id="benchmarkForm" class="card" hidden>
+        <h2>测试配置</h2>
+        <div class="benchmark-fields">
+          <label>任务类别<select id="benchmarkFamily"></select></label>
+          <label>每项重复次数<input id="benchmarkRepetitions" type="number" min="1" max="5" value="1" required></label>
+          <label>随机种子<input id="benchmarkSeed" type="number" min="0" max="4294967295" value="42" required></label>
+        </div>
+        <div class="row benchmark-filter">
+          <label class="search"><span class="sr-only">搜索任务</span><input id="benchmarkSearch" type="search" placeholder="搜索任务名称"></label>
+          <button id="benchmarkSelectAll" class="secondary" type="button">选择筛选结果</button>
+          <button id="benchmarkClear" class="secondary" type="button">清空</button>
+        </div>
+        <label class="checkbox benchmark-check"><input id="benchmarkSupported" type="checkbox" checked>仅显示随项目发布的任务模板</label>
+        <div id="benchmarkTasks" class="benchmark-tasks"></div>
+        <div class="benchmark-footer">
+          <span id="benchmarkSelected" class="muted">已选 0 项</span>
+          <label class="checkbox"><input id="benchmarkExplore" type="checkbox">允许 Explorer 探索与恢复</label>
+          <p class="footnote">Benchmark 不会自动编译或更新 AEP 程序，但会记录执行统计。任务初始化和清理会修改模拟器数据。</p>
+          <label class="checkbox"><input id="benchmarkConfirm" type="checkbox" required>确认在专用测试模拟器上运行</label>
+          <button id="benchmarkStart" class="primary" type="submit" disabled>开始测试</button>
+        </div>
+      </form>
+      <div class="card" id="benchmarkRunCard" hidden>
+        <div class="row"><h2>测试进度</h2><span id="benchmarkStatus" class="badge">等待</span></div>
+        <div id="benchmarkProgress" class="muted"></div>
+        <progress id="benchmarkProgressBar" max="1" value="0"></progress>
+        <p id="benchmarkCurrent" class="muted"></p>
+        <div class="stats benchmark-stats">
+          <div class="stat"><span>通过 / 有效评估</span><strong id="benchmarkPassed">—</strong></div>
+          <div class="stat"><span>有效评估成功率</span><strong id="benchmarkRate">—</strong></div>
+          <div class="stat"><span>异常 / 无效评估</span><strong id="benchmarkErrors">—</strong></div>
+        </div>
+        <div id="benchmarkError" class="muted"></div>
+        <div class="row benchmark-actions">
+          <button id="benchmarkCancel" class="danger-button" hidden>停止测试</button>
+          <a id="benchmarkReport" class="secondary download-link" hidden>下载 JSON 结果</a>
+        </div>
+        <div id="benchmarkCases" class="items"></div>
+      </div>
+      <div class="card"><h2>测试记录</h2><div id="benchmarkHistory" class="items"><p class="empty">暂无测试记录</p></div></div>
+    </section>
+    <section id="device" class="page" hidden>
+      <h1>设备与设置</h1><p class="intro">查看本地 Runtime 的启动配置与任务策略。</p>
+      <div class="card">
+        <h2>运行环境</h2>
+        <dl class="settings">
+          <div><dt>设备标识</dt><dd id="deviceSerial">—</dd></div>
+          <div><dt>运行模式</dt><dd id="mode">—</dd></div>
+          <div><dt>Runtime</dt><dd id="runtimeStatus">—</dd></div>
+          <div><dt>Explorer</dt><dd id="explorerStatus">—</dd></div>
+          <div><dt>独立 Reflector</dt><dd id="reflectorStatus">—</dd></div>
+          <div><dt>自动编译与演化</dt><dd id="compilerStatus">—</dd></div>
+        </dl>
+        <p class="footnote">设备标识来自启动参数。应用未单独探测 ADB 连通性。修改服务配置后需重新启动。</p>
+      </div>
+      <div class="card"><h2>关于任务执行</h2><p class="muted">每次只能在同一设备上执行一个前台任务；后台编译可以与下一任务并行。取消任务不会撤销已发生的手机操作。</p><p class="muted">未配置独立 Reflector 时，任务结果由 Executor / Explorer 报告，不代表额外的目标验证。</p></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

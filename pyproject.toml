@@ -25,6 +25,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+web = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
 # Dependencies of the external, unmodified AndroidWorld checkout.
 # Clone AndroidWorld separately and generate its protobuf bindings.
 # The compatibility bounds below are proposed, not an experiment lockfile.
@@ -60,5 +61,6 @@ include = ["execdroid*", "benchmarks*", "integrations*"]
 namespaces = false
 
 [tool.setuptools.package-data]
+"execdroid.web" = ["static/*.html", "static/*.css", "static/*.js"]
 "benchmarks.androidworld" = ["task_sets/*.json", "README.md"]
 "integrations.droidrun" = ["patches/*.patch", "README.md"]

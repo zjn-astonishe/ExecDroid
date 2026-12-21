@@ -14,6 +14,9 @@ class AndroidWorldReflector:
         self.metadata = dict(metadata)
 
     async def verify(self, query: str, result: TaskResult) -> VerificationResult:
+        return self.verify_sync(query, result)
+
+    def verify_sync(self, query: str, result: TaskResult) -> VerificationResult:
         # The existing evaluator is synchronous. Keep it in the device's serialized
         # execution path; do not reset the task or run a detached device operation.
         actions = []
