@@ -1,6 +1,5 @@
 """Start the local mobile-automation application."""
 import argparse
-import logging
 import os
 import re
 from pathlib import Path
@@ -9,6 +8,7 @@ from tempfile import TemporaryDirectory
 import uvicorn
 
 from execdroid.web.server import create_app
+from execdroid.utils.logging import add_logging_arguments, configure_logging
 
 
 def main() -> None:
@@ -23,19 +23,24 @@ def main() -> None:
     parser.add_argument("--androidworld", action="store_true", help="Enable the optional AndroidWorld benchmark page")
     parser.add_argument("--benchmark-results", type=Path,
                         default=Path("output/execdroid_test_results/web"))
+    add_logging_arguments(parser)
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
-    logging.basicConfig(level=logging.INFO)
 
     if args.androidworld and (args.demo or not re.fullmatch(r"emulator-\d+", args.device)):
         parser.error("--androidworld requires a live emulator-NNNN device")
+    try:
+        configure_logging(args.log_level, None if args.no_file_logs else args.log_dir,
+                          device_serial="demo" if args.demo else args.device)
+    except (OSError, ValueError) as exc:
+        parser.error(f"Could not configure logging: {exc}")
     if args.demo:
         from execdroid.web.demo import demo_runtime
         with TemporaryDirectory(prefix="execdroid-web-demo-") as folder:
             app = create_app(lambda: demo_runtime(Path(folder), not args.no_auto_compile),
                              device_serial="Demo Android", mode="demo")
-            uvicorn.run(app, host="127.0.0.1", port=args.port, workers=1)
+            uvicorn.run(app, host="127.0.0.1", port=args.port, workers=1, log_config=None)
         return
 
     model = os.getenv("EXECDROID_LLM_MODEL")
@@ -68,7 +73,7 @@ def main() -> None:
     uvicorn.run(create_app(runtime_factory, device_serial=args.device,
                            benchmark_factory=benchmark_factory if args.androidworld else None,
                            benchmark_report_dir=args.benchmark_results),
-                host="127.0.0.1", port=args.port, workers=1)
+                host="127.0.0.1", port=args.port, workers=1, log_config=None)
 
 
 if __name__ == "__main__":

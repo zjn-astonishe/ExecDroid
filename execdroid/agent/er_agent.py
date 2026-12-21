@@ -179,7 +179,7 @@ Do not output anything else.
         try:
             data = json.loads(response_text)
         except json.JSONDecodeError as e:
-            logger.error(f"Invalid JSON from LLM: {response_text[:200]}")
+            logger.error("Invalid JSON from LLM")
             return CorrectionResult(
                 success=False,
                 action=None,

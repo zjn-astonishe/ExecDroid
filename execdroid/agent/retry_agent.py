@@ -104,7 +104,7 @@ Failed action: {self.results.failed_action}
             'results': make_serializable(self.results.__dict__) if self.results else None,
         }
         
-        logger.info(f"Memory data: {memory_data}")
+        logger.debug("Prepared recovery memory")
         
         # Write the memory data to the memory.json file
         with open(memory_file_path, 'w', encoding='utf-8') as f:

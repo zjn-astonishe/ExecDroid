@@ -15,6 +15,8 @@ from pathlib import Path
 from typing import Any, Callable, Literal, TYPE_CHECKING
 from uuid import uuid4
 
+from execdroid.utils.logging import get_log_context, log_context
+
 if TYPE_CHECKING:
     from execdroid.library.library import AEPLibrary
     from execdroid.runtime import TaskResult
@@ -62,6 +64,7 @@ class CompilationManager:
         self._pending: deque[str] = deque()
         self._finished: dict[str, asyncio.Event] = {}
         self._handlers: dict[str, JobHandler] = {}
+        self._log_contexts: dict[str, dict] = {}
         self._worker: asyncio.Task[None] | None = None
         self._loop: asyncio.AbstractEventLoop | None = None
         self._closed = False
@@ -95,6 +98,7 @@ class CompilationManager:
             created_at=time.time(),
         )
         self._jobs[job.job_id] = job
+        self._log_contexts[job.job_id] = dict(get_log_context(), task_id=job.task_id, job_id=job.job_id)
         self._finished[job.job_id] = asyncio.Event()
         if on_change is not None:
             self._handlers[job.job_id] = on_change
@@ -122,12 +126,14 @@ class CompilationManager:
             await asyncio.shield(self._worker)
 
     def _notify(self, job: CompilationJob) -> None:
-        handler = self._handlers.get(job.job_id)
-        if handler is not None:
-            try:
-                handler(job)
-            except Exception:
-                logger.exception("Compilation event handler failed")
+        with log_context(replace=True, **self._log_contexts[job.job_id]):
+            logger.info("Compilation %s: %s", job.kind, job.status)
+            handler = self._handlers.get(job.job_id)
+            if handler is not None:
+                try:
+                    handler(job)
+                except Exception:
+                    logger.exception("Compilation event handler failed")
 
     def _transition(self, job_id: str, status: CompilationStatus,
                     error: str | None = None) -> None:
@@ -143,6 +149,7 @@ class CompilationManager:
         if terminal:
             self._finished[job_id].set()
             self._handlers.pop(job_id, None)
+            self._log_contexts.pop(job_id, None)
 
     async def _work(self) -> None:
         try:
@@ -151,15 +158,18 @@ class CompilationManager:
             while self._pending:
                 job_id = self._pending.popleft()
                 job = self._jobs[job_id]
-                self._transition(job_id, "running")
-                try:
-                    await self._compile(job)
-                except asyncio.CancelledError:
-                    self._transition(job_id, "cancelled", "Compilation cancelled")
-                    raise
-                except Exception as exc:
-                    logger.exception("Compilation job %s failed", job_id)
-                    self._transition(job_id, "failed", str(exc))
+                # The worker may have inherited the first submitted task's
+                # context. Bind each job explicitly, including queued jobs.
+                with log_context(replace=True, **self._log_contexts[job_id]):
+                    self._transition(job_id, "running")
+                    try:
+                        await self._compile(job)
+                    except asyncio.CancelledError:
+                        self._transition(job_id, "cancelled", "Compilation cancelled")
+                        raise
+                    except Exception as exc:
+                        logger.exception("Compilation job %s failed", job_id)
+                        self._transition(job_id, "failed", str(exc))
         finally:
             # This also handles cancellation during event-loop shutdown.
             self._cancel_pending()

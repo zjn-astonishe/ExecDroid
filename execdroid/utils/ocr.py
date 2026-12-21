@@ -94,7 +94,7 @@ class OCRTextExtractor:
                     # Extract text from OCR results and join
                     extracted_text = " ".join([line[1] for line in result])
                     node['text'] = extracted_text.strip()
-                    logger.debug(f"OCR extracted text for {class_name}: '{extracted_text[:50]}'")
+                    logger.debug("OCR extracted text for %s", class_name)
             
             except Exception as e:
                 logger.debug(f"OCR failed for element {class_name}: {e}")

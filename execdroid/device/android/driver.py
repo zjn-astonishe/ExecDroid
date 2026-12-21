@@ -202,7 +202,7 @@ class AndroidDevice(Tools):
 
             # Get the device and tap at the coordinates
             await self.device.click(x, y)
-            print(f"Tapped element with index {index} at coordinates ({x}, {y})")
+            logger.debug("Tapped element index %s at (%s, %s)", index, x, y)
 
             # Emit coordinate action event for trajectory recording
 
@@ -332,7 +332,7 @@ class AndroidDevice(Tools):
 
             x, y = point
             await self.device.click(x, y)
-            print(f"Tapped element with index {index} at coordinates ({x}, {y})")
+            logger.debug("Tapped element index %s at (%s, %s)", index, x, y)
 
 
             response_parts = []
@@ -383,12 +383,11 @@ class AndroidDevice(Tools):
                 start_x, start_y, end_x, end_y, float(duration_ms / 1000)
             )
             await asyncio.sleep(duration_ms / 1000)
-            print(
-                f"Swiped from ({start_x}, {start_y}) to ({end_x}, {end_y}) in {duration_ms} milliseconds"
-            )
+            logger.debug("Swiped from (%s, %s) to (%s, %s) in %s ms",
+                         start_x, start_y, end_x, end_y, duration_ms)
             return True
         except ValueError as e:
-            print(f"Error: {str(e)}")
+            logger.warning("Swipe failed: %s", e)
             return False
 
 
@@ -416,9 +415,7 @@ class AndroidDevice(Tools):
 
 
             if success:
-                print(
-                    f"Text input completed (clear={clear}): {text[:50]}{'...' if len(text) > 50 else ''}"
-                )
+                logger.debug("Text input completed (clear=%s)", clear)
                 return f"Text input completed (clear={clear}): {text[:50]}{'...' if len(text) > 50 else ''}"
             else:
                 return "Error: Text input failed"
@@ -434,7 +431,7 @@ class AndroidDevice(Tools):
         """
         await self._ensure_connected()
         try:
-            print("Pressing key BACK")
+            logger.debug("Pressing key BACK")
             await self.device.keyevent(4)
 
 
@@ -468,7 +465,7 @@ class AndroidDevice(Tools):
 
 
             await self.device.keyevent(keycode)
-            print(f"Pressed key {key_name}")
+            logger.debug("Pressed key %s", key_name)
             return f"Pressed key {key_name}"
         except ValueError as e:
             return f"Error: {str(e)}"

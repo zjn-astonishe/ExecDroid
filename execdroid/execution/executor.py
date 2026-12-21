@@ -190,7 +190,7 @@ class AEPExecutor:
             )
 
         aep_function = getattr(module, func_name)
-        logger.info(f"Calling script function: {func_name} with parameters: {parameters}")
+        logger.info("Calling script function: %s (%d parameters)", func_name, len(parameters))
         result = aep_function(**parameters)
 
         if not inspect.isgenerator(result):
@@ -268,7 +268,7 @@ class AEPExecutor:
                            None, started)
                     break
 
-                logger.info("Executing action: %s", action)
+                logger.debug("Executing action type: %s", action.get("action_type", "unknown"))
                 for attempt in range(1, max_attempts + 1):
                     try:
                         success, error, summary, value, refreshed_tree = (

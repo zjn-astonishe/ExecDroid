@@ -62,12 +62,12 @@ class AEPSearchEngine:
                     break
         
         if not candidate_names:
-            logger.info(f"No keyword matches for query '{query}', using all aeps")
+            logger.info("No keyword matches; using all AEPs")
             candidate_names = set(aep_metadata.keys())
         else:
             logger.info(
                 f"Filtered {len(candidate_names)} aeps from "
-                f"{len(aep_metadata)} using keywords: {keywords}"
+                f"{len(aep_metadata)} using keyword matching"
             )
         
         query_embedding = self.model.encode([query])[0]
@@ -156,7 +156,7 @@ QUERY DESCRIPTION: "{query}"
 CANDIDATE AEPS:
 {context}
 """
-        logger.info(f" LLM PROMPT:\n {user_prompt}")
+        logger.debug("Requesting AEP selection from LLM")
         try:
             client = AsyncOpenAI(api_key=self.llm_api_key, base_url=self.llm_api_base)
             response = await client.chat.completions.create(
@@ -186,7 +186,7 @@ CANDIDATE AEPS:
                 logger.warning("LLM returned no selection content")
                 return None, {}, token_usage
 
-            logger.info(f"LLM selection response: {content}")
+            logger.debug("Received AEP selection response")
             result = self._parse_selection_response(content)
             if not isinstance(result, dict):
                 logger.warning("LLM selection must be a JSON object")
@@ -204,8 +204,8 @@ CANDIDATE AEPS:
                 if aep.name == selected_name:
                     validation = aep.validate_parameters(parameters)
                     if not validation["valid"]:
-                        logger.warning("Invalid parameters for AEP '%s': %s",
-                                       aep.name, validation["errors"])
+                        logger.warning("Invalid parameters for AEP '%s' (%d validation errors)",
+                                       aep.name, len(validation["errors"]))
                         return None, {}, token_usage
                     return aep, parameters, token_usage
 

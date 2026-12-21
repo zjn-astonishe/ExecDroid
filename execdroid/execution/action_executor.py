@@ -49,7 +49,7 @@ class ActionExecutor:
             Tuple of (success, error, summary, value, refreshed_tree)
         """
         action_type = action_dict.get("action_type", "unknown")
-        logger.info(f"Executing action: {action_dict}")
+        logger.info("Executing action: %s", action_type)
         
         try:
             if action_type == "read":
@@ -114,7 +114,7 @@ class ActionExecutor:
                 continue
             
             element = fresh_a11y_tree[index - 1]
-            logger.info(f"Reading text from element with index {index}, {element}")
+            logger.debug("Reading text from element with index %s", index)
             
             if content_type == "text":
                 text = element.get("text", "")
@@ -134,7 +134,7 @@ class ActionExecutor:
 
             texts.append(text)
         
-        logger.info(f"Read {len(texts)} text values: {texts}")
+        logger.info("Read %d text values", len(texts))
         return True, "", f"Read {len(texts)} text values from elements", texts, refreshed_tree
 
     async def _execute_click(
@@ -232,7 +232,7 @@ class ActionExecutor:
         action_dict: dict
     ) -> Tuple[bool, str, str, Any, Optional[List[Dict[str, Any]]]]:
         """Execute swipe action."""
-        logger.info(f"Performing swipe action with parameters: {action_dict}")
+        logger.debug("Performing swipe action")
         coordinate = action_dict.get("coordinate1")
         coordinate2 = action_dict.get("coordinate2")
         duration = action_dict.get("duration", 1.0)
@@ -341,9 +341,9 @@ class ActionExecutor:
 
         if best_similarity >= 0.85:
             best_ui_element = a11y_tree[best_match_idx - 1]
-            logger.info(f"best_similarity: {best_similarity}, best_match_idx: {best_match_idx}, content: {content}, ui_content: {best_ui_element.get('text', '')}")
+            logger.debug("Best similarity: %s, match index: %s", best_similarity, best_match_idx)
             if state.strip() != "":
-                logger.info(f"state: {state}, best_ui_element state: {best_ui_element.get('state_desc')}")
+                logger.debug("Checking matched element state")
                 if state == best_ui_element["state_desc"]:
                     return best_match_idx
                 else:

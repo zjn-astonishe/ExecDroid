@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/app.js" defer></script>
   <script src="/static/benchmark.js" defer></script>
+  <script src="/static/logs.js" defer></script>
 </head>
 <body>
 <div class="shell">
@@ -17,6 +18,7 @@
       <button data-page="history"><span class="nav-icon">◷</span>历史</button>
       <button data-page="library"><span class="nav-icon">▤</span>AEP 库</button>
       <button data-page="benchmark"><span class="nav-icon">◉</span>Benchmark</button>
+      <button data-page="logs"><span class="nav-icon">≡</span>运行日志</button>
       <button data-page="device"><span class="nav-icon">⚙</span>设备与设置</button>
     </nav>
     <div class="sidebar-footer"><span class="indicator" id="sideIndicator"></span><strong id="sideDevice">等待后端</strong><small id="sideMode">正在连接</small></div>
@@ -48,7 +50,7 @@
         <div id="taskQuery" class="muted empty-task">提交任务后，在此查看执行路径。</div>
         <div id="phases" class="phases" aria-live="polite"></div>
         <div id="result" class="result" hidden></div>
-        <div class="row task-actions"><button class="danger-button" id="cancel" hidden>取消任务</button><button class="secondary" id="showEvents" hidden>查看运行事件</button></div>
+        <div class="row task-actions"><button class="danger-button" id="cancel" hidden>取消任务</button><button class="secondary" id="showEvents" hidden>查看运行事件</button><button class="secondary" id="showTaskLogs" hidden>查看日志</button></div>
         <div id="eventPanel" hidden><h3>运行事件</h3><ol class="event-list" id="events"></ol></div>
       </div>
       <div class="card">
@@ -116,11 +118,35 @@
         <div id="benchmarkError" class="muted"></div>
         <div class="row benchmark-actions">
           <button id="benchmarkCancel" class="danger-button" hidden>停止测试</button>
+          <button id="benchmarkLogs" class="secondary" type="button">查看本轮日志</button>
           <a id="benchmarkReport" class="secondary download-link" hidden>下载 JSON 结果</a>
         </div>
         <div id="benchmarkCases" class="items"></div>
       </div>
       <div class="card"><h2>测试记录</h2><div id="benchmarkHistory" class="items"><p class="empty">暂无测试记录</p></div></div>
+    </section>
+    <section id="logs" class="page" hidden>
+      <div class="log-heading"><div><h1>运行日志</h1><p class="intro">查看当前服务会话中的设备、Runtime、编译与 Benchmark 诊断信息。</p></div><span id="logConnection" class="badge" role="status">等待连接</span></div>
+      <div class="card log-card">
+        <form id="logFilters" class="log-filters" aria-label="日志筛选">
+          <label>范围<select id="logScope"><option value="all">全部日志</option><option value="task">单个任务 / 测试案例</option><option value="run">Benchmark 批次</option><option value="job">编译作业</option></select></label>
+          <label>关联 ID<input id="logScopeId" type="text" maxlength="128" placeholder="选择范围后填写 ID" disabled></label>
+          <label>最低等级<select id="logLevel"><option value="DEBUG">DEBUG · 全部</option><option value="INFO">INFO</option><option value="WARNING">WARNING</option><option value="ERROR">ERROR</option><option value="CRITICAL">CRITICAL</option></select></label>
+          <label>模块<input id="logModule" type="search" maxlength="128" placeholder="如 executor、driver"></label>
+          <button class="secondary" type="submit">筛选</button>
+        </form>
+        <div class="row log-toolbar">
+          <label class="checkbox"><input id="logFollow" type="checkbox" checked> 自动滚动</label>
+          <div class="log-buttons">
+            <button class="secondary" id="logPause" type="button" aria-pressed="false">暂停</button>
+            <button class="secondary" id="logRefresh" type="button">刷新</button>
+            <a class="secondary download-link" id="logExport" href="/api/logs/export" download="execdroid-logs.jsonl">导出 JSONL</a>
+          </div>
+        </div>
+        <div class="log-status muted" id="logStatus" role="status">等待读取日志</div>
+        <div id="logOutput" class="log-output" tabindex="0" aria-label="运行日志内容" aria-live="off"><p class="log-empty">等待读取日志</p></div>
+        <p class="footnote log-footnote">仅显示当前服务会话最近的日志；导出包含缓存中的全部匹配项。更早的日志可在已配置的日志目录中查看。日志可能含敏感信息，分享前请检查。</p>
+      </div>
     </section>
     <section id="device" class="page" hidden>
       <h1>设备与设置</h1><p class="intro">查看本地 Runtime 的启动配置与任务策略。</p>

@@ -13,6 +13,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Field, StrictBool, StrictInt, StrictStr
 
 from execdroid.runtime import ExecDroidRuntime
+from execdroid.utils.logging import log_context
 from execdroid.web.serialization import json_safe
 
 logger = logging.getLogger(__name__)
@@ -146,6 +147,10 @@ class BenchmarkController:
         return run
 
     def _finish(self, run, task):
+        with log_context(run_id=run.run_id):
+            self._finish_run(run, task)
+
+    def _finish_run(self, run, task):
         if task.cancelled():
             run.status = "cancelled"
         elif task.exception() is not None:
@@ -162,6 +167,7 @@ class BenchmarkController:
                 run.report_path = str(path)
                 tmp.write_text(json.dumps(run.snapshot(detail=True), ensure_ascii=False, indent=2), encoding="utf-8")
                 tmp.replace(path)
+                logger.info("Benchmark report saved")
         except Exception as exc:
             logger.exception("Failed to save benchmark report")
             run.report_path = None
@@ -172,6 +178,14 @@ class BenchmarkController:
                 self.worker = None
 
     async def _execute(self, run):
+        with log_context(run_id=run.run_id):
+            logger.info("Benchmark run started: %d cases", len(run.tasks) * run.repetitions)
+            try:
+                await self._execute_run(run)
+            finally:
+                logger.info("Benchmark run finished: %s", run.status)
+
+    async def _execute_run(self, run):
         run.status = "running"
         session = None
         try:
@@ -214,7 +228,14 @@ class BenchmarkController:
                 run.error = (run.error + "; " if run.error else "") + f"Statistics export failed: {exc}"
 
     async def _case(self, run, session, goal, task, metadata):
+        task_id = uuid4().hex
+        with log_context(task_id=task_id, benchmark_task=metadata["task_name"],
+                         combination_id=metadata.get("combination_id", 0)):
+            await self._run_case(run, session, goal, task, metadata, task_id)
+
+    async def _run_case(self, run, session, goal, task, metadata, task_id):
         case = {
+            "task_id": task_id,
             "task_name": metadata["task_name"], "combination_id": metadata.get("combination_id", 0),
             "goal": goal, "params": metadata.get("params", {}), "status": "error",
             "evaluation": None, "runtime_success": None, "route": None,
@@ -225,6 +246,7 @@ class BenchmarkController:
                        "combination_id": case["combination_id"], "event": "initialize"}
         run.phase = "initialize"
         try:
+            logger.info("Initializing benchmark task")
             await session.initialize(task)
             reflector = session.reflector(task, metadata)
             # Match runner.py: execute first, then independently evaluate the
@@ -238,7 +260,8 @@ class BenchmarkController:
                 run.current["event"] = event.event
                 run.current["component"] = event.component
 
-            result = await runtime.run(goal, enable_exploration=run.enable_exploration, on_event=on_event)
+            result = await runtime.run(goal, task_id=task_id,
+                                       enable_exploration=run.enable_exploration, on_event=on_event)
             case.update(runtime_success=result.success, route=result.route, aep_name=result.aep_name,
                         runtime_seconds=result.execution_time, retrieval_token_usage=result.retrieval_token_usage,
                         runtime_error=result.error, aep_version=result.aep_version,
@@ -247,15 +270,18 @@ class BenchmarkController:
             run.phase = "evaluate"
             # Like the original Runner, evaluate exactly once after execution
             # finishes, even when the executor reports failure.
+            logger.info("Evaluating benchmark task")
             verdict = await reflector.verify(goal, result)
             case["evaluation"] = verdict.to_dict()
             case["status"] = "passed" if verdict.success is True else "failed" if verdict.success is False else "unavailable"
             case["error"] = verdict.error
+            logger.info("Benchmark evaluation: %s", case["status"])
         except asyncio.CancelledError:
             case["status"] = "cancelled"
             raise
         except Exception as exc:
             case["error"] = str(exc)
+            logger.exception("Benchmark case failed during %s", run.phase)
             # Setup or adapter exceptions leave the environment uncertain.
             # Abort the batch rather than silently proceeding with bad state.
             raise

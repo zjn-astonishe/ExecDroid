@@ -745,3 +745,45 @@ p {
   .benchmark-fields label:first-child { grid-column: 1 / -1; }
   .benchmark-filter .search { flex-basis: 100%; }
 }
+
+/* Diagnostic log view follows the existing app navigation and card layout. */
+.log-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.log-heading > .badge { margin-top: 6px; }
+.log-filters { display: grid; grid-template-columns: 1.2fr minmax(120px, 1.7fr) 1fr 1.2fr auto; gap: 10px; align-items: end; }
+.log-filters label { display: grid; gap: 5px; min-width: 0; color: var(--muted); font-size: 13px; }
+.log-filters input, .log-filters select { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font: inherit; }
+.log-filters input:disabled { background: var(--bg); color: var(--muted); }
+.log-toolbar { flex-wrap: wrap; margin: 16px 0 10px; }
+.log-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.log-status { margin-bottom: 9px; overflow-wrap: anywhere; }
+.log-output { background: #17231e; color: #dae6de; border: 1px solid #2b3a31; border-radius: 10px; min-height: 240px; height: clamp(280px, 55vh, 620px); overflow: auto; }
+.log-output:focus-visible { outline: 3px solid #93c7a8; outline-offset: 3px; }
+.log-entry { padding: 11px 14px; border-bottom: 1px solid #33433a; }
+.log-entry:last-child { border-bottom: 0; }
+.log-meta, .log-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 12px; font-size: 12px; overflow-wrap: anywhere; }
+.log-time { color: #a8b9ae; font-variant-numeric: tabular-nums; }
+.log-level { font-weight: 700; color: #b8d5c4; }
+.log-level-debug { color: #b5c6d1; }
+.log-level-info { color: #88dbad; }
+.log-level-warning { color: #f9d58c; }
+.log-level-error, .log-level-critical { color: #ffb1ae; }
+.log-module { color: #a8c9ee; }
+.log-context { margin-top: 3px; color: #a8b9ae; }
+.log-message { margin: 5px 0 0; padding: 0; background: transparent; color: inherit; font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; border: 0; }
+.log-empty { padding: 20px 14px; color: #a8b9ae; }
+.log-footnote { margin: 10px 0 0; }
+.task-actions, .benchmark-actions { flex-wrap: wrap; }
+.log-shortcut { flex: none; }
+@media(max-width: 900px) {
+  .log-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log-filters button { grid-column: 1 / -1; justify-self: end; }
+}
+@media(max-width: 740px) {
+  .sidebar nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sidebar nav button { font-size: 10px; overflow-wrap: anywhere; }
+  .log-heading { flex-wrap: wrap; }
+  .log-entry { padding: 10px; }
+  .log-buttons { gap: 5px; }
+  .log-buttons .secondary { padding: 7px 10px; }
+  .log-shortcut { padding: 6px 8px; }
+}

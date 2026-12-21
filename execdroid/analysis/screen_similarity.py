@@ -119,7 +119,7 @@ class ScreenSimilarityComputer:
             self._text_embeddings_cache[text] = emb
             return emb
         except Exception as e:
-            logger.warning(f"Failed to encode text '{text[:30]}...': {e}")
+            logger.warning("Failed to encode text: %s", type(e).__name__)
             return None
 
     def _calculate_text_similarity(self, text1: str, text2: str) -> float:

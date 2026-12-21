@@ -16,6 +16,7 @@ from typing import Optional, List, Dict, Any
 from datetime import datetime
 
 from execdroid import AEPLibrary, Explorer
+from execdroid.utils.logging import add_logging_arguments, configure_logging
 from benchmarks.androidworld import (
     AndroidWorldTaskLoader,
     AndroidWorldEvaluator,
@@ -124,10 +125,8 @@ async def test_androidworld_with_aep_library(
         try:
             task_goal, task_instance, metadata = task_loader.get_task(task_name)
             logger.info(f"✅ Task loaded successfully")
-            logger.info(f"   Goal: {task_goal}")
             logger.info(f"   Family: {metadata.get('family', 'unknown')}")
             logger.info(f"   Complexity: {metadata.get('complexity', 'N/A')}")
-            logger.info(f"   Parameters: {metadata.get('params', {})}")
         except Exception as e:
             logger.error(f"❌ Failed to load task: {e}")
             return False
@@ -163,7 +162,6 @@ async def test_androidworld_with_aep_library(
         
         # Step 4: Execute task via library.execute (handles search, selection, and execution)
         logger.info(f"\n📋 Step 4: Executing task via library.execute()...")
-        logger.info(f"   Query: '{task_goal}'")
         logger.info(f"   This will automatically:")
         logger.info(f"      1. Search for matching aeps")
         logger.info(f"      2. Select the best aep using LLM")
@@ -182,7 +180,7 @@ async def test_androidworld_with_aep_library(
         logger.info(f"   Success: {result.success}")
         logger.info(f"   AEP name: {result.aep_name}")
         logger.info(f"   Successful actions: {len(result.successful_actions) if result.successful_actions else 0}")
-        logger.info(f"   Failed action: {result.failed_action if result.failed_action else 'None'}")
+        logger.info("   Failed action count: %d", len(result.failed_action or []))
         logger.info(f"   Execution time: {execution_time:.2f}s")
         
         if result.error:
@@ -348,14 +346,14 @@ async def test_multiple_androidworld_tasks_with_aeps(
             try:
                 # Load task
                 task_goal, task_instance, metadata = task_loader.get_task(task_name)
-                logger.info(f"📋 Loaded task: {task_goal}")
+                logger.info("Loaded task: %s", task_name)
                 
                 # Initialize Android World task
                 if evaluator.env and task_instance:
                     task_instance.initialize_task(evaluator.env)
                 
                 # Execute using library.execute (handles search, selection, and execution)
-                logger.info(f"🔍 Executing task with library.execute(): '{task_goal}'")
+                logger.info("Executing task with library.execute()")
                 result, token_cost, execution_time = await library.execute(
                     query=task_goal,
                     enable_error_correction=explorer is not None
@@ -531,6 +529,7 @@ def parse_arguments():
                         help="Optional failure-recovery Explorer (default: reuse only)")
     parser.add_argument("--explorer-config", default="./config/config.yaml",
                         help="DroidRun configuration when --explorer droidrun is selected")
+    add_logging_arguments(parser)
     return parser.parse_args()
 
 
@@ -539,15 +538,13 @@ def main():
     # Parse command line arguments
     args = parse_arguments()
 
-    # Set up logging - suppress verbose Android World logs
-    logging.basicConfig(
-        level=logging.INFO,
-        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-    )
-    
-    # Suppress verbose Android World (absl) logs to match main.py behavior
+    try:
+        configure_logging(args.log_level, None if args.no_file_logs else args.log_dir,
+                          device_serial=args.device)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"Could not configure logging: {exc}") from exc
     logging.getLogger('absl').setLevel(logging.WARNING)
-    
+
     # Use command line arguments or default values
     device_serial = args.device
     timeout = args.timeout

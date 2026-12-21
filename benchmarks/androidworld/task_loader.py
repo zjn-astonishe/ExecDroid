@@ -1,6 +1,7 @@
 """Task loader for Android World tasks."""
 
 import sys
+import logging
 import os
 from pathlib import Path
 from typing import Dict, List, Tuple, Any, Optional
@@ -11,11 +12,13 @@ android_world_path = os.path.abspath(os.environ.get('ANDROID_WORLD_PATH', str(Pa
 if android_world_path not in sys.path:
     sys.path.insert(0, android_world_path)
 
+logger = logging.getLogger(__name__)
+
 try:
     from android_world import registry
     from android_world.task_evals import task_eval
 except ImportError as e:
-    print(f"Warning: Could not import Android World modules: {e}")
+    logger.warning("Could not import AndroidWorld modules: %s", e)
     registry = None
     task_eval = None
 
@@ -31,14 +34,14 @@ class AndroidWorldTaskLoader:
     def _load_android_world_tasks(self):
         """Load Android World task registry."""
         if registry is None:
-            print("Warning: Android World registry not available")
+            logger.warning("AndroidWorld registry not available")
             return
         
         try:
             self.task_registry = registry.TaskRegistry()
-            print(f"Loaded Android World task registry with {len(self.get_available_families())} families")
+            logger.info("Loaded AndroidWorld task registry with %d families", len(self.get_available_families()))
         except Exception as e:
-            print(f"Error loading Android World tasks: {e}")
+            logger.exception("Error loading AndroidWorld tasks")
             self.task_registry = None
     
     def get_available_families(self) -> List[str]:
@@ -62,7 +65,7 @@ class AndroidWorldTaskLoader:
         try:
             return self.task_registry.get_registry(family)
         except Exception as e:
-            print(f"Error getting tasks for family {family}: {e}")
+            logger.exception("Error getting tasks for family %s", family)
             return {}
     
     def get_all_task_names(self, family: Optional[str] = None) -> List[str]:
@@ -259,7 +262,7 @@ class AndroidWorldTaskLoader:
                     break
             
             if not task_class:
-                print(f"Warning: Task '{task_name}' not found, skipping...")
+                logger.warning("Task %s not found, skipping", task_name)
                 continue
             
             # Generate multiple parameter combinations for this task
@@ -286,9 +289,8 @@ class AndroidWorldTaskLoader:
                     task_suite.append((task_goal, task_instance, metadata))
                     
                 except Exception as e:
-                    print(f"Warning: Failed to create task instance for '{task_name}' "
-                          f"combination {combination_id}: {e}")
+                    logger.warning("Failed to create task %s combination %s: %s", task_name, combination_id, e)
                     continue
         
-        print(f"Created task suite with {len(task_suite)} task instances from {len(task_names)} unique tasks")
+        logger.info("Created task suite with %d instances from %d unique tasks", len(task_suite), len(task_names))
         return task_suite

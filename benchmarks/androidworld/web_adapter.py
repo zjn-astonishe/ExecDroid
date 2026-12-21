@@ -7,6 +7,7 @@ import logging
 import random
 import re
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from functools import partial
 from pathlib import Path
 
@@ -62,7 +63,7 @@ class AndroidWorldSession:
 
     async def _call(self, function, *args, **kwargs):
         loop = asyncio.get_running_loop()
-        future = loop.run_in_executor(self.executor, partial(function, *args, **kwargs))
+        future = loop.run_in_executor(self.executor, copy_context().run, partial(function, *args, **kwargs))
         try:
             return await asyncio.shield(future)
         except asyncio.CancelledError:

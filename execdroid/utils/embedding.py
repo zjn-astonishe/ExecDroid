@@ -66,7 +66,7 @@ class OllamaEmbedding:
                 embedding = response.json().get("embedding", [])
                 embeddings.append(np.array(embedding))
             except Exception as e:
-                logger.warning(f"Failed to get embedding from Ollama for text '{text[:30]}...': {e}")
+                logger.warning("Failed to get embedding from Ollama: %s", type(e).__name__)
                 # Return zero vector as fallback
                 embeddings.append(np.zeros(384))  # all-minilm-l6-v2 has 384 dimensions
         

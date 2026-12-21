@@ -191,8 +191,7 @@ Return ONLY the corrected Python code - no markdown fences, no explanations, jus
 {json.dumps(device_state, indent=2)}
 """
 
-            logger.info(f"System prompt: {system_prompt}")
-            logger.info(f"User prompt: {user_prompt}")
+            logger.debug("Requesting script correction from LLM")
             response = await self.client.chat.completions.create(
                 model=self.llm_model,
                 messages=[
@@ -203,7 +202,7 @@ Return ONLY the corrected Python code - no markdown fences, no explanations, jus
                 max_tokens=4096,
             )
             corrected_code = response.choices[0].message.content.strip()
-            logger.info(f"corrected_code: {corrected_code}")
+            logger.debug("Received corrected script (%d characters)", len(corrected_code))
             
         except Exception as e:
             logger.error("LLM API call failed during correction: %s", e)

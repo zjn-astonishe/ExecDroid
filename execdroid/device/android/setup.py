@@ -2,8 +2,11 @@
 # Upstream MIT copyright and permission notice: see the project README.
 """Install only the supplied customized Portal, never download an upstream APK."""
 import asyncio
+import logging
 from pathlib import Path
 from async_adbutils import AdbDevice, adb
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_PORTAL_APK = Path(__file__).resolve().parents[3] / "app" / "portal.apk"
 
@@ -73,13 +76,13 @@ async def check_portal_accessibility(
     )
     if service_name not in a11y_services:
         if debug:
-            print(a11y_services)
+            logger.debug("Enabled accessibility services: %s", a11y_services)
         return False
 
     a11y_enabled = await device.shell("settings get secure accessibility_enabled")
     if a11y_enabled != "1":
         if debug:
-            print(a11y_enabled)
+            logger.debug("Accessibility enabled: %s", a11y_enabled)
         return False
 
     return True
@@ -161,10 +164,12 @@ async def setup_portal(path=None, device=None, debug=False, overlay_visible=Fals
             raise RuntimeError("Multiple devices connected; specify a serial")
         device = devices[0].serial
     device_obj = await adb.device(device)
+    logger.info("Installing/configuring bundled Portal on %s", device)
     # Preserve installed data (unlike the legacy uninstall/reinstall loop).
     await asyncio.wait_for(device_obj.install(str(apk), uninstall=False, flags=["-r", "-g"], silent=not debug), timeout=120)
     await asyncio.sleep(1)
     await enable_portal_accessibility(device_obj)
+    logger.info("Portal accessibility configuration completed")
     await toggle_overlay(device_obj, visible=overlay_visible, debug=debug)
     await device_obj.shell("input keyevent KEYCODE_HOME")
     await asyncio.sleep(1)

@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const pages = {home: "任务", history: "历史", library: "AEP 库", benchmark: "Benchmark", device: "设备与设置"};
+const pages = {home: "任务", history: "历史", library: "AEP 库", benchmark: "Benchmark", logs: "运行日志", device: "设备与设置"};
 const taskLabels = {queued: "等待执行", running: "执行中", cancelling: "正在取消", succeeded: "任务成功", failed: "任务失败", cancelled: "已取消"};
 const jobLabels = {queued: "排队中", running: "编译中", succeeded: "已发布", failed: "编译失败", skipped: "已跳过", cancelled: "已取消"};
 const routeLabels = {aep: "AEP 复用", exploration: "探索新任务", recovery: "失败恢复", none: "未进入执行"};
@@ -57,6 +57,7 @@ function navigate(name) {
   window.scrollTo(0, 0);
   if (name === "library") refreshLibrary();
   if (name === "benchmark") window.loadBenchmarkCatalog?.();
+  if (name === "logs") window.onLogPageOpened?.();
 }
 document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.page)));
 document.querySelectorAll("[data-query]").forEach(button => button.addEventListener("click", () => {
@@ -129,6 +130,7 @@ function renderTask() {
     setText("taskState", "等待任务");
     $("taskState").className = "badge";
     $("showEvents").hidden = true;
+    $("showTaskLogs").hidden = true;
     $("eventPanel").hidden = true;
     return;
   }
@@ -165,6 +167,7 @@ function renderTask() {
     if (detail.status === "cancelled") result.append(node("p", "", "已执行的设备操作不会自动撤销。"));
   }
   $("showEvents").hidden = !detail.events?.length;
+  $("showTaskLogs").hidden = false;
   const eventKey = detail.task_id + ":" + (detail.events?.at(-1)?.sequence || 0);
   if (eventKey !== lastEventKey) {
     lastEventKey = eventKey;
@@ -181,6 +184,10 @@ function renderTask() {
     }
   }
 }
+
+$("showTaskLogs").addEventListener("click", () => {
+  if (detail?.task_id) window.openLogView?.("task", detail.task_id);
+});
 
 $("showEvents").addEventListener("click", () => {
   $("eventPanel").hidden = !$("eventPanel").hidden;
@@ -247,7 +254,9 @@ function renderHistory() {
     info.append(node("strong", "", task.query), node("small", "", timestamp(task.created_at) + " · " + (routeLabels[task.route] || "待执行")));
     const button = node("button", "secondary", "查看");
     button.addEventListener("click", () => selectTask(task.task_id, true).catch(error => showAlert(error.message)));
-    item.append(info, badge(taskLabels[task.status] || task.status, tone(task.status)), button);
+    const logs = node("button", "secondary log-shortcut", "日志");
+    logs.addEventListener("click", () => window.openLogView?.("task", task.task_id));
+    item.append(info, badge(taskLabels[task.status] || task.status, tone(task.status)), button, logs);
     root.append(item);
   }
 }
@@ -274,6 +283,9 @@ function renderJobs() {
     if (job.error) info.append(node("small", "", job.error));
     item.append(node("span", "item-icon", job.kind === "correct" ? "↻" : "+"), info,
       badge(jobLabels[job.status] || job.status, tone(job.status)));
+    const logs = node("button", "secondary log-shortcut", "日志");
+    logs.addEventListener("click", () => window.openLogView?.("job", job.job_id));
+    item.append(logs);
     root.append(item);
   }
 }

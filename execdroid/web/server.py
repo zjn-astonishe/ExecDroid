@@ -8,16 +8,17 @@ from collections import deque
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Literal
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StrictBool, StrictStr, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from execdroid.runtime import ExecDroidRuntime, RuntimeEvent, TaskResult
+from execdroid.utils.logging import DiagnosticLogBuffer, log_context
 from execdroid.web.serialization import json_safe
 from execdroid.web.benchmark import BenchmarkController, BenchmarkRequest
 
@@ -124,12 +125,17 @@ class ApplicationController:
         if not task.cancelled():
             exc = task.exception()
             if exc is not None:
-                logger.error("Application task failed", exc_info=exc)
+                with log_context(task_id=record.task_id):
+                    logger.error("Application task failed", exc_info=exc)
                 record.status = "failed"
                 record.error = "Unexpected application error; see server logs"
                 record.finished_at = time.time()
 
     async def _execute(self, record: TaskRecord) -> None:
+        with log_context(task_id=record.task_id):
+            await self._execute_task(record)
+
+    async def _execute_task(self, record: TaskRecord) -> None:
         record.status = "running"
         record.started_at = time.time()
 
@@ -257,25 +263,33 @@ def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        backend = None
-        reason = "AndroidWorld is disabled. Start the server with --androidworld."
-        if mode == "demo":
-            reason = "AndroidWorld scoring is only available on a real benchmark emulator."
-        elif benchmark_factory is not None:
-            try:
-                backend = benchmark_factory()
-                reason = None
-            except Exception as exc:
-                reason = f"AndroidWorld unavailable: {exc}"
-                logger.exception("AndroidWorld catalog initialization failed")
-        controller = ApplicationController(runtime_factory(), device_serial, mode, backend,
-                                           benchmark_reason=reason,
-                                           benchmark_report_dir=benchmark_report_dir)
-        app.state.controller = controller
+        log_buffer = DiagnosticLogBuffer(device_serial=device_serial)
+        root_logger = logging.getLogger()
+        root_logger.addHandler(log_buffer)
+        app.state.log_buffer = log_buffer
         try:
-            yield
+            backend = None
+            reason = "AndroidWorld is disabled. Start the server with --androidworld."
+            if mode == "demo":
+                reason = "AndroidWorld scoring is only available on a real benchmark emulator."
+            elif benchmark_factory is not None:
+                try:
+                    backend = benchmark_factory()
+                    reason = None
+                except Exception as exc:
+                    reason = f"AndroidWorld unavailable: {exc}"
+                    logger.exception("AndroidWorld catalog initialization failed")
+            controller = ApplicationController(runtime_factory(), device_serial, mode, backend,
+                                               benchmark_reason=reason,
+                                               benchmark_report_dir=benchmark_report_dir)
+            app.state.controller = controller
+            try:
+                yield
+            finally:
+                await controller.close()
         finally:
-            await controller.close()
+            root_logger.removeHandler(log_buffer)
+            log_buffer.close()
 
     app = FastAPI(title="ExecDroid", lifespan=lifespan, docs_url=None, redoc_url=None)
     # This is a local single-user app, not a remotely exposed device-control API.
@@ -306,6 +320,34 @@ def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
     @app.get("/", include_in_schema=False)
     async def home():
         return FileResponse(STATIC / "index.html")
+
+    def log_filters(
+        level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "DEBUG",
+        scope: Literal["all", "task", "run", "job"] = "all",
+        scope_id: str | None = Query(None, max_length=128),
+        module: str | None = Query(None, max_length=128),
+    ) -> dict:
+        scope_id = scope_id.strip() if scope_id else None
+        if scope != "all" and not scope_id:
+            raise HTTPException(422, "The selected log scope requires an ID")
+        return {"level": level, "scope": scope, "scope_id": scope_id,
+                "module": module.strip() if module else None}
+
+    @app.get("/api/logs")
+    def diagnostic_logs(request: Request, filters: dict = Depends(log_filters),
+                        after: int | None = Query(None, ge=0),
+                        limit: int = Query(250, ge=1, le=500),
+                        stream_id: str | None = Query(None, max_length=64)):
+        return request.app.state.log_buffer.read(**filters, after=after, limit=limit,
+                                                 stream_id=stream_id)
+
+    @app.get("/api/logs/export")
+    def export_diagnostic_logs(request: Request, filters: dict = Depends(log_filters)):
+        return Response(
+            request.app.state.log_buffer.export(**filters),
+            media_type="application/x-ndjson",
+            headers={"Content-Disposition": 'attachment; filename="execdroid-logs.jsonl"'},
+        )
 
     @app.get("/api/state")
     async def state(request: Request):

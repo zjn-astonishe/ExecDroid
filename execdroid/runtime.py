@@ -14,6 +14,7 @@ from execdroid.agent.retry_agent import RetryUntilSuccessAgent
 from execdroid.execution.result import ExecutionResult
 from execdroid.generator.compilation_manager import CompilationJob, CompilationManager
 from execdroid.interfaces import Explorer, ExplorationResult, Reflector, VerificationResult
+from execdroid.utils.logging import log_context, log_runtime_event
 
 if TYPE_CHECKING:
     from execdroid.library.library import AEPLibrary
@@ -170,30 +171,34 @@ class ExecDroidRuntime:
             nonlocal sequence
             sequence += 1
             item = RuntimeEvent(result.task_id, sequence, time.time(), component, event, data)
+            log_runtime_event(item)
             for handler in handlers:
                 try:
                     handler(item)
                 except Exception:
                     logger.exception("Runtime event handler failed")
 
-        async with self.library._execution_lock:
-            started = time.monotonic()
-            emit("runtime", "task_started")
-            try:
-                await self._run_task(result, enable_exploration, emit)
-            except asyncio.CancelledError:
-                emit("runtime", "task_cancelled")
-                raise
-            except Exception as exc:
-                logger.exception("Task lifecycle failed")
-                result.error = f"Task lifecycle failed: {exc}"
-                result.success = False
-            finally:
-                result.execution_time = time.monotonic() - started
-            self._schedule_compilation(result, emit)
-            emit("runtime", "task_completed", success=result.success, route=result.route,
-                 verified=result.verified, trajectory_available=result.trajectory_path is not None,
-                 compilation_job_id=result.compilation_job_id)
+        with log_context(task_id=result.task_id):
+            async with self.library._execution_lock:
+                started = time.monotonic()
+                emit("runtime", "task_started")
+                try:
+                    await self._run_task(result, enable_exploration, emit)
+                except asyncio.CancelledError:
+                    emit("runtime", "task_cancelled")
+                    raise
+                except Exception as exc:
+                    logger.exception("Task lifecycle failed")
+                    result.error = f"Task lifecycle failed: {exc}"
+                    result.success = False
+                finally:
+                    result.execution_time = time.monotonic() - started
+                self._schedule_compilation(result, emit)
+                emit("runtime", "task_completed", success=result.success, route=result.route,
+                     verified=result.verified, trajectory_available=result.trajectory_path is not None,
+                     compilation_job_id=result.compilation_job_id,
+                     execution_seconds=result.execution_time,
+                     retrieval_total_tokens=result.retrieval_token_usage.get("total_tokens"))
         return result
 
     async def _run_task(self, result: TaskResult, enable_exploration: bool, emit) -> None:

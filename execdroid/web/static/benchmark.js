@@ -125,6 +125,10 @@
     finally { posting = false; updateButtons(); }
   });
 
+  $("benchmarkLogs").addEventListener("click", () => {
+    if (runId) window.openLogView?.("run", runId);
+  });
+
   $("benchmarkCancel").addEventListener("click", async () => {
     if (!runId) return;
     try {
@@ -186,6 +190,11 @@
       info.append(details);
       row.append(info, badge(caseLabels[item.status] || item.status,
         item.status === "passed" ? "good" : item.status === "cancelled" ? "" : "bad"));
+      if (item.task_id) {
+        const logs = node("button", "secondary log-shortcut", "日志");
+        logs.addEventListener("click", () => window.openLogView?.("task", item.task_id));
+        row.append(logs);
+      }
       root.append(row);
     }
   }

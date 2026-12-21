@@ -1,11 +1,14 @@
 """Evaluator for Android World tasks using Open-AutoGLM results."""
 
 import sys
+import logging
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import time
 import re
+
+logger = logging.getLogger(__name__)
 
 # Add android_world to path
 android_world_path = os.path.abspath(os.environ.get('ANDROID_WORLD_PATH', str(Path(__file__).resolve().parents[2] / ".deps" / "android_world")))
@@ -16,7 +19,7 @@ try:
     from android_world.env import env_launcher
     from android_world.env import interface
 except ImportError as e:
-    print(f"Warning: Could not import Android World environment modules: {e}")
+    logger.warning("Could not import AndroidWorld environment modules: %s", e)
     env_launcher = None
     interface = None
 
@@ -54,7 +57,7 @@ class AndroidWorldEvaluator:
     def _setup_environment(self):
         """Setup Android World environment for evaluation."""
         if env_launcher is None:
-            print("Warning: Android World environment not available")
+            logger.warning("AndroidWorld environment not available")
             return
         
         try:
@@ -69,10 +72,10 @@ class AndroidWorldEvaluator:
                 emulator_setup=False,  # Don't perform setup during evaluation
                 adb_path=self.adb_path,
             )
-            print(f"Android World environment initialized for device {self.device_id}")
+            logger.info("AndroidWorld environment initialized for device %s", self.device_id)
             
         except Exception as e:
-            print(f"Warning: Failed to setup Android World environment: {e}")
+            logger.exception("Failed to set up AndroidWorld environment")
             self.env = None
     
     def evaluate_task(self, 
@@ -121,9 +124,7 @@ class AndroidWorldEvaluator:
             # final answer in env.interaction_cache. Open-AutoGLM currently keeps
             # the answer in agent_result, so inject it before running the task
             # evaluator when the cache is empty.
-            print(f"{metadata.get('family')}")
             if self._is_information_retrieval_task(task_instance, metadata):
-                print(f"{agent_result.get('result_message', 'Task completed')}")
                 self._populate_interaction_cache_if_needed(agent_result)
             
             # Use Android World's evaluation logic on the current state
@@ -145,14 +146,13 @@ class AndroidWorldEvaluator:
             evaluation_details = self._get_evaluation_details(task_instance, self.env)
             evaluation_result['evaluation_details'] = evaluation_details
             
-            print(f"📏 Evaluation result for {metadata.get('task_name', 'unknown')}: "
-                  f"Success={evaluation_result['success']}, Score={evaluation_result['evaluation_score']}")
+            logger.info("Evaluation result for %s: success=%s, score=%s",
+                        metadata.get("task_name", "unknown"), evaluation_result["success"],
+                        evaluation_result["evaluation_score"])
             
         except Exception as e:
             evaluation_result['error'] = f"Evaluation failed: {str(e)}"
-            print(f"Error evaluating task {metadata.get('task_name', 'unknown')}: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception("Error evaluating task %s", metadata.get("task_name", "unknown"))
         
         return evaluation_result
 
@@ -165,9 +165,7 @@ class AndroidWorldEvaluator:
         if current_cache:
             return  # Respect any answer already recorded by the environment
         
-        # Log raw agent result for debugging (may be False/None when missing)
-        raw_result_message = agent_result.get('result_message', 'Task completed')
-        print(f"📝 Agent result: {raw_result_message}")
+        logger.debug("Preparing information-retrieval answer for evaluation")
 
         def _coerce_answer(value: Any) -> Optional[str]:
             """Normalize potential answer values to a non-empty string."""
@@ -390,22 +388,20 @@ class AndroidWorldEvaluator:
         if self.env:
             try:
                 # Give pending gRPC operations time to complete
-                print("🧹 Cleaning up Android World environment...")
+                logger.info("Cleaning up AndroidWorld environment")
                 time.sleep(2)
                 
                 # Close the environment if it has a close method
                 if hasattr(self.env, 'close'):
                     self.env.close()
-                    print("✅ Android World environment closed")
+                    logger.info("AndroidWorld environment closed")
                 
                 # Wait a bit more for gRPC server to fully shut down
                 time.sleep(1)
                 
             except Exception as e:
-                print(f"⚠️ Warning: Error during cleanup: {e}")
-                # Don't let cleanup errors propagate
-                import traceback
-                if "cannot schedule new futures after shutdown" not in str(e):
-                    traceback.print_exc()
+                # Preserve the existing non-propagating cleanup behavior.
+                logger.warning("Error during AndroidWorld cleanup: %s", e,
+                               exc_info="cannot schedule new futures after shutdown" not in str(e))
             finally:
                 self.env = None
