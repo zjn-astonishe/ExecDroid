@@ -101,6 +101,34 @@ class AndroidWorldSession:
             task.initialize_task(env)
         await self._call(initialize_task)
 
+        # Match the existing single-task runner: AndroidWorld must initialize
+        # the task before Portal is installed/configured. AndroidWorld may
+        # change the accessibility service configuration during initialization.
+        # Repeat this sequence for every Web benchmark case.
+        from execdroid.device.android.setup import setup_portal
+
+        device_serial = f"emulator-{self.console_port}"
+        logger.info("Setting up Portal after AndroidWorld task initialization (%s)", device_serial)
+        # An APK installation already sent to ADB can outlive cancellation of
+        # its caller. Keep the device reserved until setup has finished.
+        portal_setup = asyncio.create_task(setup_portal(
+            path=None,
+            device=device_serial,
+            debug=False,
+            overlay_visible=False,
+        ))
+        try:
+            await asyncio.shield(portal_setup)
+        except asyncio.CancelledError:
+            try:
+                await asyncio.shield(portal_setup)
+            except Exception:
+                logger.exception("Portal setup failed during cancellation")
+            raise
+        except Exception as exc:
+            raise RuntimeError(f"Portal setup failed for {device_serial}: {exc}") from exc
+        logger.info("Portal setup completed (%s)", device_serial)
+
     def reflector(self, task, metadata):
         session = self
         adapter = AndroidWorldReflector(self.evaluator, task, metadata)

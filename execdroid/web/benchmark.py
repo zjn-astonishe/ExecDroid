@@ -227,9 +227,11 @@ class BenchmarkController:
         try:
             await session.initialize(task)
             reflector = session.reflector(task, metadata)
+            # Match runner.py: execute first, then independently evaluate the
+            # final goal. Do not let the benchmark oracle drive Runtime recovery.
             # Separate Runtime shares the device/library but never auto-compiles.
             runtime = ExecDroidRuntime(self.runtime.library, explorer=self.runtime.explorer,
-                                       reflector=reflector, auto_compile=False)
+                                       auto_compile=False)
             run.phase = "execute"
 
             def on_event(event):
@@ -243,11 +245,9 @@ class BenchmarkController:
                         aep_attempt_success=result.aep_result.success if result.aep_result else None,
                         return_values=result.return_values, message=result.message)
             run.phase = "evaluate"
-            # A successful route was already checked by its Reflector. Even
-            # reported failures receive an independent final goal evaluation.
-            verdict = result.exploration_verification if result.route in ("exploration", "recovery") else result.aep_verification
-            if verdict is None:
-                verdict = await reflector.verify(goal, result)
+            # Like the original Runner, evaluate exactly once after execution
+            # finishes, even when the executor reports failure.
+            verdict = await reflector.verify(goal, result)
             case["evaluation"] = verdict.to_dict()
             case["status"] = "passed" if verdict.success is True else "failed" if verdict.success is False else "unavailable"
             case["error"] = verdict.error

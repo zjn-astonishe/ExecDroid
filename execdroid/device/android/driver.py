@@ -615,7 +615,8 @@ class AndroidDevice(Tools):
 
                 if "error" in combined_data:
                     raise Exception(
-                        f"Portal returned error: {combined_data.get('message', 'Unknown error')}"
+                        f"Portal returned error: "
+                        f"{combined_data.get('message') or combined_data.get('error') or 'Unknown error'}"
                     )
                 if state == "all_windows_state_simple":
                     required_keys = ["all_windows", "phone_state", "device_context"]
