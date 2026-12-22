@@ -54,13 +54,14 @@
         <div id="eventPanel" hidden><h3>运行事件</h3><ol class="event-list" id="events"></ol></div>
       </div>
       <div class="card">
-        <div class="row"><h2>后台编译</h2><span id="jobCount" class="badge">0 项进行中</span></div>
+        <div class="row record-heading"><h2>后台编译</h2><div class="record-tools"><span id="jobCount" class="badge">0 项进行中</span><button id="clearJobs" class="secondary record-delete" type="button" disabled>清除已结束</button></div></div>
         <div id="jobs" class="items"><p class="empty">暂无编译任务</p></div>
       </div>
       <p class="footnote" id="modeNotice"></p>
     </section>
     <section id="history" class="page" hidden>
-      <h1>任务历史</h1><p class="intro">查看本次应用会话中的任务状态与执行路径。</p>
+      <div class="row record-heading"><h1>任务历史</h1><button id="clearTasks" class="secondary record-delete" type="button" disabled>清除已结束</button></div>
+      <p class="intro">查看本次应用会话中的任务状态与执行路径。</p>
       <div class="card items" id="historyList"><p class="empty">暂无任务记录</p></div>
     </section>
     <section id="library" class="page" hidden>
@@ -88,7 +89,7 @@
         <div class="benchmark-fields">
           <label>任务类别<select id="benchmarkFamily"></select></label>
           <label>每项重复次数<input id="benchmarkRepetitions" type="number" min="1" max="5" value="1" required></label>
-          <label>随机种子<input id="benchmarkSeed" type="number" min="0" max="4294967295" value="42" required></label>
+          <label>随机种子<input id="benchmarkSeed" type="number" min="0" max="4294967295" value="43" required></label>
         </div>
         <div class="row benchmark-filter">
           <label class="search"><span class="sr-only">搜索任务</span><input id="benchmarkSearch" type="search" placeholder="搜索任务名称"></label>
@@ -123,7 +124,7 @@
         </div>
         <div id="benchmarkCases" class="items"></div>
       </div>
-      <div class="card"><h2>测试记录</h2><div id="benchmarkHistory" class="items"><p class="empty">暂无测试记录</p></div></div>
+      <div class="card"><div class="row record-heading"><h2>测试记录</h2><button id="clearBenchmarkRuns" class="secondary record-delete" type="button" disabled>清除已结束</button></div><div id="benchmarkHistory" class="items"><p class="empty">暂无测试记录</p></div></div>
     </section>
     <section id="logs" class="page" hidden>
       <div class="log-heading"><div><h1>运行日志</h1><p class="intro">查看当前服务会话中的设备、Runtime、编译与 Benchmark 诊断信息。</p></div><span id="logConnection" class="badge" role="status">等待连接</span></div>
@@ -166,5 +167,20 @@
     </section>
   </main>
 </div>
+<dialog id="recordDeleteDialog" class="record-dialog" aria-labelledby="recordDeleteTitle" aria-describedby="recordDeleteDescription">
+  <form method="dialog">
+    <h2 id="recordDeleteTitle">删除记录</h2>
+    <p id="recordDeleteDescription" class="muted"></p>
+    <div class="record-delete-options">
+      <label class="checkbox"><input id="deleteRecordLogs" type="checkbox" checked> 同时清理关联 Web 日志缓存</label>
+      <label class="checkbox" id="deleteRecordReportOption" hidden><input id="deleteRecordReport" type="checkbox" checked> 同时删除对应的 Benchmark JSON 报告</label>
+    </div>
+    <p class="footnote">AEP 库、成功与失败统计、轨迹和共享磁盘日志不会被删除。</p>
+    <div class="record-tools">
+      <button type="submit" value="cancel" class="secondary" autofocus>取消</button>
+      <button type="submit" value="delete" class="danger-button">删除</button>
+    </div>
+  </form>
+</dialog>
 </body>
 </html>

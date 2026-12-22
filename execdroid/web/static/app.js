@@ -10,6 +10,7 @@ let page = "home", state = null, selectedTask = null, detail = null, library = n
 let connected = false, submitting = false, cancelling = false, libraryLoading = false;
 let lastLibraryLoad = 0, latestPublication = "", lastEventKey = "", detailRequest = 0;
 let historySignature = null, jobSignature = null, selectedAep = null;
+let deletingRecords = false, recordRevision = 0;
 
 function node(tag, className, value) {
   const element = document.createElement(tag);
@@ -243,30 +244,133 @@ $("cancel").addEventListener("click", async () => {
   finally { cancelling = false; updateControls(); }
 });
 
+function taskRemovable(task) {
+  return task.task_id !== state?.active_task_id && task.finished_at != null && !active.has(task.status);
+}
+function jobRemovable(job) {
+  return job.finished_at != null && !active.has(job.status);
+}
+
+function deleteRecordButton(label, removable, handler) {
+  const button = node("button", "secondary record-delete", "删除");
+  button.type = "button";
+  button.setAttribute("aria-label", label);
+  button.disabled = !connected || deletingRecords || !removable;
+  if (!removable) button.title = "只能删除已结束的记录";
+  button.addEventListener("click", handler);
+  return button;
+}
+
+function refreshRecordControls() {
+  renderHistory();
+  renderJobs();
+  window.updateBenchmark?.(state, connected, page);
+}
+
+function confirmRecordDeletion(prompt, allowReport) {
+  const dialog = $("recordDeleteDialog");
+  setText("recordDeleteDescription", prompt);
+  $("deleteRecordLogs").checked = true;
+  $("deleteRecordReport").checked = true;
+  $("deleteRecordReportOption").hidden = !allowReport;
+  dialog.returnValue = "";
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => {
+      resolve(dialog.returnValue === "delete" ? {
+        clear_logs: $("deleteRecordLogs").checked,
+        ...(allowReport ? {delete_report: $("deleteRecordReport").checked} : {})
+      } : null);
+    }, {once: true});
+    dialog.showModal();
+  });
+}
+
+async function deleteRecords(path, prompt, applyDeleted, {allowReport = false} = {}) {
+  if (!connected || deletingRecords) return;
+  deletingRecords = true;
+  refreshRecordControls();
+  try {
+    const options = await confirmRecordDeletion(prompt, allowReport);
+    if (!options) return;
+    if (!connected) throw new Error("服务已断开，请重新连接后再试");
+    showAlert("");
+    const response = await api(path, "DELETE", options);
+    // A state poll started before this mutation must not restore old rows.
+    recordRevision++;
+    applyDeleted(new Set(response.deleted));
+    if (options.clear_logs && response.deleted.length) window.onLogsPruned?.();
+    const failures = Object.entries(response.failed || {});
+    if (failures.length) {
+      showAlert("部分 JSON 报告删除失败，相关记录已保留：" + failures
+        .map(([id, message]) => id.slice(0, 8) + " · " + message).join("；"));
+    }
+  } catch (error) {
+    showAlert("删除记录失败：" + error.message);
+  } finally {
+    deletingRecords = false;
+    refreshRecordControls();
+  }
+}
+
+function deleteTaskRecord(id = null) {
+  const subject = id ? "这条任务记录" : "所有已结束的任务记录";
+  return deleteRecords("/api/tasks" + (id ? "/" + encodeURIComponent(id) : ""),
+    "确定删除" + subject + "？不会撤销手机操作，独立编译记录的日志仍保留。",
+    deleted => {
+      if (state) state.tasks = state.tasks.filter(task => !deleted.has(task.task_id));
+      if (deleted.has(selectedTask)) {
+        selectedTask = null;
+        detailRequest++;
+        detail = null;
+        lastEventKey = "";
+        $("events").replaceChildren();
+        renderTask();
+      }
+    });
+}
+
+function deleteJobRecord(id = null) {
+  const subject = id ? "这条编译记录" : "所有已结束的编译记录";
+  return deleteRecords("/api/jobs" + (id ? "/" + encodeURIComponent(id) : ""),
+    "确定清除" + subject + "？不会取消编译或删除已生成的 AEP。",
+    deleted => {
+      if (state) state.jobs = state.jobs.filter(job => !deleted.has(job.job_id));
+    });
+}
+
+$("clearTasks").addEventListener("click", () => deleteTaskRecord());
+$("clearJobs").addEventListener("click", () => deleteJobRecord());
+
 function renderHistory() {
-  const signature = JSON.stringify(state?.tasks || []);
+  const tasks = state?.tasks || [];
+  $("clearTasks").disabled = !connected || deletingRecords || !tasks.some(taskRemovable);
+  const signature = JSON.stringify([tasks, state?.active_task_id, connected, deletingRecords]);
   if (signature === historySignature) return;
   historySignature = signature;
   const root = $("historyList"); root.replaceChildren();
-  if (!state?.tasks.length) { root.append(node("p", "empty", "暂无任务记录")); return; }
-  for (const task of state.tasks) {
-    const item = node("div", "item"); const info = node("div", "item-info");
+  if (!tasks.length) { root.append(node("p", "empty", "暂无任务记录")); return; }
+  for (const task of tasks) {
+    const item = node("div", "item record-item"); const info = node("div", "item-info");
     info.append(node("strong", "", task.query), node("small", "", timestamp(task.created_at) + " · " + (routeLabels[task.route] || "待执行")));
     const button = node("button", "secondary", "查看");
     button.addEventListener("click", () => selectTask(task.task_id, true).catch(error => showAlert(error.message)));
     const logs = node("button", "secondary log-shortcut", "日志");
     logs.addEventListener("click", () => window.openLogView?.("task", task.task_id));
-    item.append(info, badge(taskLabels[task.status] || task.status, tone(task.status)), button, logs);
+    const actions = node("div", "record-actions");
+    actions.append(button, logs, deleteRecordButton("删除此任务记录", taskRemovable(task),
+      () => deleteTaskRecord(task.task_id)));
+    item.append(info, badge(taskLabels[task.status] || task.status, tone(task.status)), actions);
     root.append(item);
   }
 }
 
 function renderJobs() {
-  const signature = JSON.stringify([state?.auto_compile, state?.jobs]);
+  const jobs = state?.jobs || [];
+  $("clearJobs").disabled = !connected || deletingRecords || !jobs.some(jobRemovable);
+  const signature = JSON.stringify([state?.auto_compile, jobs, state?.tasks.map(task => task.task_id), connected, deletingRecords]);
   if (signature === jobSignature) return;
   jobSignature = signature;
   const root = $("jobs"); root.replaceChildren();
-  const jobs = state?.jobs || [];
   const pending = jobs.filter(job => job.status === "queued" || job.status === "running");
   setText("jobCount", pending.length + " 项进行中");
   if (!jobs.length) {
@@ -275,7 +379,7 @@ function renderJobs() {
   }
   // Active jobs always remain visible; show recent terminal jobs below them.
   for (const job of [...pending, ...jobs.filter(j => !pending.includes(j)).slice(0, 6)]) {
-    const item = node("div", "item");
+    const item = node("div", "item record-item");
     const info = node("div", "item-info");
     const task = state.tasks.find(t => t.task_id === job.task_id);
     const name = job.kind === "correct" ? "修正 " + (job.aep_name || "AEP") : "生成新 AEP";
@@ -285,7 +389,10 @@ function renderJobs() {
       badge(jobLabels[job.status] || job.status, tone(job.status)));
     const logs = node("button", "secondary log-shortcut", "日志");
     logs.addEventListener("click", () => window.openLogView?.("job", job.job_id));
-    item.append(logs);
+    const actions = node("div", "record-actions");
+    actions.append(logs, deleteRecordButton("删除此编译记录", jobRemovable(job),
+      () => deleteJobRecord(job.job_id)));
+    item.append(actions);
     root.append(item);
   }
 }
@@ -348,8 +455,10 @@ $("search").addEventListener("input", renderLibrary);
 $("closeDetail").addEventListener("click", () => { skillRequest++; selectedAep = null; $("skillDetail").hidden = true; });
 
 async function poll() {
+  const revision = recordRevision;
   try {
     const next = await api("/api/state");
+    if (revision !== recordRevision) return;
     state = next;
     if (!connected) showAlert("");
     connected = true;
@@ -365,7 +474,9 @@ async function poll() {
     }
     if (page === "library" && Date.now() - lastLibraryLoad > 4000) refreshLibrary();
   } catch (error) {
+    if (revision !== recordRevision) return;
     connected = false; renderEnvironment(); updateControls();
+    renderHistory(); renderJobs();
     window.updateBenchmark?.(state, connected, page);
     showAlert("无法获取 Runtime 状态：" + error.message + "。正在尝试重新连接。");
   } finally { window.setTimeout(poll, 800); }

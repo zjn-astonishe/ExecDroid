@@ -1,4 +1,4 @@
-"""AndroidWorld adapter for interactive application testing (no FastAPI dependency)."""
+"""Shared AndroidWorld environment adapter for CLI and Web (no FastAPI dependency)."""
 from __future__ import annotations
 
 import asyncio

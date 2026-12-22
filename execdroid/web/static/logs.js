@@ -5,7 +5,7 @@
   const PAGE_SIZE = 250;
   const output = $("logOutput");
   let filters = new URLSearchParams({level: "DEBUG", scope: "all"});
-  let cursor = null, streamId = null, generation = 0, inFlight = null;
+  let cursor = null, streamId = null, cacheRevision = null, generation = 0, inFlight = null;
   let paused = false, gap = false, omitted = 0, evicted = 0, capacity = 0;
   let notice = "", ready = true;
 
@@ -47,7 +47,7 @@
     // Ignore an old in-flight request after changing its filters.
     generation++;
     inFlight = null;
-    cursor = streamId = null;
+    cursor = streamId = cacheRevision = null;
     gap = false;
     omitted = evicted = capacity = 0;
     notice = "";
@@ -93,6 +93,7 @@
     query.set("limit", String(PAGE_SIZE));
     if (cursor !== null) query.set("after", String(cursor));
     if (streamId !== null) query.set("stream_id", streamId);
+    if (cacheRevision !== null) query.set("cache_revision", String(cacheRevision));
     let more = false;
     try {
       const result = await api("/api/logs?" + query.toString());
@@ -101,10 +102,11 @@
         output.replaceChildren();
         gap = false;
         omitted = 0;
-        notice = "服务已重启，显示新会话日志";
+        notice = result.reset_reason === "purge" ? "关联日志缓存已清理" : "服务已重启，显示新会话日志";
       }
       cursor = result.next_cursor;
       streamId = result.stream_id;
+      cacheRevision = result.cache_revision;
       gap = gap || result.gap;
       omitted += result.omitted || 0;
       evicted = result.evicted;
@@ -157,6 +159,19 @@
   $("logFollow").addEventListener("change", () => {
     if ($("logFollow").checked) output.scrollTop = output.scrollHeight;
   });
+
+  window.onLogsPruned = () => {
+    // A previous API response might still contain records that were deleted.
+    generation++;
+    inFlight = null;
+    cursor = streamId = cacheRevision = null;
+    gap = false;
+    omitted = evicted = capacity = 0;
+    notice = "关联日志缓存已清理";
+    empty(ready ? "等待刷新剩余日志…" : "填写关联 ID 后筛选日志");
+    updateStatus();
+    if (ready && page === "logs") void refresh(true);
+  };
 
   window.onLogPageOpened = () => { if (!paused) void refresh(true); };
   window.openLogView = (scope, id) => {

@@ -247,6 +247,9 @@ class DiagnosticLogBuffer(logging.Handler):
         self._records = deque(maxlen=capacity)
         self._message_limit = message_limit
         self._sequence = 0
+        self._evicted = 0
+        self._last_evicted_sequence = 0
+        self._cache_revision = 0
         self.stream_id = uuid4().hex
 
     def _clean(self, value, limit: int):
@@ -275,14 +278,43 @@ class DiagnosticLogBuffer(logging.Handler):
             with self.lock:
                 self._sequence += 1
                 item["sequence"] = self._sequence
+                if len(self._records) == self._records.maxlen:
+                    self._last_evicted_sequence = self._records[0]["sequence"]
+                    self._evicted += 1
                 self._records.append(item)
         except Exception:
             # A malformed record must not interrupt a device action or an
             # asynchronous compiler job; do not log recursively from a handler.
             return
 
+    def purge(self, *, scope: str, ids: list[str]) -> int:
+        """Remove matching cached records without touching file logging.
+
+        Compilation records own their own lifetime. Removing a foreground
+        task record does not remove its separately managed job logs, including
+        logs of a compiler that may still be running. A benchmark run owns
+        all of its case records, so run-scoped deletion removes those too.
+        """
+        field = {"task": "task_id", "run": "run_id", "job": "job_id"}[scope]
+        wanted = set(ids)
+        if not wanted:
+            return 0
+        with self.lock:
+            retained = [
+                item for item in self._records
+                if item[field] not in wanted or (scope == "task" and item["job_id"])
+            ]
+            removed = len(self._records) - len(retained)
+            if removed:
+                self._records.clear()
+                self._records.extend(retained)
+                # Cursors alone cannot convey deletion of previously rendered
+                # rows. Invalidate cached client views without resetting IDs.
+                self._cache_revision += 1
+            return removed
+
     def _snapshot(self, *, level: str, scope: str, scope_id: str | None,
-                  module: str | None) -> tuple[list[dict], int, int]:
+                  module: str | None) -> tuple[list[dict], int, int, int, int, int]:
         severity = getattr(logging, level)
         field = {"all": None, "task": "task_id", "run": "run_id", "job": "job_id"}[scope]
         if field is not None and not scope_id:
@@ -290,17 +322,20 @@ class DiagnosticLogBuffer(logging.Handler):
         with self.lock:
             records = list(self._records)
             latest = self._sequence
+            revision = self._cache_revision
+            evicted = self._evicted
+            last_evicted = self._last_evicted_sequence
         oldest = records[0]["sequence"] if records else latest + 1
         needle = (module or "").casefold()
         matches = [dict(item) for item in records
                    if item["level_number"] >= severity
                    and (field is None or item[field] == scope_id)
                    and needle in item["module"].casefold()]
-        return matches, oldest, latest
+        return matches, oldest, latest, revision, evicted, last_evicted
 
     def read(self, *, level: str = "DEBUG", scope: str = "all", scope_id: str | None = None,
              module: str | None = None, after: int | None = None, limit: int = 250,
-             stream_id: str | None = None) -> dict:
+             stream_id: str | None = None, cache_revision: int | None = None) -> dict:
         """Initial tail, then incremental records; cursors advance over nonmatches.
 
         Stream IDs distinguish a server restart from temporary disconnection.
@@ -309,11 +344,15 @@ class DiagnosticLogBuffer(logging.Handler):
         """
         if limit < 1:
             raise ValueError("Limit must be positive")
-        matches, oldest, latest = self._snapshot(level=level, scope=scope, scope_id=scope_id,
-                                                  module=module)
-        reset = (stream_id is not None and stream_id != self.stream_id) or (
+        matches, oldest, latest, revision, evicted, last_evicted = self._snapshot(
+            level=level, scope=scope, scope_id=scope_id, module=module)
+        restarted = (stream_id is not None and stream_id != self.stream_id) or (
             after is not None and after > latest)
-        gap = not reset and after is not None and after < oldest - 1
+        pruned = cache_revision is not None and cache_revision != revision
+        reset = restarted or pruned
+        # Intentional deletion is not ring-buffer eviction. Do not imply that
+        # older logs were lost to capacity when only a scoped purge happened.
+        gap = not reset and after is not None and after < last_evicted
         if after is None or reset:
             selected = matches[-limit:]
             omitted = len(matches) - len(selected)
@@ -326,15 +365,18 @@ class DiagnosticLogBuffer(logging.Handler):
             omitted = 0
             cursor = selected[-1]["sequence"] if more else latest
         return {
-            "stream_id": self.stream_id, "items": selected, "next_cursor": cursor,
+            "stream_id": self.stream_id, "cache_revision": revision,
+            "items": selected, "next_cursor": cursor,
             "oldest_sequence": oldest, "latest_sequence": latest,
-            "evicted": max(0, oldest - 1), "capacity": self._records.maxlen,
-            "gap": gap, "reset": reset, "omitted": omitted, "has_more": more,
+            "evicted": evicted, "capacity": self._records.maxlen,
+            "gap": gap, "reset": reset,
+            "reset_reason": "restart" if restarted else "purge" if pruned else None,
+            "omitted": omitted, "has_more": more,
         }
 
     def export(self, *, level: str = "DEBUG", scope: str = "all", scope_id: str | None = None,
                module: str | None = None) -> str:
         """JSONL snapshot of all retained records matching the same filters."""
-        records, _, _ = self._snapshot(level=level, scope=scope, scope_id=scope_id,
-                                       module=module)
+        records, *_ = self._snapshot(level=level, scope=scope, scope_id=scope_id,
+                                    module=module)
         return "".join(json.dumps(item, ensure_ascii=False, allow_nan=False) + "\n" for item in records)

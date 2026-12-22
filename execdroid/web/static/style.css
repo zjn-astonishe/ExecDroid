@@ -787,3 +787,50 @@ p {
   .log-buttons .secondary { padding: 7px 10px; }
   .log-shortcut { padding: 6px 8px; }
 }
+
+/* Session record management: destructive controls stay visually distinct. */
+.record-heading { flex-wrap: wrap; }
+.record-heading h1 { margin-bottom: 0; }
+.record-tools,.record-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.record-delete {
+  color: var(--danger);
+  border-color: #ecc9c7;
+}
+.record-delete:hover:not(:disabled) { background: #fff3f2; }
+@media(max-width:740px) {
+  .record-item { flex-wrap: wrap; }
+  .record-item .item-info { flex: 1 1 140px; }
+  .record-item .record-actions { flex: 1 0 100%; }
+  .record-heading .record-tools { justify-content: flex-start; }
+}
+
+.record-dialog {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.record-dialog::backdrop { background: #15251e66; }
+.record-dialog h2 { margin: 0 0 8px; }
+.record-dialog p { margin: 8px 0 14px; }
+.record-delete-options {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.record-delete-options .checkbox {
+  align-items: flex-start;
+  white-space: normal;
+}
+.record-dialog .record-tools { margin-top: 20px; }

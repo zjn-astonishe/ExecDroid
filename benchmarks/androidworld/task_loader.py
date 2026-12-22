@@ -218,12 +218,12 @@ class AndroidWorldTaskLoader:
                          family: str = None,
                          task_names: List[str] = None,
                          n_combinations: int = 1,
-                         seed: int = 42) -> List[Tuple[str, Any, Dict[str, Any]]]:
+                         seed: int = 43) -> List[Tuple[str, Any, Dict[str, Any]]]:
         """
         Create a suite of tasks for testing.
 
         Args:
-            family: Task family to use (default: android_world)
+            family: Task family to use (default: android_world; auto searches all families)
             task_names: Specific task names to include (if None, use all)
             n_combinations: Number of parameter combinations per task
             seed: Random seed for reproducibility
@@ -243,7 +243,7 @@ class AndroidWorldTaskLoader:
         
         # Get task names to include
         if task_names is None:
-            task_names = self.get_all_task_names(family)
+            task_names = self.get_all_task_names(None if family == "auto" else family)
         
         task_suite = []
         
@@ -252,7 +252,7 @@ class AndroidWorldTaskLoader:
             task_class = None
             found_family = None
             
-            families_to_search = [family] if family else self.get_available_families()
+            families_to_search = self.get_available_families() if family == "auto" else [family]
             
             for family_name in families_to_search:
                 tasks = self.get_tasks_in_family(family_name)

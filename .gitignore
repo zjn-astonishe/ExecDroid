@@ -21,7 +21,7 @@ __pycache__/
 /model/
 
 # Runtime artifacts (keep the shipped output/aeps/ library)
-*.log
+/output/logs/
 /output/trajectories/
 /output/execdroid_test_results/
 /output/android_world_results/

@@ -65,6 +65,23 @@ class AndroidDevice(Tools):
         self.raw_tree_cache = None
         self.filtered_tree_cache = None
 
+    def reset_connection(self) -> None:
+        """Invalidate local state after external device/Portal reconfiguration.
+
+        Call only while the device is reserved and no operations are in flight.
+        Existing ADB forwards are intentionally left intact; the next operation
+        lazily creates a fresh Portal client and reconfigures the keyboard.
+        """
+        self._connected = False
+        self.device = None
+        self.portal = None
+        self.raw_tree_cache = None
+        self.filtered_tree_cache = None
+        self.clickable_elements_cache = []
+        self.screen_width = None
+        self.screen_height = None
+        logger.debug("Device connection and UI caches invalidated")
+
     async def connect(self) -> None:
         """
         Establish connection to device and portal.

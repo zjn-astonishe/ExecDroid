@@ -34,6 +34,15 @@ class TaskRequest(BaseModel):
     enable_exploration: StrictBool = True
 
 
+class RecordDeleteOptions(BaseModel):
+    clear_logs: StrictBool = True
+
+
+class BenchmarkDeleteOptions(RecordDeleteOptions):
+    # Old API callers retain saved reports unless they explicitly opt in.
+    delete_report: StrictBool = False
+
+
 @dataclass
 class TaskRecord:
     task_id: str
@@ -81,7 +90,7 @@ def result_summary(result: TaskResult) -> dict[str, Any]:
 
 
 class ApplicationController:
-    """Own the foreground task, retain its ordered events, expose read-only views."""
+    """Own foreground execution and the Web session history."""
 
     def __init__(self, runtime: ExecDroidRuntime, device_serial: str, mode: str,
                  benchmark_backend=None, *, benchmark_reason=None, benchmark_report_dir=None):
@@ -89,6 +98,9 @@ class ApplicationController:
         self.device_serial = device_serial
         self.mode = mode
         self.records: dict[str, TaskRecord] = {}
+        # Compilation jobs can have non-Web callers awaiting their results.
+        # Removing their Web history must not invalidate the Runtime handles.
+        self.hidden_job_ids: set[str] = set()
         self.active_id: str | None = None
         self.active_task: asyncio.Task | None = None
         self.closing = False
@@ -182,12 +194,52 @@ class ApplicationController:
             self.active_task.cancel()
         return record
 
+    def _task_removable(self, record: TaskRecord) -> bool:
+        return (record.task_id != self.active_id
+                and record.finished_at is not None and record.status not in ACTIVE)
+
+    def delete_task(self, task_id: str) -> dict[str, list[str]]:
+        record = self.get(task_id)
+        if not self._task_removable(record):
+            raise HTTPException(409, "Only finished tasks can be deleted")
+        del self.records[task_id]
+        return {"deleted": [task_id]}
+
+    def clear_tasks(self) -> dict[str, list[str]]:
+        ids = [record.task_id for record in self.records.values()
+               if self._task_removable(record)]
+        for task_id in ids:
+            del self.records[task_id]
+        return {"deleted": ids}
+
+    def delete_job(self, job_id: str) -> dict[str, list[str]]:
+        compiler = self.runtime.compiler
+        if compiler is None or job_id in self.hidden_job_ids:
+            raise HTTPException(404, "Unknown Web compilation record")
+        try:
+            job = compiler.get_job(job_id)
+        except KeyError as exc:
+            raise HTTPException(404, "Unknown Web compilation record") from exc
+        if job.status in ACTIVE or job.finished_at is None:
+            raise HTTPException(409, "Only finished compilation records can be deleted")
+        self.hidden_job_ids.add(job_id)
+        return {"deleted": [job_id]}
+
+    def clear_jobs(self) -> dict[str, list[str]]:
+        compiler = self.runtime.compiler
+        jobs = compiler.list_jobs() if compiler is not None else []
+        ids = [job.job_id for job in jobs if job.status not in ACTIVE
+               and job.finished_at is not None and job.job_id not in self.hidden_job_ids]
+        self.hidden_job_ids.update(ids)
+        return {"deleted": ids}
+
     def state(self) -> dict[str, Any]:
         compiler = self.runtime.compiler
         jobs = compiler.list_jobs() if compiler is not None else []
         # Preserve all pending jobs even if the terminal history is truncated.
         pending = [job for job in jobs if job.status in ("queued", "running")]
-        terminal = [job for job in jobs if job.status not in ("queued", "running")][-HISTORY_LIMIT:]
+        terminal = [job for job in jobs if job.status not in ("queued", "running")
+                    and job.job_id not in self.hidden_job_ids][-HISTORY_LIMIT:]
         return {
             "mode": self.mode, "device_serial": self.device_serial,
             "explorer_enabled": self.runtime.explorer is not None,
@@ -337,9 +389,10 @@ def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
     def diagnostic_logs(request: Request, filters: dict = Depends(log_filters),
                         after: int | None = Query(None, ge=0),
                         limit: int = Query(250, ge=1, le=500),
-                        stream_id: str | None = Query(None, max_length=64)):
+                        stream_id: str | None = Query(None, max_length=64),
+                        cache_revision: int | None = Query(None, ge=0)):
         return request.app.state.log_buffer.read(**filters, after=after, limit=limit,
-                                                 stream_id=stream_id)
+                                                 stream_id=stream_id, cache_revision=cache_revision)
 
     @app.get("/api/logs/export")
     def export_diagnostic_logs(request: Request, filters: dict = Depends(log_filters)):
@@ -365,6 +418,29 @@ def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
     async def cancel_task(task_id: str, request: Request):
         return controller(request).cancel(task_id).snapshot()
 
+    def cleanup_deleted(request: Request, scope: str, result: dict,
+                        options: RecordDeleteOptions | None):
+        # Only successfully removed records may trigger cache cleanup.
+        if options is None or options.clear_logs:
+            request.app.state.log_buffer.purge(scope=scope, ids=result["deleted"])
+        return result
+
+    @app.delete("/api/tasks/{task_id}")
+    async def delete_task(task_id: str, request: Request, options: RecordDeleteOptions | None = None):
+        return cleanup_deleted(request, "task", controller(request).delete_task(task_id), options)
+
+    @app.delete("/api/tasks")
+    async def clear_tasks(request: Request, options: RecordDeleteOptions | None = None):
+        return cleanup_deleted(request, "task", controller(request).clear_tasks(), options)
+
+    @app.delete("/api/jobs/{job_id}")
+    async def delete_job(job_id: str, request: Request, options: RecordDeleteOptions | None = None):
+        return cleanup_deleted(request, "job", controller(request).delete_job(job_id), options)
+
+    @app.delete("/api/jobs")
+    async def clear_jobs(request: Request, options: RecordDeleteOptions | None = None):
+        return cleanup_deleted(request, "job", controller(request).clear_jobs(), options)
+
     @app.get("/api/library")
     async def library(request: Request):
         return controller(request).library_list()
@@ -388,6 +464,19 @@ def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
     @app.post("/api/benchmark/runs/{run_id}/cancel", status_code=202)
     async def cancel_benchmark(run_id: str, request: Request):
         return controller(request).benchmark.cancel(run_id).snapshot()
+
+    @app.delete("/api/benchmark/runs/{run_id}")
+    async def delete_benchmark(run_id: str, request: Request,
+                               options: BenchmarkDeleteOptions | None = None):
+        config = options or BenchmarkDeleteOptions()
+        result = controller(request).benchmark.delete_run(run_id, delete_report=config.delete_report)
+        return cleanup_deleted(request, "run", result, config)
+
+    @app.delete("/api/benchmark/runs")
+    async def clear_benchmarks(request: Request, options: BenchmarkDeleteOptions | None = None):
+        config = options or BenchmarkDeleteOptions()
+        result = controller(request).benchmark.clear_runs(delete_report=config.delete_report)
+        return cleanup_deleted(request, "run", result, config)
 
     @app.get("/api/benchmark/runs/{run_id}/report")
     async def benchmark_report(run_id: str, request: Request):
