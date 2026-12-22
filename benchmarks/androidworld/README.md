@@ -22,6 +22,19 @@ python -m benchmarks.androidworld.runner --tasks-file benchmarks/androidworld/ta
 
 The task manifest contains 84 released task templates rather than the complete 116-task paper benchmark. The runner defaults to reuse-only; the AEP status and AndroidWorld evaluation score are distinct. Batch runs assume Portal is already prepared. Results are saved in `output/execdroid_test_results/`.
 
+### GUI Agent-only execution and manual compilation
+
+Select **GUI Agent only** on the Web Benchmark page, or use the CLI:
+
+```bash
+python -m benchmarks.androidworld.runner --task ContactsAddContact \
+  --explorer droidrun --explorer-config config/config.yaml --gui-agent-only --seed 43
+```
+
+This mode calls the configured Explorer directly without AEP retrieval, instantiation, execution or AEP-attempt statistics. AndroidWorld initialization and independent final evaluation remain identical to the default runner. Uncheck the supported-task filter in Web to explore other registered task templates. The Explorer must be configured and able to save trajectories.
+
+Benchmark runs never automatically compile. In Web, after a run has finished, use **编译** on an eligible case or **编译全部成功轨迹** to queue the asynchronous compiler. Eligibility requires both Explorer success and a positive AndroidWorld verdict, with a saved full exploration trajectory. Failed, unavailable and partial recovery trajectories are excluded. Compilation does not change benchmark scores or execution times, and existing AEP names are not overwritten. Manual compilation requires the Web compiler to be enabled (do not use `--no-auto-compile`); its status appears in the case and saved report. CLI runs save the trajectory path in their reports but do not enqueue compilation.
+
 The optional DroidRun baseline requires the patched checkout and both extras; see [DroidRun setup](../../integrations/droidrun/README.md). Configure `config/config.yaml` from `config/config.yaml.template` as described in that guide before running the baseline.
 
 ```bash

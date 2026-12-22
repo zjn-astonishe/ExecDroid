@@ -13,6 +13,9 @@ from openai import AsyncOpenAI
 from typing import List, Optional, Dict, Any
 
 from execdroid.core.aep import AEP
+from execdroid.generator.prompts import (
+    ATOMIC_ACTION_SIGNATURES, SCRIPT_CORRECTION_PROMPT, function_specification,
+)
 from execdroid.trajectory.loader import TrajectoryLoader
 
 logger = logging.getLogger("ExecDroid.corrector.script_corrector")
@@ -23,38 +26,7 @@ class ScriptCorrector:
     Correct and refine executable Python scripts (generator functions) based on errors.
     """
     
-    ATOMIC_ACTION_SIGNATURES = {
-        "click": {
-            "arguments": ["resource_id", "class_name", "content"],
-            "description": 'Click the point on the screen with specified index.', 
-            "example": '{"action": "click", "resource_id": resource_id, "class_name": className, "content": content}',
-        },
-        "long_press": {
-            "arguments": ["resource_id", "class_name", "content"],
-            "description": 'Long press on the position with specified index.', 
-            "example": '{"action": "long_press", "resource_id": resource_id, "class_name": className, "content": content}',
-        },
-        "type": {
-            "arguments": ["text", "resource_id", "class_name", "content", "clear"],
-            "description": 'Type text into an input box or text field.', 
-            "example": '{"action": "type", "text": "example.com", "resource_id": resource_id, "class_name": className, "content": content, "clear": false}',
-        },
-        "system_button": {
-            "arguments": ["button"],
-            "description": 'Press a system button, including back, home, and enter.' ,
-            "example": '{"action": "system_button", "button": "Home"}',
-        },
-        "swipe": {
-            "arguments": ["coordinate1", "coordinate2", "duration=1.0"],
-            "description": 'Scroll from the position with coordinate1 to the position with coordinate2. Duration is in seconds (default: 1.0).' ,
-            "example": '{"action": "swipe", "coordinate1": [x1, y1], "coordinate2": [x2, y2], "duration": 1.5}',
-        },
-        "wait": {
-            "arguments": ["duration"],
-            "description": 'Wait for a specified duration in seconds. Useful for waiting for animations, page loads, or other time-based operations.' ,
-            "example": '{"action": "wait", "duration": 2.0}',
-        },
-    }
+    ATOMIC_ACTION_SIGNATURES = ATOMIC_ACTION_SIGNATURES
 
     def __init__(
         self,
@@ -85,111 +57,19 @@ class ScriptCorrector:
         memory = loader.load_memory()
         
         try:
-            error = memory.get("results", {}).get("error", "")
-            aep_code = memory.get("aep_code", "")
-            execution_params = memory.get("execution_params", {})
-            device_state = memory.get("results", {}).get("context", {}).get("device_state", [])
-            
-            # Extract error type and message
-            error_message = str(error)
-
-            workflow_str = "\n".join([
-                f"Step {i+1}: {step.get('description', '')} -> Action: {step.get('action', {})}"
-                for i, step in enumerate(aep.action_examples)
-            ])
-
-            params_str = ""
-            if aep.parameters:
-                params_list = []
-                for param in aep.parameters:
-                    param_type = param.param_type if isinstance(param.param_type, str) else param.param_type.value
-                    default = f", default={param.default_value}" if param.default_value is not None else ""
-                    params_list.append(f"  - {param.name}: {param_type} - {param.description}{default}")
-                params_str = "\n".join(params_list)
-
-            returns_str = ""
-            if aep.returns_value:
-                returns_list = []
-                for ret_val in aep.returns_value:
-                    returns_list.append(f"  - {ret_val['name']}: {ret_val['description']}")
-                returns_str = "\n".join(returns_list)
-                
-            successful_actions = memory.get("results", {}).get("successful_actions", [])
-            failed_action = memory.get("results", {}).get("failed_action", [])
-
-            system_prompt = """
-You are an expert Python debugger specializing in mobile automation scripts.
-
-## YOUR TASK
-
-You will receive:
-1. **FUNCTION SPECIFICATION**: What the function should accomplish
-2. **ORIGINAL SCRIPT**: A Python generator function that has execution errors
-3. **ERROR INFORMATION**: Details about what went wrong
-4. **EXECUTION LOG**: Runtime output showing the failure
-
-YOUR JOB: Generate a CORRECTED version of the script that fixes the identified issues.
-```
-
-## CORRECTION GUIDELINES
-
-1. **Preserve Working Code**: Only fix the problematic parts
-2. **Add Error Handling**: Check success before proceeding
-3. **Use Read Results**: If you read, you must use the data
-4. **Validate Parameters**: Match the supplied function name and parameter signature exactly, and ensure all action fields are correct
-5. **Handle Edge Cases**: Check for None, empty lists, etc.
-6. **Keep Structure**: Maintain the generator pattern with yield
-7. **Return Properly**: Always end with `return {"return_values": {...}}`
-
-## OUTPUT FORMAT
-
-Return ONLY the corrected Python code - no markdown fences, no explanations, just the code.
-"""
-
-            user_prompt = f"""
-## FUNCTION SPECIFICATION
-
-**Name:** {aep.name}
-**Description:** {aep.description}
-**High-level Plan:** {aep.plan}
-
-**Parameters:**
-{params_str if params_str else "  (No parameters)"}
-
-**Return Values:**
-{returns_str if returns_str else "  (No specific return values)"}
-
-## ORIGINAL SCRIPT
-
-```python
-{aep_code}
-```
-
-## ERROR INFORMATION
-
-{error_message}
-
-## EXECUTION LOG
-### EXECUTION PARAMETERS
-
-{json.dumps(execution_params, indent=2)}
-
-### Successful Actions
-
-{successful_actions}
-
-### Failure Actions
-
-{failed_action}
-
-### Correction Actions
-
-{workflow_str}
-
-### DEVICE STATE AT FAILURE
-
-{json.dumps(device_state, indent=2)}
-"""
+            results = memory.get("results", {})
+            system_prompt = SCRIPT_CORRECTION_PROMPT
+            user_prompt = json.dumps({
+                "task_description": memory.get("query", ""),
+                "function_specification": function_specification(aep),
+                "original_script": memory.get("aep_code", ""),
+                "error": str(results.get("error", "")),
+                "execution_params": memory.get("execution_params", {}),
+                "successful_actions": results.get("successful_actions", []),
+                "failed_actions": results.get("failed_action", []),
+                "corrective_actions": aep.action_examples,
+                "device_state_at_failure": results.get("context", {}).get("device_state", []),
+            }, ensure_ascii=False)
 
             logger.debug("Requesting script correction from LLM")
             response = await self.client.chat.completions.create(

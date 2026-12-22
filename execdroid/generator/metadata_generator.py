@@ -11,6 +11,7 @@ from openai import AsyncOpenAI
 from typing import Any, Dict, List
 
 from execdroid.core.aep import AEPParameter, ParameterType
+from execdroid.generator.prompts import METADATA_GENERATION_PROMPT
 
 logger = logging.getLogger("ExecDroid.generator.metadata_generator")
 
@@ -102,24 +103,7 @@ class MetadataGenerator:
         action_examples: List[Dict[str, Any]],
     ) -> Dict[str, Any]:
         """Generate the reusable specification and compilation hints in one call."""
-        system_prompt = """You are a workflow analyzer compiling a successful mobile GUI trajectory.
-Return ONLY a JSON object with these fields:
-- name: concise, reusable snake_case Python function identifier, without task-specific values.
-- description: generic, reusable sentence describing the task goal.
-- tags: list of relevant searchable keywords, without task-specific values.
-- parameters: list of objects with name, description, param_type, default_value.
-  Parameter types: string, integer, boolean, float, coordinate, list, dict.
-  list[T] means a homogeneous list of any length; list[T1,T2,...] with two or more types means a fixed-length list matching types by position. Nested types are allowed.
-  dict[K,V] constrains keys and values. Use bare list or dict for untyped containers.
-  Extract parameters EXCLUSIVELY from the task description. Defaults are concrete JSON values explicitly mentioned in
-  that description, matching the declared types. Do not invent parameters.
-  Return an empty list if no customizable input exists.
-- returns_value: list of objects with name and description for required task outputs.
-- plan: a concise high-level plan as a string, abstracted from the recorded actions;
-  capture reusable navigation, state-dependent branches, loops and verification when
-  supported by the trace. Use parameter names rather than hard-coded task values.
-The recorded actions are evidence for the plan, not additional user parameters.
-Do not return code, extra fields, or markdown."""
+        system_prompt = METADATA_GENERATION_PROMPT
         client = AsyncOpenAI(api_key=self.llm_api_key, base_url=self.llm_api_base)
         completion = await client.chat.completions.create(
             model=self.llm_model,

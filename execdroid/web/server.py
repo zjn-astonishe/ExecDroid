@@ -20,7 +20,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from execdroid.runtime import ExecDroidRuntime, RuntimeEvent, TaskResult
 from execdroid.utils.logging import DiagnosticLogBuffer, log_context
 from execdroid.web.serialization import json_safe
-from execdroid.web.benchmark import BenchmarkController, BenchmarkRequest
+from execdroid.web.benchmark import BenchmarkCompileRequest, BenchmarkController, BenchmarkRequest
 
 logger = logging.getLogger(__name__)
 STATIC = Path(__file__).with_name("static")
@@ -464,6 +464,10 @@ def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
     @app.post("/api/benchmark/runs/{run_id}/cancel", status_code=202)
     async def cancel_benchmark(run_id: str, request: Request):
         return controller(request).benchmark.cancel(run_id).snapshot()
+
+    @app.post("/api/benchmark/runs/{run_id}/compile", status_code=202)
+    async def compile_benchmark(run_id: str, config: BenchmarkCompileRequest, request: Request):
+        return controller(request).benchmark.compile(run_id, config.task_id)
 
     @app.delete("/api/benchmark/runs/{run_id}")
     async def delete_benchmark(run_id: str, request: Request,

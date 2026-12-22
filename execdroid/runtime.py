@@ -150,9 +150,12 @@ class ExecDroidRuntime:
 
     async def run(
         self, query: str, *, enable_exploration: bool = True,
+        gui_agent_only: bool = False,
         task_id: str | None = None, on_event: EventHandler | None = None,
     ) -> TaskResult:
         """Execute, explore on a miss, or recover a failed AEP.
+
+        gui_agent_only bypasses retrieval and starts Explorer directly.
 
         Event handlers are synchronous and should enqueue events without blocking.
         They are isolated from task execution; cancellation is propagated.
@@ -161,6 +164,8 @@ class ExecDroidRuntime:
             raise ValueError("query must be a non-empty string")
         if task_id is not None and (not isinstance(task_id, str) or not task_id.strip()):
             raise ValueError("task_id must be a non-empty string")
+        if gui_agent_only and self.explorer is None:
+            raise ValueError("GUI Agent-only execution requires a configured Explorer")
         result = TaskResult(task_id=task_id or uuid4().hex, query=query)
         sequence = 0
         handlers = [handler for handler in (self.on_event, on_event) if handler is not None]
@@ -183,7 +188,8 @@ class ExecDroidRuntime:
                 started = time.monotonic()
                 emit("runtime", "task_started")
                 try:
-                    await self._run_task(result, enable_exploration, emit)
+                    await self._run_task(result, enable_exploration or gui_agent_only, emit,
+                                         gui_agent_only=gui_agent_only)
                 except asyncio.CancelledError:
                     emit("runtime", "task_cancelled")
                     raise
@@ -201,34 +207,40 @@ class ExecDroidRuntime:
                      retrieval_total_tokens=result.retrieval_token_usage.get("total_tokens"))
         return result
 
-    async def _run_task(self, result: TaskResult, enable_exploration: bool, emit) -> None:
+    async def _run_task(self, result: TaskResult, enable_exploration: bool, emit,
+                        *, gui_agent_only: bool = False) -> None:
         library = self.library
         started = time.monotonic()
         # Clear stale telemetry even when the current task misses retrieval.
         library.aep_executor.clear_history()
-        emit("retriever", "retrieval_started")
-        try:
-            candidates = library.search_aeps(result.query, rerank_top_k=3)
-            context = library.build_aep_selector_context(candidates)
-            selected, parameters, usage = await library.llm_select_aep_and_params(
-                context=context, candidates=[aep for aep, _ in candidates],
-                query=result.query,
-            )
-            result.retrieval_token_usage = dict(usage or {})
-        except Exception as exc:
-            logger.exception("Retrieval failed")
-            result.error = f"Retrieval failed: {exc}"
-            emit("retriever", "retrieval_failed")
-            return
+        if gui_agent_only:
+            selected, parameters = None, {}
+            emit("runtime", "retrieval_skipped", reason="gui_agent_only")
+        else:
+            emit("retriever", "retrieval_started")
+            try:
+                candidates = library.search_aeps(result.query, rerank_top_k=3)
+                context = library.build_aep_selector_context(candidates)
+                selected, parameters, usage = await library.llm_select_aep_and_params(
+                    context=context, candidates=[aep for aep, _ in candidates],
+                    query=result.query,
+                )
+                result.retrieval_token_usage = dict(usage or {})
+            except Exception as exc:
+                logger.exception("Retrieval failed")
+                result.error = f"Retrieval failed: {exc}"
+                emit("retriever", "retrieval_failed")
+                return
 
-        emit("retriever", "retrieval_completed",
-             matched=selected is not None, aep_name=selected.name if selected else None)
+            emit("retriever", "retrieval_completed",
+                 matched=selected is not None, aep_name=selected.name if selected else None)
         history = []
         aep_success = False
         verification_unavailable = False
         recovery_result = None
         if selected is None:
-            result.error = "No matching AEP found"
+            if not gui_agent_only:
+                result.error = "No matching AEP found"
         else:
             result.route = "aep"
             result.aep_name = selected.name

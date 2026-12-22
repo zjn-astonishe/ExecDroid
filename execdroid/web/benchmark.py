@@ -8,9 +8,11 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi import HTTPException
-from pydantic import BaseModel, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 
-from benchmarks.androidworld.benchmark import BenchmarkExecutor, BenchmarkRun
+from benchmarks.androidworld.benchmark import (
+    BenchmarkExecutor, BenchmarkRun, can_compile, submit_case_compilation, submit_successful_cases,
+)
 from execdroid.utils.logging import log_context
 
 logger = logging.getLogger(__name__)
@@ -25,7 +27,15 @@ class BenchmarkRequest(BaseModel):
     repetitions: StrictInt = Field(default=1, ge=1, le=5)
     seed: StrictInt = Field(default=43, ge=0, le=4294967295)
     enable_exploration: StrictBool = False
+    gui_agent_only: StrictBool = False
     confirm_reset: StrictBool = False
+
+
+class BenchmarkCompileRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    # Omit task_id to compile every eligible case in this run.
+    task_id: StrictStr | None = None
 
 
 class BenchmarkController:
@@ -68,13 +78,18 @@ class BenchmarkController:
             raise HTTPException(422, "Select unique tasks from the requested family")
         if len(request.tasks) * request.repetitions > MAX_CASES:
             raise HTTPException(422, f"At most {MAX_CASES} cases per run")
-        if request.enable_exploration and self.runtime.explorer is None:
+        if (request.enable_exploration or request.gui_agent_only) and self.runtime.explorer is None:
             raise HTTPException(422, "Explorer is not configured")
         run = BenchmarkRun(uuid4().hex, request.family, list(request.tasks), request.repetitions,
-                           request.seed, request.enable_exploration)
+                           request.seed, request.enable_exploration,
+                           gui_agent_only=request.gui_agent_only)
         self.runs[run.run_id] = run
         while len(self.runs) > MAX_RUNS:
-            self.runs.pop(next(iter(self.runs)))
+            oldest = next((key for key, item in self.runs.items()
+                           if key != run.run_id and self._removable(item)), None)
+            if oldest is None:
+                break
+            self.runs.pop(oldest)
         self.active_id = run.run_id
         # Reserving the device before creating the coroutine closes the submit race.
         self.worker = asyncio.create_task(self._execute(run), name=f"androidworld-{run.run_id}")
@@ -101,7 +116,9 @@ class BenchmarkController:
     def _removable(self, run):
         # A completed status may be set before teardown/report export finishes.
         return (run.run_id != self.active_id and run.finished_at is not None
-                and run.status not in ACTIVE)
+                and run.status not in ACTIVE
+                and not any((case.get("compilation") or {}).get("status") in ("queued", "running")
+                            for case in run.cases))
 
     def _delete_saved_report(self, run):
         """Unlink only the report produced by this controller for this run."""
@@ -156,11 +173,20 @@ class BenchmarkController:
             run.error = str(task.exception())
         run.finish()
         try:
+            self._save_report(run)
+        finally:
+            if self.active_id == run.run_id:
+                self.active_id = None
+                self.worker = None
+
+    def _save_report(self, run):
+        try:
             if self.report_dir is not None:
                 self.report_dir.mkdir(parents=True, exist_ok=True)
                 path = self.report_dir / f"{run.run_id}.json"
                 tmp = path.with_suffix(".tmp")
                 run.report_path = str(path)
+                run.report_error = None
                 tmp.write_text(json.dumps(run.snapshot(detail=True), ensure_ascii=False, indent=2), encoding="utf-8")
                 tmp.replace(path)
                 logger.info("Benchmark report saved")
@@ -168,10 +194,40 @@ class BenchmarkController:
             logger.exception("Failed to save benchmark report")
             run.report_path = None
             run.report_error = str(exc)
-        finally:
-            if self.active_id == run.run_id:
-                self.active_id = None
-                self.worker = None
+
+    def _compilation_changed(self, run):
+        # Only update reports for still-visible, finished runs; a removed
+        # record must never be recreated by a late compiler callback.
+        if self.runs.get(run.run_id) is run and run.finished_at is not None:
+            self._save_report(run)
+
+    def compile(self, run_id, task_id=None):
+        run = self.get(run_id)
+        if self.closing or self.active_id is not None or self.foreground_busy() or run.finished_at is None:
+            raise HTTPException(409, "Finish foreground execution before compiling benchmark trajectories")
+        compiler = self.runtime.compiler
+        if compiler is None:
+            raise HTTPException(422, "Compilation is disabled")
+        changed = lambda: self._compilation_changed(run)
+        if task_id is not None:
+            case = next((case for case in run.cases if case["task_id"] == task_id), None)
+            if case is None:
+                raise HTTPException(404, "Unknown benchmark case")
+            if not can_compile(case):
+                raise HTTPException(409, "No eligible verified GUI Agent trajectory for this case")
+            try:
+                jobs = [submit_case_compilation(compiler, run, case, on_change=changed)]
+            except Exception as exc:
+                logger.exception("Unable to enqueue benchmark compilation")
+                case["compilation_error"] = str(exc)
+                changed()
+                raise HTTPException(409, f"Unable to enqueue compilation: {exc}") from exc
+        else:
+            jobs = submit_successful_cases(compiler, run, on_change=changed)
+            changed()
+            if not jobs:
+                raise HTTPException(409, "No eligible verified GUI Agent trajectories queued")
+        return {"job_ids": jobs, "run": run.snapshot(detail=True)}
 
     async def _execute(self, run):
         await BenchmarkExecutor(self.runtime, self.backend).execute(run)

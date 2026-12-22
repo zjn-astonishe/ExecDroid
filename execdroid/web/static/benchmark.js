@@ -11,6 +11,10 @@
     evaluate: "评估目标状态", teardown: "清理任务", cleanup: "关闭评估环境", finished: "结束"
   };
   const caseLabels = {...fields, failed: "未通过"};
+  const modeLabels = {aep_only: "仅 AEP", aep_with_explorer: "AEP + GUI Agent", gui_agent_only: "仅 GUI Agent"};
+  const compilationLabels = {queued: "等待编译", running: "编译中", succeeded: "已编译",
+    failed: "编译失败", skipped: "已跳过", cancelled: "编译取消"};
+  let compilePosting = false, compileButtons = [];
   const benchmarkActive = new Set(["queued", "running", "cancelling"]);
   let catalog = null, latestState = null, online = false, loading = false, posting = false;
   let selected = new Set(), runId = null, run = null, requestVersion = 0;
@@ -33,10 +37,21 @@
     const hidden = selected.size - visibleTasks().filter(task => selected.has(task.name)).length;
     setText("benchmarkSelected", "已选 " + selected.size + " 项 · " + (valid ? count : "—") + " 次测试"
       + (hidden > 0 ? " · " + hidden + " 项不在当前筛选" : ""));
+    const mode = $("benchmarkMode");
+    for (const option of mode.options) {
+      option.disabled = option.value !== "aep_only" && !latestState?.explorer_enabled;
+    }
+    const requiresExplorer = mode.value !== "aep_only";
     $("benchmarkStart").disabled = !online || !catalog?.available || busy || posting
-      || !valid || !selected.size || count > catalog?.max_cases || !$("benchmarkConfirm").checked;
+      || !valid || !selected.size || count > catalog?.max_cases || !$("benchmarkConfirm").checked
+      || (requiresExplorer && !latestState?.explorer_enabled);
     $("benchmarkStart").textContent = posting ? "正在提交…" : busy ? "设备使用中" : "开始测试";
-    $("benchmarkExplore").disabled = !latestState?.explorer_enabled || posting;
+    mode.disabled = posting || busy;
+    const canQueue = online && !busy && !compilePosting && !!latestState?.auto_compile && !!run?.finished_at;
+    const compileAll = $("benchmarkCompileAll");
+    compileAll.hidden = !run?.finished_at || !run?.compilable_cases;
+    compileAll.disabled = !canQueue || !run?.compilable_cases;
+    for (const button of compileButtons) button.disabled = !canQueue;
     $("benchmarkCancel").hidden = !run || latestState?.benchmark?.active_run_id !== run.run_id;
     $("benchmarkCancel").disabled = !online || run?.status === "cancelling" || !benchmarkActive.has(run?.status);
   }
@@ -100,7 +115,7 @@
     renderTasks();
   });
   $("benchmarkClear").addEventListener("click", () => { selected.clear(); renderTasks(); });
-  for (const id of ["benchmarkRepetitions", "benchmarkSeed", "benchmarkConfirm"]) {
+  for (const id of ["benchmarkRepetitions", "benchmarkSeed", "benchmarkConfirm", "benchmarkMode"]) {
     $(id).addEventListener("input", updateButtons);
     $(id).addEventListener("change", updateButtons);
   }
@@ -115,7 +130,8 @@
         tasks: [...selected],
         repetitions: Number($("benchmarkRepetitions").value),
         seed: Number($("benchmarkSeed").value),
-        enable_exploration: !!latestState?.explorer_enabled && $("benchmarkExplore").checked,
+        enable_exploration: $("benchmarkMode").value !== "aep_only",
+        gui_agent_only: $("benchmarkMode").value === "gui_agent_only",
         confirm_reset: $("benchmarkConfirm").checked
       });
       latestState.benchmark.active_run_id = response.run_id;
@@ -140,7 +156,7 @@
 
   function runRemovable(item) {
     return item.run_id !== latestState?.benchmark?.active_run_id
-      && item.finished_at != null && !benchmarkActive.has(item.status);
+      && item.finished_at != null && !benchmarkActive.has(item.status) && !item.pending_compilations;
   }
 
   function clearSelectedRun() {
@@ -148,6 +164,7 @@
     runId = null;
     run = null;
     previousSignature = "";
+    compileButtons = [];
     $("benchmarkRunCard").hidden = true;
   }
 
@@ -197,12 +214,29 @@
     updateButtons();
   }
 
+  async function compileRun(id, taskId = null) {
+    if (compilePosting) return;
+    const label = taskId ? "该任务的成功轨迹" : "本轮全部符合条件的成功轨迹";
+    if (!window.confirm("确认编译" + label + "？将调用编译模型并向 AEP 库添加新程序，不覆盖已有 AEP。")) return;
+    compilePosting = true; updateButtons(); showAlert("");
+    try {
+      await api("/api/benchmark/runs/" + encodeURIComponent(id) + "/compile", "POST",
+        taskId ? {task_id: taskId} : {});
+      if (runId === id) await fetchRun(id);
+    } catch (error) { showAlert(error.message); }
+    finally { compilePosting = false; updateButtons(); }
+  }
+
+  $("benchmarkCompileAll").addEventListener("click", () => {
+    if (runId && !$("benchmarkCompileAll").disabled) compileRun(runId);
+  });
+
   function renderRun() {
     $("benchmarkRunCard").hidden = false;
     setText("benchmarkStatus", fields[run.status] || run.status);
     $("benchmarkStatus").className = "badge " + (run.status === "completed" ? "good" : run.status === "failed" ? "bad" : benchmarkActive.has(run.status) ? "work" : "");
     setText("benchmarkProgress", run.finished + " / " + run.planned + " 已结束 · " + (phases[run.phase] || run.phase)
-      + " · seed " + run.seed);
+      + " · " + (modeLabels[run.execution_mode] || "仅 AEP") + " · seed " + run.seed);
     $("benchmarkProgressBar").max = Math.max(1, run.planned);
     $("benchmarkProgressBar").value = run.finished;
     setText("benchmarkCurrent", run.current
@@ -216,6 +250,7 @@
     $("benchmarkReport").href = "/api/benchmark/runs/" + encodeURIComponent(run.run_id) + "/report";
     const root = $("benchmarkCases");
     root.replaceChildren();
+    compileButtons = [];
     for (const item of run.cases || []) {
       const row = node("div", "item benchmark-case");
       const info = node("div", "item-info");
@@ -232,6 +267,8 @@
       if (typeof tokens === "number") stats.push("检索 " + tokens + " tokens");
       info.append(node("strong", "", item.task_name + " #" + (item.combination_id + 1)),
         node("small", "", stats.join(" · ")));
+      if (item.compilation) info.append(node("small", "", compilationLabels[item.compilation.status] || item.compilation.status));
+      if (item.compilation_error) info.append(node("small", "", "编译：" + item.compilation_error));
       if (item.runtime_error) info.append(node("small", "", "运行：" + item.runtime_error));
       if (item.error && item.error !== item.runtime_error) info.append(node("small", "", item.error));
       details.append(node("summary", "muted", "任务与评估详情"),
@@ -239,6 +276,15 @@
       info.append(details);
       row.append(info, badge(caseLabels[item.status] || item.status,
         item.status === "passed" ? "good" : item.status === "cancelled" ? "" : "bad"));
+      if (item.compilation_eligible && run.finished_at) {
+        const compile = node("button", "secondary", item.compilation ? "重新编译" : "编译");
+        const id = run.run_id;
+        compile.addEventListener("click", () => {
+          if (!compile.disabled) compileRun(id, item.task_id);
+        });
+        compileButtons.push(compile);
+        row.append(compile);
+      }
       if (item.task_id) {
         const logs = node("button", "secondary log-shortcut", "日志");
         logs.addEventListener("click", () => window.openLogView?.("task", item.task_id));

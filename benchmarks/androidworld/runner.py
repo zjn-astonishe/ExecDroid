@@ -83,6 +83,7 @@ async def run_androidworld_benchmark(
     seed: int = 43,
     repetitions: int = 1,
     library_root: Path = Path("output/aeps"),
+    gui_agent_only: bool = False,
 ) -> BenchmarkRun:
     """CLI/programmatic entry using exactly the same lifecycle as Web."""
     if device_serial.isdigit():
@@ -91,6 +92,8 @@ async def run_androidworld_benchmark(
         raise ValueError("Specify unique tasks; use repetitions for repeated tasks")
     if not 0 <= seed <= 4294967295 or not 1 <= repetitions <= 5:
         raise ValueError("seed must be in [0, 4294967295] and repetitions in [1, 5]")
+    if gui_agent_only and explorer is None:
+        raise ValueError("GUI Agent-only mode requires a configured Explorer")
     backend = AndroidWorldBackend(device_serial)
     if family == "auto":
         available = {task["name"] for items in backend.catalog.values() for task in items}
@@ -112,7 +115,7 @@ async def run_androidworld_benchmark(
     )
     async with ExecDroidRuntime(library, auto_compile=False) as runtime:
         run = BenchmarkRun(uuid4().hex, family, list(task_names), repetitions,
-                           seed, explorer is not None)
+                           seed, explorer is not None, gui_agent_only=gui_agent_only)
         try:
             await BenchmarkExecutor(runtime, backend).execute(run)
         finally:
@@ -156,11 +159,12 @@ def _cli_results(run: BenchmarkRun, single: bool) -> Dict[str, Any]:
 
 async def _run_and_save(task_names, device_serial, llm_api_key, llm_api_base,
                         llm_model, explorer, *, family, seed, repetitions,
-                        library_root, single):
+                        library_root, single, gui_agent_only=False):
     try:
         run = await run_androidworld_benchmark(
             task_names, device_serial, llm_api_key, llm_api_base, llm_model, explorer,
             family=family, seed=seed, repetitions=repetitions, library_root=library_root,
+            gui_agent_only=gui_agent_only,
         )
         results = _cli_results(run, single)
         _save_test_results(results, test_type="single" if single else "multiple")
@@ -184,6 +188,7 @@ async def test_androidworld_with_aep_library(
     family: str = "auto",
     seed: int = 43,
     library_root: Path = Path("output/aeps"),
+    gui_agent_only: bool = False,
 ) -> bool:
     # Historical timeout was never enforced. Keep the argument for callers.
     if timeout != 300:
@@ -191,6 +196,7 @@ async def test_androidworld_with_aep_library(
     return await _run_and_save(
         [task_name], device_serial, llm_api_key, llm_api_base, llm_model, explorer,
         family=family, seed=seed, repetitions=1, library_root=library_root, single=True,
+        gui_agent_only=gui_agent_only,
     )
 
 
@@ -207,6 +213,7 @@ async def test_multiple_androidworld_tasks_with_aeps(
     seed: int = 43,
     repetitions: int = 1,
     library_root: Path = Path("output/aeps"),
+    gui_agent_only: bool = False,
 ) -> bool:
     if timeout_per_task != 300:
         logger.warning("Legacy timeout argument is not enforced")
@@ -215,7 +222,7 @@ async def test_multiple_androidworld_tasks_with_aeps(
     return await _run_and_save(
         task_names, device_serial, llm_api_key, llm_api_base, llm_model, explorer,
         family=family, seed=seed, repetitions=repetitions, library_root=library_root,
-        single=False,
+        single=False, gui_agent_only=gui_agent_only,
     )
 
 
@@ -292,6 +299,8 @@ def parse_arguments():
                         help="Optional failure-recovery Explorer (default: reuse only)")
     parser.add_argument("--explorer-config", default="./config/config.yaml",
                         help="DroidRun configuration when --explorer droidrun is selected")
+    parser.add_argument("--gui-agent-only", action="store_true",
+                        help="Bypass AEP retrieval and execution; run the configured Explorer directly")
     add_logging_arguments(parser)
     return parser.parse_args()
 
@@ -314,6 +323,8 @@ def main():
     llm_model = os.environ.get("EXECDROID_LLM_MODEL")
     llm_api_key = os.environ.get("EXECDROID_API_KEY") or os.environ.get("OPENAI_API_KEY")
     llm_api_base = os.environ.get("EXECDROID_API_BASE") or None
+    if args.gui_agent_only and args.explorer is None:
+        raise SystemExit("--gui-agent-only requires --explorer droidrun")
     if not llm_model or not llm_api_key:
         raise SystemExit("Set EXECDROID_LLM_MODEL and EXECDROID_API_KEY (or OPENAI_API_KEY).")
 
@@ -340,6 +351,7 @@ def main():
         device_serial=device_serial, llm_api_key=llm_api_key,
         llm_api_base=llm_api_base, llm_model=llm_model, explorer=explorer,
         family=args.family, seed=args.seed, library_root=args.library_root,
+        gui_agent_only=args.gui_agent_only,
     )
     if args.repetitions == 1 and not (args.tasks or args.tasks_file):
         success = asyncio.run(test_androidworld_with_aep_library(

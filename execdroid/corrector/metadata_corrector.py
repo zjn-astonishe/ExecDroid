@@ -4,6 +4,7 @@ import re
 from typing import Any, Dict
 from openai import AsyncOpenAI
 from execdroid.generator.metadata_generator import MetadataGenerator
+from execdroid.generator.prompts import METADATA_CORRECTION_PROMPT
 
 
 class MetadataCorrector:
@@ -14,17 +15,7 @@ class MetadataCorrector:
 
     async def refine_metadata(self, original_metadata: Dict[str, Any], task_description: str,
                               action_examples: list) -> Dict[str, Any]:
-        prompt = """Refine a reusable AEP specification using the original metadata, user task,
-and corrective action examples. Preserve fields that are already appropriate.
-Return ONLY JSON with name, description, tags, parameters, returns_value, plan.
-Name must be a reusable snake_case Python identifier. Change it only when necessary.
-Parameters must have name, description, param_type, default_value. Preserve valid
-existing inputs; add inputs only when implied by the user task, not trace literals.
-list[T] means a homogeneous list of any length; list[T1,T2,...] with two or more types means a fixed-length list matching types by position. Nested types are allowed.
-Bare list and dict are untyped; dict[K,V] constrains keys and values.
-Return values must have name and description. Tags are searchable keywords.
-Plan is a high-level string, updated using the corrective actions where needed.
-No code or markdown."""
+        prompt = METADATA_CORRECTION_PROMPT
         client = AsyncOpenAI(api_key=self.llm_api_key, base_url=self.llm_api_base)
         response = await client.chat.completions.create(
             model=self.llm_model, temperature=0.2, max_tokens=4096,

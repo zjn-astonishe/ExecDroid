@@ -9,9 +9,10 @@ import asyncio
 import logging
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from uuid import uuid4
 
-from execdroid.runtime import ExecDroidRuntime
+from execdroid.runtime import ExecDroidRuntime, TaskResult
 from execdroid.utils.logging import log_context
 from execdroid.utils.serialization import json_safe
 
@@ -66,6 +67,7 @@ class BenchmarkRun:
     current: dict | None = None
     report_path: str | None = None
     report_error: str | None = None
+    gui_agent_only: bool = False
 
     def finish(self):
         self.phase = "finished"
@@ -83,7 +85,14 @@ class BenchmarkRun:
         data = {
             "run_id": self.run_id, "family": self.family, "tasks": self.tasks,
             "repetitions": self.repetitions, "seed": self.seed,
-            "enable_exploration": self.enable_exploration,
+            "enable_exploration": self.enable_exploration or self.gui_agent_only,
+            "gui_agent_only": self.gui_agent_only,
+            "execution_mode": "gui_agent_only" if self.gui_agent_only else (
+                "aep_with_explorer" if self.enable_exploration else "aep_only"
+            ),
+            "compilable_cases": sum(can_compile(case) for case in self.cases),
+            "pending_compilations": sum((case.get("compilation") or {}).get("status")
+                                        in ("queued", "running") for case in self.cases),
             "status": self.status, "phase": self.phase, "created_at": self.created_at,
             "finished_at": self.finished_at, "current": self.current, "error": self.error,
             "report_path": self.report_path, "report_error": self.report_error,
@@ -105,9 +114,61 @@ class BenchmarkRun:
             if case.get("runtime_seconds") is not None
         )
         if detail:
-            data["cases"] = self.cases
+            data["cases"] = [dict(case, compilation_eligible=can_compile(case)) for case in self.cases]
             data["telemetry"] = summarize_telemetry(self.cases)
         return json_safe(data)
+
+
+def can_compile(case):
+    """Only a complete, independently verified Explorer trajectory is reusable.
+
+    Recovery is deliberately excluded: its trace starts at a failed AEP's
+    intermediate state and belongs to the correction lifecycle instead.
+    """
+    path = case.get("trajectory_path")
+    return bool(case.get("status") == "passed"
+                and case.get("runtime_success") is True
+                and case.get("route") == "exploration"
+                and (case.get("evaluation") or {}).get("success") is True
+                and path and (Path(path) / "trajectory.json").is_file()
+                and (case.get("compilation") or {}).get("status")
+                not in ("queued", "running", "succeeded"))
+
+
+def submit_case_compilation(compiler, run, case, *, on_change=None):
+    """Queue a trusted, verified case through the normal asynchronous compiler."""
+    if compiler is None:
+        raise ValueError("Compilation is disabled")
+    if not can_compile(case):
+        raise ValueError("Case must have a successful GUI Agent execution, passed evaluation, "
+                         "available trajectory and no active or successful compilation")
+    result = TaskResult(task_id=case["task_id"], query=case["goal"],
+                        success=True, route="exploration", verified=True,
+                        trajectory_path=case["trajectory_path"])
+
+    def changed(job):
+        case["compilation"] = job.to_dict()
+        case["compilation_error"] = job.error
+        if on_change is not None:
+            on_change()
+
+    with log_context(run_id=run.run_id, task_id=case["task_id"],
+                     benchmark_task=case["task_name"], combination_id=case["combination_id"]):
+        return compiler.submit(result, on_change=changed)
+
+
+def submit_successful_cases(compiler, run, *, on_change=None):
+    """Queue all eligible cases, keeping enqueue errors separate from scoring."""
+    jobs = []
+    for case in run.cases:
+        if not can_compile(case):
+            continue
+        try:
+            jobs.append(submit_case_compilation(compiler, run, case, on_change=on_change))
+        except Exception as exc:
+            logger.exception("Unable to enqueue benchmark compilation")
+            case["compilation_error"] = str(exc)
+    return jobs
 
 
 class BenchmarkExecutor:
@@ -149,6 +210,9 @@ class BenchmarkExecutor:
     async def _execute_run(self, run):
         run.status = "running"
         session = None
+        if (run.gui_agent_only or run.enable_exploration) and self.runtime.explorer is None:
+            run.status, run.error = "failed", "Explorer is not configured"
+            return
         try:
             # Normal jobs submitted before the benchmark may otherwise publish
             # during evaluation. Drain them before preparing the emulator.
@@ -211,6 +275,7 @@ class BenchmarkExecutor:
             "aep_result": None, "telemetry": None,
             "runtime_error": None, "aep_version": None, "aep_attempt_success": None,
             "return_values": None, "message": None,
+            "trajectory_path": None, "compilation": None, "compilation_error": None,
             "error": None,
         }
         run.current = {"task_name": case["task_name"], "goal": goal,
@@ -235,13 +300,15 @@ class BenchmarkExecutor:
                 run.current["component"] = event.component
 
             result = await runtime.run(goal, task_id=task_id,
-                                       enable_exploration=run.enable_exploration, on_event=on_event)
+                                       enable_exploration=run.enable_exploration, gui_agent_only=run.gui_agent_only,
+                                       on_event=on_event)
             case.update(runtime_success=result.success, route=result.route, aep_name=result.aep_name,
                         runtime_seconds=result.execution_time, retrieval_token_usage=result.retrieval_token_usage,
                         runtime_error=result.error, aep_version=result.aep_version,
                         aep_attempt_success=result.aep_result.success if result.aep_result else None,
-                        return_values=result.return_values, message=result.message)
-            case["telemetry"] = self._telemetry()
+                        return_values=result.return_values, message=result.message,
+                        trajectory_path=result.trajectory_path)
+            case["telemetry"] = self._telemetry() if result.aep_result is not None else None
             if result.aep_result is not None:
                 attempt = result.aep_result
                 telemetry = case["telemetry"] or {}

@@ -100,8 +100,12 @@
         <div id="benchmarkTasks" class="benchmark-tasks"></div>
         <div class="benchmark-footer">
           <span id="benchmarkSelected" class="muted">已选 0 项</span>
-          <label class="checkbox"><input id="benchmarkExplore" type="checkbox">允许 Explorer 探索与恢复</label>
-          <p class="footnote">Benchmark 不会自动编译或更新 AEP 程序，但会记录执行统计。任务初始化和清理会修改模拟器数据。</p>
+          <label>执行模式<select id="benchmarkMode">
+            <option value="aep_only">仅 AEP（默认）</option>
+            <option value="aep_with_explorer">AEP + GUI Agent 探索与恢复</option>
+            <option value="gui_agent_only">仅 GUI Agent（跳过 AEP 检索与执行）</option>
+          </select></label>
+          <p class="footnote">Benchmark 不会自动编译。仅完整 GUI Agent 轨迹通过 AndroidWorld 评估后可手动编译。任务初始化和清理会修改模拟器数据。</p>
           <label class="checkbox"><input id="benchmarkConfirm" type="checkbox" required>确认在专用测试模拟器上运行</label>
           <button id="benchmarkStart" class="primary" type="submit" disabled>开始测试</button>
         </div>
@@ -120,6 +124,7 @@
         <div class="row benchmark-actions">
           <button id="benchmarkCancel" class="danger-button" hidden>停止测试</button>
           <button id="benchmarkLogs" class="secondary" type="button">查看本轮日志</button>
+          <button id="benchmarkCompileAll" class="secondary" type="button" hidden disabled>编译全部成功轨迹</button>
           <a id="benchmarkReport" class="secondary download-link" hidden>下载 JSON 结果</a>
         </div>
         <div id="benchmarkCases" class="items"></div>
