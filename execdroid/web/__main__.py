@@ -40,7 +40,7 @@ def main() -> None:
         with TemporaryDirectory(prefix="execdroid-web-demo-") as folder:
             app = create_app(lambda: demo_runtime(Path(folder), not args.no_auto_compile),
                              device_serial="Demo Android", mode="demo")
-            uvicorn.run(app, host="127.0.0.1", port=args.port, workers=1, log_config=None)
+            uvicorn.run(app, host="127.0.0.1", port=args.port, workers=1, log_config=None, access_log=False)
         return
 
     model = os.getenv("EXECDROID_LLM_MODEL")
@@ -73,7 +73,7 @@ def main() -> None:
     uvicorn.run(create_app(runtime_factory, device_serial=args.device,
                            benchmark_factory=benchmark_factory if args.androidworld else None,
                            benchmark_report_dir=args.benchmark_results),
-                host="127.0.0.1", port=args.port, workers=1, log_config=None)
+                host="127.0.0.1", port=args.port, workers=1, log_config=None, access_log=False)
 
 
 if __name__ == "__main__":

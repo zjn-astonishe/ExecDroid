@@ -48,8 +48,9 @@ class AEPLibrary:
         *,
         explorer: Optional[Explorer] = None,
         device=None,
+        compile_only: bool = False,
     ) -> None:
-        """Initialize the aep library with executable programs."""
+        """Initialize the library; compile_only skips retrieval and device execution setup."""
         self.output_path = Path(output_path)
         self.library_path = Path(library_path)
         self.library_path.mkdir(parents=True, exist_ok=True)
@@ -63,7 +64,7 @@ class AEPLibrary:
 
         # Initialize components
         self.indexer = AEPIndexManager(self.library_path)
-        self.search_engine = AEPSearchEngine(
+        self.search_engine = None if compile_only else AEPSearchEngine(
             embedding_model=self.embedding_model,
             cross_encoder_path='./model/cross-encoder/ms-marco-MiniLM-L-6-v2',
             llm_api_key=llm_api_key,
@@ -86,7 +87,8 @@ class AEPLibrary:
         self.explorer = explorer
         self._execution_lock = asyncio.Lock()
         self._aep_execution_lock = asyncio.Lock()
-        self.aep_executor = AEPExecutor(device_serial=device_serial, script_path=self.scripts_path, device=device)
+        self.aep_executor = None if compile_only else AEPExecutor(
+            device_serial=device_serial, script_path=self.scripts_path, device=device)
         
         self.aep_corrector = AEPCorrector(
             llm_api_key=llm_api_key,
@@ -288,10 +290,14 @@ class AEPLibrary:
 
     def search_aeps(self, query: str, cos_top_k: int = 20, rerank_top_k: int = 5,
                     similarity_threshold: float = 0.3) -> List[Tuple[AEP, float]]:
+        if self.search_engine is None:
+            raise RuntimeError("Retrieval is unavailable in compile-only mode")
         return self.search_engine.search_aeps(query, self.indexer.get_all_aep_metadata(),
                                               self.get_aep, cos_top_k, rerank_top_k, similarity_threshold)
 
     async def execute_aep(self, aep_name: str, parameters: Dict[str, Any]) -> List[ExecutionResult]:
+        if self.aep_executor is None:
+            raise RuntimeError("Execution is unavailable in compile-only mode")
         async with self._aep_execution_lock:
             self.aep_executor.clear_history()
             aep = self.get_aep(aep_name)
@@ -320,6 +326,8 @@ class AEPLibrary:
 
     def build_aep_selector_context(self, candidates: List[Tuple[AEP, float]]) -> str:
         """Build candidate context for LLM aep selection."""
+        if self.search_engine is None:
+            raise RuntimeError("Retrieval is unavailable in compile-only mode")
         return self.search_engine.build_aep_selector_context(candidates)
 
     async def llm_select_aep_and_params(
@@ -329,6 +337,8 @@ class AEPLibrary:
         query: str
     ) -> Tuple[Optional[AEP], Dict[str, Any], Dict[str, int]]:
         """Use LLM to select the most appropriate aep and extract parameters."""
+        if self.search_engine is None:
+            raise RuntimeError("Retrieval is unavailable in compile-only mode")
         return await self.search_engine.llm_select_aep_and_params(context, candidates, query)
         
     def update_aep(self, aep_name: str, new_aep: AEP, overwrite: bool = True,

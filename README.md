@@ -118,7 +118,32 @@ This example uses the default library paths and requires the Contacts app. Retri
 
 ## Compile trajectories into AEPs
 
-Supply a compatible trajectory directory containing `trajectory.json`, `macro.json`, UI-state snapshots and screenshots as required by the loader. The DroidRun integration below provides the research trajectory format; other Explorers can implement the same contract. With an initialized `AEPLibrary` instance, call the compiler in an async function:
+Supply a compatible trajectory directory containing `trajectory.json`, `macro.json`, UI-state snapshots and screenshots as required by the loader. The DroidRun integration below provides the research trajectory format; other Explorers can implement the same contract.
+
+### Command line
+
+From the repository root, install the core package, configure the LLM environment variables above, and prepare the local MiniLM embedding and spaCy English models. No running Android device, Web server, DroidRun, AndroidWorld or cross-encoder model is required for offline compilation.
+
+```bash
+# Compile one recorded task into a new library.
+python -m execdroid.compile output/trajectories/your-trajectory -o output/my_aeps
+
+# Compile all trajectory directories under a parent directory, recursively.
+python -m execdroid.compile output/trajectories -o output/my_aeps
+
+# Preview discovered trajectories without making LLM calls or writing AEPs.
+python -m execdroid.compile output/trajectories -o output/my_aeps --dry-run
+```
+
+The input may also be the path to a single `trajectory.json`. The output directory defaults to `output/aeps`; choose another directory to build a separate library. Each successful compilation publishes the complete specification, condition, Python program and retrieval indexes under `documents/`, `scripts/` and `library/` in the selected directory. Use that same library root when running the Web application (`--library-root output/my_aeps`).
+
+Provide only successful, full-task trajectories: compilation does not execute or independently verify the recorded task. Recovery directories containing `memory.json` are rejected because correction requires the source AEP and version. Batch compilation is sequential, continues after individual failures, and exits with a nonzero status if any trajectory fails. Same-name AEPs are not overwritten unless `--overwrite` is explicitly supplied. Do not run multiple processes that write the same AEP library concurrently. The library index records the selected document paths; keep the output at its chosen location.
+
+The existing logging options (`--log-level`, `--log-dir`, `--no-file-logs`) are supported; by default logs are stored in `output/logs`.
+
+### Python API
+
+With an initialized `AEPLibrary` instance, call the compiler in an async function:
 
 ```python
 success = await library.generate_aeps(
