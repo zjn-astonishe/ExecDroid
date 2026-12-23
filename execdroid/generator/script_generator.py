@@ -171,11 +171,15 @@ class ScriptGenerator:
 
         try:
             system_prompt = SCRIPT_GENERATION_PROMPT
-            user_prompt = json.dumps({
+            payload = {
                 "task_description": task_description,
                 "function_specification": function_specification(aep, plan),
                 "action_examples": aep.action_examples,
-            }, ensure_ascii=False)
+            }
+            locators = getattr(aep, "_script_ui_elements", None)
+            if locators:
+                payload["available_ui_elements"] = locators
+            user_prompt = json.dumps(payload, ensure_ascii=False)
             response = await self.client.chat.completions.create(
                 model=self.llm_model,
                 messages=[
@@ -183,7 +187,7 @@ class ScriptGenerator:
                     {"role": "user", "content": user_prompt},
                 ],
                 temperature=0.1,
-                max_tokens=4096,
+                max_tokens=8192,
             )
             code = self._extract_response_text(response)
         except Exception as e:

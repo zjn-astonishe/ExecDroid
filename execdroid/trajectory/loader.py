@@ -43,6 +43,7 @@ class TrajectoryLoader:
         Raises:
             FileNotFoundError: If trajectory directory doesn't exist
         """
+        self.script_ui_elements = []
         self.trajectory_dir = Path(trajectory_dir)
         if not self.trajectory_dir.exists():
             raise FileNotFoundError(f"Trajectory directory not found: {trajectory_dir}")
@@ -248,6 +249,7 @@ class TrajectoryLoader:
         action_index = 0
         description = ""
         snapshots = {}
+        read_screens = {}
         for event in events:
             if not isinstance(event, dict):
                 continue
@@ -270,13 +272,34 @@ class TrajectoryLoader:
                     if ui_index not in snapshots:
                         snapshots[ui_index] = self.load_ui_state(ui_index)
                     tree = snapshots[ui_index].get("a11y_tree") or []
+                    if action["action"] != "open_app":
+                        read_screens[ui_index] = snapshots[ui_index]
                 else:
                     tree = []
                 examples.append({
                     "description": description or event.get("summary") or "",
                     "action": self.map_action_to_ui_element(action, tree),
                 })
+        self.script_ui_elements = self._read_locators(read_screens.values(), examples)
         return examples
+
+    @staticmethod
+    def _read_locators(snapshots, examples):
+        """Collect text locators once per compilation, without copying screen values."""
+        seen = {(e["action"].get("resource_id"), e["action"].get("class_name"))
+                for e in examples if isinstance(e.get("action"), dict)}
+        locators = []
+        for snapshot in snapshots:
+            for node in snapshot.get("a11y_tree") or []:
+                if not isinstance(node, dict) or not (node.get("text") or node.get("hint")):
+                    continue
+                rid, cls = node.get("resourceId"), node.get("className")
+                if not all(isinstance(v, str) and v.strip() for v in (rid, cls)):
+                    continue
+                if (rid, cls) not in seen:
+                    seen.add((rid, cls))
+                    locators.append({"resource_id": rid, "class_name": cls})
+        return locators
 
     @staticmethod
     def load_application_info(events: List[Dict[str, Any]]) -> Dict[str, List[str]]:
@@ -292,8 +315,8 @@ class TrajectoryLoader:
         return app
 
     @staticmethod
-    def _condition_from_snapshot(snapshot: Dict[str, Any]):
-        """Construct a condition using only fields of a single observation."""
+    def _condition_from_snapshot(snapshot: Dict[str, Any], events=(), launched_package=None):
+        """Use snapshot identity first; recover legacy identity only with corroboration."""
         tree = snapshot.get("a11y_tree")
         width, height = snapshot.get("width"), snapshot.get("height")
         if not isinstance(tree, list) or not tree or not all(
@@ -302,19 +325,57 @@ class TrajectoryLoader:
         phone = snapshot.get("phone_state") or {}
         if not isinstance(phone, dict):
             phone = {}
+        package = snapshot.get("package_name") or phone.get("packageName")
+        activity = snapshot.get("activity_name") or phone.get("currentApp")
+
+        # Legacy DroidRun snapshots omit phone_state. Resource namespaces
+        # corroborate the visible app, but Android framework IDs alone do not.
+        # Action-result identity describes the action's starting state, not
+        # necessarily the final screen (e.g. open_app or leaving a file picker).
+        if not package:
+            namespaces = {
+                resource_id.split(":id/", 1)[0]
+                for element in tree if isinstance(element, dict)
+                if isinstance(resource_id := element.get("resourceId"), str)
+                and ":id/" in resource_id
+            } - {"", "android"}
+            if len(namespaces) == 1:
+                candidate = next(iter(namespaces))
+                if candidate == launched_package or any(
+                    isinstance(event, dict)
+                    and event.get("type") == "ExecutorActionResultEvent"
+                    and event.get("package_name") == candidate
+                    for event in events
+                ):
+                    package = candidate
+
+        # The historical activity_name field holds the app display name
+        # (Portal currentApp), not a Java Activity class or an app registry alias.
+        # Recover it only from events belonging to the identified package.
+        if package and not activity:
+            labels = {
+                label for event in events if isinstance(event, dict)
+                and event.get("type") == "ExecutorActionResultEvent"
+                and event.get("package_name") == package
+                and isinstance(label := event.get("activity_name"), str)
+                and label.strip() and label.lower() != "unknown"
+            }
+            if len(labels) == 1:
+                activity = next(iter(labels))
+
         return ScreenCondition.from_observation({
-            "package_name": snapshot.get("package_name") or phone.get("packageName"),
-            "activity_name": snapshot.get("activity_name") or phone.get("currentApp"),
+            "package_name": package,
+            "activity_name": activity,
             "screen_width": width, "screen_height": height, "ui_state": tree,
         })
 
     def load_boundary_conditions(self) -> AEPCondition:
         """Extract initial and confirmed post-action snapshots without an LLM.
 
-        Legacy snapshots may omit app metadata. Do not copy app identifiers
-        from other observations, or substitute an action's initial state for
-        the final observation. Without a later snapshot, leave postcondition
-        unspecified.
+        Legacy snapshots may recover package/display name from matching
+        resource namespaces and recorded app identities. Never substitute an
+        action's initial state for the final observation. Without a later
+        snapshot, leave postcondition unspecified.
         """
         indices = sorted(int(path.stem) for path in self.ui_states_dir.glob("*.json")
                          if path.stem.isdigit())
@@ -327,10 +388,19 @@ class TrajectoryLoader:
             for index in action_indices
         )
         initial_index = min(action_indices) if known_indices else indices[0]
-        precondition = self._condition_from_snapshot(self.load_ui_state(initial_index, use_ocr=False))
+        trajectory = self.load_trajectory()
+        events = trajectory.get("events", []) if isinstance(trajectory, dict) else []
+        if not isinstance(events, list):
+            events = []
+        precondition = self._condition_from_snapshot(
+            self.load_ui_state(initial_index, use_ocr=False), events)
         postcondition = None
         if known_indices and indices[-1] > max(action_indices):
-            postcondition = self._condition_from_snapshot(self.load_ui_state(indices[-1], use_ocr=False))
+            last_action = self.macro_actions[-1]
+            launched_package = (last_action.get("package")
+                                if last_action.get("action_type") == "start_app" else None)
+            postcondition = self._condition_from_snapshot(
+                self.load_ui_state(indices[-1], use_ocr=False), events, launched_package)
         if precondition is None:
             logger.warning("No usable initial observation for precondition")
         if postcondition is None:

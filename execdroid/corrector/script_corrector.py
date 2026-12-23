@@ -79,7 +79,7 @@ class ScriptCorrector:
                     {"role": "user", "content": user_prompt},
                 ],
                 temperature=0.1,
-                max_tokens=4096,
+                max_tokens=8192,
             )
             corrected_code = response.choices[0].message.content.strip()
             logger.debug("Received corrected script (%d characters)", len(corrected_code))

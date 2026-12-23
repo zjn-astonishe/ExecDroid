@@ -26,11 +26,14 @@ class AEPGenerator:
         # The entire reusable specification and high-level plan come from one call.
         metadata = await self.metadata_generator.generate_metadata(goal, examples)
         name = metadata["name"]
-        return AEP(name=name, description=metadata["description"],
+        aep = AEP(name=name, description=metadata["description"],
                    app=app, action_examples=examples, tags=set(metadata["tags"]),
                    parameters=metadata["parameters"], returns_value=metadata["returns_value"],
                    plan=metadata["plan"], history=[goal] if goal else [],
                    script_path=f"{name}/{name}.py", condition=condition)
+        # Transient script prompt context, excluded from AEP.to_dict().
+        aep._script_ui_elements = loader.script_ui_elements
+        return aep
 
     @staticmethod
     def save_aep(aep: AEP, documents_path: str) -> Path:
