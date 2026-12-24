@@ -87,6 +87,7 @@ class AEPLibrary:
         self.explorer = explorer
         self._execution_lock = asyncio.Lock()
         self._aep_execution_lock = asyncio.Lock()
+        self._pending_aep_names: set[str] = set()
         self.aep_executor = None if compile_only else AEPExecutor(
             device_serial=device_serial, script_path=self.scripts_path, device=device)
         
@@ -217,14 +218,34 @@ class AEPLibrary:
         self.cache.add_aep(candidate)
         return True
 
+    def _reserve_new_aep_name(self, name: str) -> str:
+        """Reserve a unique name before script generation in this event loop."""
+        candidate = name
+        suffix = 0
+        while (candidate in self._pending_aep_names
+               or self.indexer.get_aep_metadata(candidate) is not None
+               or (self.documents_path / candidate).exists()
+               or (self.scripts_path / candidate).exists()):
+            suffix += 1
+            candidate = f"{name}_{suffix}"
+        self._pending_aep_names.add(candidate)
+        return candidate
+
     async def generate_aeps(self, trajectory_path: str, overwrite: bool = False) -> bool:
         """Compile outside the execution lock and publish only a complete candidate."""
+        reserved_name = None
         try:
             aep = await self.aep_generator.generate_aep(trajectory_path)
             validate_name(aep.name)
-            base = self.get_aep_version(aep.name)
-            if base is not None and not overwrite:
-                raise ValueError(f"AEP '{aep.name}' already exists; use overwrite=True")
+            if not overwrite:
+                original_name = aep.name
+                reserved_name = self._reserve_new_aep_name(original_name)
+                aep.name = reserved_name
+                if reserved_name != original_name:
+                    logger.info("AEP name collision: %s -> %s", original_name, reserved_name)
+                base = None
+            else:
+                base = self.get_aep_version(aep.name)
             goal = aep.history[-1] if aep.history else ""
             with tempfile.TemporaryDirectory(prefix="execdroid-compile-") as folder:
                 script = await self.script_generator.generate_script(aep, goal, Path(folder), aep.plan)
@@ -235,6 +256,9 @@ class AEPLibrary:
         except Exception:
             logger.exception("Failed to compile AEP from %s", trajectory_path)
             return False
+        finally:
+            if reserved_name is not None:
+                self._pending_aep_names.discard(reserved_name)
 
     async def correct_aep(self, aepmeta: AEPMetadata, *, trajectory_path: Optional[str] = None,
                           base_version: Optional[str] = None) -> bool:

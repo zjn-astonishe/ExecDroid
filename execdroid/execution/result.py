@@ -19,7 +19,7 @@ class ExecutionResult:
         failed_action: Optional[List[Dict[str, Any]]] = None,
         error: Optional[str] = None,
         context: Optional[ExecutionContext] = None,
-        return_values: Optional[Dict[str, Any]] = None,
+        return_values: Any = None,
         execution_time: float = 0.0,
     ):
         self.success = success

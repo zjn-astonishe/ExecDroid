@@ -53,7 +53,7 @@ class TaskResult:
     aep_name: str | None = None
     aep_result: ExecutionResult | None = None
     exploration_result: ExplorationResult | None = None
-    return_values: dict[str, Any] | None = None
+    return_values: Any = None
     message: str | None = None
     error: str | None = None
     trajectory_path: str | None = None  # available for later compilation

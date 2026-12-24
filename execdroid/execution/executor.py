@@ -247,10 +247,10 @@ class AEPExecutor:
                     else:
                         record(False, "Generator returned an invalid result", None, started)
                         break
-                    if not isinstance(return_values, dict):
-                        record(False, "Generator return_values must be a dictionary", None, started)
+                    if not isinstance(return_values, (dict, list, str, int, float)):
+                        record(False, "Generator return_values must be a JSON answer", None, started)
                         break
-                    error = return_values.get("error")
+                    error = return_values.get("error") if isinstance(return_values, dict) else None
                     # Preserve the existing contract: an unhandled final action
                     # failure is a task failure even if the generator returns {}.
                     if not error and result_to_send is not None and not result_to_send["success"]:

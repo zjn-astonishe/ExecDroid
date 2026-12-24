@@ -14,6 +14,10 @@ if android_world_path not in sys.path:
 
 logger = logging.getLogger(__name__)
 
+from .sqlite_compat import ensure_fts4
+
+ensure_fts4()
+
 try:
     from android_world import registry
     from android_world.task_evals import task_eval

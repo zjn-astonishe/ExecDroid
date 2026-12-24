@@ -27,7 +27,9 @@ class AndroidWorldReflector:
             "success": result.success,
             "actions": actions,
             "execution_time": result.execution_time,
-            "result_message": result.message or result.return_values,
+            "result_message": (result.return_values if result.route == "aep"
+                               and result.return_values is not None
+                               else result.message or result.return_values),
             "result": result.return_values,
         }
         env = self.evaluator.env

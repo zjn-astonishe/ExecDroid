@@ -53,6 +53,16 @@ PARAMETERS
   amount_dollars (float), category_name (string), and note (string). These are
   illustrative keys, not inputs to invent when unrelated to the task.
 
+RETURN VALUE SPECIFICATION
+- Describe the final answer format in returns_value: type, units, rounding,
+  date/time format, separator, ordering and empty result when applicable.
+- Prefer one answer specification for information retrieval. Multiple text
+  items default to a comma-and-space separated string, counts to integers,
+  measurements to numbers in the requested units, and boolean answers to
+  the strings "True" or "False". Preserve explicit task format requirements.
+- Do not invent units, precision or date formats unsupported by the task.
+  Distinguish a valid empty answer from an execution failure.
+
 PLAN
 - Abstract the effective task-solving strategy of the successful trajectory
   into a concise, reusable high-level plan: navigation, parameter bindings,
@@ -210,8 +220,22 @@ specification and observed action; this is not a task-specific template):
 
 The response contains success, error, summary and value. Check success before
 using values or dependent actions. Recover optional failures when useful;
-return a meaningful error for unrecovered required failures. Return exactly
-the declared outputs on success, or {"return_values": {}} for no outputs.
+return a meaningful error for unrecovered required failures.
+
+RETURN CONTRACT
+- No outputs: return {"return_values": {}}.
+- Information retrieval: return {"return_values": answer}, where answer is
+  the final value itself, not a dictionary keyed by the output name.
+- Follow the return value description. Default to ", ".join(items) for multiple
+  text answers, integer counts, numeric measurements in requested units without
+  unit suffixes, and "True" or "False" strings for boolean answers. Preserve
+  required precision, date/time formatting, ordering and units in text answers.
+- Use lists or dictionaries only when structured output is explicitly required.
+  Reserve the dictionary key "error" for failure reporting.
+- Keep successful empty results in the same answer type (e.g. "" for an empty
+  text list or 0 for a count). Never substitute empty results for failed reads.
+- Unrecovered failure: return {"return_values": {"error": "meaningful reason"}}.
+
 Do not conceal failed required actions or fabricate results. An unhandled
 final failed action is also treated as failure by the executor.
 Use Python types and metadata-consistent defaults, not mutable defaults.

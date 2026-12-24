@@ -15,6 +15,10 @@ android_world_path = os.path.abspath(os.environ.get('ANDROID_WORLD_PATH', str(Pa
 if android_world_path not in sys.path:
     sys.path.insert(0, android_world_path)
 
+from .sqlite_compat import ensure_fts4
+
+ensure_fts4()
+
 try:
     from android_world.env import env_launcher
     from android_world.env import interface

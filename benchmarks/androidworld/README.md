@@ -22,6 +22,22 @@ python -m benchmarks.androidworld.runner --tasks-file benchmarks/androidworld/ta
 
 The task manifest contains 84 released task templates rather than the complete 116-task paper benchmark. The runner defaults to reuse-only; the AEP status and AndroidWorld evaluation score are distinct. Batch runs assume Portal is already prepared. Results are saved in `output/execdroid_test_results/`.
 
+### SQLite FTS4 compatibility (Conda)
+
+If AndroidWorld reports `no such module: fts4`, install the optional backend
+in the same Python environment:
+
+```bash
+python -m pip install pysqlite3-binary
+```
+
+The adapter probes native SQLite and only selects pysqlite3 when FTS4 is
+missing. This applies to CLI, Web and the DroidRun baseline through the task
+loader and evaluator, before their AndroidWorld imports. Restart the process
+after installation. The alias is process-wide and does not update references
+held by modules that imported SQLite earlier. No upstream source changes are
+required. If a binary wheel is unavailable, use an FTS4-enabled SQLite build.
+
 ### GUI Agent-only execution and manual compilation
 
 Select **GUI Agent only** on the Web Benchmark page, or use the CLI:
