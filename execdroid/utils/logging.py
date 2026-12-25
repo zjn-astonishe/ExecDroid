@@ -169,6 +169,29 @@ def close_logging() -> None:
             handler.close()
 
 
+def reset_run_logs(log_dir: str | Path) -> None:
+    """Remove only ExecDroid's owned log files and numbered rotations.
+
+    Web CLI uses this once at startup; the benchmark/compile CLIs keep their
+    existing logging behavior. Do not remove unrelated files in log_dir.
+    """
+    directory = Path(log_dir)
+    if not directory.exists():
+        return
+    if not directory.is_dir():
+        raise ValueError(f"Not a log directory: {directory}")
+    names = ("execdroid.log", "error.log", "events.jsonl")
+    candidates = [path for path in directory.iterdir() if any(
+        path.name == name or (path.name.startswith(name + ".")
+                             and path.name[len(name) + 1:].isdigit()) for name in names
+    )]
+    if any(path.is_symlink() or not path.is_file() for path in candidates):
+        raise OSError("Unexpected non-regular entry in ExecDroid log files; refusing reset")
+    close_logging()
+    for path in candidates:
+        path.unlink(missing_ok=True)
+
+
 def configure_logging(level: str = "INFO", log_dir: str | Path | None = "output/logs", *,
                       device_serial: str | None = None, max_bytes: int = 5 * 1024 * 1024,
                       backup_count: int = 3) -> None:

@@ -233,6 +233,28 @@ Useful launch flags: `--library-root output/my_aeps`, `--port 8766`, `--no-auto-
 
 The application binds to localhost. For a remote host, use SSH port forwarding (`ssh -N -L 8765:127.0.0.1:8765 user@remote-host`). Do not share the device across simultaneous foreground sessions. Removing a history entry does not undo device actions or reverse AEP statistics.
 
+#### History and runtime logs
+
+In live mode, task and compilation history is saved to `output/web_history/`
+(`--history-dir`), and AndroidWorld reports to
+`output/execdroid_test_results/web/` (`--benchmark-results`). Restarting the
+server restores these records without executing tasks, resuming compilation
+jobs or updating AEP statistics from history. Unfinished records are displayed
+as interrupted; completed benchmark cases are retained. Demo history remains
+temporary. Use one Web process per history, report and log directory.
+
+Deleting a history record also removes its saved snapshot. For benchmark
+history, the existing option to retain the JSON report keeps the report on disk
+but hides the entry across restarts. Previous ordinary task histories that
+were stored only in memory cannot be recovered.
+
+Each Web **server startup** clears the previous `execdroid.log`, `error.log`,
+`events.jsonl` and their numbered rotations in `--log-dir` (default:
+`output/logs`), including when `--no-file-logs` is selected. A browser reload
+does not clear logs or interrupt running work. History, AEP assets, trajectories
+and unrelated files are not removed. Use a separate `--log-dir` to isolate Web
+logs from CLI logs.
+
 ### Python API
 
 ```python
@@ -430,6 +452,38 @@ python -m benchmarks.androidworld.runner --task ContactsAddContact \
 A newly generated AEP is available for reuse after publication succeeds. Choose tasks covered by the new library. Keep its documents, scripts and index together at the selected location. Do not allow concurrent processes to write to the same library.
 
 For continual evolution outside a controlled benchmark, enable Explorer recovery and background compilation in Web; successful corrective traces can then refine the source AEP through the correction interface.
+
+## Trajectory Maintenance
+
+Successful compilation and correction record source trajectories and publication
+versions in each AEP's library metadata. Historical traces are evidence, not
+runtime dependencies of a published AEP. Stop Web, benchmark and compilation
+processes before cleanup; concurrent writers are not supported.
+
+```bash
+# Preview unreferenced episodes older than 30 days (default)
+python -m execdroid.cleanup output/trajectories
+
+# Delete one episode and its corresponding library references
+python -m execdroid.cleanup output/trajectories/TRAJECTORY_ID --apply
+
+# Delete all recognized episodes, including referenced ones, and their links
+python -m execdroid.cleanup output/trajectories --older-than-days 0 --include-referenced --apply
+
+# Only prune empty or missing references, without deleting existing episodes
+python -m execdroid.cleanup output/trajectories --prune-missing --references-only --apply
+```
+
+Sibling AEP libraries and libraries under `output/` are discovered automatically.
+Include any other libraries using repeated `--library-root PATH` options. Cleanup
+updates `trajectory_path`, `trajectory_versions` and `evolution_history` in the
+affected metadata indexes. AEP programs, conditions, tags, embeddings and
+success/failure counters remain unchanged. Older AEPs may lack initial source
+references; their provenance cannot be inferred retroactively. Back up the
+trajectory directory before intentionally deleting referenced evidence.
+The CLI skips unrecognized and nested directories; select their episode parent
+explicitly. Previously recorded execution/benchmark reports and logs are not
+deleted. History is retained for audit and is not automatically fed into prompts.
 
 ## Troubleshooting
 

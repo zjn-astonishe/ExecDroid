@@ -102,7 +102,9 @@ to replace with the latest execution instance. If an existing default is
 invalid, repair it only using concrete task evidence. Add inputs only when
 required by the user task, never because a correction trace contained a literal.
 Merge the repaired steps into the high-level plan instead of discarding the
-working prefix. Apply the following shared specification rules.
+working prefix. Preserve valid alternate paths; represent newly supported UI
+states as conditional steps, and replace existing steps only when incorrect
+or covered by a more general step. Apply the following shared specification rules.
 
 """ + METADATA_RULES
 
@@ -339,6 +341,20 @@ compatible parameter/output semantics; incorporate supported fixes at the
 point of failure. Do not make the failing instance's parameters, final
 observations or intermediate device state into universal constants. Use
 current action semantics even when an original script uses obsolete fields.
+
+EVOLUTION RULES
+- Distinguish incorrect original logic from a newly encountered device state.
+  Preserve valid behavior. Prefer observable conditional branches, alternative
+  selectors or generalized loops for additional supported scenarios; replace
+  incorrect logic directly or simplify when existing behavior is preserved.
+- Treat corrective actions and optional available_ui_elements exactly as
+  trajectory evidence in initial compilation. The failure observation is
+  additional evidence specific to evolution. A last-observed failure state
+  may be stale. Observed locators do not establish current visibility,
+  row relationships or clickability. Never invent resource IDs.
+- Generalize across task parameters and keep the original task predicates.
+  Do not insert a branch for each concrete trace value or add speculative
+  alternatives. Avoid gratuitous rewrites and redundant GUI actions.
 
 """ + SCRIPT_RULES + "\n" + ACTION_CONTRACT
 

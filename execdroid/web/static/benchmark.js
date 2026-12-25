@@ -3,7 +3,7 @@
   "use strict";
   const fields = {
     queued: "等待执行", running: "执行中", cancelling: "正在停止", completed: "已完成",
-    failed: "运行异常", cancelled: "已停止", passed: "通过", unavailable: "评估不可用", error: "异常"
+    failed: "运行异常", cancelled: "已停止", interrupted: "服务重启中断", passed: "通过", unavailable: "评估不可用", error: "异常"
   };
   const phases = {
     queued: "等待执行", waiting_for_compiler: "等待已有编译任务完成",
@@ -13,7 +13,7 @@
   const caseLabels = {...fields, failed: "未通过"};
   const modeLabels = {aep_only: "仅 AEP", aep_with_explorer: "AEP + GUI Agent", gui_agent_only: "仅 GUI Agent"};
   const compilationLabels = {queued: "等待编译", running: "编译中", succeeded: "已编译",
-    failed: "编译失败", skipped: "已跳过", cancelled: "编译取消"};
+    failed: "编译失败", skipped: "已跳过", cancelled: "编译取消", interrupted: "服务重启中断"};
   let compilePosting = false, compileButtons = [];
   const benchmarkActive = new Set(["queued", "running", "cancelling"]);
   let catalog = null, latestState = null, online = false, loading = false, posting = false;

@@ -2,13 +2,14 @@
 import argparse
 import os
 import re
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import uvicorn
 
-from execdroid.web.server import create_app
-from execdroid.utils.logging import add_logging_arguments, configure_logging
+from execdroid.web.server import create_app as build_app
+from execdroid.utils.logging import add_logging_arguments, configure_logging, reset_run_logs
 
 
 def main() -> None:
@@ -23,19 +24,30 @@ def main() -> None:
     parser.add_argument("--androidworld", action="store_true", help="Enable the optional AndroidWorld benchmark page")
     parser.add_argument("--benchmark-results", type=Path,
                         default=Path("output/execdroid_test_results/web"))
+    parser.add_argument("--history-dir", type=Path, default=Path("output/web_history"),
+                        help="Persistent Web task and compilation history directory")
     add_logging_arguments(parser)
     args = parser.parse_args()
+    # Keep both launch paths' existing Uvicorn options. Bind history once;
+    # demo runs remain ephemeral even if --history-dir is provided.
+    create_app = partial(build_app, history_dir=None if args.demo else args.history_dir)
     if not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
 
     if args.androidworld and (args.demo or not re.fullmatch(r"emulator-\d+", args.device)):
         parser.error("--androidworld requires a live emulator-NNNN device")
-    try:
-        configure_logging(args.log_level, None if args.no_file_logs else args.log_dir,
-                          device_serial="demo" if args.demo else args.device)
-    except (OSError, ValueError) as exc:
-        parser.error(f"Could not configure logging: {exc}")
+    def setup_logging():
+        try:
+            # Reset on service startup, not browser refresh. Even console-only
+            # sessions remove old ExecDroid files from the selected log directory.
+            reset_run_logs(args.log_dir)
+            configure_logging(args.log_level, None if args.no_file_logs else args.log_dir,
+                              device_serial="demo" if args.demo else args.device)
+        except (OSError, ValueError) as exc:
+            parser.error(f"Could not reset/configure logging: {exc}")
+
     if args.demo:
+        setup_logging()
         from execdroid.web.demo import demo_runtime
         with TemporaryDirectory(prefix="execdroid-web-demo-") as folder:
             app = create_app(lambda: demo_runtime(Path(folder), not args.no_auto_compile),
@@ -49,6 +61,8 @@ def main() -> None:
         parser.error("Set EXECDROID_LLM_MODEL and EXECDROID_API_KEY (or OPENAI_API_KEY)")
     if args.explorer == "droidrun" and not args.explorer_config.is_file():
         parser.error("--explorer-config does not exist")
+
+    setup_logging()
 
     def runtime_factory():
         from execdroid.library.library import AEPLibrary

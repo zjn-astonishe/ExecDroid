@@ -55,7 +55,7 @@ class CompilationManager:
 
     Submitted trajectories must remain available and unchanged until the job
     finishes (the Explorer should save a separate directory per execution).
-    Jobs and their status history are kept in memory, not across restarts.
+    Runtime jobs remain process-local; observers may archive read-only snapshots.
     """
 
     def __init__(self, library: AEPLibrary) -> None:
@@ -64,6 +64,7 @@ class CompilationManager:
         self._pending: deque[str] = deque()
         self._finished: dict[str, asyncio.Event] = {}
         self._handlers: dict[str, JobHandler] = {}
+        self._listeners: list[JobHandler] = []
         self._log_contexts: dict[str, dict] = {}
         self._worker: asyncio.Task[None] | None = None
         self._loop: asyncio.AbstractEventLoop | None = None
@@ -108,6 +109,14 @@ class CompilationManager:
         self._notify(job)
         return job.job_id
 
+    def add_listener(self, handler: JobHandler) -> None:
+        """Observe all job transitions without acquiring or scheduling Runtime work."""
+        self._listeners.append(handler)
+
+    def remove_listener(self, handler: JobHandler) -> None:
+        if handler in self._listeners:
+            self._listeners.remove(handler)
+
     def get_job(self, job_id: str) -> CompilationJob:
         """Return the current immutable snapshot; unknown IDs raise KeyError."""
         return self._jobs[job_id]
@@ -128,6 +137,11 @@ class CompilationManager:
     def _notify(self, job: CompilationJob) -> None:
         with log_context(replace=True, **self._log_contexts[job.job_id]):
             logger.info("Compilation %s: %s", job.kind, job.status)
+            for listener in tuple(self._listeners):
+                try:
+                    listener(job)
+                except Exception:
+                    logger.exception("Compilation history listener failed")
             handler = self._handlers.get(job.job_id)
             if handler is not None:
                 try:

@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -14,6 +14,7 @@ from benchmarks.androidworld.benchmark import (
     BenchmarkExecutor, BenchmarkRun, can_compile, submit_case_compilation, submit_successful_cases,
 )
 from execdroid.utils.logging import log_context
+from execdroid.web.history import RecordStore, interrupt_if_unfinished
 
 logger = logging.getLogger(__name__)
 ACTIVE = {"queued", "running", "cancelling"}
@@ -40,16 +41,63 @@ class BenchmarkCompileRequest(BaseModel):
 
 class BenchmarkController:
     def __init__(self, runtime, backend=None, *, unavailable_reason=None,
-                 report_dir: Path | None = None, foreground_busy=lambda: False):
+                 report_dir: Path | None = None, foreground_busy=lambda: False,
+                 job_history=None):
         self.runtime = runtime
         self.backend = backend
         self.unavailable_reason = unavailable_reason
-        self.report_dir = report_dir
+        self.report_dir = Path(report_dir) if report_dir is not None else None
+        self.report_store = RecordStore(self.report_dir, "run_id")
+        # A retained JSON report must not reappear after deleting its Web row.
+        self.hidden_store = RecordStore(self.report_dir / ".hidden" if self.report_dir is not None else None,
+                                        "run_id")
         self.foreground_busy = foreground_busy
         self.active_id = None
         self.worker = None
         self.runs = {}
         self.closing = False
+        self._restore_reports(job_history or {})
+
+    def _restore_reports(self, job_history):
+        hidden = {record["run_id"] for record in self.hidden_store.load()}
+        for data in self.report_store.load():
+            if data["run_id"] in hidden:
+                continue
+            try:
+                if not isinstance(data.get("tasks"), list) or not isinstance(data.get("cases"), list):
+                    raise ValueError("Invalid benchmark report")
+                changed = interrupt_if_unfinished(data)
+                if data.get("status") not in ("completed", "failed", "cancelled", "interrupted"):
+                    raise ValueError("Invalid benchmark status")
+                run = BenchmarkRun(
+                    run_id=data["run_id"], family=data["family"], tasks=data["tasks"],
+                    repetitions=data["repetitions"], seed=data["seed"],
+                    enable_exploration=bool(data.get("enable_exploration", False)),
+                    gui_agent_only=bool(data.get("gui_agent_only", False)),
+                    status=data["status"], phase="finished", created_at=data["created_at"],
+                    finished_at=data["finished_at"], cases=data["cases"],
+                    error=data.get("error"), current=None,
+                    report_path=str(self.report_store.path(data["run_id"])),
+                    report_error=data.get("report_error"),
+                )
+                for case in run.cases:
+                    job = case.get("compilation")
+                    if not isinstance(job, dict) or job.get("status") not in ACTIVE:
+                        continue
+                    archived = job_history.get(job.get("job_id"))
+                    if archived is not None and archived.get("status") not in ACTIVE:
+                        case["compilation"] = dict(archived)
+                    else:
+                        interrupt_if_unfinished(job)
+                    case["compilation_error"] = case["compilation"].get("error")
+                    changed = True
+                # Validate all fields used by the UI without running the benchmark.
+                run.snapshot(detail=True)
+                self.runs[run.run_id] = run
+                if changed:
+                    self._save_report(run)
+            except (KeyError, TypeError, ValueError, AttributeError):
+                logger.warning("Ignoring invalid benchmark history: %s", data.get("run_id"), exc_info=True)
 
     def catalog(self):
         return {
@@ -84,12 +132,13 @@ class BenchmarkController:
                            request.seed, request.enable_exploration,
                            gui_agent_only=request.gui_agent_only)
         self.runs[run.run_id] = run
-        while len(self.runs) > MAX_RUNS:
+        while self.report_dir is None and len(self.runs) > MAX_RUNS:
             oldest = next((key for key, item in self.runs.items()
                            if key != run.run_id and self._removable(item)), None)
             if oldest is None:
                 break
             self.runs.pop(oldest)
+        self._save_report(run)
         self.active_id = run.run_id
         # Reserving the device before creating the coroutine closes the submit race.
         self.worker = asyncio.create_task(self._execute(run), name=f"androidworld-{run.run_id}")
@@ -110,6 +159,7 @@ class BenchmarkController:
         # is already in progress (including cancellation on server shutdown).
         if run.status in ("queued", "running"):
             run.status = "cancelling"
+            self._save_report(run)
             self.worker.cancel()
         return run
 
@@ -122,27 +172,23 @@ class BenchmarkController:
 
     def _delete_saved_report(self, run):
         """Unlink only the report produced by this controller for this run."""
-        if run.report_path is None:
-            return
-        if self.report_dir is None:
-            raise OSError("No benchmark report directory is configured")
-        # IDs come from the registered server-generated run, never from a
-        # filesystem path supplied by a client.
-        expected = self.report_dir / f"{run.run_id}.json"
-        if Path(run.report_path) != expected or expected.is_symlink():
+        expected = self.report_store.path(run.run_id)
+        if run.report_path is not None and Path(run.report_path) != expected:
             raise OSError("Saved report path is unexpected; report retained")
-        expected.unlink(missing_ok=True)
+        self.report_store.delete(run.run_id)
 
     def delete_run(self, run_id, *, delete_report=False):
         run = self.get(run_id)
         if not self._removable(run):
             raise HTTPException(409, "Only finished benchmark runs can be deleted")
-        if delete_report:
-            try:
+        try:
+            if delete_report:
                 self._delete_saved_report(run)
-            except OSError as exc:
-                # Retain the record so the user can retry or keep the report.
-                raise HTTPException(409, f"Unable to delete saved report: {exc}") from exc
+            else:
+                self.hidden_store.save({"run_id": run_id, "created_at": time.time()})
+        except (OSError, ValueError, TypeError) as exc:
+            # Retain the row if its persistent removal failed.
+            raise HTTPException(409, f"Unable to remove benchmark history: {exc}") from exc
         del self.runs[run_id]
         return {"deleted": [run_id]}
 
@@ -182,17 +228,15 @@ class BenchmarkController:
     def _save_report(self, run):
         try:
             if self.report_dir is not None:
-                self.report_dir.mkdir(parents=True, exist_ok=True)
-                path = self.report_dir / f"{run.run_id}.json"
-                tmp = path.with_suffix(".tmp")
-                run.report_path = str(path)
+                run.report_path = str(self.report_store.path(run.run_id))
                 run.report_error = None
-                tmp.write_text(json.dumps(run.snapshot(detail=True), ensure_ascii=False, indent=2), encoding="utf-8")
-                tmp.replace(path)
-                logger.info("Benchmark report saved")
+                self.report_store.save(run.snapshot(detail=True))
+                logger.debug("Benchmark report checkpoint saved")
         except Exception as exc:
             logger.exception("Failed to save benchmark report")
-            run.report_path = None
+            # Retain the path to any earlier valid checkpoint for report deletion.
+            path = self.report_store.path(run.run_id)
+            run.report_path = str(path) if path is not None and path.is_file() else None
             run.report_error = str(exc)
 
     def _compilation_changed(self, run):
@@ -230,7 +274,8 @@ class BenchmarkController:
         return {"job_ids": jobs, "run": run.snapshot(detail=True)}
 
     async def _execute(self, run):
-        await BenchmarkExecutor(self.runtime, self.backend).execute(run)
+        await BenchmarkExecutor(self.runtime, self.backend,
+                                on_progress=self._save_report).execute(run)
 
     async def close(self):
         self.closing = True

@@ -305,6 +305,12 @@ class ExecDroidRuntime:
                         result.query, code, parameters, recovery_result,
                         explorer=self.explorer,
                     )
+                    capture = getattr(library, "capture_failure_state", None)
+                    if capture is not None:
+                        try:
+                            recovery.failure_observation = await capture()
+                        except Exception:
+                            logger.warning("Failure UI observation unavailable", exc_info=True)
                     explored = await recovery.run()
                 if not isinstance(explored, ExplorationResult):
                     raise TypeError("Explorer must return ExplorationResult")

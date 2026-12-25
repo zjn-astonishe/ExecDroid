@@ -167,7 +167,7 @@ class ScreenCondition:
             similarity_computer=None,
         ) -> bool:
         """Check if the screen condition is satisfied given the current device state."""
-        logger.info(f"device_state: {device_state}")
+        # logger.info(f"device_state: {device_state}")
         if device_state is None:
             logger.info("Condition check failed: device state is None")
             return False

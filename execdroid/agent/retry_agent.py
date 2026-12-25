@@ -45,6 +45,7 @@ class RetryUntilSuccessAgent:
         self.execution_params = execution_params
         self.results = results
         self.query = query
+        self.failure_observation: Optional[Dict[str, Any]] = None
     
     def build_memory(self) -> str:
         """
@@ -99,6 +100,7 @@ Failed action: {self.results.failed_action}
         # Get the memory from the base agent and make it serializable
         memory_data = {
             'query': self.query,
+            'failure_observation': self.failure_observation,
             'aep_code': self.aep_code,
             'execution_params': make_serializable(self.execution_params),
             'results': make_serializable(self.results.__dict__) if self.results else None,

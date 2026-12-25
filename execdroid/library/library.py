@@ -4,6 +4,7 @@ import hashlib
 import tempfile
 from copy import deepcopy
 from decimal import Decimal
+from datetime import datetime, timezone
 import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -171,7 +172,8 @@ class AEPLibrary:
         self.cache.clear()
 
     def _publish(self, aep: AEP, code: str, *, old_name: Optional[str],
-                 base_version: Optional[str]) -> bool:
+                 base_version: Optional[str], source_trajectory: Optional[str] = None,
+                 publication_kind: Optional[str] = None) -> bool:
         """Validate and publish a complete candidate; caller owns publication access."""
         candidate = deepcopy(aep)
         validate_candidate(candidate, code)
@@ -210,6 +212,28 @@ class AEPLibrary:
             metadata.estimated_duration = old.estimated_duration
             metadata.trajectory_path = list(old.trajectory_path)
             metadata.trajectory_versions = dict(old.trajectory_versions)
+            metadata.evolution_history = deepcopy(old.evolution_history)
+        if source_trajectory is not None:
+            source = Path(source_trajectory).resolve()
+            if not (source / "trajectory.json").is_file():
+                raise FileNotFoundError(f"Missing publication source: {source}")
+            # Prefer a portable project-relative reference; external paths stay absolute.
+            try:
+                reference = str(source.relative_to(Path.cwd()))
+            except ValueError:
+                reference = str(source)
+            digest = hashlib.sha256()
+            for target in targets:
+                data = writes[target]
+                digest.update(len(data).to_bytes(8, "big"))
+                digest.update(data)
+            metadata.evolution_history.append({
+                "kind": publication_kind,
+                "trajectory_path": reference,
+                "base_version": base_version,
+                "published_version": digest.hexdigest(),
+                "published_at": datetime.now(timezone.utc).isoformat(),
+            })
         entries = self.indexer.get_all_aep_metadata()
         if old_name is not None:
             entries.pop(old_name, None)
@@ -252,7 +276,8 @@ class AEPLibrary:
                 code = Path(script).read_text(encoding="utf-8")
             async with self._execution_lock, self._aep_execution_lock:
                 return self._publish(aep, code, old_name=aep.name if base is not None else None,
-                                     base_version=base)
+                                     base_version=base, source_trajectory=trajectory_path,
+                                     publication_kind="initial" if base is None else "recompile")
         except Exception:
             logger.exception("Failed to compile AEP from %s", trajectory_path)
             return False
@@ -279,7 +304,8 @@ class AEPLibrary:
             result = await self.aep_corrector.correct_aep(aep, [trajectory_path])
             async with self._execution_lock, self._aep_execution_lock:
                 return self._publish(result["aep"], result["script"], old_name=name,
-                                     base_version=version)
+                                     base_version=version, source_trajectory=trajectory_path,
+                                     publication_kind="correction")
         except Exception:
             logger.exception("Failed to correct AEP %s", aepmeta.name)
             return False
@@ -318,6 +344,22 @@ class AEPLibrary:
             raise RuntimeError("Retrieval is unavailable in compile-only mode")
         return self.search_engine.search_aeps(query, self.indexer.get_all_aep_metadata(),
                                               self.get_aep, cos_top_k, rerank_top_k, similarity_threshold)
+
+    async def capture_failure_state(self) -> Optional[Dict[str, Any]]:
+        """Best-effort observation before recovery changes the device state."""
+        if self.aep_executor is None:
+            return None
+        try:
+            async with self._aep_execution_lock:
+                state = await asyncio.wait_for(
+                    self.aep_executor._get_condition_state(), timeout=12.0
+                )
+            if not isinstance(state.get("ui_state"), list) or not state["ui_state"]:
+                return None
+            return state
+        except Exception:
+            logger.warning("Unable to capture fresh failure UI", exc_info=True)
+            return None
 
     async def execute_aep(self, aep_name: str, parameters: Dict[str, Any]) -> List[ExecutionResult]:
         if self.aep_executor is None:

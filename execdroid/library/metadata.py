@@ -46,6 +46,7 @@ class AEPMetadata:
     reliability_score: float = 1.0
     trajectory_path: List[str] = field(default_factory=list)
     trajectory_versions: Dict[str, str] = field(default_factory=dict)
+    evolution_history: List[Dict[str, Any]] = field(default_factory=list)
     
     @classmethod
     def from_aep(cls, aep: AEP, aep_path: Union[str, Path], embedding_model=None) -> "AEPMetadata":
@@ -134,6 +135,7 @@ class AEPMetadata:
             reliability_score=entry.get("reliability_score", 1.0),
             trajectory_path=entry.get("trajectory_path", []),
             trajectory_versions=entry.get("trajectory_versions", {}),
+            evolution_history=entry.get("evolution_history", []),
         )
     
     @classmethod
@@ -170,6 +172,7 @@ class AEPMetadata:
             "reliability_score": self.reliability_score,
             "trajectory_path": self.trajectory_path,
             "trajectory_versions": self.trajectory_versions,
+            "evolution_history": self.evolution_history,
         }
     
     def update_reliability(self, success: bool, trajectory_path: str,

@@ -174,9 +174,10 @@ def submit_successful_cases(compiler, run, *, on_change=None):
 class BenchmarkExecutor:
     """Run cases using a shared library and a fresh environment per batch."""
 
-    def __init__(self, runtime, backend):
+    def __init__(self, runtime, backend, *, on_progress=None):
         self.runtime = runtime
         self.backend = backend
+        self.on_progress = on_progress
 
     def _reset_device(self):
         # Only the concrete Android driver exposes this optional lifecycle hook.
@@ -358,3 +359,8 @@ class BenchmarkExecutor:
             finally:
                 run.cases.append(json_safe(case))
                 run.current = None
+                if self.on_progress is not None:
+                    try:
+                        self.on_progress(run)
+                    except Exception:
+                        logger.exception("Unable to checkpoint benchmark progress")

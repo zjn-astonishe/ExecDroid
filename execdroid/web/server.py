@@ -20,6 +20,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from execdroid.runtime import ExecDroidRuntime, RuntimeEvent, TaskResult
 from execdroid.utils.logging import DiagnosticLogBuffer, log_context
 from execdroid.web.serialization import json_safe
+from execdroid.web.history import RecordStore, interrupt_if_unfinished
 from execdroid.web.benchmark import BenchmarkCompileRequest, BenchmarkController, BenchmarkRequest
 
 logger = logging.getLogger(__name__)
@@ -64,10 +65,10 @@ class TaskRecord:
             "enable_exploration": self.enable_exploration,
             "created_at": self.created_at, "started_at": self.started_at,
             "finished_at": self.finished_at, "error": self.error, "warning": self.warning,
-            "route": result["route"] if result else None,
-            "verified": result["verified"] if result else None,
-            "aep_name": result["aep_name"] if result else None,
-            "compilation_job_id": result["compilation_job_id"] if result else None,
+            "route": result.get("route") if result else None,
+            "verified": result.get("verified") if result else None,
+            "aep_name": result.get("aep_name") if result else None,
+            "compilation_job_id": result.get("compilation_job_id") if result else None,
         }
         if detail:
             data.update(result=result, events=list(self.events))
@@ -93,7 +94,8 @@ class ApplicationController:
     """Own foreground execution and the Web session history."""
 
     def __init__(self, runtime: ExecDroidRuntime, device_serial: str, mode: str,
-                 benchmark_backend=None, *, benchmark_reason=None, benchmark_report_dir=None):
+                 benchmark_backend=None, *, benchmark_reason=None, benchmark_report_dir=None,
+                 history_dir: Path | None = None):
         self.runtime = runtime
         self.device_serial = device_serial
         self.mode = mode
@@ -104,11 +106,88 @@ class ApplicationController:
         self.active_id: str | None = None
         self.active_task: asyncio.Task | None = None
         self.closing = False
+        self.task_store = RecordStore(history_dir / "tasks" if history_dir is not None else None, "task_id")
+        self.job_store = RecordStore(history_dir / "compilation" if history_dir is not None else None, "job_id")
+        self.archived_jobs: dict[str, dict] = {}
+        self._restore_history()
+        compiler = self.runtime.compiler
+        if compiler is not None:
+            compiler.add_listener(self._remember_job)
+            for job in compiler.list_jobs():
+                self._remember_job(job)
         self.benchmark = BenchmarkController(
             runtime, benchmark_backend, unavailable_reason=benchmark_reason,
             report_dir=benchmark_report_dir,
+            job_history=self.archived_jobs,
             foreground_busy=lambda: self.closing or self.active_id is not None,
         )
+
+    def _restore_history(self) -> None:
+        # Reconstruct UI records only: no Runtime.run(), submit(), or stats updates.
+        for data in self.task_store.load():
+            try:
+                if not isinstance(data.get("query"), str):
+                    raise ValueError("Invalid task query")
+                result = data.get("result")
+                events = data.get("events", [])
+                if (result is not None and not isinstance(result, dict)) or not isinstance(events, list):
+                    raise ValueError("Invalid task snapshot")
+                changed = interrupt_if_unfinished(data)
+                if data.get("status") not in ("succeeded", "failed", "cancelled", "interrupted"):
+                    raise ValueError("Invalid task status")
+                record = TaskRecord(
+                    task_id=data["task_id"], query=data["query"],
+                    enable_exploration=bool(data.get("enable_exploration", False)),
+                    status=data["status"], created_at=data["created_at"],
+                    started_at=data.get("started_at"), finished_at=data.get("finished_at"),
+                    result=result, error=data.get("error"), warning=data.get("warning"),
+                    events=deque(events, maxlen=EVENT_LIMIT),
+                )
+                self.records[record.task_id] = record
+                if changed:
+                    self._save_task(record)
+            except (KeyError, TypeError, ValueError):
+                logger.warning("Ignoring invalid task history: %s", data.get("task_id"), exc_info=True)
+        for data in self.job_store.load():
+            if not isinstance(data.get("task_id"), str) or data.get("kind") not in ("generate", "correct"):
+                logger.warning("Ignoring invalid compilation history: %s", data.get("job_id"))
+                continue
+            changed = interrupt_if_unfinished(data)
+            if data.get("status") not in ("succeeded", "failed", "skipped", "cancelled", "interrupted"):
+                logger.warning("Ignoring invalid compilation status: %s", data.get("job_id"))
+                continue
+            self.archived_jobs[data["job_id"]] = data
+            if changed:
+                try:
+                    self.job_store.save(data)
+                except (OSError, ValueError, TypeError):
+                    logger.exception("Unable to persist interrupted compilation history")
+
+    def _save_task(self, record: TaskRecord) -> None:
+        try:
+            self.task_store.save(record.snapshot(detail=True))
+        except (OSError, ValueError, TypeError):
+            logger.exception("Unable to save task history")
+            note = "Task history could not be saved; see server logs"
+            if note not in (record.warning or ""):
+                record.warning = f"{record.warning}; {note}" if record.warning else note
+
+    def _remember_job(self, job) -> None:
+        if job.job_id in self.hidden_job_ids:
+            return
+        data = json_safe(job.to_dict())
+        self.archived_jobs[job.job_id] = data
+        try:
+            self.job_store.save(data)
+        except (OSError, ValueError, TypeError):
+            logger.exception("Unable to save compilation history")
+
+    def _visible_jobs(self) -> dict[str, dict]:
+        jobs = dict(self.archived_jobs)
+        compiler = self.runtime.compiler
+        if compiler is not None:
+            jobs.update((job.job_id, json_safe(job.to_dict())) for job in compiler.list_jobs())
+        return {key: job for key, job in jobs.items() if key not in self.hidden_job_ids}
 
     def submit(self, query: str, enable_exploration: bool) -> TaskRecord:
         if self.closing or self.active_id is not None or self.benchmark.active_id is not None:
@@ -118,8 +197,9 @@ class ApplicationController:
             raise HTTPException(422, "Task description must not be empty")
         record = TaskRecord(uuid4().hex, query, enable_exploration)
         self.records[record.task_id] = record
-        while len(self.records) > HISTORY_LIMIT:
+        while self.task_store.directory is None and len(self.records) > HISTORY_LIMIT:
             self.records.pop(next(iter(self.records)))
+        self._save_task(record)
         self.active_id = record.task_id
         self.active_task = asyncio.create_task(self._execute(record), name=f"web-task-{record.task_id}")
         # Cancellation before the coroutine first runs must still release the slot.
@@ -142,6 +222,7 @@ class ApplicationController:
                 record.status = "failed"
                 record.error = "Unexpected application error; see server logs"
                 record.finished_at = time.time()
+        self._save_task(record)
 
     async def _execute(self, record: TaskRecord) -> None:
         with log_context(task_id=record.task_id):
@@ -150,6 +231,7 @@ class ApplicationController:
     async def _execute_task(self, record: TaskRecord) -> None:
         record.status = "running"
         record.started_at = time.time()
+        self._save_task(record)
 
         def on_event(event: RuntimeEvent) -> None:
             record.events.append(json_safe(event.to_dict()))
@@ -191,6 +273,7 @@ class ApplicationController:
             raise HTTPException(409, "Task is not active")
         if record.status != "cancelling":
             record.status = "cancelling"
+            self._save_task(record)
             self.active_task.cancel()
         return record
 
@@ -202,44 +285,59 @@ class ApplicationController:
         record = self.get(task_id)
         if not self._task_removable(record):
             raise HTTPException(409, "Only finished tasks can be deleted")
+        try:
+            self.task_store.delete(task_id)
+        except (OSError, ValueError) as exc:
+            raise HTTPException(409, f"Unable to remove task history: {exc}") from exc
         del self.records[task_id]
         return {"deleted": [task_id]}
 
     def clear_tasks(self) -> dict[str, list[str]]:
         ids = [record.task_id for record in self.records.values()
                if self._task_removable(record)]
+        deleted, failed = [], {}
         for task_id in ids:
-            del self.records[task_id]
-        return {"deleted": ids}
+            try:
+                self.delete_task(task_id)
+            except HTTPException as exc:
+                failed[task_id] = str(exc.detail)
+            else:
+                deleted.append(task_id)
+        return {"deleted": deleted, **({"failed": failed} if failed else {})}
 
     def delete_job(self, job_id: str) -> dict[str, list[str]]:
-        compiler = self.runtime.compiler
-        if compiler is None or job_id in self.hidden_job_ids:
+        job = self._visible_jobs().get(job_id)
+        if job is None:
             raise HTTPException(404, "Unknown Web compilation record")
-        try:
-            job = compiler.get_job(job_id)
-        except KeyError as exc:
-            raise HTTPException(404, "Unknown Web compilation record") from exc
-        if job.status in ACTIVE or job.finished_at is None:
+        if job["status"] in ACTIVE or job.get("finished_at") is None:
             raise HTTPException(409, "Only finished compilation records can be deleted")
+        try:
+            self.job_store.delete(job_id)
+        except (OSError, ValueError) as exc:
+            raise HTTPException(409, f"Unable to remove compilation history: {exc}") from exc
+        self.archived_jobs.pop(job_id, None)
         self.hidden_job_ids.add(job_id)
         return {"deleted": [job_id]}
 
     def clear_jobs(self) -> dict[str, list[str]]:
-        compiler = self.runtime.compiler
-        jobs = compiler.list_jobs() if compiler is not None else []
-        ids = [job.job_id for job in jobs if job.status not in ACTIVE
-               and job.finished_at is not None and job.job_id not in self.hidden_job_ids]
-        self.hidden_job_ids.update(ids)
-        return {"deleted": ids}
+        ids = [job_id for job_id, job in self._visible_jobs().items()
+               if job["status"] not in ACTIVE and job.get("finished_at") is not None]
+        deleted, failed = [], {}
+        for job_id in ids:
+            try:
+                self.delete_job(job_id)
+            except HTTPException as exc:
+                failed[job_id] = str(exc.detail)
+            else:
+                deleted.append(job_id)
+        return {"deleted": deleted, **({"failed": failed} if failed else {})}
 
     def state(self) -> dict[str, Any]:
         compiler = self.runtime.compiler
-        jobs = compiler.list_jobs() if compiler is not None else []
-        # Preserve all pending jobs even if the terminal history is truncated.
-        pending = [job for job in jobs if job.status in ("queued", "running")]
-        terminal = [job for job in jobs if job.status not in ("queued", "running")
-                    and job.job_id not in self.hidden_job_ids][-HISTORY_LIMIT:]
+        jobs = sorted(self._visible_jobs().values(), key=lambda job: job["created_at"], reverse=True)
+        # Never hide an active job; keep the existing recent-terminal UI limit.
+        pending = [job for job in jobs if job["status"] in ACTIVE]
+        terminal = [job for job in jobs if job["status"] not in ACTIVE][:HISTORY_LIMIT]
         return {
             "mode": self.mode, "device_serial": self.device_serial,
             "explorer_enabled": self.runtime.explorer is not None,
@@ -248,9 +346,7 @@ class ApplicationController:
             "active_task_id": self.active_id,
             "benchmark": self.benchmark.state(),
             "tasks": [record.snapshot() for record in reversed(self.records.values())],
-            "jobs": [json_safe(job.to_dict()) for job in sorted(
-                pending + terminal, key=lambda item: item.created_at, reverse=True
-            )],
+            "jobs": sorted(pending + terminal, key=lambda job: job["created_at"], reverse=True),
         }
 
     def library_list(self) -> dict[str, Any]:
@@ -299,6 +395,8 @@ class ApplicationController:
             # Web server shutdown must not wait indefinitely for model requests.
             await self.runtime.close(drain=False)
         finally:
+            if self.runtime.compiler is not None:
+                self.runtime.compiler.remove_listener(self._remember_job)
             try:
                 self.runtime.library.export_library()
             except Exception:
@@ -308,7 +406,8 @@ class ApplicationController:
 def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
                device_serial: str = "emulator-5554", mode: str = "live",
                benchmark_factory: Callable[[], Any] | None = None,
-               benchmark_report_dir: Path | None = None) -> FastAPI:
+               benchmark_report_dir: Path | None = None,
+               history_dir: Path | None = None) -> FastAPI:
     """Construct one local ASGI app; the runtime is created on its lifespan loop."""
     if mode not in ("live", "demo"):
         raise ValueError("mode must be live or demo")
@@ -333,7 +432,8 @@ def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
                     logger.exception("AndroidWorld catalog initialization failed")
             controller = ApplicationController(runtime_factory(), device_serial, mode, backend,
                                                benchmark_reason=reason,
-                                               benchmark_report_dir=benchmark_report_dir)
+                                               benchmark_report_dir=benchmark_report_dir,
+                                               history_dir=history_dir)
             app.state.controller = controller
             try:
                 yield

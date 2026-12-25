@@ -42,7 +42,10 @@ class WorkflowCorrector:
         memory = loader.load_memory()
         workflow = loader.load_action_examples(trajectory["events"])
         logger.debug(f"Loaded {len(workflow)} action examples")
-        if not workflow:
+        completion = next((event for event in reversed(trajectory["events"])
+                           if event.get("type") == "ManagerPlanDetailsEvent"), {})
+        # A read-only recovery can succeed without another GUI action.
+        if not workflow and completion.get("success") is not True:
             logger.warning(f"No actions found in trajectory: {trajectory_path}")
             return None
 
@@ -58,8 +61,6 @@ class WorkflowCorrector:
         # A correction can start at the failure point, not the original start.
         # Only replace the postcondition with a usable observation from a
         # trajectory that explicitly reports successful completion.
-        completion = next((event for event in reversed(trajectory["events"])
-                           if event.get("type") == "ManagerPlanDetailsEvent"), {})
         postcondition = aep.condition.postcondition
         if completion.get("success") is True:
             observed = loader.load_boundary_conditions()
@@ -79,6 +80,9 @@ class WorkflowCorrector:
             plan=corrected_metadata["plan"],
             script_path=f"{name}/{name}.py",
         )
+
+        # Reuse the same transient locator evidence as initial compilation.
+        corrected_aep._script_ui_elements = getattr(loader, "script_ui_elements", None)
 
         logger.debug(
             f"Corrected workflow aep '{corrected_aep.name}' "

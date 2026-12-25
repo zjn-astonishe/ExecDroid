@@ -57,9 +57,20 @@ class ScriptCorrector:
         memory = loader.load_memory()
         
         try:
-            results = memory.get("results", {})
+            results = memory.get("results")
+            results = results if isinstance(results, dict) else {}
+            context = results.get("context")
+            context = context if isinstance(context, dict) else {}
+            observed = memory.get("failure_observation")
+            if isinstance(observed, dict) and observed.get("ui_state"):
+                failure_state = {"source": "fresh_before_recovery", "state": observed}
+            else:
+                failure_state = {
+                    "source": "last_observed_may_be_stale",
+                    "state": context.get("device_state", []),
+                }
             system_prompt = SCRIPT_CORRECTION_PROMPT
-            user_prompt = json.dumps({
+            payload = {
                 "task_description": memory.get("query", ""),
                 "function_specification": function_specification(aep),
                 "original_script": memory.get("aep_code", ""),
@@ -68,8 +79,13 @@ class ScriptCorrector:
                 "successful_actions": results.get("successful_actions", []),
                 "failed_actions": results.get("failed_action", []),
                 "corrective_actions": aep.action_examples,
-                "device_state_at_failure": results.get("context", {}).get("device_state", []),
-            }, ensure_ascii=False)
+                "device_state_at_failure": failure_state,
+            }
+            # Use exactly the trajectory-derived locators supplied by normal compilation.
+            locators = getattr(aep, "_script_ui_elements", None)
+            if locators:
+                payload["available_ui_elements"] = locators
+            user_prompt = json.dumps(payload, ensure_ascii=False)
 
             logger.debug("Requesting script correction from LLM")
             response = await self.client.chat.completions.create(

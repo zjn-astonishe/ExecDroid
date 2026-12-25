@@ -1,8 +1,8 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const pages = {home: "任务", history: "历史", library: "AEP 库", benchmark: "Benchmark", logs: "运行日志", device: "设备与设置"};
-const taskLabels = {queued: "等待执行", running: "执行中", cancelling: "正在取消", succeeded: "任务成功", failed: "任务失败", cancelled: "已取消"};
-const jobLabels = {queued: "排队中", running: "编译中", succeeded: "已发布", failed: "编译失败", skipped: "已跳过", cancelled: "已取消"};
+const taskLabels = {queued: "等待执行", running: "执行中", cancelling: "正在取消", succeeded: "任务成功", failed: "任务失败", cancelled: "已取消", interrupted: "服务重启中断"};
+const jobLabels = {queued: "排队中", running: "编译中", succeeded: "已发布", failed: "编译失败", skipped: "已跳过", cancelled: "已取消", interrupted: "服务重启中断"};
 const routeLabels = {aep: "AEP 复用", exploration: "探索新任务", recovery: "失败恢复", none: "未进入执行"};
 const active = new Set(["queued", "running", "cancelling"]);
 const working = new Set(["queued", "running", "cancelling"]);
@@ -20,7 +20,7 @@ function node(tag, className, value) {
 }
 function setText(id, value) { $(id).textContent = value; }
 function tone(status) {
-  return status === "succeeded" ? "good" : status === "failed" ? "bad" : working.has(status) ? "work" : "";
+  return status === "succeeded" ? "good" : ["failed", "interrupted"].includes(status) ? "bad" : working.has(status) ? "work" : "";
 }
 function badge(label, type = "") { return node("span", "badge " + type, label); }
 function timestamp(value) {
@@ -301,7 +301,7 @@ async function deleteRecords(path, prompt, applyDeleted, {allowReport = false} =
     if (options.clear_logs && response.deleted.length) window.onLogsPruned?.();
     const failures = Object.entries(response.failed || {});
     if (failures.length) {
-      showAlert("部分 JSON 报告删除失败，相关记录已保留：" + failures
+      showAlert("部分历史记录删除失败，相关记录已保留：" + failures
         .map(([id, message]) => id.slice(0, 8) + " · " + message).join("；"));
     }
   } catch (error) {
