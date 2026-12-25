@@ -6,6 +6,7 @@ Supports:
 - Dynamic workflows that depend on runtime data
 """
 
+import asyncio
 import time
 import logging
 import importlib.util
@@ -75,15 +76,14 @@ class AEPExecutor:
             )
 
         try:
-            device_state = await self._get_condition_state()
+            device_state, precondition_result = await self._observe_condition(
+                aep.condition.precondition, "Precondition"
+            )
         except Exception as exc:
             logger.exception("Failed to capture initial device state")
             return finish_failure(f"Initial state capture failed: {exc}")
 
         context.device_state = device_state["ui_state"]
-        precondition_result = self._resolve_condition(
-            aep.condition.precondition, device_state
-        )
         if not precondition_result["success"]:
             return finish_failure(
                 f"Precondition check failed: {precondition_result['error']}"
@@ -102,15 +102,14 @@ class AEPExecutor:
         # Never mask a generator failure with a postcondition result.
         if self.execution_history[-1].success and aep.condition.postcondition is not None:
             try:
-                device_state = await self._get_condition_state()
+                device_state, postcondition_result = await self._observe_condition(
+                    aep.condition.postcondition, "Postcondition"
+                )
             except Exception as exc:
                 logger.exception("Failed to capture final device state")
                 return finish_failure(f"Final state capture failed: {exc}")
 
             context.device_state = device_state["ui_state"]
-            postcondition_result = self._resolve_condition(
-                aep.condition.postcondition, device_state
-            )
             if not postcondition_result["success"]:
                 return finish_failure(
                     f"Postcondition check failed: {postcondition_result['error']}"
@@ -140,9 +139,27 @@ class AEPExecutor:
             "ui_state": tree,
         }
 
+    async def _observe_condition(
+        self, condition: Optional[ScreenCondition], phase: str
+    ) -> tuple[Dict[str, Any], Dict[str, Any]]:
+        """Allow a transitioning screen to settle; never repeat AEP actions.
+
+        Device.get_state already retries capture failures. Only re-observe
+        valid snapshots that did not satisfy the condition.
+        """
+        max_attempts = 3
+        for attempt in range(1, max_attempts + 1):
+            device_state = await self._get_condition_state()
+            result = self._resolve_condition(condition, device_state)
+            if result["success"] or attempt == max_attempts:
+                return device_state, result
+            logger.info("%s not satisfied (%d/%d); observing again",
+                        phase, attempt, max_attempts)
+            await asyncio.sleep(0.8)
+
     def _resolve_condition(
         self,
-        condition: ScreenCondition,
+        condition: Optional[ScreenCondition],
         device_state: Dict[str, Any],
     ) -> Dict[str, Any]:
         """Check if a condition is satisfied."""
@@ -251,10 +268,6 @@ class AEPExecutor:
                         record(False, "Generator return_values must be a JSON answer", None, started)
                         break
                     error = return_values.get("error") if isinstance(return_values, dict) else None
-                    # Preserve the existing contract: an unhandled final action
-                    # failure is a task failure even if the generator returns {}.
-                    if not error and result_to_send is not None and not result_to_send["success"]:
-                        error = result_to_send["error"] or "Final action failed"
                     record(not bool(error), str(error) if error else None,
                            return_values, started)
                     break

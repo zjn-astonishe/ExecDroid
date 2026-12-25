@@ -259,11 +259,6 @@ class AndroidWorldEvaluator:
             if hasattr(task_instance, 'get_evaluation_details'):
                 details.update(task_instance.get_evaluation_details(env))
             
-            # Get current screen state
-            if hasattr(env, 'get_state'):
-                state = env.get_state()
-                details['final_screen_elements'] = len(state.ui_elements) if hasattr(state, 'ui_elements') else 0
-            
             # Get task-specific metrics if available
             if hasattr(task_instance, 'complexity'):
                 details['task_complexity'] = task_instance.complexity

@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from execdroid.core.condition_matching import anchor_summary, compare_ui_structure
+
 logger = logging.getLogger("execdroid.condition")
 
 
@@ -165,9 +167,18 @@ class ScreenCondition:
             similarity_computer=None,
         ) -> bool:
         """Check if the screen condition is satisfied given the current device state."""
-        if self.package_name and device_state.get("package_name") != self.package_name:
+        logger.info(f"device_state: {device_state}")
+        if device_state is None:
+            logger.info("Condition check failed: device state is None")
             return False
-        if self.activity_name and device_state.get("activity_name") != self.activity_name:
+        if self.package_name and device_state.get("package_name") != self.package_name:
+            logger.info("Condition package mismatch: expected=%s actual=%s",
+                        self.package_name, device_state.get("package_name"))
+            return False
+        current_activity = device_state.get("activity_name")
+        if self.activity_name and current_activity and current_activity != self.activity_name:
+            logger.info("Condition activity mismatch: expected=%s actual=%s",
+                        self.activity_name, current_activity)
             return False
         
         if not self.ui_state:
@@ -181,8 +192,27 @@ class ScreenCondition:
         if not isinstance(tree, list) or not tree or not all(
                 isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
                 for value in dimensions):
+            logger.info("Condition state unavailable or screen dimensions invalid")
             return False
 
+        reference = [element.to_ui_element() for element in self.ui_state]
+        current = [UICondition.from_ui_element(element).to_ui_element() for element in tree]
+        match = compare_ui_structure(reference, current)
+        logger.info("Condition structure similarity: %.3f (threshold %.3f), "
+                    "matched=%d/%d, unexpected=%d, state_conflicts=%d",
+                    match.score, similarity_threshold, match.matched_count,
+                    match.reference_count, len(match.unexpected), len(match.state_conflicts))
+        logger.debug("Condition missing=%s unexpected=%s state_conflicts=%s",
+                     anchor_summary(match.missing), anchor_summary(match.unexpected),
+                     anchor_summary(match.state_conflicts))
+        if (not match.reference_count or not match.matched_count
+                or match.state_conflicts or match.score < similarity_threshold):
+            return False
+        if match.reference_count >= 2:
+            return True
+
+        # A single anchor offers too little structural evidence. Retain the
+        # original full-screen comparison as an additional check in this case.
         # Reuse the executor's existing similarity model when available.
         if similarity_computer is None:
             from execdroid.analysis.screen_similarity import ScreenSimilarityComputer
@@ -196,8 +226,8 @@ class ScreenCondition:
                 embedding_cache_size=embedding_cache_size,
             )
         sim = similarity_computer.calculate_ui_similarity(
-            ui_state1=[element.to_ui_element() for element in self.ui_state],
-            ui_state2=[UICondition.from_ui_element(element).to_ui_element() for element in tree],
+            ui_state1=reference,
+            ui_state2=current,
             screen_width1=self.screen_width,
             screen_height1=self.screen_height,
             screen_width2=device_state["screen_width"],

@@ -167,9 +167,9 @@ async def setup_portal(path=None, device=None, debug=False, overlay_visible=Fals
     logger.info("Installing/configuring bundled Portal on %s", device)
     # Preserve installed data (unlike the legacy uninstall/reinstall loop).
     await asyncio.wait_for(device_obj.install(str(apk), uninstall=False, flags=["-r", "-g"], silent=not debug), timeout=120)
-    await asyncio.sleep(1)
+    await asyncio.sleep(2)
     await enable_portal_accessibility(device_obj)
     logger.info("Portal accessibility configuration completed")
     await toggle_overlay(device_obj, visible=overlay_visible, debug=debug)
     await device_obj.shell("input keyevent KEYCODE_HOME")
-    await asyncio.sleep(1)
+    await asyncio.sleep(2)

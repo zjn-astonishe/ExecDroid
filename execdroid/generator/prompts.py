@@ -198,6 +198,25 @@ ACTION SEMANTICS
   recorded device coordinate convention. duration is seconds; default 1.0.
   Reuse observed swipe geometry/direction instead of guessing new coordinates.
 - wait: duration in seconds. Use only for a justified delay, not every step.
+
+READ VALUE FORMAT
+- A successful read returns value as a list of strings, one per matched element.
+  For content_type=text, the UI formatter joins nonempty text and content
+  description with "|", or uses the sole nonempty field ("" if both are empty).
+  Read prepends a nonempty hint followed by "|". For content_type=picture,
+  the read value is OCR text, also potentially prefixed with a hint.
+- Examples of individual text read values: "Alice", "Alice|Alice",
+  "Name|Alice", "Name|Alice|Contact name", "Name|", and "".
+  The separator is literal; fields may repeat, be absent, or contain "|"
+  themselves. Do not assume a fixed number of fields or fixed positions.
+- Preserve the original text read value when using it as the content locator
+  of the same UI element. Do not treat OCR output as an exact text locator.
+- For comparisons, calculations and return values, extract the relevant data
+  using the task semantics and observed UI evidence. Do not blindly split on
+  "|" and take the first or last component, or count each component as a record.
+  Preserve legitimate delimiters in user data. For example, "15.99|15.99" may
+  represent one displayed amount; extract and validate it before numeric
+  conversion. An empty text value is not itself a failed read.
 """
 
 SCRIPT_RULES = """MANDATORY PROGRAM CONTRACT
@@ -236,8 +255,10 @@ RETURN CONTRACT
   text list or 0 for a count). Never substitute empty results for failed reads.
 - Unrecovered failure: return {"return_values": {"error": "meaningful reason"}}.
 
-Do not conceal failed required actions or fabricate results. An unhandled
-final failed action is also treated as failure by the executor.
+Do not conceal failed required actions or fabricate results. The executor
+reports action failures to the program, which determines whether they are
+recoverable, normal termination conditions, or task failures. Return an
+explicit error for unrecovered required failures.
 Use Python types and metadata-consistent defaults, not mutable defaults.
 Only deterministic local computation and standard-library helpers are allowed;
 no model calls, network, filesystem, ADB, subprocesses or direct device APIs.
