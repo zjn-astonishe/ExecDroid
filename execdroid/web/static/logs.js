@@ -20,13 +20,13 @@
 
   function updateStatus() {
     const shown = output.querySelectorAll(".log-entry").length;
-    const parts = ["当前显示 " + shown + " 条"];
-    if (capacity) parts.push("服务端最多缓存 " + capacity + " 条");
-    if (omitted) parts.push("另有 " + omitted + " 条未展示；导出以当前缓存为准");
-    if (evicted) parts.push("会话中已有 " + evicted + " 条被轮转移除");
-    if (gap) parts.push("部分未读取日志已超出缓存范围");
+    const parts = [msg("当前显示 {0} 条", shown)];
+    if (capacity) parts.push(msg("服务端最多缓存 {0} 条", capacity));
+    if (omitted) parts.push(msg("另有 {0} 条未展示；导出以当前缓存为准", omitted));
+    if (evicted) parts.push(msg("会话中已有 {0} 条被轮转移除", evicted));
+    if (gap) parts.push(msg("部分未读取日志已超出缓存范围"));
     if (notice) parts.push(notice);
-    setText("logStatus", parts.join(" · "));
+    setText("logStatus", i18n.join(parts, " · "));
   }
 
   function updateFields() {
@@ -54,17 +54,17 @@
     $("logExport").hidden = !ready;
     $("logExport").href = "/api/logs/export?" + filters.toString();
     $("logRefresh").disabled = !ready;
-    empty(ready ? "正在读取日志…" : "填写关联 ID 后筛选日志");
+    empty(ready ? msg("正在读取日志…") : msg("填写关联 ID 后筛选日志"));
     updateStatus();
     if (ready) void refresh(true);
-    else setConnection("等待筛选");
+    else setConnection(msg("等待筛选"));
   }
 
   function logRow(item) {
     const entry = node("article", "log-entry");
     const meta = node("div", "log-meta");
-    const time = node("time", "log-time", new Date(item.timestamp * 1000).toLocaleTimeString("zh-CN", {hour12: false}));
-    time.title = timestamp(item.timestamp);
+    const time = node("time", "log-time", i18n.date(item.timestamp, true));
+    i18n.attr(time, "title", timestamp(item.timestamp));
     const severity = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"].includes(item.level) ? item.level : "OTHER";
     meta.append(time, node("span", "log-level log-level-" + severity.toLowerCase(), item.level),
       node("span", "log-module", item.module));
@@ -102,7 +102,7 @@
         output.replaceChildren();
         gap = false;
         omitted = 0;
-        notice = result.reset_reason === "purge" ? "关联日志缓存已清理" : "服务已重启，显示新会话日志";
+        notice = result.reset_reason === "purge" ? msg("关联日志缓存已清理") : msg("服务已重启，显示新会话日志");
       }
       cursor = result.next_cursor;
       streamId = result.stream_id;
@@ -122,15 +122,15 @@
         }
         if ($("logFollow").checked) output.scrollTop = output.scrollHeight;
       } else if (!output.querySelector(".log-entry")) {
-        empty("暂无匹配的日志；DEBUG 日志需使用 --log-level DEBUG 启动服务");
+        empty(msg("暂无匹配的日志；DEBUG 日志需使用 --log-level DEBUG 启动服务"));
       }
-      setConnection(paused ? "已暂停" : "实时更新", paused ? "" : "good");
+      setConnection(paused ? msg("已暂停") : msg("实时更新"), paused ? "" : "good");
       updateStatus();
       more = result.has_more;
     } catch (error) {
       if (token !== generation) return;
-      setConnection("连接失败", "bad");
-      setText("logStatus", "日志读取失败：" + error.message);
+      setConnection(msg("连接失败"), "bad");
+      setText("logStatus", msg("日志读取失败：{0}", errorMessage(error)));
     } finally {
       if (inFlight === token) inFlight = null;
       if (more && !paused && token === generation) window.setTimeout(() => refresh(), 0);
@@ -151,8 +151,8 @@
   $("logPause").addEventListener("click", () => {
     paused = !paused;
     $("logPause").setAttribute("aria-pressed", String(paused));
-    setText("logPause", paused ? "继续" : "暂停");
-    if (paused) setConnection("已暂停");
+    setText("logPause", paused ? msg("继续") : msg("暂停"));
+    if (paused) setConnection(msg("已暂停"));
     else void refresh(true);
   });
   $("logRefresh").addEventListener("click", () => refresh(true));
@@ -167,8 +167,8 @@
     cursor = streamId = cacheRevision = null;
     gap = false;
     omitted = evicted = capacity = 0;
-    notice = "关联日志缓存已清理";
-    empty(ready ? "等待刷新剩余日志…" : "填写关联 ID 后筛选日志");
+    notice = msg("关联日志缓存已清理");
+    empty(ready ? msg("等待刷新剩余日志…") : msg("填写关联 ID 后筛选日志"));
     updateStatus();
     if (ready && page === "logs") void refresh(true);
   };
@@ -180,7 +180,7 @@
     $("logLevel").value = "DEBUG";
     $("logModule").value = "";
     paused = false;
-    setText("logPause", "暂停");
+    setText("logPause", msg("暂停"));
     $("logPause").setAttribute("aria-pressed", "false");
     // Apply before navigating so no previous-filter request is launched.
     applyFilters();

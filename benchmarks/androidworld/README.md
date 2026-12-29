@@ -38,7 +38,7 @@ after installation. The alias is process-wide and does not update references
 held by modules that imported SQLite earlier. No upstream source changes are
 required. If a binary wheel is unavailable, use an FTS4-enabled SQLite build.
 
-### GUI Agent-only execution and manual compilation
+### GUI Agent-only execution and post-run compilation
 
 Select **GUI Agent only** on the Web Benchmark page, or use the CLI:
 
@@ -49,7 +49,29 @@ python -m benchmarks.androidworld.runner --task ContactsAddContact \
 
 This mode calls the configured Explorer directly without AEP retrieval, instantiation, execution or AEP-attempt statistics. AndroidWorld initialization and independent final evaluation remain identical to the default runner. Uncheck the supported-task filter in Web to explore other registered task templates. The Explorer must be configured and able to save trajectories.
 
-Benchmark runs never automatically compile. In Web, after a run has finished, use **编译** on an eligible case or **编译全部成功轨迹** to queue the asynchronous compiler. Eligibility requires both Explorer success and a positive AndroidWorld verdict, with a saved full exploration trajectory. Failed, unavailable and partial recovery trajectories are excluded. Compilation does not change benchmark scores or execution times, and existing AEP names are not overwritten. Manual compilation requires the Web compiler to be enabled (do not use `--no-auto-compile`); its status appears in the case and saved report. CLI runs save the trajectory path in their reports but do not enqueue compilation.
+In **AEP + GUI Agent** mode, an AEP that reports success does not trigger
+Explorer. A retrieval miss can lead to full exploration; a failed AEP can
+trigger recovery. AndroidWorld evaluates the final result independently and
+does not trigger another Explorer call.
+
+Benchmark runs never compile or evolve AEPs during evaluation. In Web, after a
+run has finished, use **内化** for a successful full exploration or **进化** for
+a successful AEP recovery. Separate batch actions (**内化全部成功探索** and
+**进化全部成功恢复**) queue all eligible cases of each kind. Both require runtime
+success, a positive AndroidWorld verdict and a saved trajectory. Recovery
+additionally requires `memory.json`, the failed AEP name and original version,
+and registered corrective evidence. The compiler skips stale versions; recovery
+traces are not used to generate new AEPs.
+
+The optional automatic internalization and evolution settings are off by
+default. When selected, the corresponding jobs are queued only after the entire
+batch completes normally. Failed or cancelled batches can still be inspected
+and individually passed cases submitted manually. Restored reports never
+automatically resume compilation. Compilation does not change benchmark scores
+or execution times. New AEPs do not overwrite existing names; correction
+updates the original AEP through version-checked publication. The Web compiler
+must be enabled (do not use `--no-auto-compile`); job status appears in the case
+and saved report. CLI runs save trajectory paths but do not enqueue compilation.
 
 The optional DroidRun baseline requires the patched checkout and both extras; see [DroidRun setup](../../integrations/droidrun/README.md). Configure `config/config.yaml` from `config/config.yaml.template` as described in that guide before running the baseline.
 

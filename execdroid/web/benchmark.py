@@ -5,6 +5,7 @@ import asyncio
 import logging
 import time
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -29,14 +30,18 @@ class BenchmarkRequest(BaseModel):
     seed: StrictInt = Field(default=43, ge=0, le=4294967295)
     enable_exploration: StrictBool = False
     gui_agent_only: StrictBool = False
+    auto_internalize: StrictBool = False
+    auto_evolve: StrictBool = False
     confirm_reset: StrictBool = False
 
 
 class BenchmarkCompileRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    # Omit task_id to compile every eligible case in this run.
+    # Omit task_id for a batch. Preserve the previous generate-only default;
+    # correction must be explicitly requested.
     task_id: StrictStr | None = None
+    kind: Literal["generate", "correct"] = "generate"
 
 
 class BenchmarkController:
@@ -74,6 +79,8 @@ class BenchmarkController:
                     repetitions=data["repetitions"], seed=data["seed"],
                     enable_exploration=bool(data.get("enable_exploration", False)),
                     gui_agent_only=bool(data.get("gui_agent_only", False)),
+                    auto_internalize=bool(data.get("auto_internalize", False)),
+                    auto_evolve=bool(data.get("auto_evolve", False)),
                     status=data["status"], phase="finished", created_at=data["created_at"],
                     finished_at=data["finished_at"], cases=data["cases"],
                     error=data.get("error"), current=None,
@@ -128,9 +135,16 @@ class BenchmarkController:
             raise HTTPException(422, f"At most {MAX_CASES} cases per run")
         if (request.enable_exploration or request.gui_agent_only) and self.runtime.explorer is None:
             raise HTTPException(422, "Explorer is not configured")
+        if (request.auto_internalize or request.auto_evolve) and self.runtime.compiler is None:
+            raise HTTPException(422, "Compilation is disabled")
+        if request.auto_internalize and not (request.enable_exploration or request.gui_agent_only):
+            raise HTTPException(422, "Automatic internalization requires an exploration-enabled mode")
+        if request.auto_evolve and (not request.enable_exploration or request.gui_agent_only):
+            raise HTTPException(422, "Automatic evolution requires AEP + GUI Agent mode")
         run = BenchmarkRun(uuid4().hex, request.family, list(request.tasks), request.repetitions,
                            request.seed, request.enable_exploration,
-                           gui_agent_only=request.gui_agent_only)
+                           gui_agent_only=request.gui_agent_only,
+                           auto_internalize=request.auto_internalize, auto_evolve=request.auto_evolve)
         self.runs[run.run_id] = run
         while self.report_dir is None and len(self.runs) > MAX_RUNS:
             oldest = next((key for key, item in self.runs.items()
@@ -220,6 +234,11 @@ class BenchmarkController:
         run.finish()
         try:
             self._save_report(run)
+            # The entire batch (including teardown, cleanup and statistics
+            # export) is finished. Never change the library during its evaluation.
+            # Restoring a report does not call this completion hook.
+            if run.status == "completed" and not self.closing:
+                self._queue_automatic_compilation(run)
         finally:
             if self.active_id == run.run_id:
                 self.active_id = None
@@ -245,7 +264,20 @@ class BenchmarkController:
         if self.runs.get(run.run_id) is run and run.finished_at is not None:
             self._save_report(run)
 
-    def compile(self, run_id, task_id=None):
+    def _queue_automatic_compilation(self, run):
+        compiler = self.runtime.compiler
+        if compiler is None or not (run.auto_internalize or run.auto_evolve):
+            return
+        changed = lambda: self._compilation_changed(run)
+        # Explicit opt-in per batch. Incomplete/cancelled batches remain
+        # available for manual submission of their individually passed cases.
+        if run.auto_internalize:
+            submit_successful_cases(compiler, run, kind="generate", on_change=changed)
+        if run.auto_evolve:
+            submit_successful_cases(compiler, run, kind="correct", on_change=changed)
+        changed()
+
+    def compile(self, run_id, task_id=None, *, kind="generate"):
         run = self.get(run_id)
         if self.closing or self.active_id is not None or self.foreground_busy() or run.finished_at is None:
             raise HTTPException(409, "Finish foreground execution before compiling benchmark trajectories")
@@ -257,20 +289,20 @@ class BenchmarkController:
             case = next((case for case in run.cases if case["task_id"] == task_id), None)
             if case is None:
                 raise HTTPException(404, "Unknown benchmark case")
-            if not can_compile(case):
-                raise HTTPException(409, "No eligible verified GUI Agent trajectory for this case")
+            if not can_compile(case, kind=kind):
+                raise HTTPException(409, "No eligible verified exploration or recovery trajectory for this case")
             try:
-                jobs = [submit_case_compilation(compiler, run, case, on_change=changed)]
+                jobs = [submit_case_compilation(compiler, run, case, kind=kind, on_change=changed)]
             except Exception as exc:
                 logger.exception("Unable to enqueue benchmark compilation")
                 case["compilation_error"] = str(exc)
                 changed()
                 raise HTTPException(409, f"Unable to enqueue compilation: {exc}") from exc
         else:
-            jobs = submit_successful_cases(compiler, run, on_change=changed)
+            jobs = submit_successful_cases(compiler, run, kind=kind, on_change=changed)
             changed()
             if not jobs:
-                raise HTTPException(409, "No eligible verified GUI Agent trajectories queued")
+                raise HTTPException(409, "No eligible verified exploration or recovery trajectories queued")
         return {"job_ids": jobs, "run": run.snapshot(detail=True)}
 
     async def _execute(self, run):

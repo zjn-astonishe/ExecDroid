@@ -396,7 +396,7 @@ index 784c52c22e76c414d5c0eff748ed74849cc1e384..d24b2d7bd4602b2a5248847c5fea9fcf
  
  class ManagerPlanDetailsEvent(Event):
 diff --git a/droidrun/agent/manager/manager_agent.py b/droidrun/agent/manager/manager_agent.py
-index d35abdfa57cf16a9b5469da2c763f2dd18b11813..770875ff497e9ee0268a440185a61dd3be0a3c1f 100644
+index d35abdfa57cf16a9b5469da2c763f2dd18b11813..d1c5b8fc48f42a710e566f8c3220cb03312ae052 100644
 --- a/droidrun/agent/manager/manager_agent.py
 +++ b/droidrun/agent/manager/manager_agent.py
 @@ -43,6 +43,7 @@ from droidrun.app_cards.providers import (
@@ -423,7 +423,26 @@ index d35abdfa57cf16a9b5469da2c763f2dd18b11813..770875ff497e9ee0268a440185a61dd3
  
          # Add accumulated message history (deep copy to avoid mutation)
          messages.extend(copy.deepcopy(self.shared_state.message_history))
-@@ -330,7 +333,7 @@ class ManagerAgent(Workflow):
+@@ -319,8 +322,16 @@ class ManagerAgent(Workflow):
+                 )
+             elif not parsed["plan"]:
+                 error_message = (
+-                    "You must provide a plan to complete the task. "
+-                    "Please provide a plan with the correct format."
++                    "Your response does not follow the required format. "
++                    "If the task is not complete, return a <plan>...</plan> "
++                    "with the remaining actions. "
++                    "If the task is complete, return the final result inside "
++                    '<request_accomplished success="true">...</request_accomplished>. '
++                    "If the task cannot be completed, explain why inside "
++                    '<request_accomplished success="false">...</request_accomplished>. '
++                    "Use only one of <plan> or <request_accomplished>. "
++                    "Keep the requested answer format inside the completion tag. "
++                    "Correct the response format without repeating completed actions."
+                 )
+             else:
+                 break  # Valid: plan without answer
+@@ -330,7 +341,7 @@ class ManagerAgent(Workflow):
                  logger.warning(
                      f"Manager response invalid (retry {retry_count}/{max_retries}): {error_message}"
                  )
@@ -432,7 +451,7 @@ index d35abdfa57cf16a9b5469da2c763f2dd18b11813..770875ff497e9ee0268a440185a61dd3
                  # Build retry messages
                  retry_messages = messages + [
                      {"role": "assistant", "content": [{"text": output}]},
-@@ -375,15 +378,22 @@ class ManagerAgent(Workflow):
+@@ -375,15 +386,22 @@ class ManagerAgent(Workflow):
          self.shared_state.focused_text = focused_text
          self.shared_state.a11y_tree = a11y_tree
          self.shared_state.phone_state = phone_state
@@ -456,7 +475,7 @@ index d35abdfa57cf16a9b5469da2c763f2dd18b11813..770875ff497e9ee0268a440185a61dd3
  
          # Load app card
          if self.app_card_config.enabled:
-@@ -432,7 +442,8 @@ class ManagerAgent(Workflow):
+@@ -432,7 +450,8 @@ class ManagerAgent(Workflow):
  
          # Detect text manipulation mode
          focused_text_clean = focused_text.replace("'", "").strip()
@@ -466,7 +485,7 @@ index d35abdfa57cf16a9b5469da2c763f2dd18b11813..770875ff497e9ee0268a440185a61dd3
  
          # Store for next step
          self.shared_state.has_text_to_modify = has_text_to_modify
-@@ -460,20 +471,24 @@ class ManagerAgent(Workflow):
+@@ -460,20 +479,24 @@ class ManagerAgent(Workflow):
  
          # Build system prompt
          system_prompt = await self._build_system_prompt(has_text_to_modify)
@@ -492,7 +511,7 @@ index d35abdfa57cf16a9b5469da2c763f2dd18b11813..770875ff497e9ee0268a440185a61dd3
              output = response.message.content
          except Exception as e:
              logger.error(f"LLM call failed: {e}")
-@@ -488,7 +503,7 @@ class ManagerAgent(Workflow):
+@@ -488,7 +511,7 @@ class ManagerAgent(Workflow):
  
          output = await self._validate_and_retry(messages, output)
  

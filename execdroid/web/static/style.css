@@ -834,3 +834,58 @@ p {
   white-space: normal;
 }
 .record-dialog .record-tools { margin-top: 20px; }
+
+/* Keep the language selector accessible on both desktop and mobile. */
+.top {
+  flex-wrap: wrap;
+}
+
+.top-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+#interfaceLanguage {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+#interfaceLanguage:focus-visible {
+  outline: 3px solid #93c7a8;
+  outline-offset: 3px;
+}
+
+#benchmarkMode {
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media(max-width: 740px) {
+  html[lang="en"] .row, html[lang="en"] .benchmark-case {
+    flex-wrap: wrap;
+  }
+  html[lang="en"] .primary,
+  html[lang="en"] .secondary,
+  html[lang="en"] .danger-button,
+  html[lang="en"] .badge {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .top-tools {
+    margin-left: auto;
+  }
+  .top-tools .badge {
+    white-space: normal;
+  }
+}

@@ -567,7 +567,7 @@ def create_app(runtime_factory: Callable[[], ExecDroidRuntime], *,
 
     @app.post("/api/benchmark/runs/{run_id}/compile", status_code=202)
     async def compile_benchmark(run_id: str, config: BenchmarkCompileRequest, request: Request):
-        return controller(request).benchmark.compile(run_id, config.task_id)
+        return controller(request).benchmark.compile(run_id, config.task_id, kind=config.kind)
 
     @app.delete("/api/benchmark/runs/{run_id}")
     async def delete_benchmark(run_id: str, request: Request,

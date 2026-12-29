@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ExecDroid</title>
   <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/i18n.js" defer></script>
   <script src="/static/app.js" defer></script>
   <script src="/static/benchmark.js" defer></script>
   <script src="/static/logs.js" defer></script>
@@ -13,177 +14,186 @@
 <div class="shell">
   <aside class="sidebar">
     <div class="brand"><span class="logo">Ex</span><div><strong>ExecDroid</strong><small>Mobile automation</small></div></div>
-    <nav aria-label="应用导航">
-      <button data-page="home" class="selected" aria-current="page"><span class="nav-icon">⌂</span>任务</button>
-      <button data-page="history"><span class="nav-icon">◷</span>历史</button>
-      <button data-page="library"><span class="nav-icon">▤</span>AEP 库</button>
+    <nav aria-label="应用导航" data-i18n-aria-label="应用导航">
+      <button data-page="home" class="selected" aria-current="page"><span class="nav-icon">⌂</span><span data-i18n="任务">任务</span></button>
+      <button data-page="history"><span class="nav-icon">◷</span><span data-i18n="历史">历史</span></button>
+      <button data-page="library"><span class="nav-icon">▤</span><span data-i18n="AEP 库">AEP 库</span></button>
       <button data-page="benchmark"><span class="nav-icon">◉</span>Benchmark</button>
-      <button data-page="logs"><span class="nav-icon">≡</span>运行日志</button>
-      <button data-page="device"><span class="nav-icon">⚙</span>设备与设置</button>
+      <button data-page="logs"><span class="nav-icon">≡</span><span data-i18n="运行日志">运行日志</span></button>
+      <button data-page="device"><span class="nav-icon">⚙</span><span data-i18n="设备与设置">设备与设置</span></button>
     </nav>
-    <div class="sidebar-footer"><span class="indicator" id="sideIndicator"></span><strong id="sideDevice">等待后端</strong><small id="sideMode">正在连接</small></div>
+    <div class="sidebar-footer"><span class="indicator" id="sideIndicator"></span><strong id="sideDevice" data-i18n="等待后端">等待后端</strong><small id="sideMode" data-i18n="正在连接">正在连接</small></div>
   </aside>
   <main>
     <header class="top">
-      <strong id="pageTitle">任务</strong>
-      <span class="badge" id="connection" role="status">正在连接 Runtime</span>
+      <strong id="pageTitle" data-i18n="任务">任务</strong>
+      <div class="top-tools">
+        <span class="badge" id="connection" role="status" data-i18n="正在连接 Runtime">正在连接 Runtime</span>
+        <select id="interfaceLanguage" aria-label="界面语言" data-i18n-aria-label="界面语言">
+          <option value="zh-CN" lang="zh-CN">中文</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </div>
     </header>
     <div id="alert" class="alert" role="alert" hidden></div>
     <section id="home" class="page">
-      <h1>今天需要完成什么？</h1>
-      <p class="intro">描述手机任务，复用已有 AEP，或探索新的操作路径。</p>
+      <h1 data-i18n="今天需要完成什么？">今天需要完成什么？</h1>
+      <p class="intro" data-i18n="描述手机任务，复用已有 AEP，或探索新的操作路径。">描述手机任务，复用已有 AEP，或探索新的操作路径。</p>
       <form id="taskForm" class="card composer">
-        <label for="query" class="muted">任务描述</label>
-        <textarea id="query" maxlength="8000" required placeholder="例如：在日历中添加明天下午 3 点的组会提醒"></textarea>
+        <label for="query" class="muted" data-i18n="任务描述">任务描述</label>
+        <textarea id="query" maxlength="8000" required placeholder="例如：在日历中添加明天下午 3 点的组会提醒" data-i18n-placeholder="例如：在日历中添加明天下午 3 点的组会提醒"></textarea>
         <div class="composer-footer">
-          <label class="checkbox"><input id="allowExplore" type="checkbox" checked> 允许探索与恢复</label>
-          <button id="run" class="primary" type="submit" disabled>执行任务 <span aria-hidden="true">↗</span></button>
+          <label class="checkbox"><input id="allowExplore" type="checkbox" checked> <span data-i18n="允许探索与恢复">允许探索与恢复</span></label>
+          <button id="run" class="primary" type="submit" disabled><span data-i18n="执行任务">执行任务</span> <span aria-hidden="true">↗</span></button>
         </div>
       </form>
-      <div class="examples" aria-label="示例任务">
-        <button data-query="在日历中添加明天下午 3 点的组会提醒">添加日历事件</button>
-        <button data-query="整理手机里的待办清单并导出">探索新任务</button>
-        <button data-query="创建联系人 Alice，电话号码 12345678">创建联系人</button>
+      <div class="examples" aria-label="示例任务" data-i18n-aria-label="示例任务">
+        <button data-query="在日历中添加明天下午 3 点的组会提醒" data-i18n="添加日历事件">添加日历事件</button>
+        <button data-query="整理手机里的待办清单并导出" data-i18n="探索新任务">探索新任务</button>
+        <button data-query="创建联系人 Alice，电话号码 12345678" data-i18n="创建联系人">创建联系人</button>
       </div>
       <div class="card task-card">
-        <div class="row"><h2>执行进度</h2><span id="taskState" class="badge">等待任务</span></div>
-        <div id="taskQuery" class="muted empty-task">提交任务后，在此查看执行路径。</div>
+        <div class="row"><h2 data-i18n="执行进度">执行进度</h2><span id="taskState" class="badge" data-i18n="等待任务">等待任务</span></div>
+        <div id="taskQuery" class="muted empty-task" data-i18n="提交任务后，在此查看执行路径。">提交任务后，在此查看执行路径。</div>
         <div id="phases" class="phases" aria-live="polite"></div>
         <div id="result" class="result" hidden></div>
-        <div class="row task-actions"><button class="danger-button" id="cancel" hidden>取消任务</button><button class="secondary" id="showEvents" hidden>查看运行事件</button><button class="secondary" id="showTaskLogs" hidden>查看日志</button></div>
-        <div id="eventPanel" hidden><h3>运行事件</h3><ol class="event-list" id="events"></ol></div>
+        <div class="row task-actions"><button class="danger-button" id="cancel" hidden data-i18n="取消任务">取消任务</button><button class="secondary" id="showEvents" hidden data-i18n="查看运行事件">查看运行事件</button><button class="secondary" id="showTaskLogs" hidden data-i18n="查看日志">查看日志</button></div>
+        <div id="eventPanel" hidden><h3 data-i18n="运行事件">运行事件</h3><ol class="event-list" id="events"></ol></div>
       </div>
       <div class="card">
-        <div class="row record-heading"><h2>后台编译</h2><div class="record-tools"><span id="jobCount" class="badge">0 项进行中</span><button id="clearJobs" class="secondary record-delete" type="button" disabled>清除已结束</button></div></div>
-        <div id="jobs" class="items"><p class="empty">暂无编译任务</p></div>
+        <div class="row record-heading"><h2 data-i18n="后台编译">后台编译</h2><div class="record-tools"><span id="jobCount" class="badge" data-i18n="0 项进行中">0 项进行中</span><button id="clearJobs" class="secondary record-delete" type="button" disabled data-i18n="清除已结束">清除已结束</button></div></div>
+        <div id="jobs" class="items"><p class="empty" data-i18n="暂无编译任务">暂无编译任务</p></div>
       </div>
       <p class="footnote" id="modeNotice"></p>
     </section>
     <section id="history" class="page" hidden>
-      <div class="row record-heading"><h1>任务历史</h1><button id="clearTasks" class="secondary record-delete" type="button" disabled>清除已结束</button></div>
-      <p class="intro">查看本次应用会话中的任务状态与执行路径。</p>
-      <div class="card items" id="historyList"><p class="empty">暂无任务记录</p></div>
+      <div class="row record-heading"><h1 data-i18n="任务历史">任务历史</h1><button id="clearTasks" class="secondary record-delete" type="button" disabled data-i18n="清除已结束">清除已结束</button></div>
+      <p class="intro" data-i18n="查看本次应用会话中的任务状态与执行路径。">查看本次应用会话中的任务状态与执行路径。</p>
+      <div class="card items" id="historyList"><p class="empty" data-i18n="暂无任务记录">暂无任务记录</p></div>
     </section>
     <section id="library" class="page" hidden>
-      <h1>AEP 库</h1><p class="intro">查看可复用的 Workflow AEP、参数和状态约束。</p>
+      <h1 data-i18n="AEP 库">AEP 库</h1><p class="intro" data-i18n="查看可复用的 Workflow AEP、参数和状态约束。">查看可复用的 Workflow AEP、参数和状态约束。</p>
       <div class="stats">
-        <div class="stat"><span>AEP 数量</span><strong id="aepCount">—</strong></div>
-        <div class="stat"><span>AEP 成功次数</span><strong id="successCount">—</strong></div>
-        <div class="stat"><span>AEP 失败次数</span><strong id="failureCount">—</strong></div>
+        <div class="stat"><span data-i18n="AEP 数量">AEP 数量</span><strong id="aepCount">—</strong></div>
+        <div class="stat"><span data-i18n="AEP 成功次数">AEP 成功次数</span><strong id="successCount">—</strong></div>
+        <div class="stat"><span data-i18n="AEP 失败次数">AEP 失败次数</span><strong id="failureCount">—</strong></div>
       </div>
       <div class="card">
-        <div class="row library-tools"><label class="search"><span class="sr-only">搜索 AEP</span><input id="search" type="search" placeholder="搜索名称、描述或标签"></label><button id="refreshLibrary" class="secondary">刷新</button></div>
-        <div id="skills" class="items"><p class="empty">正在读取 AEP 库</p></div>
+        <div class="row library-tools"><label class="search"><span class="sr-only" data-i18n="搜索 AEP">搜索 AEP</span><input id="search" type="search" placeholder="搜索名称、描述或标签" data-i18n-placeholder="搜索名称、描述或标签"></label><button id="refreshLibrary" class="secondary" data-i18n="刷新">刷新</button></div>
+        <div id="skills" class="items"><p class="empty" data-i18n="正在读取 AEP 库">正在读取 AEP 库</p></div>
       </div>
       <div class="card" id="skillDetail" hidden>
-        <div class="row"><h2 id="skillName"></h2><button class="secondary" id="closeDetail">关闭</button></div>
+        <div class="row"><h2 id="skillName"></h2><button class="secondary" id="closeDetail" data-i18n="关闭">关闭</button></div>
         <p id="skillSummary" class="muted"></p><div id="detailContent"></div>
       </div>
     </section>
     <section id="benchmark" class="page" hidden>
       <h1>AndroidWorld Benchmark</h1>
-      <p class="intro">使用 AndroidWorld 官方任务与评估接口测试 ExecDroid。</p>
-      <div id="benchmarkNotice" class="card muted">正在检查 Benchmark 配置。</div>
+      <p class="intro" data-i18n="使用 AndroidWorld 官方任务与评估接口测试 ExecDroid。">使用 AndroidWorld 官方任务与评估接口测试 ExecDroid。</p>
+      <div id="benchmarkNotice" class="card muted" data-i18n="正在检查 Benchmark 配置。">正在检查 Benchmark 配置。</div>
       <form id="benchmarkForm" class="card" hidden>
-        <h2>测试配置</h2>
+        <h2 data-i18n="测试配置">测试配置</h2>
         <div class="benchmark-fields">
-          <label>任务类别<select id="benchmarkFamily"></select></label>
-          <label>每项重复次数<input id="benchmarkRepetitions" type="number" min="1" max="5" value="1" required></label>
-          <label>随机种子<input id="benchmarkSeed" type="number" min="0" max="4294967295" value="43" required></label>
+          <label><span data-i18n="任务类别">任务类别</span><select id="benchmarkFamily"></select></label>
+          <label><span data-i18n="每项重复次数">每项重复次数</span><input id="benchmarkRepetitions" type="number" min="1" max="5" value="1" required></label>
+          <label><span data-i18n="随机种子">随机种子</span><input id="benchmarkSeed" type="number" min="0" max="4294967295" value="43" required></label>
         </div>
         <div class="row benchmark-filter">
-          <label class="search"><span class="sr-only">搜索任务</span><input id="benchmarkSearch" type="search" placeholder="搜索任务名称"></label>
-          <button id="benchmarkSelectAll" class="secondary" type="button">选择筛选结果</button>
-          <button id="benchmarkClear" class="secondary" type="button">清空</button>
+          <label class="search"><span class="sr-only" data-i18n="搜索任务">搜索任务</span><input id="benchmarkSearch" type="search" placeholder="搜索任务名称" data-i18n-placeholder="搜索任务名称"></label>
+          <button id="benchmarkSelectAll" class="secondary" type="button" data-i18n="选择筛选结果">选择筛选结果</button>
+          <button id="benchmarkClear" class="secondary" type="button" data-i18n="清空">清空</button>
         </div>
-        <label class="checkbox benchmark-check"><input id="benchmarkSupported" type="checkbox" checked>仅显示随项目发布的任务模板</label>
+        <label class="checkbox benchmark-check"><input id="benchmarkSupported" type="checkbox" checked><span data-i18n="仅显示随项目发布的任务模板">仅显示随项目发布的任务模板</span></label>
         <div id="benchmarkTasks" class="benchmark-tasks"></div>
         <div class="benchmark-footer">
-          <span id="benchmarkSelected" class="muted">已选 0 项</span>
-          <label>执行模式<select id="benchmarkMode">
-            <option value="aep_only">仅 AEP（默认）</option>
-            <option value="aep_with_explorer">AEP + GUI Agent 探索与恢复</option>
-            <option value="gui_agent_only">仅 GUI Agent（跳过 AEP 检索与执行）</option>
+          <span id="benchmarkSelected" class="muted" data-i18n="已选 0 项">已选 0 项</span>
+          <label><span data-i18n="执行模式">执行模式</span><select id="benchmarkMode">
+            <option value="aep_only" data-i18n="仅 AEP（默认）">仅 AEP（默认）</option>
+            <option value="aep_with_explorer" data-i18n="AEP + GUI Agent 探索与恢复">AEP + GUI Agent 探索与恢复</option>
+            <option value="gui_agent_only" data-i18n="仅 GUI Agent（跳过 AEP 检索与执行）">仅 GUI Agent（跳过 AEP 检索与执行）</option>
           </select></label>
-          <p class="footnote">Benchmark 不会自动编译。仅完整 GUI Agent 轨迹通过 AndroidWorld 评估后可手动编译。任务初始化和清理会修改模拟器数据。</p>
-          <label class="checkbox"><input id="benchmarkConfirm" type="checkbox" required>确认在专用测试模拟器上运行</label>
-          <button id="benchmarkStart" class="primary" type="submit" disabled>开始测试</button>
+          <label class="checkbox"><input id="benchmarkAutoInternalize" type="checkbox"><span data-i18n="测试完成后自动内化成功探索轨迹">测试完成后自动内化成功探索轨迹</span></label>
+          <label class="checkbox"><input id="benchmarkAutoEvolve" type="checkbox"><span data-i18n="测试完成后自动进化成功恢复的 AEP">测试完成后自动进化成功恢复的 AEP</span></label>
+          <p class="footnote" data-i18n="默认不自动内化或进化。仅通过 AndroidWorld 评估且执行成功的轨迹可用于更新；所有更新均在本轮测试结束后进行。任务初始化和清理会修改模拟器数据。">默认不自动内化或进化。仅通过 AndroidWorld 评估且执行成功的轨迹可用于更新；所有更新均在本轮测试结束后进行。任务初始化和清理会修改模拟器数据。</p>
+          <label class="checkbox"><input id="benchmarkConfirm" type="checkbox" required><span data-i18n="确认在专用测试模拟器上运行">确认在专用测试模拟器上运行</span></label>
+          <button id="benchmarkStart" class="primary" type="submit" disabled data-i18n="开始测试">开始测试</button>
         </div>
       </form>
       <div class="card" id="benchmarkRunCard" hidden>
-        <div class="row"><h2>测试进度</h2><span id="benchmarkStatus" class="badge">等待</span></div>
+        <div class="row"><h2 data-i18n="测试进度">测试进度</h2><span id="benchmarkStatus" class="badge" data-i18n="等待">等待</span></div>
         <div id="benchmarkProgress" class="muted"></div>
         <progress id="benchmarkProgressBar" max="1" value="0"></progress>
         <p id="benchmarkCurrent" class="muted"></p>
         <div class="stats benchmark-stats">
-          <div class="stat"><span>通过 / 有效评估</span><strong id="benchmarkPassed">—</strong></div>
-          <div class="stat"><span>有效评估成功率</span><strong id="benchmarkRate">—</strong></div>
-          <div class="stat"><span>异常 / 无效评估</span><strong id="benchmarkErrors">—</strong></div>
+          <div class="stat"><span data-i18n="通过 / 有效评估">通过 / 有效评估</span><strong id="benchmarkPassed">—</strong></div>
+          <div class="stat"><span data-i18n="有效评估成功率">有效评估成功率</span><strong id="benchmarkRate">—</strong></div>
+          <div class="stat"><span data-i18n="异常 / 无效评估">异常 / 无效评估</span><strong id="benchmarkErrors">—</strong></div>
         </div>
         <div id="benchmarkError" class="muted"></div>
         <div class="row benchmark-actions">
-          <button id="benchmarkCancel" class="danger-button" hidden>停止测试</button>
-          <button id="benchmarkLogs" class="secondary" type="button">查看本轮日志</button>
-          <button id="benchmarkCompileAll" class="secondary" type="button" hidden disabled>编译全部成功轨迹</button>
-          <a id="benchmarkReport" class="secondary download-link" hidden>下载 JSON 结果</a>
+          <button id="benchmarkCancel" class="danger-button" hidden data-i18n="停止测试">停止测试</button>
+          <button id="benchmarkLogs" class="secondary" type="button" data-i18n="查看本轮日志">查看本轮日志</button>
+          <button id="benchmarkCompileAll" class="secondary" type="button" hidden disabled data-i18n="内化全部成功探索">内化全部成功探索</button>
+          <button id="benchmarkEvolveAll" class="secondary" type="button" hidden disabled data-i18n="进化全部成功恢复">进化全部成功恢复</button>
+          <a id="benchmarkReport" class="secondary download-link" hidden data-i18n="下载 JSON 结果">下载 JSON 结果</a>
         </div>
         <div id="benchmarkCases" class="items"></div>
       </div>
-      <div class="card"><div class="row record-heading"><h2>测试记录</h2><button id="clearBenchmarkRuns" class="secondary record-delete" type="button" disabled>清除已结束</button></div><div id="benchmarkHistory" class="items"><p class="empty">暂无测试记录</p></div></div>
+      <div class="card"><div class="row record-heading"><h2 data-i18n="测试记录">测试记录</h2><button id="clearBenchmarkRuns" class="secondary record-delete" type="button" disabled data-i18n="清除已结束">清除已结束</button></div><div id="benchmarkHistory" class="items"><p class="empty" data-i18n="暂无测试记录">暂无测试记录</p></div></div>
     </section>
     <section id="logs" class="page" hidden>
-      <div class="log-heading"><div><h1>运行日志</h1><p class="intro">查看当前服务会话中的设备、Runtime、编译与 Benchmark 诊断信息。</p></div><span id="logConnection" class="badge" role="status">等待连接</span></div>
+      <div class="log-heading"><div><h1 data-i18n="运行日志">运行日志</h1><p class="intro" data-i18n="查看当前服务会话中的设备、Runtime、编译与 Benchmark 诊断信息。">查看当前服务会话中的设备、Runtime、编译与 Benchmark 诊断信息。</p></div><span id="logConnection" class="badge" role="status" data-i18n="等待连接">等待连接</span></div>
       <div class="card log-card">
-        <form id="logFilters" class="log-filters" aria-label="日志筛选">
-          <label>范围<select id="logScope"><option value="all">全部日志</option><option value="task">单个任务 / 测试案例</option><option value="run">Benchmark 批次</option><option value="job">编译作业</option></select></label>
-          <label>关联 ID<input id="logScopeId" type="text" maxlength="128" placeholder="选择范围后填写 ID" disabled></label>
-          <label>最低等级<select id="logLevel"><option value="DEBUG">DEBUG · 全部</option><option value="INFO">INFO</option><option value="WARNING">WARNING</option><option value="ERROR">ERROR</option><option value="CRITICAL">CRITICAL</option></select></label>
-          <label>模块<input id="logModule" type="search" maxlength="128" placeholder="如 executor、driver"></label>
-          <button class="secondary" type="submit">筛选</button>
+        <form id="logFilters" class="log-filters" aria-label="日志筛选" data-i18n-aria-label="日志筛选">
+          <label><span data-i18n="范围">范围</span><select id="logScope"><option value="all" data-i18n="全部日志">全部日志</option><option value="task" data-i18n="单个任务 / 测试案例">单个任务 / 测试案例</option><option value="run" data-i18n="Benchmark 批次">Benchmark 批次</option><option value="job" data-i18n="编译作业">编译作业</option></select></label>
+          <label><span data-i18n="关联 ID">关联 ID</span><input id="logScopeId" type="text" maxlength="128" placeholder="选择范围后填写 ID" data-i18n-placeholder="选择范围后填写 ID" disabled></label>
+          <label><span data-i18n="最低等级">最低等级</span><select id="logLevel"><option value="DEBUG" data-i18n="DEBUG · 全部">DEBUG · 全部</option><option value="INFO">INFO</option><option value="WARNING">WARNING</option><option value="ERROR">ERROR</option><option value="CRITICAL">CRITICAL</option></select></label>
+          <label><span data-i18n="模块">模块</span><input id="logModule" type="search" maxlength="128" placeholder="如 executor、driver" data-i18n-placeholder="如 executor、driver"></label>
+          <button class="secondary" type="submit" data-i18n="筛选">筛选</button>
         </form>
         <div class="row log-toolbar">
-          <label class="checkbox"><input id="logFollow" type="checkbox" checked> 自动滚动</label>
+          <label class="checkbox"><input id="logFollow" type="checkbox" checked> <span data-i18n="自动滚动">自动滚动</span></label>
           <div class="log-buttons">
-            <button class="secondary" id="logPause" type="button" aria-pressed="false">暂停</button>
-            <button class="secondary" id="logRefresh" type="button">刷新</button>
-            <a class="secondary download-link" id="logExport" href="/api/logs/export" download="execdroid-logs.jsonl">导出 JSONL</a>
+            <button class="secondary" id="logPause" type="button" aria-pressed="false" data-i18n="暂停">暂停</button>
+            <button class="secondary" id="logRefresh" type="button" data-i18n="刷新">刷新</button>
+            <a class="secondary download-link" id="logExport" href="/api/logs/export" download="execdroid-logs.jsonl" data-i18n="导出 JSONL">导出 JSONL</a>
           </div>
         </div>
-        <div class="log-status muted" id="logStatus" role="status">等待读取日志</div>
-        <div id="logOutput" class="log-output" tabindex="0" aria-label="运行日志内容" aria-live="off"><p class="log-empty">等待读取日志</p></div>
-        <p class="footnote log-footnote">仅显示当前服务会话最近的日志；导出包含缓存中的全部匹配项。更早的日志可在已配置的日志目录中查看。日志可能含敏感信息，分享前请检查。</p>
+        <div class="log-status muted" id="logStatus" role="status" data-i18n="等待读取日志">等待读取日志</div>
+        <div id="logOutput" class="log-output" tabindex="0" aria-label="运行日志内容" data-i18n-aria-label="运行日志内容" aria-live="off"><p class="log-empty" data-i18n="等待读取日志">等待读取日志</p></div>
+        <p class="footnote log-footnote" data-i18n="仅显示当前服务会话最近的日志；导出包含缓存中的全部匹配项。更早的日志可在已配置的日志目录中查看。日志可能含敏感信息，分享前请检查。">仅显示当前服务会话最近的日志；导出包含缓存中的全部匹配项。更早的日志可在已配置的日志目录中查看。日志可能含敏感信息，分享前请检查。</p>
       </div>
     </section>
     <section id="device" class="page" hidden>
-      <h1>设备与设置</h1><p class="intro">查看本地 Runtime 的启动配置与任务策略。</p>
+      <h1 data-i18n="设备与设置">设备与设置</h1><p class="intro" data-i18n="查看本地 Runtime 的启动配置与任务策略。">查看本地 Runtime 的启动配置与任务策略。</p>
       <div class="card">
-        <h2>运行环境</h2>
+        <h2 data-i18n="运行环境">运行环境</h2>
         <dl class="settings">
-          <div><dt>设备标识</dt><dd id="deviceSerial">—</dd></div>
-          <div><dt>运行模式</dt><dd id="mode">—</dd></div>
+          <div><dt data-i18n="设备标识">设备标识</dt><dd id="deviceSerial">—</dd></div>
+          <div><dt data-i18n="运行模式">运行模式</dt><dd id="mode">—</dd></div>
           <div><dt>Runtime</dt><dd id="runtimeStatus">—</dd></div>
           <div><dt>Explorer</dt><dd id="explorerStatus">—</dd></div>
-          <div><dt>独立 Reflector</dt><dd id="reflectorStatus">—</dd></div>
-          <div><dt>自动编译与演化</dt><dd id="compilerStatus">—</dd></div>
+          <div><dt data-i18n="独立 Reflector">独立 Reflector</dt><dd id="reflectorStatus">—</dd></div>
+          <div><dt data-i18n="自动编译与演化">自动编译与演化</dt><dd id="compilerStatus">—</dd></div>
         </dl>
-        <p class="footnote">设备标识来自启动参数。应用未单独探测 ADB 连通性。修改服务配置后需重新启动。</p>
+        <p class="footnote" data-i18n="设备标识来自启动参数。应用未单独探测 ADB 连通性。修改服务配置后需重新启动。">设备标识来自启动参数。应用未单独探测 ADB 连通性。修改服务配置后需重新启动。</p>
       </div>
-      <div class="card"><h2>关于任务执行</h2><p class="muted">每次只能在同一设备上执行一个前台任务；后台编译可以与下一任务并行。取消任务不会撤销已发生的手机操作。</p><p class="muted">未配置独立 Reflector 时，任务结果由 Executor / Explorer 报告，不代表额外的目标验证。</p></div>
+      <div class="card"><h2 data-i18n="关于任务执行">关于任务执行</h2><p class="muted" data-i18n="每次只能在同一设备上执行一个前台任务；后台编译可以与下一任务并行。取消任务不会撤销已发生的手机操作。">每次只能在同一设备上执行一个前台任务；后台编译可以与下一任务并行。取消任务不会撤销已发生的手机操作。</p><p class="muted" data-i18n="未配置独立 Reflector 时，任务结果由 Executor / Explorer 报告，不代表额外的目标验证。">未配置独立 Reflector 时，任务结果由 Executor / Explorer 报告，不代表额外的目标验证。</p></div>
     </section>
   </main>
 </div>
 <dialog id="recordDeleteDialog" class="record-dialog" aria-labelledby="recordDeleteTitle" aria-describedby="recordDeleteDescription">
   <form method="dialog">
-    <h2 id="recordDeleteTitle">删除记录</h2>
+    <h2 id="recordDeleteTitle" data-i18n="删除记录">删除记录</h2>
     <p id="recordDeleteDescription" class="muted"></p>
     <div class="record-delete-options">
-      <label class="checkbox"><input id="deleteRecordLogs" type="checkbox" checked> 同时清理关联 Web 日志缓存</label>
-      <label class="checkbox" id="deleteRecordReportOption" hidden><input id="deleteRecordReport" type="checkbox" checked> 同时删除对应的 Benchmark JSON 报告</label>
+      <label class="checkbox"><input id="deleteRecordLogs" type="checkbox" checked> <span data-i18n="同时清理关联 Web 日志缓存">同时清理关联 Web 日志缓存</span></label>
+      <label class="checkbox" id="deleteRecordReportOption" hidden><input id="deleteRecordReport" type="checkbox" checked> <span data-i18n="同时删除对应的 Benchmark JSON 报告">同时删除对应的 Benchmark JSON 报告</span></label>
     </div>
-    <p class="footnote">AEP 库、成功与失败统计、轨迹和共享磁盘日志不会被删除。</p>
+    <p class="footnote" data-i18n="AEP 库、成功与失败统计、轨迹和共享磁盘日志不会被删除。">AEP 库、成功与失败统计、轨迹和共享磁盘日志不会被删除。</p>
     <div class="record-tools">
-      <button type="submit" value="cancel" class="secondary" autofocus>取消</button>
-      <button type="submit" value="delete" class="danger-button">删除</button>
+      <button type="submit" value="cancel" class="secondary" autofocus data-i18n="取消">取消</button>
+      <button type="submit" value="delete" class="danger-button" data-i18n="删除">删除</button>
     </div>
   </form>
 </dialog>

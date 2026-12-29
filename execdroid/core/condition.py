@@ -199,20 +199,23 @@ class ScreenCondition:
         current = [UICondition.from_ui_element(element).to_ui_element() for element in tree]
         match = compare_ui_structure(reference, current)
         logger.info("Condition structure similarity: %.3f (threshold %.3f), "
-                    "matched=%d/%d, unexpected=%d, state_conflicts=%d",
+                    "matched=%d/%d, unexpected=%d, state_conflicts=%d, "
+                    "anonymous_class_similarity=%.3f",
                     match.score, similarity_threshold, match.matched_count,
-                    match.reference_count, len(match.unexpected), len(match.state_conflicts))
+                    match.reference_count, len(match.unexpected), len(match.state_conflicts),
+                    match.anonymous_class_score)
         logger.debug("Condition missing=%s unexpected=%s state_conflicts=%s",
                      anchor_summary(match.missing), anchor_summary(match.unexpected),
                      anchor_summary(match.state_conflicts))
-        if (not match.reference_count or not match.matched_count
-                or match.state_conflicts or match.score < similarity_threshold):
+        if (match.state_conflicts or match.score < similarity_threshold
+                or (match.reference_count and not match.matched_count)):
             return False
-        if match.reference_count >= 2:
+        if match.matched_count >= 2:
             return True
 
-        # A single anchor offers too little structural evidence. Retain the
-        # original full-screen comparison as an additional check in this case.
+        # Zero or one matched identity anchor is not enough, even when
+        # anonymous widget types look identical. Retain the original
+        # full-screen comparison as an additional check in this case.
         # Reuse the executor's existing similarity model when available.
         if similarity_computer is None:
             from execdroid.analysis.screen_similarity import ScreenSimilarityComputer

@@ -68,6 +68,8 @@ class BenchmarkRun:
     report_path: str | None = None
     report_error: str | None = None
     gui_agent_only: bool = False
+    auto_internalize: bool = False
+    auto_evolve: bool = False
 
     def finish(self):
         self.phase = "finished"
@@ -82,6 +84,11 @@ class BenchmarkRun:
         cancelled = sum(case["status"] == "cancelled" for case in self.cases)
         evaluated = passed + failed
         planned = len(self.tasks) * self.repetitions
+        eligible = [can_compile(case) for case in self.cases]
+        internalizable = sum(ok and case_compilation_kind(case) == "generate"
+                             for case, ok in zip(self.cases, eligible))
+        evolvable = sum(ok and case_compilation_kind(case) == "correct"
+                        for case, ok in zip(self.cases, eligible))
         data = {
             "run_id": self.run_id, "family": self.family, "tasks": self.tasks,
             "repetitions": self.repetitions, "seed": self.seed,
@@ -90,7 +97,9 @@ class BenchmarkRun:
             "execution_mode": "gui_agent_only" if self.gui_agent_only else (
                 "aep_with_explorer" if self.enable_exploration else "aep_only"
             ),
-            "compilable_cases": sum(can_compile(case) for case in self.cases),
+            "auto_internalize": self.auto_internalize, "auto_evolve": self.auto_evolve,
+            "compilable_cases": internalizable + evolvable,
+            "internalizable_cases": internalizable, "evolvable_cases": evolvable,
             "pending_compilations": sum((case.get("compilation") or {}).get("status")
                                         in ("queued", "running") for case in self.cases),
             "status": self.status, "phase": self.phase, "created_at": self.created_at,
@@ -114,36 +123,56 @@ class BenchmarkRun:
             if case.get("runtime_seconds") is not None
         )
         if detail:
-            data["cases"] = [dict(case, compilation_eligible=can_compile(case)) for case in self.cases]
+            data["cases"] = [
+                dict(case, compilation_eligible=ok, compilation_kind=case_compilation_kind(case))
+                for case, ok in zip(self.cases, eligible)
+            ]
             data["telemetry"] = summarize_telemetry(self.cases)
         return json_safe(data)
 
 
-def can_compile(case):
-    """Only a complete, independently verified Explorer trajectory is reusable.
+def case_compilation_kind(case):
+    """Distinguish full-task internalization from versioned AEP correction."""
+    return {"exploration": "generate", "recovery": "correct"}.get(case.get("route"))
 
-    Recovery is deliberately excluded: its trace starts at a failed AEP's
-    intermediate state and belongs to the correction lifecycle instead.
-    """
+
+def can_compile(case, *, kind=None):
+    """Only successful, independently verified Explorer traces are eligible."""
     path = case.get("trajectory_path")
-    return bool(case.get("status") == "passed"
-                and case.get("runtime_success") is True
-                and case.get("route") == "exploration"
-                and (case.get("evaluation") or {}).get("success") is True
-                and path and (Path(path) / "trajectory.json").is_file()
-                and (case.get("compilation") or {}).get("status")
-                not in ("queued", "running", "succeeded"))
+    actual_kind = case_compilation_kind(case)
+    if not (case.get("status") == "passed"
+            and case.get("runtime_success") is True
+            and actual_kind is not None
+            and (kind is None or actual_kind == kind)
+            and (case.get("evaluation") or {}).get("success") is True
+            and path and (Path(path) / "trajectory.json").is_file()
+            and (case.get("compilation") or {}).get("status")
+            not in ("queued", "running", "succeeded")):
+        return False
+    memory = Path(path) / "memory.json"
+    if actual_kind == "correct":
+        # Recovery starts at the failed AEP's intermediate state. It must
+        # never be treated as a complete trace for new-program generation.
+        return bool(case.get("aep_attempt_success") is False
+                    and case.get("aep_name") and case.get("aep_version")
+                    and memory.is_file())
+    return not memory.exists()
 
 
-def submit_case_compilation(compiler, run, case, *, on_change=None):
-    """Queue a trusted, verified case through the normal asynchronous compiler."""
+def submit_case_compilation(compiler, run, case, *, kind=None, on_change=None):
+    """Queue verified internalization or correction through the existing compiler."""
     if compiler is None:
         raise ValueError("Compilation is disabled")
-    if not can_compile(case):
-        raise ValueError("Case must have a successful GUI Agent execution, passed evaluation, "
-                         "available trajectory and no active or successful compilation")
+    if not can_compile(case, kind=kind):
+        raise ValueError("Case must have a successful exploration or recovery, passed evaluation, "
+                         "available compatible trajectory and no active or successful compilation")
+    # Preserve the actual route, source name and version. CompilationManager
+    # checks recovery registration and current version before calling Corrector;
+    # the library rechecks the version at publication.
     result = TaskResult(task_id=case["task_id"], query=case["goal"],
-                        success=True, route="exploration", verified=True,
+                        success=True, route=case["route"], verified=True,
+                        aep_name=case.get("aep_name") if case["route"] == "recovery" else None,
+                        aep_version=case.get("aep_version") if case["route"] == "recovery" else None,
                         trajectory_path=case["trajectory_path"])
 
     def changed(job):
@@ -157,14 +186,14 @@ def submit_case_compilation(compiler, run, case, *, on_change=None):
         return compiler.submit(result, on_change=changed)
 
 
-def submit_successful_cases(compiler, run, *, on_change=None):
+def submit_successful_cases(compiler, run, *, kind=None, on_change=None):
     """Queue all eligible cases, keeping enqueue errors separate from scoring."""
     jobs = []
     for case in run.cases:
-        if not can_compile(case):
+        if not can_compile(case, kind=kind):
             continue
         try:
-            jobs.append(submit_case_compilation(compiler, run, case, on_change=on_change))
+            jobs.append(submit_case_compilation(compiler, run, case, kind=kind, on_change=on_change))
         except Exception as exc:
             logger.exception("Unable to enqueue benchmark compilation")
             case["compilation_error"] = str(exc)

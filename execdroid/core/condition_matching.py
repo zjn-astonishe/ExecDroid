@@ -16,7 +16,9 @@ _CONTROL_CLASSES = {
     "Button", "ImageButton", "ImageView", "Switch", "ToggleButton",
     "CheckBox", "RadioButton", "CompoundButton", "Spinner",
 }
-_LABEL_CLASSES = _CONTROL_CLASSES | {"TextView", "View"}
+# TextView/View without IDs often contain arbitrary document or list data.
+# Only use labels to identify actual controls.
+_ANONYMOUS_STRUCTURE_WEIGHT = 0.10
 _STATE_CLASSES = {
     "Switch", "ToggleButton", "CheckBox", "RadioButton", "CompoundButton",
 }
@@ -68,12 +70,32 @@ def _group(elements: List[Dict]) -> Dict[Anchor, List[Dict]]:
         if not cls:
             continue
         rid = (element.get("resourceId") or "").strip()
-        label = _label(element) if cls in _LABEL_CLASSES else ""
+        label = _label(element) if cls in _CONTROL_CLASSES else ""
         if rid:
             groups[("id", rid, cls)].append(element)
         elif label:
             groups[("label", label, cls)].append(element)
     return dict(groups)
+
+
+def _anonymous_class_similarity(reference: List[Dict], current: List[Dict]) -> float:
+    """Compare anonymous widget types, not their values or exact locations.
+
+    Repeated rows and wrapped text may produce different node counts.
+    A type contributes only once, and generic layout alone cannot verify a
+    screen (ScreenCondition.check requires identity anchors or a fallback).
+    """
+    def classes(elements: List[Dict]) -> set:
+        return {
+            _class(element) for element in elements
+            if not (element.get("resourceId") or "").strip()
+            and _class(element)
+        }
+
+    expected = classes(reference)
+    observed = classes(current)
+    union = expected | observed
+    return len(expected & observed) / len(union) if union else 1.0
 
 
 def _state(element: Dict) -> str:
@@ -100,10 +122,12 @@ def _state(element: Dict) -> str:
 def _label_sensitive(anchor: Anchor) -> bool:
     if anchor[2] in _CONTROL_CLASSES:
         return True
-    # Toolbar/title labels are useful but not mandatory: a detail screen may
-    # show a different task-specific item name in the same title widget.
-    return bool(re.search(r"(?:^|_)(?:title|toolbar|tab|heading|label)(?:_|$)",
-                          anchor[1].rsplit("/", 1)[-1]))
+    # A title/heading/label may contain a task-specific name even with an ID.
+    # Retain labels as auxiliary evidence for TextViews that implement actions
+    # or tabs.
+    return anchor[2] == "TextView" and bool(re.search(
+        r"(?:^|_)(?:fab|btn|button|action|toggle|tab)(?:_|$)",
+        anchor[1].rsplit("/", 1)[-1]))
 
 
 def _weight(anchor: Anchor, expected: List[Dict], current: List[Dict]) -> float:
@@ -126,13 +150,16 @@ class StructureMatch:
     missing: Tuple[Anchor, ...]
     unexpected: Tuple[Anchor, ...]
     state_conflicts: Tuple[Anchor, ...]
+    anonymous_class_score: float = 1.0
 
 
 def compare_ui_structure(reference: List[Dict], current: List[Dict]) -> StructureMatch:
-    """Weighted set overlap with soft labels and explicit state constraints.
+    """Weighted identity overlap, with a weak anonymous-widget type signal.
 
-    No embedding or language model calls are needed. Bounds are deliberately
-    excluded from structural identity because lists and text reflow.
+    Anonymous data values are never identity anchors. Widget types can only
+    reduce a score backed by IDs/control labels, not boost a weak identity
+    match above the threshold. Exact bounds and row counts are not identities.
+    No embedding or language model calls are needed for this comparison.
     """
     expected = _group(reference)
     observed = _group(current)
@@ -162,13 +189,26 @@ def compare_ui_structure(reference: List[Dict], current: List[Dict]) -> Structur
             if label and label != _label(now[0]):
                 quality = 0.5
         numerator += weight * quality
+    anonymous_class_score = _anonymous_class_similarity(reference, current)
+    if expected:
+        identity_score = numerator / denominator if denominator else 0.0
+        score = identity_score * (
+            1.0 - _ANONYMOUS_STRUCTURE_WEIGHT
+            * (1.0 - anonymous_class_score)
+        )
+    else:
+        # No reference identity anchors: report type overlap for the
+        # conservative full-screen fallback, never as sufficient evidence.
+        score = anonymous_class_score if any(_class(e) for e in reference) and any(
+            _class(e) for e in current) else 0.0
     return StructureMatch(
-        score=numerator / denominator if denominator else 0.0,
+        score=score,
         reference_count=len(expected),
         matched_count=len(expected.keys() & observed.keys()),
         missing=missing,
         unexpected=unexpected,
         state_conflicts=tuple(conflicts),
+        anonymous_class_score=anonymous_class_score,
     )
 
 
