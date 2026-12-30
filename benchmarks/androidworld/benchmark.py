@@ -353,6 +353,7 @@ class BenchmarkExecutor:
                     # record and not the retrieval/recovery time.
                     "execution_time": telemetry.get("total_execution_time"),
                     "error": attempt.error,
+                    "condition_failure_path": attempt.condition_failure_path,
                     "return_values": attempt.return_values,
                 }
             run.phase = "evaluate"

@@ -12,7 +12,11 @@ import logging
 import importlib.util
 import sys
 import inspect
+import json
+import re
+from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any, Dict, List, Optional
 
 from execdroid.core.aep import AEP
@@ -20,6 +24,7 @@ from execdroid.core.condition import ScreenCondition
 from execdroid.execution.context import ExecutionContext
 from execdroid.execution.result import ExecutionResult
 from execdroid.execution.action_executor import ActionExecutor
+from execdroid.utils.logging import get_log_context
 
 logger = logging.getLogger("ExecDroid.execution.executor")
 
@@ -35,9 +40,11 @@ class AEPExecutor:
         script_path: Path = None,
         *,
         device=None,
+        condition_failure_dir: Path = Path("output/condition_failures"),
     ):
         from execdroid.device import AndroidDevice
         self.script_path = script_path or Path("output/aeps/scripts")
+        self.condition_failure_dir = Path(condition_failure_dir)
         self.tools_instance = device if device is not None else AndroidDevice(serial=device_serial)
         self.action_delay = 0.5
         self.action_executor = ActionExecutor(self.tools_instance, action_delay=self.action_delay)
@@ -54,7 +61,7 @@ class AEPExecutor:
         parameters = {} if parameters is None else parameters
         context = ExecutionContext(executed_aep=aep.name)
 
-        def finish_failure(error: str) -> List[ExecutionResult]:
+        def finish_failure(error: str, condition_failure_path: Optional[str] = None) -> List[ExecutionResult]:
             last = self.execution_history[-1] if self.execution_history else None
             self.execution_history.append(ExecutionResult(
                 success=False,
@@ -63,11 +70,19 @@ class AEPExecutor:
                 failed_action=last.failed_action if last else [],
                 error=error,
                 context=context,
+                condition_failure_path=condition_failure_path,
                 return_values=last.return_values if last else None,
                 execution_time=max(0.0, time.monotonic() - start_time -
                                    sum(r.execution_time for r in self.execution_history)),
             ))
             return self.execution_history
+
+        def finish_condition_failure(boundary: str, condition: ScreenCondition,
+                                     state: Dict[str, Any], reason: str,
+                                     diagnostics: Optional[Dict[str, Any]] = None) -> List[ExecutionResult]:
+            error = f"{boundary.capitalize()} check failed: {reason}"
+            path = self._save_condition_failure(aep, boundary, condition, state, error, diagnostics)
+            return finish_failure(error, condition_failure_path=path)
 
         validation_result = aep.validate_parameters(parameters)
         if not validation_result["valid"]:
@@ -85,8 +100,10 @@ class AEPExecutor:
 
         context.device_state = device_state["ui_state"]
         if not precondition_result["success"]:
-            return finish_failure(
-                f"Precondition check failed: {precondition_result['error']}"
+            return finish_condition_failure(
+                "precondition", aep.condition.precondition,
+                device_state, precondition_result["error"],
+                precondition_result.get("diagnostics"),
             )
 
         try:
@@ -111,8 +128,10 @@ class AEPExecutor:
 
             context.device_state = device_state["ui_state"]
             if not postcondition_result["success"]:
-                return finish_failure(
-                    f"Postcondition check failed: {postcondition_result['error']}"
+                return finish_condition_failure(
+                    "postcondition", aep.condition.postcondition,
+                    device_state, postcondition_result["error"],
+                    postcondition_result.get("diagnostics"),
                 )
             self.execution_history[-1].context = ExecutionContext(
                 device_state=context.device_state, executed_aep=aep.name
@@ -125,6 +144,58 @@ class AEPExecutor:
             sum(r.execution_time for r in self.execution_history)
         )
         return self.execution_history
+
+    def _save_condition_failure(
+        self, aep: AEP, boundary: str, expected: ScreenCondition,
+        observed: Dict[str, Any], error: str,
+        diagnostics: Optional[Dict[str, Any]] = None,
+    ) -> Optional[str]:
+        """Persist the exact failed observation before recovery can change it."""
+        temporary_path = None
+        try:
+            timestamp = datetime.now(timezone.utc)
+            try:
+                actual_condition = ScreenCondition.from_observation(observed).to_dict()
+            except Exception:
+                # Retain even malformed observations; they may explain a failure.
+                actual_condition = None
+
+            payload = {
+                "timestamp": timestamp.isoformat(),
+                "aep_name": aep.name,
+                "aep_version": getattr(aep, "version", None),
+                "condition_type": boundary,
+                "error": error,
+                "context": get_log_context(),
+                "expected_condition": expected.to_dict(),
+                "actual_condition": actual_condition,
+                "observed_state": observed,
+                "matching_diagnostics": diagnostics,
+            }
+            directory = self.condition_failure_dir.resolve()
+            directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+            name = re.sub(r"[^a-zA-Z0-9_.-]", "_", aep.name)[:80] or "aep"
+            prefix = f"{timestamp:%Y%m%dT%H%M%S_%fZ}_{name}_{boundary}_"
+            # A private temporary file and rename avoid partial JSON reports.
+            with NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
+                                    prefix=prefix, suffix=".tmp", delete=False) as stream:
+                temporary_path = Path(stream.name)
+                json.dump(payload, stream, ensure_ascii=False, indent=2, default=str)
+                stream.write("\n")
+            path = temporary_path.with_suffix(".json")
+            temporary_path.replace(path)
+            logger.warning("Condition failure snapshot saved: %s", path)
+            return str(path)
+        except Exception as exc:
+            # Diagnostic I/O must never replace the original execution failure.
+            logger.warning("Could not save condition failure snapshot: %s", exc)
+            return None
+        finally:
+            if temporary_path is not None:
+                try:
+                    temporary_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
 
     async def _get_condition_state(self) -> Dict[str, Any]:
         """Capture the raw UI tree and its corresponding device metadata."""
@@ -165,15 +236,20 @@ class AEPExecutor:
         """Check if a condition is satisfied."""
         if condition is None:
             return {"success": True}
+        diagnostics = {}
         try:
             satisfied = condition.check(
-                device_state, similarity_computer=self.action_executor.similarity_computer
+                device_state, similarity_computer=self.action_executor.similarity_computer,
+                diagnostics=diagnostics,
             )
         except Exception as exc:
             logger.warning("Condition verification failed: %s", exc)
-            return {"success": False, "error": f"Condition verification error: {exc}"}
+            diagnostics["reason"] = "verification_error"
+            return {"success": False, "error": f"Condition verification error: {exc}",
+                    "diagnostics": diagnostics}
         if not satisfied:
-            return {"success": False, "error": "Screen condition not satisfied"}
+            return {"success": False, "error": "Screen condition not satisfied",
+                    "diagnostics": diagnostics}
         return {"success": True}
 
     def _call_aep_script(

@@ -9,6 +9,7 @@ This module provides:
 
 import json
 import logging
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -165,58 +166,109 @@ class ScreenCondition:
             similarity_threshold: float = 0.7,
             *,
             similarity_computer=None,
+            diagnostics: Optional[Dict[str, Any]] = None,
         ) -> bool:
-        """Check if the screen condition is satisfied given the current device state."""
-        # logger.info(f"device_state: {device_state}")
+        """Check screen structure and record the decision when requested."""
+        def reject(reason: str) -> bool:
+            if diagnostics is not None:
+                diagnostics["reason"] = reason
+            return False
+
+        if diagnostics is not None:
+            diagnostics.clear()
+            diagnostics["threshold"] = similarity_threshold
+
         if device_state is None:
             logger.info("Condition check failed: device state is None")
-            return False
+            return reject("device_state_unavailable")
         if self.package_name and device_state.get("package_name") != self.package_name:
             logger.info("Condition package mismatch: expected=%s actual=%s",
                         self.package_name, device_state.get("package_name"))
-            return False
+            return reject("package_mismatch")
         current_activity = device_state.get("activity_name")
         if self.activity_name and current_activity and current_activity != self.activity_name:
             logger.info("Condition activity mismatch: expected=%s actual=%s",
                         self.activity_name, current_activity)
-            return False
-        
+            return reject("activity_mismatch")
+        if diagnostics is not None:
+            diagnostics["activity_observed"] = bool(current_activity)
+
         if not self.ui_state:
-            # A package/activity-only condition can still be checked. An empty
-            # condition object must not be mistaken for a verified UI state.
-            return bool(self.package_name or self.activity_name)
+            # Missing activity metadata is not positive proof of an
+            # activity-only condition. A verified package can suffice.
+            satisfied = bool(self.package_name or
+                             (self.activity_name and current_activity == self.activity_name))
+            if diagnostics is not None:
+                diagnostics["reason"] = "metadata_match" if satisfied else "metadata_unverified"
+            return satisfied
 
         tree = device_state.get("ui_state")
         dimensions = (self.screen_width, self.screen_height,
                       device_state.get("screen_width"), device_state.get("screen_height"))
         if not isinstance(tree, list) or not tree or not all(
-                isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
+                isinstance(value, (int, float)) and not isinstance(value, bool)
+                and math.isfinite(value) and value > 0
                 for value in dimensions):
             logger.info("Condition state unavailable or screen dimensions invalid")
-            return False
+            return reject("invalid_screen_observation")
 
         reference = [element.to_ui_element() for element in self.ui_state]
         current = [UICondition.from_ui_element(element).to_ui_element() for element in tree]
-        match = compare_ui_structure(reference, current)
-        logger.info("Condition structure similarity: %.3f (threshold %.3f), "
-                    "matched=%d/%d, unexpected=%d, state_conflicts=%d, "
-                    "anonymous_class_similarity=%.3f",
-                    match.score, similarity_threshold, match.matched_count,
-                    match.reference_count, len(match.unexpected), len(match.state_conflicts),
-                    match.anonymous_class_score)
+        match = compare_ui_structure(
+            reference, current, reference_size=dimensions[:2], current_size=dimensions[2:]
+        )
+        logger.info(
+            "Condition structure similarity: %.3f (threshold %.3f), "
+            "anchors=%.3f (coverage %.3f, matched=%d/%d), layout=%.3f, "
+            "collections=%.3f, dynamic=%d/%d, state_conflicts=%d, modal_conflict=%s, body_conflict=%s",
+            match.score, similarity_threshold, match.anchor_score, match.anchor_coverage,
+            match.matched_count, match.reference_count, match.layout_score,
+            match.collection_score, match.reference_dynamic_count, match.current_dynamic_count,
+            len(match.state_conflicts), match.modal_conflict, match.body_conflict,
+        )
         logger.debug("Condition missing=%s unexpected=%s state_conflicts=%s",
                      anchor_summary(match.missing), anchor_summary(match.unexpected),
                      anchor_summary(match.state_conflicts))
-        if (match.state_conflicts or match.score < similarity_threshold
-                or (match.reference_count and not match.matched_count)):
-            return False
-        if match.matched_count >= 2:
+        if diagnostics is not None:
+            diagnostics.update(
+                score=match.score, anchor_score=match.anchor_score,
+                anchor_coverage=match.anchor_coverage,
+                layout_score=match.layout_score, collection_score=match.collection_score,
+                matched_count=match.matched_count, reference_count=match.reference_count,
+                reference_dynamic_count=match.reference_dynamic_count,
+                current_dynamic_count=match.current_dynamic_count,
+                missing=anchor_summary(match.missing),
+                unexpected=anchor_summary(match.unexpected),
+                state_conflicts=anchor_summary(match.state_conflicts),
+                modal_conflict=match.modal_conflict, body_conflict=match.body_conflict,
+                distinctive_count=match.distinctive_count,
+            )
+        if match.state_conflicts:
+            return reject("state_conflict")
+        if match.modal_conflict:
+            return reject("modal_conflict")
+        if match.body_conflict:
+            return reject("body_structure_conflict")
+        # Generic layout is never enough to compensate for missing identity.
+        # Keep a separate coverage floor, including for sparse conditions.
+        coverage_floor = min(similarity_threshold, 0.65)
+        if match.reference_count and (
+                not match.matched_count or match.anchor_coverage < coverage_floor):
+            return reject("insufficient_anchor_coverage")
+        if match.score < similarity_threshold:
+            return reject("low_structure_similarity")
+        strong_identity = match.matched_count >= 2 and match.distinctive_count > 0
+        if self.activity_name and not current_activity and (
+                not self.package_name or not strong_identity):
+            # If activity evidence is absent, require at least two UI anchors.
+            return reject("activity_unverified_sparse_structure")
+        if strong_identity:
+            if diagnostics is not None:
+                diagnostics["reason"] = "structure_match"
             return True
 
-        # Zero or one matched identity anchor is not enough, even when
-        # anonymous widget types look identical. Retain the original
-        # full-screen comparison as an additional check in this case.
-        # Reuse the executor's existing similarity model when available.
+        # Retain the existing conservative full-screen fallback for sparse
+        # screens. No new model or LLM is introduced by structural matching.
         if similarity_computer is None:
             from execdroid.analysis.screen_similarity import ScreenSimilarityComputer
             similarity_computer = ScreenSimilarityComputer(
@@ -237,6 +289,9 @@ class ScreenCondition:
             screen_height2=device_state["screen_height"],
         )
         logger.info("Condition UI similarity: %.3f (threshold %.3f)", sim, similarity_threshold)
+        if diagnostics is not None:
+            diagnostics["fallback_score"] = float(sim)
+            diagnostics["reason"] = "fallback_match" if sim >= similarity_threshold else "low_fallback_similarity"
         return sim >= similarity_threshold
 
 

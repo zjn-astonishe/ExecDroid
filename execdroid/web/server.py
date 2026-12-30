@@ -81,6 +81,7 @@ def result_summary(result: TaskResult) -> dict[str, Any]:
         "success": result.success, "route": result.route, "verified": result.verified,
         "aep_name": result.aep_name, "aep_version": result.aep_version,
         "aep_attempt_success": result.aep_result.success if result.aep_result else None,
+        "condition_failure_path": result.aep_result.condition_failure_path if result.aep_result else None,
         "exploration_success": result.exploration_result.success if result.exploration_result else None,
         "return_values": result.return_values, "message": result.message,
         "error": result.error, "execution_time": result.execution_time,

@@ -21,6 +21,7 @@ class ExecutionResult:
         context: Optional[ExecutionContext] = None,
         return_values: Any = None,
         execution_time: float = 0.0,
+        condition_failure_path: Optional[str] = None,
     ):
         self.success = success
         self.aep_name = aep_name
@@ -30,6 +31,7 @@ class ExecutionResult:
         self.error = error
         self.context = context
         self.return_values = return_values
+        self.condition_failure_path = condition_failure_path
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary representation."""
@@ -42,4 +44,5 @@ class ExecutionResult:
             "error": self.error,
             "context": self.context.to_dict() if self.context else None,
             "return_values": self.return_values,
+            "condition_failure_path": self.condition_failure_path,
         }

@@ -424,7 +424,8 @@
       "",
       ""
     ],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "take_photo": {
     "name": "take_photo",
@@ -839,7 +840,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "record_and_save_audio": {
     "name": "record_and_save_audio",
@@ -1260,7 +1262,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "record_video": {
     "name": "record_video",
@@ -1681,7 +1684,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "run_stopwatch": {
     "name": "run_stopwatch",
@@ -2098,7 +2102,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "pause_stopwatch": {
     "name": "pause_stopwatch",
@@ -2514,7 +2519,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "set_timer_duration": {
     "name": "set_timer_duration",
@@ -2954,7 +2960,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_unsaved_contact": {
     "name": "create_unsaved_contact",
@@ -3389,7 +3396,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "turn_off_bluetooth": {
     "name": "turn_off_bluetooth",
@@ -3804,7 +3812,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "enable_bluetooth": {
     "name": "enable_bluetooth",
@@ -4221,7 +4230,8 @@
     "trajectory_path": [
       ""
     ],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "set_brightness_to_minimum": {
     "name": "set_brightness_to_minimum",
@@ -4641,7 +4651,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "enable_wifi_via_settings": {
     "name": "enable_wifi_via_settings",
@@ -5057,7 +5068,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "turn_off_wifi": {
     "name": "turn_off_wifi",
@@ -5473,7 +5485,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "set_brightness_to_maximum": {
     "name": "set_brightness_to_maximum",
@@ -5892,7 +5905,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "copy_text_to_clipboard": {
     "name": "copy_text_to_clipboard",
@@ -6315,7 +6329,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_calendar_event": {
     "name": "create_calendar_event",
@@ -6752,7 +6767,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_calendar_event_1": {
     "name": "create_calendar_event_1",
@@ -7190,7 +7206,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_calendar_event_2": {
     "name": "create_calendar_event_2",
@@ -7626,7 +7643,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_calendar_event_3": {
     "name": "create_calendar_event_3",
@@ -8067,7 +8085,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_recurring_calendar_event": {
     "name": "create_recurring_calendar_event",
@@ -8514,7 +8533,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "search_and_delete_calendar_event": {
     "name": "search_and_delete_calendar_event",
@@ -8943,7 +8963,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_specific_android_file": {
     "name": "delete_specific_android_file",
@@ -9369,7 +9390,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "move_file_between_folders": {
     "name": "move_file_between_folders",
@@ -9796,7 +9818,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "add_multiple_expenses": {
     "name": "add_multiple_expenses",
@@ -10233,7 +10256,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_specific_expense": {
     "name": "delete_specific_expense",
@@ -10655,7 +10679,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "remove_duplicate_expenses": {
     "name": "remove_duplicate_expenses",
@@ -11080,7 +11105,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_specific_expenses": {
     "name": "delete_specific_expenses",
@@ -11506,7 +11532,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_specific_expenses_1": {
     "name": "delete_specific_expenses_1",
@@ -11932,7 +11959,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "update_and_rename_markor_note": {
     "name": "update_and_rename_markor_note",
@@ -12370,7 +12398,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "update_and_rename_markdown_file": {
     "name": "update_and_rename_markdown_file",
@@ -12804,7 +12833,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_markor_folder": {
     "name": "create_markor_folder",
@@ -13223,7 +13253,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_markor_note": {
     "name": "create_markor_note",
@@ -13655,7 +13686,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_and_save_markor_note": {
     "name": "create_and_save_markor_note",
@@ -14080,7 +14112,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_markor_note": {
     "name": "delete_markor_note",
@@ -14498,7 +14531,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_all_markor_notes": {
     "name": "delete_all_markor_notes",
@@ -14915,7 +14949,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "sort_and_delete_newest_note": {
     "name": "sort_and_delete_newest_note",
@@ -15337,7 +15372,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "edit_markor_note": {
     "name": "edit_markor_note",
@@ -15765,7 +15801,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "move_note_between_folders": {
     "name": "move_note_between_folders",
@@ -16184,7 +16221,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "merge_markor_notes": {
     "name": "merge_markor_notes",
@@ -16629,7 +16667,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "add_osmand_favorite_marker": {
     "name": "add_osmand_favorite_marker",
@@ -17049,7 +17088,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "add_location_marker_osmand": {
     "name": "add_location_marker_osmand",
@@ -17469,7 +17509,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "save_osmand_route_as_track": {
     "name": "save_osmand_route_as_track",
@@ -17894,7 +17935,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "add_recipe_to_broccoli_app": {
     "name": "add_recipe_to_broccoli_app",
@@ -18351,7 +18393,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "add_multiple_recipes": {
     "name": "add_multiple_recipes",
@@ -18842,7 +18885,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_recipe_broccoli": {
     "name": "delete_recipe_broccoli",
@@ -19264,7 +19308,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_recipe_via_search": {
     "name": "delete_recipe_via_search",
@@ -19691,7 +19736,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "remove_duplicate_recipes": {
     "name": "remove_duplicate_recipes",
@@ -20120,7 +20166,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "remove_duplicate_recipes_1": {
     "name": "remove_duplicate_recipes_1",
@@ -20557,7 +20604,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_recipes_broccoli": {
     "name": "delete_recipes_broccoli",
@@ -20986,7 +21034,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_recipes_with_ingredient": {
     "name": "delete_recipes_with_ingredient",
@@ -21416,7 +21465,8 @@
     "trajectory_path": [
       ""
     ],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_recipes_via_search": {
     "name": "delete_recipes_via_search",
@@ -21848,7 +21898,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_and_populate_playlist": {
     "name": "create_and_populate_playlist",
@@ -22281,7 +22332,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "add_songs_to_queue": {
     "name": "add_songs_to_queue",
@@ -22707,7 +22759,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_and_export_playlist": {
     "name": "create_and_export_playlist",
@@ -23142,7 +23195,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "save_drawing_to_specific_folder": {
     "name": "save_drawing_to_specific_folder",
@@ -23573,7 +23627,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "copy_file_via_search": {
     "name": "copy_file_via_search",
@@ -24001,7 +24056,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "send_sms_appointment_reminder": {
     "name": "send_sms_appointment_reminder",
@@ -24431,7 +24487,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "reply_to_recent_sms": {
     "name": "reply_to_recent_sms",
@@ -24856,7 +24913,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "resend_sms_message": {
     "name": "resend_sms_message",
@@ -25282,7 +25340,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "send_sms_simple_messenger": {
     "name": "send_sms_simple_messenger",
@@ -25707,7 +25766,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "send_clipboard_message_simple_sms": {
     "name": "send_clipboard_message_simple_sms",
@@ -26133,7 +26193,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "forward_event_address_via_sms": {
     "name": "forward_event_address_via_sms",
@@ -26576,7 +26637,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_vlc_playlist_with_search": {
     "name": "create_vlc_playlist_with_search",
@@ -27013,7 +27075,8 @@
     "trajectory_path": [
       ""
     ],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_vlc_playlists": {
     "name": "create_vlc_playlists",
@@ -27455,7 +27518,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "log_reimbursable_expenses": {
     "name": "log_reimbursable_expenses",
@@ -27887,7 +27951,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "extract_receipt_data_to_csv": {
     "name": "extract_receipt_data_to_csv",
@@ -28343,7 +28408,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "create_note_and_send_sms": {
     "name": "create_note_and_send_sms",
@@ -28779,7 +28845,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "add_recipes_from_image": {
     "name": "add_recipes_from_image",
@@ -29208,7 +29275,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "transfer_recipes_from_markor_to_broccoli": {
     "name": "transfer_recipes_from_markor_to_broccoli",
@@ -29636,7 +29704,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "transfer_recipes_by_preparation_time": {
     "name": "transfer_recipes_by_preparation_time",
@@ -30081,7 +30150,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "turn_off_bluetooth_1": {
     "name": "turn_off_bluetooth_1",
@@ -30497,7 +30567,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "enable_bluetooth_1": {
     "name": "enable_bluetooth_1",
@@ -30912,7 +30983,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "maximize_screen_brightness": {
     "name": "maximize_screen_brightness",
@@ -31332,7 +31404,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "set_brightness_to_minimum_1": {
     "name": "set_brightness_to_minimum_1",
@@ -31752,7 +31825,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "turn_off_wifi_1": {
     "name": "turn_off_wifi_1",
@@ -32168,7 +32242,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "enable_wifi": {
     "name": "enable_wifi",
@@ -32584,7 +32659,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "toggle_wifi_bluetooth": {
     "name": "toggle_wifi_bluetooth",
@@ -33005,7 +33081,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "calculate_product_from_dynamic_html": {
     "name": "calculate_product_from_dynamic_html",
@@ -33451,7 +33528,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "extract_and_log_expenses_from_image": {
     "name": "extract_and_log_expenses_from_image",
@@ -33878,7 +33956,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_events_by_date": {
     "name": "delete_events_by_date",
@@ -34311,7 +34390,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "delete_relativeday_events": {
     "name": "delete_relativeday_events",
@@ -34746,7 +34826,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "add_expense_entry": {
     "name": "add_expense_entry",
@@ -35188,7 +35269,8 @@
     "trajectory_path": [
       ""
     ],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "enable_wifi_and_open_app": {
     "name": "enable_wifi_and_open_app",
@@ -35606,7 +35688,8 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   },
   "remove_duplicate_expenses_1": {
     "name": "remove_duplicate_expenses_1",
@@ -36031,6 +36114,7 @@
     "failure_counter": 0,
     "reliability_score": 1.0,
     "trajectory_path": [],
-    "trajectory_versions": {}
+    "trajectory_versions": {},
+    "evolution_history": []
   }
 }
